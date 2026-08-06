@@ -5,6 +5,9 @@ import PostsTable from "@/components/workspace/blog/PostsTable";
 
 export default async function BlogPage() {
     const posts = await prisma.post.findMany({
+        where: {
+            deletedAt: null,
+        },
         orderBy: {
             createdAt: "desc",
         },
