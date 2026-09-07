@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { MoreVertical, CheckCircle, AlertCircle, Clock } from "lucide-react";
+import {
+    MoreVertical,
+    CheckCircle,
+    AlertCircle,
+    Clock,
+    ArrowUpRight,
+} from "lucide-react";
 
 import { WorkspaceCard } from "@/components/workspace/ui";
 import FinanceImportsPagination from "./FinanceImportsPagination";
@@ -106,7 +112,106 @@ export default function FinanceImportsPageClient({
 
     return (
         <WorkspaceCard padding="none">
-            <div className="overflow-x-auto">
+            {/* Mobile Card List */}
+            <div className="space-y-3 p-4 md:hidden">
+                {imports.map((importRecord) => (
+                    <div
+                        key={importRecord.id}
+                        className="rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] p-4 shadow-sm"
+                    >
+                        <div className="flex items-start justify-between gap-3">
+                            <div className="min-w-0 flex-1">
+                                <Link
+                                    href={`/workspace/finance/imports/${importRecord.id}`}
+                                    className="truncate text-sm font-semibold text-[var(--workspace-text)] transition-colors hover:text-[var(--workspace-primary)]"
+                                >
+                                    {importRecord.originalFilename}
+                                </Link>
+                                <p className="mt-0.5 text-xs text-[var(--workspace-text-muted)]">
+                                    {formatBytes(importRecord.fileSize)}
+                                </p>
+                            </div>
+
+                            <span
+                                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1 text-[10px] font-medium ${getStatusColor(
+                                    importRecord.status
+                                )}`}
+                            >
+                                {getStatusIcon(importRecord.status)}
+                                {importRecord.status}
+                            </span>
+                        </div>
+
+                        <div className="mt-3 grid grid-cols-2 gap-2 border-t border-[var(--workspace-border)] pt-3 text-xs">
+                            <div>
+                                <span className="text-[11px] font-medium text-[var(--workspace-text-subtle)]">
+                                    Rows
+                                </span>
+                                <p className="font-medium text-[var(--workspace-text)]">
+                                    {importRecord.successfulRows} /{" "}
+                                    {importRecord.totalRows}
+                                </p>
+                                {(importRecord.failedRows > 0 ||
+                                    importRecord.skippedRows > 0) && (
+                                    <div className="mt-0.5 flex flex-wrap gap-1.5 text-[10px]">
+                                        {importRecord.failedRows > 0 && (
+                                            <span className="text-red-600 dark:text-red-400">
+                                                {importRecord.failedRows} failed
+                                            </span>
+                                        )}
+                                        {importRecord.skippedRows > 0 && (
+                                            <span className="text-amber-600 dark:text-amber-400">
+                                                {importRecord.skippedRows}{" "}
+                                                skipped
+                                            </span>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+
+                            <div>
+                                <span className="text-[11px] font-medium text-[var(--workspace-text-subtle)]">
+                                    Uploaded By
+                                </span>
+                                <p className="truncate font-medium text-[var(--workspace-text-muted)]">
+                                    {importRecord.createdBy.name ??
+                                        "Unknown user"}
+                                </p>
+                            </div>
+
+                            <div className="col-span-2">
+                                <span className="text-[11px] font-medium text-[var(--workspace-text-subtle)]">
+                                    Date
+                                </span>
+                                <p className="font-medium text-[var(--workspace-text-muted)]">
+                                    {formatDate(importRecord.createdAt)}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="mt-3 flex items-center justify-between border-t border-[var(--workspace-border)] pt-3">
+                            <Link
+                                href={`/workspace/finance/imports/${importRecord.id}`}
+                                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--workspace-primary)] hover:underline"
+                            >
+                                View details
+                                <ArrowUpRight className="h-3.5 w-3.5" />
+                            </Link>
+
+                            <Link
+                                href={`/workspace/finance/imports/${importRecord.id}`}
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--workspace-text-muted)] transition-colors hover:bg-[var(--workspace-card-background)] hover:text-[var(--workspace-text)]"
+                                aria-label={`View import ${importRecord.originalFilename}`}
+                            >
+                                <MoreVertical className="h-4 w-4" />
+                            </Link>
+                        </div>
+                    </div>
+                ))}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-sm">
                     <thead>
                         <tr className="border-b border-[var(--workspace-border)]">
