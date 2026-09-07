@@ -103,7 +103,7 @@ export default function TimeGridEventBlock({
             ref={setNodeRef}
             style={style}
             className={cn(
-                "absolute left-1 right-1 z-10 touch-none overflow-hidden rounded-md border-l-2 px-1.5 py-1 text-left shadow-sm transition-shadow",
+                "absolute left-1 right-1 z-10 overflow-hidden rounded-md border-l-2 px-1.5 py-1 text-left shadow-sm transition-shadow md:touch-none",
                 TYPE_STYLE[event.type],
                 event.status === "CANCELLED" && "opacity-50",
                 (isDragging || resizing) && "z-30 shadow-md"
@@ -133,7 +133,7 @@ export default function TimeGridEventBlock({
             <div
                 onPointerDown={handleResizeStart}
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-1.5 cursor-ns-resize"
+                className="absolute inset-x-0 bottom-0 hidden h-1.5 cursor-ns-resize md:block"
                 title="Drag to resize"
             />
         </div>

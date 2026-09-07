@@ -54,8 +54,8 @@ export default function CalendarToolbar({
 
     return (
         <div className="flex flex-col gap-3 rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] p-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-3">
-                <div className="flex items-center gap-1">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+                <div className="flex shrink-0 items-center gap-1">
                     <WorkspaceButton
                         variant="ghost"
                         size="icon"
@@ -83,12 +83,12 @@ export default function CalendarToolbar({
                     </WorkspaceButton>
                 </div>
 
-                <h2 className="text-sm font-semibold text-[var(--workspace-text)] sm:text-base">
+                <h2 className="min-w-0 truncate text-sm font-semibold text-[var(--workspace-text)] sm:text-base">
                     {heading}
                 </h2>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center justify-between gap-2 sm:justify-end sm:gap-3">
                 <WorkspaceTabs
                     tabs={isMobile ? MOBILE_VIEW_TABS : VIEW_TABS}
                     activeTab={view}

@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
     DndContext,
-    PointerSensor,
+    MouseSensor,
+    TouchSensor,
     pointerWithin,
     useSensor,
     useSensors,
@@ -87,8 +88,11 @@ export default function CalendarView() {
     }, [isMobile, view]);
 
     const sensors = useSensors(
-        useSensor(PointerSensor, {
+        useSensor(MouseSensor, {
             activationConstraint: { distance: 6 },
+        }),
+        useSensor(TouchSensor, {
+            activationConstraint: { delay: 250, tolerance: 5 },
         })
     );
 
