@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {
     ArrowUpRight,
+    Building2,
     CalendarDays,
     CheckCircle2,
     Circle,
@@ -186,44 +187,216 @@ export default function TaskTable({
     }
 
     return (
-        <WorkspaceTable>
-            <WorkspaceTableHeader>
-                <WorkspaceTableRow>
-                    <WorkspaceTableHead>
-                        Task
-                    </WorkspaceTableHead>
+        <div className="space-y-4">
+            {/* Desktop Table View */}
+            <div className="hidden md:block">
+                <WorkspaceTable>
+                    <WorkspaceTableHeader>
+                        <WorkspaceTableRow>
+                            <WorkspaceTableHead>
+                                Task
+                            </WorkspaceTableHead>
 
-                    <WorkspaceTableHead>
-                        Priority
-                    </WorkspaceTableHead>
+                            <WorkspaceTableHead>
+                                Priority
+                            </WorkspaceTableHead>
 
-                    <WorkspaceTableHead>
-                        Status
-                    </WorkspaceTableHead>
+                            <WorkspaceTableHead>
+                                Status
+                            </WorkspaceTableHead>
 
-                    <WorkspaceTableHead>
-                        Due date
-                    </WorkspaceTableHead>
+                            <WorkspaceTableHead>
+                                Due date
+                            </WorkspaceTableHead>
 
-                    <WorkspaceTableHead>
-                        Contact
-                    </WorkspaceTableHead>
+                            <WorkspaceTableHead>
+                                Contact
+                            </WorkspaceTableHead>
 
-                    <WorkspaceTableHead>
-                        Company
-                    </WorkspaceTableHead>
+                            <WorkspaceTableHead>
+                                Company
+                            </WorkspaceTableHead>
 
-                    <WorkspaceTableHead>
-                        Owner
-                    </WorkspaceTableHead>
+                            <WorkspaceTableHead>
+                                Owner
+                            </WorkspaceTableHead>
 
-                    <WorkspaceTableHead>
-                        Actions
-                    </WorkspaceTableHead>
-                </WorkspaceTableRow>
-            </WorkspaceTableHeader>
+                            <WorkspaceTableHead className="text-right">
+                                Actions
+                            </WorkspaceTableHead>
+                        </WorkspaceTableRow>
+                    </WorkspaceTableHeader>
 
-            <WorkspaceTableBody>
+                    <WorkspaceTableBody>
+                        {tasks.map((task) => {
+                            const overdue = isOverdue(
+                                task.dueAt,
+                                task.status
+                            );
+
+                            const TaskIcon =
+                                getTaskIcon(task.status);
+
+                            return (
+                                <WorkspaceTableRow
+                                    key={task.id}
+                                >
+                                    {/* Task */}
+                                    <WorkspaceTableCell>
+                                        <div className="min-w-[240px]">
+                                            <Link
+                                                href={`/workspace/tasks/${task.id}`}
+                                                className="group flex items-start gap-2.5"
+                                            >
+                                                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[var(--workspace-primary-soft)] text-[var(--workspace-primary)]">
+                                                    <TaskIcon className="h-3.5 w-3.5" />
+                                                </span>
+
+                                                <span className="min-w-0">
+                                                    <span className="block truncate text-xs font-semibold text-[var(--workspace-text)] transition-colors group-hover:text-[var(--workspace-primary)]">
+                                                        {task.title}
+                                                    </span>
+
+                                                    {task.description && (
+                                                        <span className="mt-1 block line-clamp-1 text-[10px] leading-4 text-[var(--workspace-text-subtle)]">
+                                                            {
+                                                                task.description
+                                                            }
+                                                        </span>
+                                                    )}
+                                                </span>
+                                            </Link>
+                                        </div>
+                                    </WorkspaceTableCell>
+
+                                    {/* Priority */}
+                                    <WorkspaceTableCell>
+                                        <span
+                                            className={`inline-flex items-center rounded-full border px-2 py-1 text-[10px] font-medium ${getPriorityClasses(
+                                                task.priority
+                                            )}`}
+                                        >
+                                            {formatPriority(
+                                                task.priority
+                                            )}
+                                        </span>
+                                    </WorkspaceTableCell>
+
+                                    {/* Status */}
+                                    <WorkspaceTableCell>
+                                        <TaskStatusBadge
+                                            status={task.status}
+                                        />
+                                    </WorkspaceTableCell>
+
+                                    {/* Due Date */}
+                                    <WorkspaceTableCell>
+                                        <div
+                                            className={`flex min-w-[120px] items-center gap-1.5 text-xs ${overdue
+                                                    ? "font-medium text-red-600"
+                                                    : "text-[var(--workspace-text-muted)]"
+                                                }`}
+                                        >
+                                            <CalendarDays className="h-3.5 w-3.5 shrink-0" />
+
+                                            <span>
+                                                {overdue
+                                                    ? `Overdue · ${formatDate(
+                                                        task.dueAt
+                                                    )}`
+                                                    : formatDate(
+                                                        task.dueAt
+                                                    )}
+                                            </span>
+                                        </div>
+                                    </WorkspaceTableCell>
+
+                                    {/* Contact */}
+                                    <WorkspaceTableCell>
+                                        {task.contact ? (
+                                            <Link
+                                                href={`/workspace/crm/contacts/${task.contact.id}`}
+                                                className="group flex min-w-[150px] items-center gap-1.5 text-xs text-[var(--workspace-text-muted)] transition-colors hover:text-[var(--workspace-primary)]"
+                                            >
+                                                <UserRound className="h-3.5 w-3.5 shrink-0" />
+
+                                                <span className="truncate">
+                                                    {[
+                                                        task.contact
+                                                            .firstName,
+                                                        task.contact
+                                                            .lastName,
+                                                    ]
+                                                        .filter(
+                                                            Boolean
+                                                        )
+                                                        .join(
+                                                            " "
+                                                        )}
+                                                </span>
+                                            </Link>
+                                        ) : (
+                                            <span className="text-xs text-[var(--workspace-text-subtle)]">
+                                                —
+                                            </span>
+                                        )}
+                                    </WorkspaceTableCell>
+
+                                    {/* Company */}
+                                    <WorkspaceTableCell>
+                                        {task.company ? (
+                                            <Link
+                                                href={`/workspace/crm/companies/${task.company.id}`}
+                                                className="min-w-[140px] truncate text-xs text-[var(--workspace-text-muted)] transition-colors hover:text-[var(--workspace-primary)]"
+                                            >
+                                                {
+                                                    task.company
+                                                        .name
+                                                }
+                                            </Link>
+                                        ) : (
+                                            <span className="text-xs text-[var(--workspace-text-subtle)]">
+                                                —
+                                            </span>
+                                        )}
+                                    </WorkspaceTableCell>
+
+                                    {/* Owner */}
+                                    <WorkspaceTableCell>
+                                        <span className="block min-w-[120px] truncate text-xs text-[var(--workspace-text-muted)]">
+                                            {task.owner?.name ||
+                                                task.owner?.email ||
+                                                "Unknown"}
+                                        </span>
+                                    </WorkspaceTableCell>
+
+                                    {/* Actions */}
+                                    <WorkspaceTableCell className="text-right">
+                                        <div className="flex items-center justify-end gap-1">
+                                            <Link
+                                                href={`/workspace/tasks/${task.id}`}
+                                                aria-label={`View ${task.title}`}
+                                                title="View task"
+                                                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--workspace-text-muted)] transition-colors hover:bg-[var(--workspace-background)] hover:text-[var(--workspace-primary)]"
+                                            >
+                                                <ArrowUpRight className="h-3.5 w-3.5" />
+                                            </Link>
+
+                                            <TaskActions
+                                                taskId={task.id}
+                                                taskTitle={task.title}
+                                            />
+                                        </div>
+                                    </WorkspaceTableCell>
+                                </WorkspaceTableRow>
+                            );
+                        })}
+                    </WorkspaceTableBody>
+                </WorkspaceTable>
+            </div>
+
+            {/* Mobile Stacked Card View */}
+            <div className="space-y-3 md:hidden">
                 {tasks.map((task) => {
                     const overdue = isOverdue(
                         task.dueAt,
@@ -233,161 +406,136 @@ export default function TaskTable({
                     const TaskIcon =
                         getTaskIcon(task.status);
 
+                    const contactName = task.contact
+                        ? [
+                              task.contact.firstName,
+                              task.contact.lastName,
+                          ]
+                              .filter(Boolean)
+                              .join(" ")
+                        : null;
+
                     return (
-                        <WorkspaceTableRow
+                        <div
                             key={task.id}
+                            className="rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] p-3.5 shadow-sm transition-colors"
                         >
-                            {/* Task */}
-                            <WorkspaceTableCell>
-                                <div className="min-w-[240px]">
+                            {/* Card Header: Icon + Title + Priority & Status */}
+                            <div className="flex items-start gap-2.5">
+                                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[var(--workspace-primary-soft)] text-[var(--workspace-primary)]">
+                                    <TaskIcon className="h-3.5 w-3.5" />
+                                </span>
+
+                                <div className="min-w-0 flex-1">
                                     <Link
                                         href={`/workspace/tasks/${task.id}`}
-                                        className="group flex items-start gap-2.5"
+                                        className="block truncate text-sm font-semibold text-[var(--workspace-text)] transition-colors hover:text-[var(--workspace-primary)]"
                                     >
-                                        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[var(--workspace-primary-soft)] text-[var(--workspace-primary)]">
-                                            <TaskIcon className="h-3.5 w-3.5" />
-                                        </span>
-
-                                        <span className="min-w-0">
-                                            <span className="block truncate text-xs font-semibold text-[var(--workspace-text)] transition-colors group-hover:text-[var(--workspace-primary)]">
-                                                {task.title}
-                                            </span>
-
-                                            {task.description && (
-                                                <span className="mt-1 block line-clamp-1 text-[10px] leading-4 text-[var(--workspace-text-subtle)]">
-                                                    {
-                                                        task.description
-                                                    }
-                                                </span>
-                                            )}
-                                        </span>
+                                        {task.title}
                                     </Link>
-                                </div>
-                            </WorkspaceTableCell>
 
-                            {/* Priority */}
-                            <WorkspaceTableCell>
-                                <span
-                                    className={`inline-flex items-center rounded-full border px-2 py-1 text-[10px] font-medium ${getPriorityClasses(
-                                        task.priority
-                                    )}`}
-                                >
-                                    {formatPriority(
-                                        task.priority
+                                    {task.description && (
+                                        <p className="mt-0.5 line-clamp-1 text-xs text-[var(--workspace-text-muted)]">
+                                            {task.description}
+                                        </p>
                                     )}
-                                </span>
-                            </WorkspaceTableCell>
+                                </div>
 
-                            {/* Status */}
-                            <WorkspaceTableCell>
-                                <TaskStatusBadge
-                                    status={task.status}
-                                />
-                            </WorkspaceTableCell>
+                                <div className="flex shrink-0 items-center gap-1.5">
+                                    <span
+                                        className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${getPriorityClasses(
+                                            task.priority
+                                        )}`}
+                                    >
+                                        {formatPriority(task.priority)}
+                                    </span>
+                                    <TaskStatusBadge status={task.status} />
+                                </div>
+                            </div>
 
-                            {/* Due Date */}
-                            <WorkspaceTableCell>
-                                <div
-                                    className={`flex min-w-[120px] items-center gap-1.5 text-xs ${overdue
-                                            ? "font-medium text-red-600"
-                                            : "text-[var(--workspace-text-muted)]"
+                            {/* Metadata Details */}
+                            <div className="mt-2.5 grid grid-cols-2 gap-2 border-t border-[var(--workspace-border)]/60 pt-2 text-[11px] text-[var(--workspace-text-muted)]">
+                                <div>
+                                    <span className="block text-[10px] uppercase tracking-wider text-[var(--workspace-text-subtle)]">
+                                        Due Date
+                                    </span>
+                                    <span
+                                        className={`mt-0.5 flex items-center gap-1 font-medium ${
+                                            overdue
+                                                ? "text-red-600"
+                                                : "text-[var(--workspace-text)]"
                                         }`}
-                                >
-                                    <CalendarDays className="h-3.5 w-3.5 shrink-0" />
-
-                                    <span>
-                                        {overdue
-                                            ? `Overdue · ${formatDate(
-                                                task.dueAt
-                                            )}`
-                                            : formatDate(
-                                                task.dueAt
-                                            )}
-                                    </span>
-                                </div>
-                            </WorkspaceTableCell>
-
-                            {/* Contact */}
-                            <WorkspaceTableCell>
-                                {task.contact ? (
-                                    <Link
-                                        href={`/workspace/crm/contacts/${task.contact.id}`}
-                                        className="group flex min-w-[150px] items-center gap-1.5 text-xs text-[var(--workspace-text-muted)] transition-colors hover:text-[var(--workspace-primary)]"
                                     >
-                                        <UserRound className="h-3.5 w-3.5 shrink-0" />
-
+                                        <CalendarDays className="h-3 w-3 shrink-0" />
                                         <span className="truncate">
-                                            {[
-                                                task.contact
-                                                    .firstName,
-                                                task.contact
-                                                    .lastName,
-                                            ]
-                                                .filter(
-                                                    Boolean
-                                                )
-                                                .join(
-                                                    " "
-                                                )}
+                                            {overdue
+                                                ? `Overdue (${formatDate(
+                                                      task.dueAt
+                                                  )})`
+                                                : formatDate(task.dueAt)}
                                         </span>
-                                    </Link>
-                                ) : (
-                                    <span className="text-xs text-[var(--workspace-text-subtle)]">
-                                        —
                                     </span>
-                                )}
-                            </WorkspaceTableCell>
-
-                            {/* Company */}
-                            <WorkspaceTableCell>
-                                {task.company ? (
-                                    <Link
-                                        href={`/workspace/crm/companies/${task.company.id}`}
-                                        className="min-w-[140px] truncate text-xs text-[var(--workspace-text-muted)] transition-colors hover:text-[var(--workspace-primary)]"
-                                    >
-                                        {
-                                            task.company
-                                                .name
-                                        }
-                                    </Link>
-                                ) : (
-                                    <span className="text-xs text-[var(--workspace-text-subtle)]">
-                                        —
-                                    </span>
-                                )}
-                            </WorkspaceTableCell>
-
-                            {/* Owner */}
-                            <WorkspaceTableCell>
-                                <span className="block min-w-[120px] truncate text-xs text-[var(--workspace-text-muted)]">
-                                    {task.owner?.name ||
-                                        task.owner?.email ||
-                                        "Unknown"}
-                                </span>
-                            </WorkspaceTableCell>
-
-                            {/* Actions */}
-                            <WorkspaceTableCell>
-                                <div className="flex items-center gap-1">
-                                    <Link
-                                        href={`/workspace/tasks/${task.id}`}
-                                        aria-label={`View ${task.title}`}
-                                        title="View task"
-                                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--workspace-text-muted)] transition-colors hover:bg-[var(--workspace-background)] hover:text-[var(--workspace-primary)]"
-                                    >
-                                        <ArrowUpRight className="h-3.5 w-3.5" />
-                                    </Link>
-
-                                    <TaskActions
-                                        taskId={task.id}
-                                        taskTitle={task.title}
-                                    />
                                 </div>
-                            </WorkspaceTableCell>
-                        </WorkspaceTableRow>
+                                <div className="min-w-0">
+                                    <span className="block text-[10px] uppercase tracking-wider text-[var(--workspace-text-subtle)]">
+                                        Owner
+                                    </span>
+                                    <span className="mt-0.5 block truncate font-medium text-[var(--workspace-text)]">
+                                        {task.owner?.name ||
+                                            task.owner?.email ||
+                                            "Unknown"}
+                                    </span>
+                                </div>
+                            </div>
+
+                            {/* CRM Relations (Contact & Company) */}
+                            {(contactName || task.company) && (
+                                <div className="mt-2 space-y-1.5 border-t border-[var(--workspace-border)]/60 pt-2 text-xs">
+                                    {contactName && (
+                                        <div className="flex items-center gap-2">
+                                            <UserRound className="h-3.5 w-3.5 shrink-0 text-[var(--workspace-text-subtle)]" />
+                                            <Link
+                                                href={`/workspace/crm/contacts/${task.contact!.id}`}
+                                                className="truncate font-medium text-[var(--workspace-text-muted)] transition-colors hover:text-[var(--workspace-primary)]"
+                                            >
+                                                {contactName}
+                                            </Link>
+                                        </div>
+                                    )}
+                                    {task.company && (
+                                        <div className="flex items-center gap-2">
+                                            <Building2 className="h-3.5 w-3.5 shrink-0 text-[var(--workspace-text-subtle)]" />
+                                            <Link
+                                                href={`/workspace/crm/companies/${task.company.id}`}
+                                                className="truncate font-medium text-[var(--workspace-text-muted)] transition-colors hover:text-[var(--workspace-primary)]"
+                                            >
+                                                {task.company.name}
+                                            </Link>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+
+                            {/* Card Footer: Actions */}
+                            <div className="mt-3 flex items-center justify-end gap-2 border-t border-[var(--workspace-border)]/60 pt-2.5">
+                                <Link
+                                    href={`/workspace/tasks/${task.id}`}
+                                    aria-label={`View ${task.title}`}
+                                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-2.5 text-xs font-medium text-[var(--workspace-text)] transition-colors hover:bg-[var(--workspace-background)] hover:text-[var(--workspace-primary)]"
+                                >
+                                    <ArrowUpRight className="h-3.5 w-3.5" />
+                                    <span>View</span>
+                                </Link>
+
+                                <TaskActions
+                                    taskId={task.id}
+                                    taskTitle={task.title}
+                                />
+                            </div>
+                        </div>
                     );
                 })}
-            </WorkspaceTableBody>
-        </WorkspaceTable>
+            </div>
+        </div>
     );
 }
