@@ -18,6 +18,10 @@ import TaskActions from "@/components/workspace/tasks/TaskActions";
 import TaskStatusBadge from "@/components/workspace/tasks/TaskStatusBadge";
 
 import { getTaskById } from "@/lib/services/tasks";
+import {
+    formatDate as formatSharedDate,
+    formatDateTime as formatSharedDateTime,
+} from "@/utils/format-date";
 
 interface TaskDetailPageProps {
     params: Promise<{
@@ -27,24 +31,12 @@ interface TaskDetailPageProps {
 
 function formatDate(date: Date | string | null) {
     if (!date) return "No due date";
-
-    return new Intl.DateTimeFormat("en-US", {
-        month: "long",
-        day: "numeric",
-        year: "numeric",
-    }).format(new Date(date));
+    return formatSharedDate(date, { style: "long" });
 }
 
 function formatDateTime(date: Date | string | null) {
     if (!date) return "—";
-
-    return new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-    }).format(new Date(date));
+    return formatSharedDateTime(date);
 }
 
 function formatPriority(priority: string) {

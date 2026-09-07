@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { Prisma } from "@prisma/client";
 
 import { WorkspaceCard } from "@/components/workspace/ui";
+import { formatDate } from "@/utils/format-date";
 
 interface RecentTransaction {
     id: string;
@@ -33,14 +34,6 @@ function formatCurrency(amount: Prisma.Decimal | string | number): string {
         minimumFractionDigits: 0,
         maximumFractionDigits: 2,
     }).format(num);
-}
-
-function formatDate(date: Date): string {
-    return new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-    }).format(new Date(date));
 }
 
 function getStatusBadgeStyles(status: string): { bg: string; text: string } {

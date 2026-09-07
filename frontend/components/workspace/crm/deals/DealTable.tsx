@@ -18,6 +18,7 @@ import {
     WorkspaceTableHeader,
     WorkspaceTableRow,
 } from "@/components/workspace/ui";
+import { formatDate } from "@/utils/format-date";
 
 import DeleteDealButton from "@/components/workspace/crm/deals/DeleteDealButton";
 
@@ -79,14 +80,6 @@ export interface CRMDeal {
 
 interface DealTableProps {
     deals: CRMDeal[];
-}
-
-function formatDate(date: Date) {
-    return new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-    }).format(new Date(date));
 }
 
 function formatValue(value: unknown) {

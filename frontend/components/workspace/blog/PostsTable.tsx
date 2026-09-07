@@ -20,6 +20,7 @@ import {
 import { cn } from "@/lib/utils";
 import WorkspaceBadge from "@/components/workspace/ui/WorkspaceBadge";
 import WorkspaceEmptyState from "@/components/workspace/ui/WorkspaceEmptyState";
+import { formatDate } from "@/utils/format-date";
 
 import BulkActionsToolbar from "./BulkActionsToolbar";
 import DeletePostButton from "./DeletePostButton";
@@ -61,14 +62,6 @@ function getStatusVariant(status: PostStatus) {
         default:
             return "default" as const;
     }
-}
-
-function formatDate(date: Date) {
-    return new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-    }).format(new Date(date));
 }
 
 export default function PostsTable({

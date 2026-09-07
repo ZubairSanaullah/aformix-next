@@ -13,6 +13,7 @@ import {
 
 import WorkspaceBadge from "@/components/workspace/ui/WorkspaceBadge";
 import WorkspaceEmptyState from "@/components/workspace/ui/WorkspaceEmptyState";
+import { formatDate } from "@/utils/format-date";
 
 import ArchivePortfolioProjectButton from "./ArchivePortfolioProjectButton";
 import RestorePortfolioProjectButton from "./RestorePortfolioProjectButton";
@@ -41,15 +42,6 @@ function getVisibilityVariant(
     visibility: PortfolioProjectListItemDb["visibility"],
 ) {
     return visibility === "PUBLIC" ? ("success" as const) : ("default" as const);
-}
-
-function formatDate(date: Date | string | null | undefined) {
-    if (!date) return "—";
-    return new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-    }).format(new Date(date));
 }
 
 export default function PortfolioProjectsTable({

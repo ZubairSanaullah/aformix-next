@@ -6,6 +6,7 @@ import { useSession } from "next-auth/react";
 import Header from "@/components/workspace/Header";
 import Sidebar from "@/components/workspace/Sidebar";
 import PostHogIdentify from "@/lib/analytics/PostHogIdentify";
+import { setUserDateTimePreferences } from "@/utils/format-date";
 
 interface WorkspaceUser {
     id: string;
@@ -54,6 +55,14 @@ export default function WorkspaceLayoutClient({
             .then((data) => {
                 if (!active) return;
 
+                if (data?.settings) {
+                    setUserDateTimePreferences({
+                        dateFormat: data.settings.dateFormat,
+                        timeFormat: data.settings.timeFormat,
+                        timezone: data.settings.timezone,
+                    });
+                }
+
                 const dbValue = data?.settings?.sidebarCollapsed;
 
                 if (typeof dbValue === "boolean") {
@@ -62,7 +71,7 @@ export default function WorkspaceLayoutClient({
                 }
             })
             .catch((error) => {
-                console.error("Failed to load sidebar preference:", error);
+                console.error("Failed to load settings preferences:", error);
             });
 
         return () => {

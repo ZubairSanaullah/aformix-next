@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowUpDown, Trash2, MoreVertical, ExternalLink } from "lucide-react";
 import { Prisma } from "@prisma/client";
+import { formatDate } from "@/utils/format-date";
 
 interface Company {
     id: string;
@@ -49,15 +50,6 @@ function formatCurrency(amount: any): string {
         minimumFractionDigits: 0,
         maximumFractionDigits: 2,
     }).format(num);
-}
-
-function formatDate(date: Date | null | undefined): string {
-    if (!date) return "—";
-    return new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-    }).format(new Date(date));
 }
 
 function getStatusColor(status: string): string {

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { WorkspaceEmptyState } from "@/components/workspace/ui";
+import { formatDateTime } from "@/utils/format-date";
 
 import DeleteNoteButton from "@/components/workspace/crm/notes/DeleteNoteButton";
 
@@ -54,16 +55,6 @@ export interface CRMNote {
 
 interface NoteListProps {
     notes: CRMNote[];
-}
-
-function formatDate(date: string | Date) {
-    return new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-    }).format(new Date(date));
 }
 
 function RelatedTo({ note }: { note: CRMNote }) {
@@ -182,7 +173,7 @@ export default function NoteList({ notes }: NoteListProps) {
                                 {note.user?.name || note.user?.email}
                             </span>
                             <span>·</span>
-                            <span>{formatDate(note.createdAt)}</span>
+                            <span>{formatDateTime(note.createdAt)}</span>
                         </div>
                     </div>
                 </div>

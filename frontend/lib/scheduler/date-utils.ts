@@ -1,6 +1,8 @@
 // Small, dependency-free date-math helpers for the calendar grid.
 // Weeks start on Sunday. All functions operate on local time.
 
+import { formatTime as formatSharedTime } from "@/utils/format-date";
+
 export function startOfDay(date: Date): Date {
     const d = new Date(date);
     d.setHours(0, 0, 0, 0);
@@ -138,10 +140,7 @@ export function formatDayHeading(date: Date): string {
 }
 
 export function formatTime(date: Date): string {
-    return new Intl.DateTimeFormat("en-US", {
-        hour: "numeric",
-        minute: "2-digit",
-    }).format(date);
+    return formatSharedTime(date);
 }
 
 /** Convert a Date to the value expected by <input type="datetime-local">. */

@@ -24,6 +24,7 @@ import {
     WorkspaceTableHeader,
     WorkspaceTableRow,
 } from "@/components/workspace/ui";
+import { formatDate } from "@/utils/format-date";
 
 interface TaskUser {
     id: string;
@@ -96,18 +97,6 @@ const priorityConfig = {
             "border-red-200 bg-red-50 text-red-700",
     },
 };
-
-function formatDate(date: Date | string | null) {
-    if (!date) {
-        return "—";
-    }
-
-    return new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-    }).format(new Date(date));
-}
 
 function isOverdue(task: WorkspaceTask) {
     if (!task.dueAt) {

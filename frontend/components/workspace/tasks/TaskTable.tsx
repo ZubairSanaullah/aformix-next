@@ -20,6 +20,7 @@ import {
     WorkspaceTableHeader,
     WorkspaceTableRow,
 } from "@/components/workspace/ui";
+import { formatDate as formatSharedDate } from "@/utils/format-date";
 
 import TaskActions from "@/components/workspace/tasks/TaskActions";
 import TaskStatusBadge from "@/components/workspace/tasks/TaskStatusBadge";
@@ -96,11 +97,7 @@ function formatDate(date: Date | string | null) {
         return "No due date";
     }
 
-    return new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-    }).format(new Date(date));
+    return formatSharedDate(date);
 }
 
 function isOverdue(

@@ -13,23 +13,12 @@ import {
 
 import KnowledgeStatusBadge from "./KnowledgeStatusBadge";
 import KnowledgeVisibilityBadge from "./KnowledgeVisibilityBadge";
+import { formatDate } from "@/utils/format-date";
 import KnowledgeArticleActions from "./KnowledgeArticleActions";
 import type { KnowledgeArticleListItem } from "./types";
 
 interface KnowledgeArticleTableProps {
     articles: KnowledgeArticleListItem[];
-}
-
-function formatDate(date: string | Date | null) {
-    if (!date) {
-        return "—";
-    }
-
-    return new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-    }).format(new Date(date));
 }
 
 export default function KnowledgeArticleTable({

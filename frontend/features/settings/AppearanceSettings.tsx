@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Monitor, Moon, Sun, Check, Loader2 } from "lucide-react";
 
 import { useTheme } from "@/contexts/ThemeContext";
+import { setUserDateTimePreferences } from "@/utils/format-date";
 
 type ThemeOption = {
     value: "light" | "dark" | "system";
@@ -101,15 +102,25 @@ export default function AppearanceSettings() {
             const settings = data?.settings;
 
             if (settings) {
+                const nextTz =
+                    settings.timezone ??
+                    Intl.DateTimeFormat().resolvedOptions().timeZone ??
+                    DEFAULT_PREFERENCES.timezone;
+                const nextDateFormat = settings.dateFormat ?? DEFAULT_PREFERENCES.dateFormat;
+                const nextTimeFormat = settings.timeFormat === "24H" ? "24H" : "12H";
+
                 setPreferences({
                     language: settings.language ?? DEFAULT_PREFERENCES.language,
-                    timezone:
-                        settings.timezone ??
-                        Intl.DateTimeFormat().resolvedOptions().timeZone ??
-                        DEFAULT_PREFERENCES.timezone,
-                    dateFormat: settings.dateFormat ?? DEFAULT_PREFERENCES.dateFormat,
-                    timeFormat: settings.timeFormat === "24H" ? "24H" : "12H",
+                    timezone: nextTz,
+                    dateFormat: nextDateFormat,
+                    timeFormat: nextTimeFormat,
                     sidebarCollapsed: Boolean(settings.sidebarCollapsed),
+                });
+
+                setUserDateTimePreferences({
+                    dateFormat: nextDateFormat as any,
+                    timeFormat: nextTimeFormat,
+                    timezone: nextTz,
                 });
             }
         } catch (err) {
@@ -129,6 +140,11 @@ export default function AppearanceSettings() {
         const next = { ...preferences, ...patch };
 
         setPreferences(next);
+        setUserDateTimePreferences({
+            dateFormat: next.dateFormat as any,
+            timeFormat: next.timeFormat,
+            timezone: next.timezone,
+        });
         setIsSaving(true);
         setError(null);
 

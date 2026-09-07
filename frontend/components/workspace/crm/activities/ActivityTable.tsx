@@ -18,6 +18,7 @@ import {
     WorkspaceTableHeader,
     WorkspaceTableRow,
 } from "@/components/workspace/ui";
+import { formatDate } from "@/utils/format-date";
 
 import DeleteActivityButton from "@/components/workspace/crm/activities/DeleteActivityButton";
 import ActivityCompleteToggle from "@/components/workspace/crm/activities/ActivityCompleteToggle";
@@ -71,14 +72,6 @@ export interface CRMActivity {
 
 interface ActivityTableProps {
     activities: CRMActivity[];
-}
-
-function formatDate(date: string | Date) {
-    return new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-    }).format(new Date(date));
 }
 
 function RelatedTo({ activity }: { activity: CRMActivity }) {

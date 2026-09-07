@@ -18,6 +18,7 @@ import {
     WorkspaceEmptyState,
     WorkspaceTableRow,
 } from "@/components/workspace/ui";
+import { formatDate } from "@/utils/format-date";
 
 import CompanyStatusBadge from "./CompanyStatusBadge";
 
@@ -53,14 +54,6 @@ export interface CRMCompany {
 
 interface CompanyTableProps {
     companies: CRMCompany[];
-}
-
-function formatDate(date: Date) {
-    return new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-    }).format(new Date(date));
 }
 
 export default function CompanyTable({

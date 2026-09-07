@@ -11,17 +11,10 @@ import {
 import KnowledgeCategoryFormDialog from "./KnowledgeCategoryFormDialog";
 import KnowledgeCategoryActions from "./KnowledgeCategoryActions";
 import type { KnowledgeCategoryListItem } from "./types";
+import { formatDate } from "@/utils/format-date";
 
 interface KnowledgeCategoryTableProps {
     categories: KnowledgeCategoryListItem[];
-}
-
-function formatDate(date: string | Date) {
-    return new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-    }).format(new Date(date));
 }
 
 export default function KnowledgeCategoryTable({

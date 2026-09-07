@@ -11,6 +11,7 @@ import {
 
 import { WorkspaceCard } from "@/components/workspace/ui";
 import FinanceImportsPagination from "./FinanceImportsPagination";
+import { formatDateTime } from "@/utils/format-date";
 
 interface FinanceImport {
     id: string;
@@ -78,17 +79,6 @@ function formatBytes(bytes: number | null | undefined): string {
     const sizes = ["B", "KB", "MB", "GB"];
     const i = Math.min(Math.floor(Math.log(bytes) / Math.log(k)), sizes.length - 1);
     return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + " " + sizes[i];
-}
-
-function formatDate(date: Date | null | undefined): string {
-    if (!date) return "—";
-    return new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-    }).format(new Date(date));
 }
 
 export default function FinanceImportsPageClient({
@@ -184,7 +174,7 @@ export default function FinanceImportsPageClient({
                                     Date
                                 </span>
                                 <p className="font-medium text-[var(--workspace-text-muted)]">
-                                    {formatDate(importRecord.createdAt)}
+                                    {formatDateTime(importRecord.createdAt)}
                                 </p>
                             </div>
                         </div>
@@ -283,7 +273,7 @@ export default function FinanceImportsPageClient({
                                     {importRecord.createdBy.name ?? "Unknown user"}
                                 </td>
                                 <td className="py-3 px-4 text-[var(--workspace-text-muted)]">
-                                    {formatDate(importRecord.createdAt)}
+                                    {formatDateTime(importRecord.createdAt)}
                                 </td>
                                 <td className="py-3 px-4 text-center">
                                     <Link
