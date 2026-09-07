@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 
-import { auth } from "@/auth";
+import { requireAdmin, isAuthorizationError } from "@/lib/auth/authorization";
+import { AccessRestricted } from "@/components/workspace/ui";
 
 import WorkspacePageHeader from "@/components/workspace/ui/WorkspacePageHeader";
 
@@ -16,12 +17,20 @@ interface EditSEOPagePageProps {
 export default async function EditSEOPagePage({
     params,
 }: EditSEOPagePageProps) {
-    // NOTE: same auth-guard assumption as the other SEO routes — remove if
-    // /workspace/* is already gated by a layout or middleware.
-    const session = await auth();
-
-    if (!session?.user) {
-        redirect("/login");
+    try {
+        await requireAdmin();
+    } catch (error) {
+        if (isAuthorizationError(error)) {
+            if (error.status === 401) redirect("/login");
+            return (
+                <AccessRestricted
+                    title="Edit SEO Page"
+                    description="Update SEO page configuration and metadata."
+                    message="Only administrators can edit SEO pages."
+                />
+            );
+        }
+        throw error;
     }
 
     const { id } = await params;

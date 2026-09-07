@@ -2,7 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Plus } from "lucide-react";
 
-import { auth } from "@/auth";
+import { requireAdmin, isAuthorizationError } from "@/lib/auth/authorization";
+import { AccessRestricted } from "@/components/workspace/ui";
 
 import WorkspacePageHeader from "@/components/workspace/ui/WorkspacePageHeader";
 import WorkspacePageActions from "@/components/workspace/ui/WorkspacePageActions";
@@ -16,12 +17,20 @@ import SEOPagesTable, {
 } from "@/components/workspace/seo/pages/SEOPagesTable";
 
 export default async function SEOPagesListPage() {
-    // NOTE: same auth-guard assumption as the SEO dashboard route — remove
-    // if /workspace/* is already gated by a layout or middleware.
-    const session = await auth();
-
-    if (!session?.user) {
-        redirect("/login");
+    try {
+        await requireAdmin();
+    } catch (error) {
+        if (isAuthorizationError(error)) {
+            if (error.status === 401) redirect("/login");
+            return (
+                <AccessRestricted
+                    title="SEO Pages"
+                    description="Configure metadata and search directives for pages."
+                    message="Only administrators can access SEO Pages."
+                />
+            );
+        }
+        throw error;
     }
 
     const pages = await getSEOPages();

@@ -2,7 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AlertCircle, FileText, Gauge, Plus, Settings, ShieldAlert } from "lucide-react";
 
-import { auth } from "@/auth";
+import { requireAdmin, isAuthorizationError } from "@/lib/auth/authorization";
+import { AccessRestricted } from "@/components/workspace/ui";
 
 import WorkspacePageHeader from "@/components/workspace/ui/WorkspacePageHeader";
 import WorkspacePageActions from "@/components/workspace/ui/WorkspacePageActions";
@@ -19,14 +20,20 @@ import SEORecommendationSummary from "@/components/workspace/seo/dashboard/SEORe
 import SEOEmptyState from "@/components/workspace/seo/dashboard/SEOEmptyState";
 
 export default async function SEODashboardPage() {
-    // NOTE: assumes /workspace routes are not already gated by a layout or
-    // middleware. Remove this check if session handling is already applied
-    // upstream — kept here only to match the auth pattern used by the SEO
-    // API routes.
-    const session = await auth();
-
-    if (!session?.user) {
-        redirect("/login");
+    try {
+        await requireAdmin();
+    } catch (error) {
+        if (isAuthorizationError(error)) {
+            if (error.status === 401) redirect("/login");
+            return (
+                <AccessRestricted
+                    title="SEO Dashboard"
+                    description="Analyze and monitor search engine optimization performance across your website."
+                    message="Only administrators can access the SEO module."
+                />
+            );
+        }
+        throw error;
     }
 
     const [pages, settings] = await Promise.all([

@@ -27,3 +27,4 @@ export { default as WorkspaceSearch } from "./WorkspaceSearch";
 export { default as WorkspaceFilterBar } from "./WorkspaceFilterBar";
 
 export { default as WorkspaceSectionHeader } from "./WorkspaceSectionHeader";
+export { default as AccessRestricted } from "./AccessRestricted";

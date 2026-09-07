@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin, isAuthorizationError } from "@/lib/auth/authorization";
+import { AccessRestricted } from "@/components/workspace/ui";
 import CategoriesTable from "@/components/workspace/categories/CategoriesTable";
 
 export default async function CategoriesPage() {
@@ -9,7 +10,16 @@ export default async function CategoriesPage() {
         await requireAdmin();
     } catch (error) {
         if (isAuthorizationError(error)) {
-            redirect("/workspace");
+            if (error.status === 401) {
+                redirect("/login");
+            }
+            return (
+                <AccessRestricted
+                    title="Categories"
+                    description="Organize your blog posts into categories."
+                    message="Only administrators can access Category management."
+                />
+            );
         }
         throw error;
     }

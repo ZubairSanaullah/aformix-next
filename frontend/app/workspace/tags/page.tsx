@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 
 import { prisma } from "@/lib/prisma";
 import { requireAdmin, isAuthorizationError } from "@/lib/auth/authorization";
+import { AccessRestricted } from "@/components/workspace/ui";
 
 import SectionHeader from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,16 @@ export default async function TagsPage() {
         await requireAdmin();
     } catch (error) {
         if (isAuthorizationError(error)) {
-            redirect("/workspace");
+            if (error.status === 401) {
+                redirect("/login");
+            }
+            return (
+                <AccessRestricted
+                    title="Tags"
+                    description="Organize posts with reusable tags."
+                    message="Only administrators can access Tag management."
+                />
+            );
         }
         throw error;
     }

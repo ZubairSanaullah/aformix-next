@@ -24,6 +24,8 @@ const fallbackRates: Rates = {
 const CACHE_KEY = "aformix_exchange_rates";
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
 
+const CurrencyContext = createContext<CurrencyContextType | undefined>(undefined);
+
 export const CurrencyProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [currency, setCurrencyState] = useState<string>(getSelectedCurrency());
   const [rates, setRates] = useState<Rates>(() => {

@@ -4,9 +4,6 @@ import React from "react";
 import { techStack } from "../constants";
 import Divider from "./Divider";
 import {
-  SiHtml5,
-  SiCss3,
-  SiJavascript,
   SiReact,
   SiTypescript,
   SiGreensock,
@@ -22,9 +19,6 @@ import {
 } from "@icons-pack/react-simple-icons";
 
 const iconComponentMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  "HTML5": SiHtml5,
-  "CSS3": SiCss3,
-  "JavaScript": SiJavascript,
   "React JS": SiReact,
   "TypeScript": SiTypescript,
   "GSAP": SiGreensock,

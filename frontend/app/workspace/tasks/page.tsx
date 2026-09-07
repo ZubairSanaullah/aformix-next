@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Plus } from "lucide-react";
 import type {
     TaskPriority,
@@ -8,11 +9,13 @@ import type {
 import {
     WorkspaceBreadcrumbs,
     WorkspacePageHeader,
+    AccessRestricted,
 } from "@/components/workspace/ui";
 
 import TaskFilters from "@/components/workspace/tasks/TaskFilters";
 import TaskTable from "@/components/workspace/tasks/TaskTable";
 
+import { requireAdmin, isAuthorizationError } from "@/lib/auth/authorization";
 import {
     getTasks,
     type TaskDueFilter,
@@ -30,6 +33,23 @@ interface TasksPageProps {
 export default async function TasksPage({
     searchParams,
 }: TasksPageProps) {
+    try {
+        await requireAdmin();
+    } catch (error) {
+        if (isAuthorizationError(error)) {
+            if (error.status === 401) {
+                redirect("/login");
+            }
+            return (
+                <AccessRestricted
+                    title="Tasks"
+                    description="Organize, track, and complete your tasks."
+                    message="Only administrators can access the Tasks module."
+                />
+            );
+        }
+        throw error;
+    }
     const params = await searchParams;
 
     const search = params.search ?? undefined;

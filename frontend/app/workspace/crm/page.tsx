@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import CRMNavigation from "@/components/workspace/crm/CRMNavigation";
 import CRMMetricCards from "@/components/workspace/crm/CRMMetricCards";
 import CRMPipelineOverview from "@/components/workspace/crm/CRMPipelineOverview";
@@ -5,8 +6,26 @@ import CRMRecentActivity from "@/components/workspace/crm/CRMRecentActivity";
 import CRMRecentLeads from "@/components/workspace/crm/CRMRecentLeads";
 import CRMUpcomingActivities from "@/components/workspace/crm/CRMUpcomingActivities";
 import { getCRMOverviewMetrics } from "@/lib/services/crm";
+import { requireAdmin, isAuthorizationError } from "@/lib/auth/authorization";
+import { AccessRestricted } from "@/components/workspace/ui";
 
 export default async function CRMPage() {
+    try {
+        await requireAdmin();
+    } catch (error) {
+        if (isAuthorizationError(error)) {
+            if (error.status === 401) redirect("/login");
+            return (
+                <AccessRestricted
+                    title="CRM"
+                    description="Manage contacts, companies, leads, and deals from one centralized workspace."
+                    message="Only administrators can access the CRM module."
+                />
+            );
+        }
+        throw error;
+    }
+
     const metrics = await getCRMOverviewMetrics();
     return (
         <div className="space-y-6">

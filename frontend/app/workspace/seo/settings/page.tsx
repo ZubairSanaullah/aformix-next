@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 
-import { auth } from "@/auth";
+import { requireAdmin, isAuthorizationError } from "@/lib/auth/authorization";
+import { AccessRestricted } from "@/components/workspace/ui";
 
 import WorkspacePageHeader from "@/components/workspace/ui/WorkspacePageHeader";
 
@@ -13,12 +14,20 @@ import {
 import SEOSettingsClient from "@/components/workspace/seo/settings/SEOSettingsClient";
 
 export default async function SEOSettingsPage() {
-    // NOTE: same auth-guard assumption as the other SEO routes — remove if
-    // /workspace/* is already gated by a layout or middleware.
-    const session = await auth();
-
-    if (!session?.user) {
-        redirect("/login");
+    try {
+        await requireAdmin();
+    } catch (error) {
+        if (isAuthorizationError(error)) {
+            if (error.status === 401) redirect("/login");
+            return (
+                <AccessRestricted
+                    title="SEO Settings"
+                    description="Configure global SEO defaults and search engine directives."
+                    message="Only administrators can access SEO settings."
+                />
+            );
+        }
+        throw error;
     }
 
     const settings = await getSEOSettings();
