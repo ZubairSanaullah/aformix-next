@@ -14,6 +14,7 @@ import UserDashboardView from "@/components/dashboard/UserDashboardView";
 
 import { getAnalyticsOverview } from "@/lib/services/analytics/overview";
 import { getActivities } from "@/lib/services/activity";
+import { getMonthlyProjectActivity } from "@/lib/services/analytics/projects";
 
 export default async function WorkspacePage() {
   const session = await auth();
@@ -103,8 +104,11 @@ export default async function WorkspacePage() {
   const startDate = new Date();
   startDate.setDate(startDate.getDate() - 30);
 
-  const overview = await getAnalyticsOverview(startDate, endDate, true);
-  const recentActivities = await getActivities();
+  const [overview, recentActivities, projectGrowth] = await Promise.all([
+    getAnalyticsOverview(startDate, endDate, true),
+    getActivities(),
+    getMonthlyProjectActivity(5),
+  ]);
   const activities = recentActivities.slice(0, 5);
 
   return (
@@ -113,7 +117,7 @@ export default async function WorkspacePage() {
       <div className="space-y-8">
         <DashboardHero userName={userName} />
         <StatsSection stats={overview} />
-        <AnalyticsSection />
+        <AnalyticsSection projectGrowthData={projectGrowth} />
         <QuickActionsSection />
         <ActivitySection activities={activities} />
         <AIInsightsSection stats={overview} />

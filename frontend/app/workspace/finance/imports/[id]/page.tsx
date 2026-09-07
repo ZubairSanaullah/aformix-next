@@ -9,6 +9,7 @@ import {
 } from "@/lib/auth/authorization";
 
 import { prisma } from "@/lib/prisma";
+import { formatDate } from "@/utils/format-date";
 
 interface ImportDetailPageProps {
     params: Promise<{
@@ -35,17 +36,6 @@ function formatBytes(bytes: number | null | undefined): string {
     const sizes = ["B", "KB", "MB", "GB"];
     const i = Math.min(Math.floor(Math.log(bytes) / Math.log(k)), sizes.length - 1);
     return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + " " + sizes[i];
-}
-
-function formatDate(date: Date | null | undefined): string {
-    if (!date) return "—";
-    return new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-    }).format(new Date(date));
 }
 
 export default async function ImportDetailPage({
@@ -281,7 +271,7 @@ export default async function ImportDetailPage({
                 <WorkspaceCard padding="md">
                     <div className="space-y-4">
                         <h3 className="font-semibold text-[var(--workspace-text)]">
-                            Sample Imported Transactions
+                            Imported Transactions Preview
                         </h3>
 
                         <div className="space-y-2">
@@ -295,7 +285,7 @@ export default async function ImportDetailPage({
                                             {tx.reference || "Untitled"}
                                         </p>
                                         <p className="text-xs text-[var(--workspace-text-muted)]">
-                                            {new Date(tx.transactionDate).toLocaleDateString()}
+                                            {formatDate(tx.transactionDate)}
                                         </p>
                                     </div>
                                     <div className="text-right space-y-1">

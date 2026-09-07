@@ -9,14 +9,18 @@ import {
     WorkspaceSectionHeader,
 } from "@/components/workspace/ui";
 
-const activities: Array<{
+export interface CRMUpcomingActivityItem {
     id: string;
     title: string;
     date: string;
-    type: string;
-}> = [];
+    type?: string;
+}
 
-export default function CRMUpcomingActivities() {
+interface CRMUpcomingActivitiesProps {
+    activities?: CRMUpcomingActivityItem[];
+}
+
+export default function CRMUpcomingActivities({ activities = [] }: CRMUpcomingActivitiesProps) {
     return (
         <WorkspaceCard className="p-5">
             <WorkspaceSectionHeader
@@ -37,27 +41,29 @@ export default function CRMUpcomingActivities() {
                         <div
                             key={activity.id}
                             className="
-                flex
-                items-center
-                gap-3
-                rounded-lg
-                border
-                border-[var(--workspace-border)]
-                p-3
-              "
+                                flex
+                                items-center
+                                gap-3
+                                rounded-lg
+                                border
+                                border-[var(--workspace-border)]
+                                p-3
+                                transition-colors
+                                hover:bg-[var(--workspace-background)]
+                            "
                         >
                             <div
                                 className="
-                  flex
-                  h-8
-                  w-8
-                  shrink-0
-                  items-center
-                  justify-center
-                  rounded-lg
-                  bg-[var(--workspace-primary-soft)]
-                  text-[var(--workspace-primary)]
-                "
+                                    flex
+                                    h-8
+                                    w-8
+                                    shrink-0
+                                    items-center
+                                    justify-center
+                                    rounded-lg
+                                    bg-[var(--workspace-primary-soft)]
+                                    text-[var(--workspace-primary)]
+                                "
                             >
                                 <CalendarClock
                                     className="h-3.5 w-3.5"

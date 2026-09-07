@@ -107,3 +107,39 @@ export async function getProjectAnalytics(startDate: Date, endDate: Date) {
         }
     };
 }
+
+export interface MonthlyProjectActivity {
+    month: string;
+    projects: number;
+}
+
+export async function getMonthlyProjectActivity(monthsCount: number = 5): Promise<MonthlyProjectActivity[]> {
+    const now = new Date();
+    const startDate = new Date(now.getFullYear(), now.getMonth() - (monthsCount - 1), 1);
+
+    const projects = await prisma.project.findMany({
+        where: {
+            deletedAt: null,
+            createdAt: { gte: startDate },
+        },
+        select: { createdAt: true },
+    });
+
+    const monthBuckets: { monthKey: string; month: string; projects: number }[] = [];
+    for (let i = monthsCount - 1; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const monthKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+        const month = d.toLocaleString("en-US", { month: "short" });
+        monthBuckets.push({ monthKey, month, projects: 0 });
+    }
+
+    for (const p of projects) {
+        const pKey = `${p.createdAt.getFullYear()}-${String(p.createdAt.getMonth() + 1).padStart(2, "0")}`;
+        const bucket = monthBuckets.find((b) => b.monthKey === pKey);
+        if (bucket) {
+            bucket.projects++;
+        }
+    }
+
+    return monthBuckets.map(({ month, projects }) => ({ month, projects }));
+}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
     WorkspaceBadge,
     WorkspaceCard,
@@ -5,14 +6,18 @@ import {
     WorkspaceSectionHeader,
 } from "@/components/workspace/ui";
 
-const leads: Array<{
+export interface CRMRecentLeadItem {
     id: string;
     name: string;
     company: string;
-    status: "New" | "Qualified" | "Contacted";
-}> = [];
+    status: string;
+}
 
-export default function CRMRecentLeads() {
+interface CRMRecentLeadsProps {
+    leads?: CRMRecentLeadItem[];
+}
+
+export default function CRMRecentLeads({ leads = [] }: CRMRecentLeadsProps) {
     return (
         <WorkspaceCard className="p-5">
             <WorkspaceSectionHeader
@@ -30,12 +35,13 @@ export default function CRMRecentLeads() {
             ) : (
                 <div className="mt-4 divide-y divide-[var(--workspace-border)]">
                     {leads.map((lead) => (
-                        <div
+                        <Link
                             key={lead.id}
-                            className="flex items-center gap-3 py-3"
+                            href={`/workspace/crm/leads/${lead.id}`}
+                            className="group flex items-center justify-between gap-3 py-3 transition-colors hover:opacity-80"
                         >
                             <div className="min-w-0 flex-1">
-                                <p className="truncate text-xs font-medium text-[var(--workspace-text)]">
+                                <p className="truncate text-xs font-medium text-[var(--workspace-text)] group-hover:text-[var(--workspace-primary)]">
                                     {lead.name}
                                 </p>
 
@@ -47,7 +53,7 @@ export default function CRMRecentLeads() {
                             <WorkspaceBadge>
                                 {lead.status}
                             </WorkspaceBadge>
-                        </div>
+                        </Link>
                     ))}
                 </div>
             )}

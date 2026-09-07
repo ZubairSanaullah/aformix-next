@@ -9,29 +9,16 @@ import {
     XAxis,
     YAxis,
 } from "recharts";
+import WorkspaceEmptyState from "@/components/workspace/ui/WorkspaceEmptyState";
 
-const data = [
-    {
-        month: "Jan",
-        projects: 12,
-    },
-    {
-        month: "Feb",
-        projects: 18,
-    },
-    {
-        month: "Mar",
-        projects: 15,
-    },
-    {
-        month: "Apr",
-        projects: 24,
-    },
-    {
-        month: "May",
-        projects: 30,
-    },
-];
+export interface ProjectGrowthDataPoint {
+    month: string;
+    projects: number;
+}
+
+interface ProjectGrowthChartProps {
+    data?: ProjectGrowthDataPoint[];
+}
 
 function CustomTooltip({
     active,
@@ -71,7 +58,20 @@ function CustomTooltip({
     );
 }
 
-export default function ProjectGrowthChart() {
+export default function ProjectGrowthChart({ data = [] }: ProjectGrowthChartProps) {
+    const hasData = data && data.length > 0 && data.some((d) => d.projects > 0);
+
+    if (!hasData) {
+        return (
+            <div className="flex h-[280px] w-full items-center justify-center p-4">
+                <WorkspaceEmptyState
+                    title="No project activity yet"
+                    description="Project activity over the last five months will appear here as projects are created."
+                />
+            </div>
+        );
+    }
+
     return (
         <div className="h-[280px] w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -104,6 +104,7 @@ export default function ProjectGrowthChart() {
                     <YAxis
                         axisLine={false}
                         tickLine={false}
+                        allowDecimals={false}
                         tick={{
                             fill: "var(--workspace-text-subtle)",
                             fontSize: 10,

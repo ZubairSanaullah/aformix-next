@@ -1,7 +1,12 @@
+import Link from "next/link";
 import ChartCard from "./ChartCard";
-import ProjectGrowthChart from "./ProjectGrowthChart";
+import ProjectGrowthChart, { ProjectGrowthDataPoint } from "./ProjectGrowthChart";
 
-export default function AnalyticsSection() {
+interface AnalyticsSectionProps {
+    projectGrowthData?: ProjectGrowthDataPoint[];
+}
+
+export default function AnalyticsSection({ projectGrowthData }: AnalyticsSectionProps) {
     return (
         <section>
             <div className="mb-4 flex items-end justify-between gap-4">
@@ -15,8 +20,8 @@ export default function AnalyticsSection() {
                     </p>
                 </div>
 
-                <button
-                    type="button"
+                <Link
+                    href="/workspace/analytics"
                     className="
                         hidden
                         text-[10px]
@@ -28,14 +33,14 @@ export default function AnalyticsSection() {
                     "
                 >
                     View analytics
-                </button>
+                </Link>
             </div>
 
             <ChartCard
                 title="Workspace Growth"
                 description="Project activity over the last five months."
             >
-                <ProjectGrowthChart />
+                <ProjectGrowthChart data={projectGrowthData} />
             </ChartCard>
         </section>
     );
