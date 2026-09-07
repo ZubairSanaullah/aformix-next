@@ -40,6 +40,8 @@ import { POST as postCrmPipeline } from "@/app/api/crm/pipelines/route";
 import { GET as getTasks } from "@/app/api/tasks/route";
 import { POST as postCategory } from "@/app/api/categories/route";
 import { POST as postTag } from "@/app/api/tags/route";
+import { POST as postBulkPosts } from "@/app/api/posts/bulk/route";
+import { DELETE as deleteTrashPosts } from "@/app/api/posts/trash/route";
 
 // Import layouts to test direct URL access behavior
 import { AccessRestricted } from "@/components/workspace/ui";
@@ -290,6 +292,55 @@ describe("Phase 1.2 — Server-Side RBAC & Authorization Hardening", () => {
 
             const res = await postTag(req);
             expect(res.status).toBe(403);
+        });
+
+        it("Rejects unauthenticated call to /api/posts/bulk with 401", async () => {
+            vi.mocked(auth).mockResolvedValue(null as any);
+
+            const req = new NextRequest("http://localhost:3000/api/posts/bulk", {
+                method: "POST",
+                body: JSON.stringify({ ids: ["p1"], action: "publish" }),
+            });
+
+            const res = await postBulkPosts(req);
+            expect(res.status).toBe(401);
+            const json = await res.json();
+            expect(json.error).toBe("Authentication required.");
+        });
+
+        it("Rejects USER call to /api/posts/bulk with 403", async () => {
+            vi.mocked(auth).mockResolvedValue({
+                user: { id: "user-1", role: "USER" },
+            } as any);
+            vi.mocked(prisma.user.findUnique).mockResolvedValue({
+                id: "user-1",
+                role: "USER",
+            } as any);
+
+            const req = new NextRequest("http://localhost:3000/api/posts/bulk", {
+                method: "POST",
+                body: JSON.stringify({ ids: ["p1"], action: "publish" }),
+            });
+
+            const res = await postBulkPosts(req);
+            expect(res.status).toBe(403);
+            const json = await res.json();
+            expect(json.error).toBe("Administrator access required.");
+        });
+
+        it("Rejects USER call to /api/posts/trash with 403", async () => {
+            vi.mocked(auth).mockResolvedValue({
+                user: { id: "user-1", role: "USER" },
+            } as any);
+            vi.mocked(prisma.user.findUnique).mockResolvedValue({
+                id: "user-1",
+                role: "USER",
+            } as any);
+
+            const res = await deleteTrashPosts();
+            expect(res.status).toBe(403);
+            const json = await res.json();
+            expect(json.error).toBe("Administrator access required.");
         });
     });
 

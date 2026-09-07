@@ -1,21 +1,12 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 import { PostStatus } from "@prisma/client";
 
 export async function POST(request: Request) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Unauthorized",
-                },
-                { status: 401 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const { ids, action } = await request.json();
 
@@ -26,18 +17,6 @@ export async function POST(request: Request) {
                     message: "No posts selected.",
                 },
                 { status: 400 }
-            );
-        }
-
-        const isAdmin = session.user.role === "ADMIN";
-
-        if (!isAdmin) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Forbidden",
-                },
-                { status: 403 }
             );
         }
 

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { auth } from "@/auth";
+import { assertOwnerOrAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 
 
@@ -54,15 +55,10 @@ export async function PATCH(
         }
 
 
-        const isAdmin =
-            session.user.role === "ADMIN";
-
-        const isAuthor =
-            post.authorId === session.user.id;
-
-
-        if (!isAdmin && !isAuthor) {
-            return NextResponse.json(
+        const { error } = await assertOwnerOrAdmin(
+            post.authorId,
+            session.user,
+            NextResponse.json(
                 {
                     success: false,
                     message: "Forbidden",
@@ -70,7 +66,11 @@ export async function PATCH(
                 {
                     status: 403,
                 }
-            );
+            )
+        );
+
+        if (error) {
+            return error;
         }
 
 

@@ -82,11 +82,17 @@ export async function DELETE(
             );
         }
 
-        if (session.user.role !== "ADMIN" && existing.userId !== session.user.id) {
-            return NextResponse.json(
+        const { error } = await assertOwnerOrAdmin(
+            existing.userId,
+            session.user,
+            NextResponse.json(
                 { error: "Forbidden: You cannot delete media uploaded by another user" },
                 { status: 403 }
-            );
+            )
+        );
+
+        if (error) {
+            return error;
         }
 
         const deleted = await prisma.media.update({
@@ -149,11 +155,17 @@ export async function PATCH(
                 );
             }
 
-            if (session.user.role !== "ADMIN" && existing.userId !== session.user.id) {
-                return NextResponse.json(
+            const { error } = await assertOwnerOrAdmin(
+                existing.userId,
+                session.user,
+                NextResponse.json(
                     { error: "Forbidden: You cannot restore media uploaded by another user" },
                     { status: 403 }
-                );
+                )
+            );
+
+            if (error) {
+                return error;
             }
 
             const restored = await prisma.media.update({
@@ -201,11 +213,17 @@ export async function PATCH(
             );
         }
 
-        if (session.user.role !== "ADMIN" && existing.userId !== session.user.id) {
-            return NextResponse.json(
+        const { error } = await assertOwnerOrAdmin(
+            existing.userId,
+            session.user,
+            NextResponse.json(
                 { error: "Forbidden: You cannot update media uploaded by another user" },
                 { status: 403 }
-            );
+            )
+        );
+
+        if (error) {
+            return error;
         }
 
         if (folderId !== undefined) {

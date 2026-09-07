@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
+import { assertOwnerOrAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 
 interface RouteContext {
@@ -48,17 +49,20 @@ export async function DELETE(
             );
         }
 
-        const isAuthor = post.authorId === session.user.id;
-        const isAdmin = session.user.role === "ADMIN";
-
-        if (!isAdmin && !isAuthor) {
-            return NextResponse.json(
+        const { error } = await assertOwnerOrAdmin(
+            post.authorId,
+            session.user,
+            NextResponse.json(
                 {
                     success: false,
                     message: "Forbidden: You cannot delete another author's post.",
                 },
                 { status: 403 }
-            );
+            )
+        );
+
+        if (error) {
+            return error;
         }
 
 

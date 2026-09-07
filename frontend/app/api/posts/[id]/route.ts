@@ -133,11 +133,10 @@ export async function PATCH(
             );
         }
 
-        const isAdmin = session.user.role === "ADMIN";
-        const isAuthor = existingPost.authorId === session.user.id;
-
-        if (!isAdmin && !isAuthor) {
-            return NextResponse.json(
+        const { error } = await assertOwnerOrAdmin(
+            existingPost.authorId,
+            session.user,
+            NextResponse.json(
                 {
                     success: false,
                     message: "Forbidden",
@@ -145,7 +144,11 @@ export async function PATCH(
                 {
                     status: 403,
                 }
-            );
+            )
+        );
+
+        if (error) {
+            return error;
         }
 
         const body = await request.json();
@@ -323,11 +326,10 @@ export async function DELETE(
             );
         }
 
-        const isAdmin = session.user.role === "ADMIN";
-        const isAuthor = existingPost.authorId === session.user.id;
-
-        if (!isAdmin && !isAuthor) {
-            return NextResponse.json(
+        const { error } = await assertOwnerOrAdmin(
+            existingPost.authorId,
+            session.user,
+            NextResponse.json(
                 {
                     success: false,
                     message: "Forbidden",
@@ -335,7 +337,11 @@ export async function DELETE(
                 {
                     status: 403,
                 }
-            );
+            )
+        );
+
+        if (error) {
+            return error;
         }
 
         await prisma.post.update({

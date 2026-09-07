@@ -1,30 +1,11 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 
 export async function DELETE() {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Unauthorized",
-                },
-                { status: 401 }
-            );
-        }
-
-        if (session.user.role !== "ADMIN") {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Forbidden",
-                },
-                { status: 403 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         // 3. Permanently delete all trashed posts
         await prisma.post.deleteMany({
