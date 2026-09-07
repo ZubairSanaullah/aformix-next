@@ -100,9 +100,9 @@ export default function ProjectTable({
     }
 
     return (
-        <>
-            {/* Mobile: card list (avoids horizontal table overflow — spec §18) */}
-            <div className="space-y-3 sm:hidden">
+        <div>
+            {/* Mobile: card list (avoids horizontal table overflow) */}
+            <div className="space-y-3 md:hidden">
                 {projects.map((project) => {
                     const overdue = isProjectOverdue(
                         project.dueDate,
@@ -112,14 +112,18 @@ export default function ProjectTable({
                     return (
                         <div
                             key={project.id}
-                            className="rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] p-4"
+                            className="rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] p-4 shadow-sm transition-shadow hover:shadow-md"
                         >
+                            {/* Card Header: Project Name & Priority / Status */}
                             <div className="flex items-start justify-between gap-2">
                                 <Link
                                     href={`/workspace/projects/${project.id}`}
-                                    className="min-w-0 text-xs font-semibold text-[var(--workspace-text)]"
+                                    className="group flex items-center gap-2 min-w-0"
                                 >
-                                    <span className="line-clamp-1">
+                                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[var(--workspace-primary-soft)] text-[var(--workspace-primary)]">
+                                        <ExternalLink className="h-3.5 w-3.5" />
+                                    </span>
+                                    <span className="truncate text-sm font-semibold text-[var(--workspace-text)] group-hover:text-[var(--workspace-primary)]">
                                         {project.name}
                                     </span>
                                 </Link>
@@ -129,71 +133,85 @@ export default function ProjectTable({
                                 />
                             </div>
 
+                            {project.description && (
+                                <p className="mt-1 line-clamp-1 text-xs text-[var(--workspace-text-subtle)]">
+                                    {project.description}
+                                </p>
+                            )}
+
                             <div className="mt-2 flex flex-wrap items-center gap-2">
                                 <ProjectStatusBadge status={project.status} />
                                 {overdue && (
-                                    <span className="text-[10px] font-medium text-red-600">
+                                    <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-semibold text-red-700 dark:bg-red-950/40 dark:text-red-400">
                                         Overdue
                                     </span>
                                 )}
                             </div>
 
+                            {/* Progress bar */}
                             <div className="mt-3">
                                 <ProgressBar value={project.progress} />
                             </div>
 
-                            <div className="mt-3 grid grid-cols-2 gap-y-1.5 text-[11px] text-[var(--workspace-text-muted)]">
-                                <div className="flex items-center gap-1.5">
-                                    <User className="h-3 w-3" />
+                            {/* Metadata Grid */}
+                            <div className="mt-3 grid grid-cols-2 gap-2 rounded-lg bg-[var(--workspace-background)]/60 p-2.5 text-xs text-[var(--workspace-text-muted)]">
+                                <div className="flex items-center gap-1.5 min-w-0">
+                                    <User className="h-3.5 w-3.5 shrink-0 text-[var(--workspace-text-subtle)]" />
                                     <span className="truncate">
-                                        {project.owner.name ??
-                                            project.owner.email}
+                                        {project.owner.name ?? project.owner.email}
                                     </span>
                                 </div>
 
-                                {project.company && (
-                                    <div className="flex items-center gap-1.5">
-                                        <Building2 className="h-3 w-3" />
+                                {project.company ? (
+                                    <div className="flex items-center gap-1.5 min-w-0">
+                                        <Building2 className="h-3.5 w-3.5 shrink-0 text-[var(--workspace-text-subtle)]" />
                                         <span className="truncate">
                                             {project.company.name}
                                         </span>
                                     </div>
+                                ) : (
+                                    <div />
                                 )}
 
-                                <span>
-                                    Due {formatProjectDate(project.dueDate)}
-                                </span>
+                                <div className="text-[11px]">
+                                    <span className="text-[var(--workspace-text-subtle)]">Due: </span>
+                                    <span className={overdue ? "font-semibold text-red-600" : ""}>
+                                        {formatProjectDate(project.dueDate)}
+                                    </span>
+                                </div>
 
-                                <span>
-                                    Updated{" "}
-                                    {formatProjectDate(project.updatedAt)}
-                                </span>
+                                <div className="text-[11px]">
+                                    <span className="text-[var(--workspace-text-subtle)]">Updated: </span>
+                                    <span>{formatProjectDate(project.updatedAt)}</span>
+                                </div>
                             </div>
 
-                            <div className="mt-3 flex items-center justify-between border-t border-[var(--workspace-border)] pt-3">
+                            {/* Card Footer: View & Actions */}
+                            <div className="mt-3 flex items-center justify-between border-t border-[var(--workspace-border)]/60 pt-2.5">
                                 <Link
                                     href={`/workspace/projects/${project.id}`}
-                                    className="text-[11px] font-medium text-[var(--workspace-primary)]"
+                                    aria-label={`View ${project.name}`}
+                                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 text-xs font-medium text-[var(--workspace-text)] transition-colors hover:bg-[var(--workspace-background)] hover:text-[var(--workspace-primary)]"
                                 >
-                                    View project
+                                    <ExternalLink className="h-3.5 w-3.5" />
+                                    <span>View</span>
                                 </Link>
 
                                 {isAdmin && (
-                                    <div className="flex items-center gap-1">
+                                    <div className="flex items-center gap-1.5">
                                         <Link
                                             href={`/workspace/projects/${project.id}/edit`}
                                             aria-label={`Edit ${project.name}`}
-                                            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--workspace-text-muted)] hover:bg-[var(--workspace-background)] hover:text-[var(--workspace-primary)]"
+                                            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-2.5 text-xs font-medium text-[var(--workspace-text)] transition-colors hover:bg-[var(--workspace-background)] hover:text-[var(--workspace-primary)]"
                                         >
                                             <Pencil className="h-3.5 w-3.5" />
+                                            <span>Edit</span>
                                         </Link>
 
                                         <ProjectLifecycleActions
                                             projectId={project.id}
                                             projectName={project.name}
-                                            isArchived={Boolean(
-                                                project.deletedAt
-                                            )}
+                                            isArchived={Boolean(project.deletedAt)}
                                             compact
                                         />
                                     </div>
@@ -205,7 +223,7 @@ export default function ProjectTable({
             </div>
 
             {/* Desktop / tablet: full table */}
-            <div className="workspace-scrollbar hidden overflow-x-auto sm:block">
+            <div className="workspace-scrollbar hidden overflow-x-auto md:block">
             <WorkspaceTable>
                 <WorkspaceTableHeader>
                     <WorkspaceTableRow>
@@ -368,6 +386,6 @@ export default function ProjectTable({
                 </WorkspaceTableBody>
             </WorkspaceTable>
             </div>
-        </>
+        </div>
     );
 }

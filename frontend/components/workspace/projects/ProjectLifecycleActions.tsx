@@ -157,8 +157,8 @@ function LifecycleButton({
                         title={config.label}
                         className={
                             config.variant === "danger"
-                                ? "inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--workspace-text-muted)] transition-colors hover:bg-red-50 hover:text-red-600"
-                                : "inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--workspace-text-muted)] transition-colors hover:bg-[var(--workspace-background)] hover:text-[var(--workspace-primary)]"
+                                ? "inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] text-[var(--workspace-text-muted)] transition-colors hover:bg-red-50 hover:text-red-600 md:h-7 md:w-7 md:rounded-md md:border-0 md:bg-transparent"
+                                : "inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] text-[var(--workspace-text-muted)] transition-colors hover:bg-[var(--workspace-background)] hover:text-[var(--workspace-primary)] md:h-7 md:w-7 md:rounded-md md:border-0 md:bg-transparent"
                         }
                     >
                         <Icon className="h-3.5 w-3.5" />
