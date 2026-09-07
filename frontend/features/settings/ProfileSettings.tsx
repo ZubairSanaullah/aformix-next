@@ -1,6 +1,8 @@
 "use client";
 
 import { FormEvent, useEffect, useState, useCallback } from "react";
+import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 import { Check, Loader2, User } from "lucide-react";
 
 interface ProfileData {
@@ -34,6 +36,9 @@ function roleLabel(role: ProfileData["role"]): string {
 }
 
 export default function ProfileSettings() {
+    const router = useRouter();
+    const { update } = useSession();
+
     const [profile, setProfile] = useState<ProfileData>(EMPTY_PROFILE);
     const [name, setName] = useState("");
     const [imageUrl, setImageUrl] = useState("");
@@ -139,6 +144,19 @@ export default function ProfileSettings() {
             setName(data.name ?? "");
             setImageUrl(data.image ?? "");
             setSaved(true);
+
+            try {
+                if (typeof update === "function") {
+                    await update({
+                        name: data.name ?? trimmedName,
+                        image: data.image ?? (trimmedImage || null),
+                    });
+                }
+            } catch (updateError) {
+                console.warn("Failed to refresh Auth.js session:", updateError);
+            }
+
+            router.refresh();
         } catch (err) {
             console.error(err);
 

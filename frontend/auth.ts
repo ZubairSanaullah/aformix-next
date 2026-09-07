@@ -82,10 +82,38 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     },
 
     callbacks: {
-        async jwt({ token, user }) {
+        async jwt({ token, user, trigger, session }) {
             if (user) {
                 token.role = user.role;
                 token.emailVerified = user.emailVerified;
+            }
+
+            if (trigger === "update") {
+                if (session?.name !== undefined && typeof session.name === "string") {
+                    token.name = session.name.trim().slice(0, 100);
+                }
+                if (session?.image !== undefined) {
+                    token.picture = typeof session.image === "string" ? session.image : null;
+                }
+
+                if (token.sub) {
+                    const dbUser = await prisma.user.findUnique({
+                        where: { id: token.sub },
+                        select: {
+                            name: true,
+                            image: true,
+                            role: true,
+                            emailVerified: true,
+                        },
+                    });
+
+                    if (dbUser) {
+                        token.name = dbUser.name;
+                        token.picture = dbUser.image;
+                        token.role = dbUser.role;
+                        token.emailVerified = dbUser.emailVerified;
+                    }
+                }
             }
 
             return token;
@@ -96,6 +124,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 session.user.id = token.sub!;
                 session.user.role = token.role as string;
                 session.user.emailVerified = (token.emailVerified as Date | null) ?? null;
+                if (token.name) {
+                    session.user.name = token.name;
+                }
+                session.user.image = (token.picture as string | null) ?? null;
             }
 
             return session;

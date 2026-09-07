@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactNode, useCallback, useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
 
 import Header from "@/components/workspace/Header";
 import Sidebar from "@/components/workspace/Sidebar";
@@ -23,8 +24,15 @@ const SIDEBAR_STORAGE_KEY = "aformix:sidebar-collapsed";
 
 export default function WorkspaceLayoutClient({
     children,
-    user,
+    user: initialUser,
 }: WorkspaceLayoutClientProps) {
+    const { data: session } = useSession();
+    const user: WorkspaceUser = {
+        ...initialUser,
+        name: session?.user?.name ?? initialUser.name,
+        image: session?.user?.image ?? initialUser.image,
+    };
+
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 

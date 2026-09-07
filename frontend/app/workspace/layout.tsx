@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { redirect } from "next/navigation";
+import { SessionProvider } from "next-auth/react";
 import { auth } from "@/auth";
 
 import WorkspaceLayoutClient from "./WorkspaceLayoutClient";
@@ -20,8 +21,10 @@ export default async function WorkspaceLayout({
     }
 
     return (
-        <WorkspaceLayoutClient user={session.user}>
-            {children}
-        </WorkspaceLayoutClient>
+        <SessionProvider session={session}>
+            <WorkspaceLayoutClient user={session.user}>
+                {children}
+            </WorkspaceLayoutClient>
+        </SessionProvider>
     );
 }
