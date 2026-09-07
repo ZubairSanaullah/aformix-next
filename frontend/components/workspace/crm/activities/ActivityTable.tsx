@@ -166,97 +166,194 @@ export default function ActivityTable({
     }
 
     return (
-        <WorkspaceTable>
-            <WorkspaceTableHeader>
-                <WorkspaceTableRow>
-                    <WorkspaceTableHead>Done</WorkspaceTableHead>
-                    <WorkspaceTableHead>Activity</WorkspaceTableHead>
-                    <WorkspaceTableHead>Related To</WorkspaceTableHead>
-                    <WorkspaceTableHead>Due</WorkspaceTableHead>
-                    <WorkspaceTableHead>Status</WorkspaceTableHead>
-                    <WorkspaceTableHead>Owner</WorkspaceTableHead>
-                    <WorkspaceTableHead>Actions</WorkspaceTableHead>
-                </WorkspaceTableRow>
-            </WorkspaceTableHeader>
+        <div>
+            {/* Desktop Table View */}
+            <div className="hidden md:block">
+                <WorkspaceTable>
+                    <WorkspaceTableHeader>
+                        <WorkspaceTableRow>
+                            <WorkspaceTableHead>Done</WorkspaceTableHead>
+                            <WorkspaceTableHead>Activity</WorkspaceTableHead>
+                            <WorkspaceTableHead>Related To</WorkspaceTableHead>
+                            <WorkspaceTableHead>Due</WorkspaceTableHead>
+                            <WorkspaceTableHead>Status</WorkspaceTableHead>
+                            <WorkspaceTableHead>Owner</WorkspaceTableHead>
+                            <WorkspaceTableHead>Actions</WorkspaceTableHead>
+                        </WorkspaceTableRow>
+                    </WorkspaceTableHeader>
 
-            <WorkspaceTableBody>
+                    <WorkspaceTableBody>
+                        {activities.map((activity) => (
+                            <WorkspaceTableRow key={activity.id}>
+                                {/* Done */}
+                                <WorkspaceTableCell>
+                                    <ActivityCompleteToggle
+                                        activityId={activity.id}
+                                        completed={Boolean(
+                                            activity.completedAt
+                                        )}
+                                    />
+                                </WorkspaceTableCell>
+
+                                {/* Activity */}
+                                <WorkspaceTableCell>
+                                    <div className="min-w-[200px]">
+                                        <Link
+                                            href={`/workspace/crm/activities/${activity.id}/edit`}
+                                            className="group inline-flex items-center gap-2 text-xs font-semibold text-[var(--workspace-text)] transition-colors hover:text-[var(--workspace-primary)]"
+                                        >
+                                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[var(--workspace-primary-soft)] text-[var(--workspace-primary)]">
+                                                <ActivityTypeIcon
+                                                    type={activity.type}
+                                                    className="h-3.5 w-3.5"
+                                                />
+                                            </span>
+
+                                            <span className="truncate">
+                                                {activity.title}
+                                            </span>
+                                        </Link>
+
+                                        <p className="mt-1 pl-9 text-[10px] text-[var(--workspace-text-subtle)]">
+                                            {formatActivityType(activity.type)}
+                                        </p>
+                                    </div>
+                                </WorkspaceTableCell>
+
+                                {/* Related To */}
+                                <WorkspaceTableCell>
+                                    <RelatedTo activity={activity} />
+                                </WorkspaceTableCell>
+
+                                {/* Due */}
+                                <WorkspaceTableCell>
+                                    <span className="whitespace-nowrap text-xs text-[var(--workspace-text-muted)]">
+                                        {activity.dueAt
+                                            ? formatDate(activity.dueAt)
+                                            : "—"}
+                                    </span>
+                                </WorkspaceTableCell>
+
+                                {/* Status */}
+                                <WorkspaceTableCell>
+                                    <ActivityStatusBadge
+                                        dueAt={activity.dueAt}
+                                        completedAt={activity.completedAt}
+                                    />
+                                </WorkspaceTableCell>
+
+                                {/* Owner */}
+                                <WorkspaceTableCell>
+                                    <span className="text-xs text-[var(--workspace-text-muted)]">
+                                        {activity.user?.name ||
+                                            activity.user?.email}
+                                    </span>
+                                </WorkspaceTableCell>
+
+                                {/* Actions */}
+                                <WorkspaceTableCell>
+                                    <div className="flex items-center gap-1">
+                                        <Link
+                                            href={`/workspace/crm/activities/${activity.id}/edit`}
+                                            aria-label={`Edit ${activity.title}`}
+                                            title="Edit activity"
+                                            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--workspace-text-muted)] transition-colors hover:bg-[var(--workspace-background)] hover:text-[var(--workspace-primary)]"
+                                        >
+                                            <ExternalLink className="h-3.5 w-3.5" />
+                                        </Link>
+
+                                        <DeleteActivityButton
+                                            activityId={activity.id}
+                                            activityTitle={activity.title}
+                                        />
+                                    </div>
+                                </WorkspaceTableCell>
+                            </WorkspaceTableRow>
+                        ))}
+                    </WorkspaceTableBody>
+                </WorkspaceTable>
+            </div>
+
+            {/* Mobile Stacked Cards */}
+            <div className="space-y-3 md:hidden">
                 {activities.map((activity) => (
-                    <WorkspaceTableRow key={activity.id}>
-                        {/* Done */}
-                        <WorkspaceTableCell>
-                            <ActivityCompleteToggle
-                                activityId={activity.id}
-                                completed={Boolean(
-                                    activity.completedAt
-                                )}
-                            />
-                        </WorkspaceTableCell>
-
-                        {/* Activity */}
-                        <WorkspaceTableCell>
-                            <div className="min-w-[200px]">
-                                <Link
-                                    href={`/workspace/crm/activities/${activity.id}/edit`}
-                                    className="group inline-flex items-center gap-2 text-xs font-semibold text-[var(--workspace-text)] transition-colors hover:text-[var(--workspace-primary)]"
-                                >
-                                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[var(--workspace-primary-soft)] text-[var(--workspace-primary)]">
+                    <div
+                        key={activity.id}
+                        className="rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] p-4 shadow-sm transition-shadow hover:shadow-md"
+                    >
+                        {/* Card Header: Toggle, Title, Type & Status Badge */}
+                        <div className="flex items-start justify-between gap-2">
+                            <div className="flex items-start gap-2.5 min-w-0">
+                                <div className="mt-0.5 shrink-0">
+                                    <ActivityCompleteToggle
+                                        activityId={activity.id}
+                                        completed={Boolean(activity.completedAt)}
+                                    />
+                                </div>
+                                <div className="min-w-0">
+                                    <Link
+                                        href={`/workspace/crm/activities/${activity.id}/edit`}
+                                        className="group inline-flex items-center gap-1.5 min-w-0"
+                                    >
                                         <ActivityTypeIcon
                                             type={activity.type}
-                                            className="h-3.5 w-3.5"
+                                            className="h-3.5 w-3.5 shrink-0 text-[var(--workspace-primary)]"
                                         />
-                                    </span>
-
-                                    <span className="truncate">
-                                        {activity.title}
-                                    </span>
-                                </Link>
-
-                                <p className="mt-1 pl-9 text-[10px] text-[var(--workspace-text-subtle)]">
-                                    {formatActivityType(activity.type)}
-                                </p>
+                                        <span className="truncate text-sm font-semibold text-[var(--workspace-text)] group-hover:text-[var(--workspace-primary)]">
+                                            {activity.title}
+                                        </span>
+                                    </Link>
+                                    <p className="text-[11px] text-[var(--workspace-text-subtle)]">
+                                        {formatActivityType(activity.type)}
+                                    </p>
+                                </div>
                             </div>
-                        </WorkspaceTableCell>
 
-                        {/* Related To */}
-                        <WorkspaceTableCell>
-                            <RelatedTo activity={activity} />
-                        </WorkspaceTableCell>
-
-                        {/* Due */}
-                        <WorkspaceTableCell>
-                            <span className="whitespace-nowrap text-xs text-[var(--workspace-text-muted)]">
-                                {activity.dueAt
-                                    ? formatDate(activity.dueAt)
-                                    : "—"}
-                            </span>
-                        </WorkspaceTableCell>
-
-                        {/* Status */}
-                        <WorkspaceTableCell>
                             <ActivityStatusBadge
                                 dueAt={activity.dueAt}
                                 completedAt={activity.completedAt}
                             />
-                        </WorkspaceTableCell>
+                        </div>
 
-                        {/* Owner */}
-                        <WorkspaceTableCell>
-                            <span className="text-xs text-[var(--workspace-text-muted)]">
-                                {activity.user?.name ||
-                                    activity.user?.email}
-                            </span>
-                        </WorkspaceTableCell>
+                        {/* Related entities */}
+                        {(activity.contact || activity.company || activity.lead || activity.deal) && (
+                            <div className="mt-3 rounded-lg bg-[var(--workspace-background)]/60 p-2.5">
+                                <span className="block text-[10px] font-medium uppercase tracking-wider text-[var(--workspace-text-subtle)] mb-1.5">
+                                    Related To
+                                </span>
+                                <RelatedTo activity={activity} />
+                            </div>
+                        )}
 
-                        {/* Actions */}
-                        <WorkspaceTableCell>
-                            <div className="flex items-center gap-1">
+                        {/* Owner info if available */}
+                        {activity.user && (
+                            <div className="mt-2.5 flex items-center gap-1.5 text-xs text-[var(--workspace-text-muted)]">
+                                <User className="h-3.5 w-3.5 shrink-0 text-[var(--workspace-text-subtle)]" />
+                                <span className="text-[var(--workspace-text-subtle)]">Owner:</span>
+                                <span className="truncate font-medium text-[var(--workspace-text)]">
+                                    {activity.user.name || activity.user.email}
+                                </span>
+                            </div>
+                        )}
+
+                        {/* Card Footer: Due Date & Actions */}
+                        <div className="mt-3 flex items-center justify-between border-t border-[var(--workspace-border)]/60 pt-2.5">
+                            <div className="text-xs text-[var(--workspace-text-muted)]">
+                                {activity.dueAt ? (
+                                    <span>Due: <strong className="font-medium text-[var(--workspace-text)]">{formatDate(activity.dueAt)}</strong></span>
+                                ) : (
+                                    <span className="text-[var(--workspace-text-subtle)]">No due date</span>
+                                )}
+                            </div>
+
+                            <div className="flex items-center gap-2">
                                 <Link
                                     href={`/workspace/crm/activities/${activity.id}/edit`}
                                     aria-label={`Edit ${activity.title}`}
-                                    title="Edit activity"
-                                    className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--workspace-text-muted)] transition-colors hover:bg-[var(--workspace-background)] hover:text-[var(--workspace-primary)]"
+                                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 text-xs font-medium text-[var(--workspace-text)] transition-colors hover:bg-[var(--workspace-background)] hover:text-[var(--workspace-primary)]"
                                 >
                                     <ExternalLink className="h-3.5 w-3.5" />
+                                    <span>Edit</span>
                                 </Link>
 
                                 <DeleteActivityButton
@@ -264,10 +361,10 @@ export default function ActivityTable({
                                     activityTitle={activity.title}
                                 />
                             </div>
-                        </WorkspaceTableCell>
-                    </WorkspaceTableRow>
+                        </div>
+                    </div>
                 ))}
-            </WorkspaceTableBody>
-        </WorkspaceTable>
+            </div>
+        </div>
     );
 }

@@ -74,7 +74,7 @@ export default function ContactActions({
                 href={`/workspace/crm/contacts/${contactId}`}
                 className="
                     rounded-md
-                    px-2
+                    px-2.5
                     py-1.5
                     text-xs
                     font-medium
@@ -91,8 +91,12 @@ export default function ContactActions({
                 href={`/workspace/crm/contacts/${contactId}/edit`}
                 aria-label="Edit contact"
                 className="
+                    flex
+                    h-8
+                    w-8
+                    items-center
+                    justify-center
                     rounded-md
-                    p-1.5
                     text-[var(--workspace-text-muted)]
                     transition-colors
                     hover:bg-[var(--workspace-background)]
@@ -108,8 +112,12 @@ export default function ContactActions({
                         type="button"
                         aria-label="More contact actions"
                         className="
+                            flex
+                            h-8
+                            w-8
+                            items-center
+                            justify-center
                             rounded-md
-                            p-1.5
                             text-[var(--workspace-text-muted)]
                             transition-colors
                             hover:bg-[var(--workspace-background)]

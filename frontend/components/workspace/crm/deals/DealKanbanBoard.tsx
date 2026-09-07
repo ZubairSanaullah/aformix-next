@@ -8,20 +8,17 @@ import {
     DragEndEvent,
     DragOverlay,
     DragStartEvent,
-    PointerSensor,
+    MouseSensor,
+    TouchSensor,
     useSensor,
     useSensors,
 } from "@dnd-kit/core";
 
 import DealKanbanColumn from "@/components/workspace/crm/deals/DealKanbanColumn";
-import DealKanbanCard, { type KanbanDeal } from "@/components/workspace/crm/deals/DealKanbanCard";
-
-interface KanbanStage {
-    id: string;
-    name: string;
-    color: string | null;
-    order: number;
-}
+import DealKanbanCard, {
+    type KanbanDeal,
+    type KanbanStage,
+} from "@/components/workspace/crm/deals/DealKanbanCard";
 
 interface DealKanbanBoardProps {
     stages: KanbanStage[];
@@ -37,12 +34,19 @@ export default function DealKanbanBoard({
     const [deals, setDeals] = useState<KanbanDeal[]>(initialDeals);
     const [activeDealId, setActiveDealId] = useState<string | null>(null);
 
-    // Require a small drag distance before activating, so clicking
-    // still works for the card's "view" link.
+    // Mouse sensor activates immediately after 6px drag.
+    // Touch sensor uses 250ms delay so horizontal scrolling to browse
+    // columns on mobile works smoothly without fighting card dragging.
     const sensors = useSensors(
-        useSensor(PointerSensor, {
+        useSensor(MouseSensor, {
             activationConstraint: {
                 distance: 6,
+            },
+        }),
+        useSensor(TouchSensor, {
+            activationConstraint: {
+                delay: 250,
+                tolerance: 5,
             },
         })
     );
@@ -55,18 +59,7 @@ export default function DealKanbanBoard({
         setActiveDealId(String(event.active.id));
     }
 
-    async function handleDragEnd(event: DragEndEvent) {
-        const { active, over } = event;
-
-        setActiveDealId(null);
-
-        if (!over) {
-            return;
-        }
-
-        const dealId = String(active.id);
-        const targetStageId = String(over.id);
-
+    async function moveDealToStage(dealId: string, targetStageId: string) {
         const deal = deals.find((item) => item.id === dealId);
 
         if (!deal || deal.stageId === targetStageId) {
@@ -104,6 +97,7 @@ export default function DealKanbanBoard({
                 );
             }
 
+            toast.success("Deal stage updated");
             router.refresh();
         } catch (error) {
             console.error("Deal stage update failed:", error);
@@ -123,6 +117,21 @@ export default function DealKanbanBoard({
         }
     }
 
+    async function handleDragEnd(event: DragEndEvent) {
+        const { active, over } = event;
+
+        setActiveDealId(null);
+
+        if (!over) {
+            return;
+        }
+
+        const dealId = String(active.id);
+        const targetStageId = String(over.id);
+
+        await moveDealToStage(dealId, targetStageId);
+    }
+
     return (
         <DndContext
             sensors={sensors}
@@ -140,13 +149,18 @@ export default function DealKanbanBoard({
                             (deal) => deal.stageId === stage.id
                         )}
                         activeDealId={activeDealId}
+                        stages={stages}
+                        onStageChange={moveDealToStage}
                     />
                 ))}
             </div>
 
             <DragOverlay>
                 {activeDeal ? (
-                    <DealKanbanCard deal={activeDeal} />
+                    <DealKanbanCard
+                        deal={activeDeal}
+                        stages={stages}
+                    />
                 ) : null}
             </DragOverlay>
         </DndContext>

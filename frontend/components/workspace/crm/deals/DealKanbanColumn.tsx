@@ -2,7 +2,10 @@
 
 import { useDroppable } from "@dnd-kit/core";
 
-import DealKanbanCard, { type KanbanDeal } from "@/components/workspace/crm/deals/DealKanbanCard";
+import DealKanbanCard, {
+    type KanbanDeal,
+    type KanbanStage,
+} from "@/components/workspace/crm/deals/DealKanbanCard";
 
 interface DealKanbanColumnProps {
     stageId: string;
@@ -10,6 +13,8 @@ interface DealKanbanColumnProps {
     stageColor: string | null;
     deals: KanbanDeal[];
     activeDealId: string | null;
+    stages?: KanbanStage[];
+    onStageChange?: (dealId: string, targetStageId: string) => void;
 }
 
 function formatColumnValue(deals: KanbanDeal[]) {
@@ -35,6 +40,8 @@ export default function DealKanbanColumn({
     stageColor,
     deals,
     activeDealId,
+    stages,
+    onStageChange,
 }: DealKanbanColumnProps) {
     const { setNodeRef, isOver } = useDroppable({
         id: stageId,
@@ -87,6 +94,8 @@ export default function DealKanbanColumn({
                         key={deal.id}
                         deal={deal}
                         isDragging={deal.id === activeDealId}
+                        stages={stages}
+                        onStageChange={onStageChange}
                     />
                 ))}
             </div>
