@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import {
     deleteCRMCompany,
     updateCRMCompany,
 } from "@/lib/services/companies";
 import { companySchema } from "@/lib/validations/company";
+import { assertAdmin } from "@/lib/auth/authorization";
 
 interface RouteContext {
     params: Promise<{
@@ -18,14 +18,8 @@ export async function GET(
     { params }: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await params;
 
@@ -148,14 +142,8 @@ export async function PATCH(
     { params }: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await params;
 
@@ -174,16 +162,6 @@ export async function PATCH(
             return NextResponse.json(
                 { error: "Company not found" },
                 { status: 404 }
-            );
-        }
-
-        if (
-            existingCompany.ownerId !==
-            session.user.id
-        ) {
-            return NextResponse.json(
-                { error: "Forbidden" },
-                { status: 403 }
             );
         }
 
@@ -242,14 +220,8 @@ export async function DELETE(
     { params }: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await params;
 
@@ -270,18 +242,6 @@ export async function DELETE(
                     error: "Company not found",
                 },
                 { status: 404 }
-            );
-        }
-
-        if (
-            existingCompany.ownerId !==
-            session.user.id
-        ) {
-            return NextResponse.json(
-                {
-                    error: "Forbidden",
-                },
-                { status: 403 }
             );
         }
 

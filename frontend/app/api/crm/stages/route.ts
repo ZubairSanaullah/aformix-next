@@ -1,18 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/auth";
 import { pipelineStageSchema } from "@/lib/validations/deal";
 import { createStage } from "@/lib/services/deal";
-import { requireAdmin } from "@/lib/auth/authorize";
+import { assertAdmin } from "@/lib/auth/authorization";
 
 export async function POST(req: NextRequest) {
-    const session = await auth();
-
-    if (!session?.user) {
-        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    const authError = requireAdmin(session);
-    if (authError) return authError;
+    const { error } = await assertAdmin();
+    if (error) return error;
 
     try {
         const body = await req.json();

@@ -1,16 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 import { noteSchema } from "@/lib/validations/note";
 import { createNote, getNotes } from "@/lib/services/note";
 
 export async function GET(request: Request) {
   try {
-    const session = await auth();
-
-    if (!session?.user?.id) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    const { user, error } = await assertAdmin();
+    if (error) return error;
 
     const { searchParams } = new URL(request.url);
 
@@ -20,7 +17,7 @@ export async function GET(request: Request) {
       contactId: searchParams.get("contactId") || undefined,
       leadId: searchParams.get("leadId") || undefined,
       dealId: searchParams.get("dealId") || undefined,
-      userId: searchParams.get("ownerId") || session.user.id,
+      userId: searchParams.get("ownerId") || user.id,
     });
 
     return NextResponse.json({ notes });
@@ -35,16 +32,13 @@ export async function GET(request: Request) {
 
 export async function POST(request: NextRequest) {
   try {
-    const session = await auth();
-
-    if (!session?.user?.id) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    const { user, error } = await assertAdmin();
+    if (error) return error;
 
     const body = await request.json();
     const parsed = noteSchema.safeParse({
       ...body,
-      userId: session.user.id,
+      userId: user.id,
     });
 
     if (!parsed.success) {

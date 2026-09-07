@@ -1,22 +1,16 @@
 import { NextResponse } from "next/server";
 
-import { auth } from "@/auth";
 import {
     getCRMLeads,
     createCRMLead,
 } from "@/lib/services/crm";
 import { leadSchema } from "@/lib/validations/lead";
+import { assertAdmin } from "@/lib/auth/authorization";
 
 export async function GET(request: Request) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const { searchParams } = new URL(request.url);
 
@@ -65,14 +59,8 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const body = await request.json();
 
@@ -98,7 +86,7 @@ export async function POST(request: Request) {
             value: data.value,
             contactId: data.contactId || undefined,
             companyId: data.companyId || undefined,
-            ownerId: session.user.id,
+            ownerId: user.id,
         });
 
         return NextResponse.json(

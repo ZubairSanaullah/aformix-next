@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 import { noteUpdateSchema } from "@/lib/validations/note";
 import { getNoteById, updateNote, deleteNote } from "@/lib/services/note";
 
@@ -8,11 +8,8 @@ interface RouteParams {
 }
 
 export async function GET(_req: NextRequest, { params }: RouteParams) {
-  const session = await auth();
-
-  if (!session?.user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const { error } = await assertAdmin();
+  if (error) return error;
 
   try {
     const { id } = await params;
@@ -33,11 +30,8 @@ export async function GET(_req: NextRequest, { params }: RouteParams) {
 }
 
 export async function PATCH(req: NextRequest, { params }: RouteParams) {
-  const session = await auth();
-
-  if (!session?.user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const { error } = await assertAdmin();
+  if (error) return error;
 
   try {
     const { id } = await params;
@@ -69,11 +63,8 @@ export async function PATCH(req: NextRequest, { params }: RouteParams) {
 }
 
 export async function DELETE(_req: NextRequest, { params }: RouteParams) {
-  const session = await auth();
-
-  if (!session?.user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
+  const { error } = await assertAdmin();
+  if (error) return error;
 
   try {
     const { id } = await params;

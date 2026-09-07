@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 
 import {
     calendarEventSchema,
@@ -55,18 +55,8 @@ export async function GET(
     context: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    error: "Unauthorized",
-                },
-                {
-                    status: 401,
-                }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await context.params;
 
@@ -83,7 +73,7 @@ export async function GET(
 
         const event = await getCalendarEventById(
             id,
-            session.user.id
+            user.id
         );
 
         if (!event) {
@@ -133,18 +123,8 @@ export async function PATCH(
     context: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    error: "Unauthorized",
-                },
-                {
-                    status: 401,
-                }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await context.params;
 
@@ -166,7 +146,7 @@ export async function PATCH(
          */
         const existingEvent = await getCalendarEventById(
             id,
-            session.user.id
+            user.id
         );
 
         if (!existingEvent) {
@@ -263,7 +243,7 @@ export async function PATCH(
 
         const event = await updateCalendarEvent(
             id,
-            session.user.id,
+            user.id,
             {
                 title: data.title,
                 description: data.description ?? null,
@@ -327,18 +307,8 @@ export async function DELETE(
     context: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    error: "Unauthorized",
-                },
-                {
-                    status: 401,
-                }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await context.params;
 
@@ -355,7 +325,7 @@ export async function DELETE(
 
         const event = await deleteCalendarEvent(
             id,
-            session.user.id
+            user.id
         );
 
         if (!event) {

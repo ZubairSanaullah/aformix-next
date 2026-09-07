@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 import {
     createSEOPage,
     getSEOPages,
@@ -10,14 +10,8 @@ import { seoPageSchema } from "@/lib/validations/seo";
 
 export async function GET() {
     try {
-        const session = await auth();
-
-        if (!session?.user) {
-            return NextResponse.json(
-                { error: "Unauthorized." },
-                { status: 401 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const pages = await getSEOPages();
 
@@ -39,14 +33,8 @@ export async function GET() {
 
 export async function POST(request: Request) {
     try {
-        const session = await auth();
-
-        if (!session?.user) {
-            return NextResponse.json(
-                { error: "Unauthorized." },
-                { status: 401 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         let body: unknown;
 

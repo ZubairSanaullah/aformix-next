@@ -1,16 +1,13 @@
 import { NextResponse } from "next/server";
 
-import { auth } from "@/auth";
 import { createDeal, getDeals } from "@/lib/services/deal";
 import { dealSchema } from "@/lib/validations/deal";
+import { assertAdmin } from "@/lib/auth/authorization";
 
 export async function GET(request: Request) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const { searchParams } = new URL(request.url);
 
@@ -28,11 +25,8 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const body = await request.json();
         const parsed = dealSchema.safeParse(body);

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 import {
     getActivityById,
     toggleActivityCompletion,
@@ -15,11 +15,8 @@ const completeSchema = z.object({
 });
 
 export async function PATCH(req: NextRequest, { params }: RouteParams) {
-    const session = await auth();
-
-    if (!session?.user) {
-        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+    const { error } = await assertAdmin();
+    if (error) return error;
 
     try {
         const { id } = await params;

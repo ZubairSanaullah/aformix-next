@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { contactSchema } from "@/lib/validations/contact";
+import { assertAdmin } from "@/lib/auth/authorization";
 
 interface RouteContext {
     params: Promise<{
@@ -14,21 +14,15 @@ export async function GET(
     { params }: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await params;
 
         const contact = await prisma.contact.findFirst({
             where: {
                 id,
-                ownerId: session.user.id,
+                ownerId: user.id,
                 deletedAt: null,
             },
             include: {
@@ -85,14 +79,8 @@ export async function PATCH(
     { params }: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await params;
         const body = await request.json();
@@ -100,7 +88,7 @@ export async function PATCH(
         const existingContact = await prisma.contact.findFirst({
             where: {
                 id,
-                ownerId: session.user.id,
+                ownerId: user.id,
                 deletedAt: null,
             },
         });
@@ -196,21 +184,15 @@ export async function DELETE(
     { params }: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await params;
 
         const contact = await prisma.contact.findFirst({
             where: {
                 id,
-                ownerId: session.user.id,
+                ownerId: user.id,
                 deletedAt: null,
             },
         });

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { auth } from "@/auth";
+import { assertOwnerOrAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 
 interface RouteContext {
@@ -59,6 +60,24 @@ export async function GET(
                     status: 404,
                 }
             );
+        }
+
+        const { error } = await assertOwnerOrAdmin(
+            revision.authorId,
+            session.user,
+            NextResponse.json(
+                {
+                    success: false,
+                    error: "You do not have permission to access this resource.",
+                },
+                {
+                    status: 403,
+                }
+            )
+        );
+
+        if (error) {
+            return error;
         }
 
         return NextResponse.json({

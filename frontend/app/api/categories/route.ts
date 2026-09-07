@@ -1,39 +1,16 @@
 import { NextResponse } from "next/server";
 
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 import { categorySchema } from "@/lib/validations/category";
 import { generateSlug } from "@/lib/blog/slug";
 
 export async function POST(request: Request) {
     try {
+        const { error } = await assertAdmin();
+        if (error) return error;
+
         const body = await request.json();
-
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Unauthorized",
-                },
-                {
-                    status: 401,
-                }
-            );
-        }
-
-        if (session.user.role !== "ADMIN") {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Forbidden: Admin access required",
-                },
-                {
-                    status: 403,
-                }
-            );
-        }
 
         const result = categorySchema.safeParse(body);
 

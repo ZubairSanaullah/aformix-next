@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 import { analyzeSEOPageById } from "@/lib/services/seo/analysis-service";
 
 interface RouteContext {
@@ -14,14 +14,8 @@ export async function POST(
     context: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user) {
-            return NextResponse.json(
-                { error: "Unauthorized." },
-                { status: 401 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await context.params;
         const normalizedId = id?.trim();

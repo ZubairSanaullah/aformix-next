@@ -1,7 +1,59 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/auth";
+import { assertOwnerOrAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
+
+export async function GET(
+    request: Request,
+    { params }: { params: Promise<{ id: string }> }
+) {
+    try {
+        const session = await auth();
+
+        if (!session?.user?.id) {
+            return NextResponse.json(
+                { error: "Unauthorized" },
+                { status: 401 }
+            );
+        }
+
+        const { id } = await params;
+
+        const existing = await prisma.media.findUnique({
+            where: { id },
+            include: { folder: true },
+        });
+
+        if (!existing || existing.deletedAt) {
+            return NextResponse.json(
+                { error: "Media not found" },
+                { status: 404 }
+            );
+        }
+
+        const { error } = await assertOwnerOrAdmin(
+            existing.userId,
+            session.user,
+            NextResponse.json(
+                { error: "Forbidden: You cannot view media uploaded by another user" },
+                { status: 403 }
+            )
+        );
+
+        if (error) {
+            return error;
+        }
+
+        return NextResponse.json(existing);
+    } catch (error) {
+        console.error("[MEDIA_GET]", error);
+        return NextResponse.json(
+            { error: "Failed to fetch media" },
+            { status: 500 }
+        );
+    }
+}
 
 export async function DELETE(
     request: Request,

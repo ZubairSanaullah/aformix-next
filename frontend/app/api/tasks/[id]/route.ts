@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 import {
     getTaskById,
     updateTask,
@@ -19,14 +19,8 @@ export async function GET(
     { params }: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await params;
 
@@ -39,7 +33,7 @@ export async function GET(
             );
         }
 
-        if (task.ownerId !== session.user.id) {
+        if (task.ownerId !== user.id) {
             return NextResponse.json(
                 { error: "Forbidden" },
                 { status: 403 }
@@ -67,14 +61,8 @@ export async function PATCH(
     { params }: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await params;
 
@@ -87,7 +75,7 @@ export async function PATCH(
             );
         }
 
-        if (existingTask.ownerId !== session.user.id) {
+        if (existingTask.ownerId !== user.id) {
             return NextResponse.json(
                 { error: "Forbidden" },
                 { status: 403 }
@@ -149,14 +137,8 @@ export async function DELETE(
     { params }: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await params;
 
@@ -169,7 +151,7 @@ export async function DELETE(
             );
         }
 
-        if (existingTask.ownerId !== session.user.id) {
+        if (existingTask.ownerId !== user.id) {
             return NextResponse.json(
                 { error: "Forbidden" },
                 { status: 403 }

@@ -1,18 +1,12 @@
 import { NextResponse } from "next/server";
 
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 import { analyzeSEOPageByPath } from "@/lib/services/seo/analysis-service";
 
 export async function POST(request: Request) {
     try {
-        const session = await auth();
-
-        if (!session?.user) {
-            return NextResponse.json(
-                { error: "Unauthorized." },
-                { status: 401 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         let body: unknown;
 

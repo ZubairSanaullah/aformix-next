@@ -11,5 +11,6 @@ export default auth((req) => {
 export const config = {
     matcher: [
         "/workspace/:path*",
+        "/profile/:path*",
     ],
 };

@@ -1,19 +1,13 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { contactSchema } from "@/lib/validations/contact";
 import { getContacts } from "@/lib/services/contacts";
+import { assertAdmin } from "@/lib/auth/authorization";
 
 export async function GET(request: Request) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const { searchParams } = new URL(request.url);
 
@@ -49,14 +43,8 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const body = await request.json();
 
@@ -87,7 +75,7 @@ export async function POST(request: Request) {
                 companyId: data.companyId || null,
                 source: data.source ?? null,
                 status: data.status,
-                ownerId: session.user.id,
+                ownerId: user.id,
             },
         });
 

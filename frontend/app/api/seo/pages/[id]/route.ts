@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 import {
     deleteSEOPage,
     getSEOPageById,
@@ -13,12 +13,6 @@ interface SEOPageRouteContext {
     params: Promise<{
         id: string;
     }>;
-}
-
-async function requireAuthentication() {
-    const session = await auth();
-
-    return session?.user ? session : null;
 }
 
 async function getRouteId(
@@ -34,14 +28,8 @@ export async function GET(
     context: SEOPageRouteContext
 ) {
     try {
-        const session = await requireAuthentication();
-
-        if (!session) {
-            return NextResponse.json(
-                { error: "Unauthorized." },
-                { status: 401 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const id = await getRouteId(context);
 
@@ -85,14 +73,8 @@ export async function PATCH(
     context: SEOPageRouteContext
 ) {
     try {
-        const session = await requireAuthentication();
-
-        if (!session) {
-            return NextResponse.json(
-                { error: "Unauthorized." },
-                { status: 401 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const id = await getRouteId(context);
 
@@ -187,14 +169,8 @@ export async function DELETE(
     context: SEOPageRouteContext
 ) {
     try {
-        const session = await requireAuthentication();
-
-        if (!session) {
-            return NextResponse.json(
-                { error: "Unauthorized." },
-                { status: 401 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const id = await getRouteId(context);
 

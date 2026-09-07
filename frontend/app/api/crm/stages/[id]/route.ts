@@ -1,22 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/auth";
 import { pipelineStageUpdateSchema } from "@/lib/validations/deal";
 import { getStageById, updateStage, deleteStage } from "@/lib/services/deal";
-import { requireAdmin } from "@/lib/auth/authorize";
+import { assertAdmin } from "@/lib/auth/authorization";
 
 interface RouteParams {
     params: Promise<{ id: string }>;
 }
 
 export async function PATCH(req: NextRequest, { params }: RouteParams) {
-    const session = await auth();
-
-    if (!session?.user) {
-        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    const authError = requireAdmin(session);
-    if (authError) return authError;
+    const { error } = await assertAdmin();
+    if (error) return error;
 
     try {
         const { id } = await params;
@@ -48,14 +41,8 @@ export async function PATCH(req: NextRequest, { params }: RouteParams) {
 }
 
 export async function DELETE(_req: NextRequest, { params }: RouteParams) {
-    const session = await auth();
-
-    if (!session?.user) {
-        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    const authError = requireAdmin(session);
-    if (authError) return authError;
+    const { error } = await assertAdmin();
+    if (error) return error;
 
     try {
         const { id } = await params;

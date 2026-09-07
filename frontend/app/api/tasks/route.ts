@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 import {
     getTasks,
     createTask,
@@ -9,14 +9,8 @@ import { taskSchema } from "@/lib/validations/task";
 
 export async function GET(request: Request) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const { searchParams } = new URL(request.url);
 
@@ -42,7 +36,7 @@ export async function GET(request: Request) {
             searchParams.get("dealId") || undefined;
 
         const tasks = await getTasks({
-            ownerId: session.user.id,
+            ownerId: user.id,
             search,
             status: status as any,
             priority: priority as any,
@@ -70,14 +64,8 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const body = await request.json();
 
@@ -113,7 +101,7 @@ export async function POST(request: Request) {
                 dealId:
                     data.dealId || undefined,
             },
-            session.user.id
+            user.id
         );
 
         return NextResponse.json(

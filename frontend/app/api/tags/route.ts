@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 
 import { prisma } from "@/lib/prisma";
 import { generateSlug } from "@/lib/blog/slug";
@@ -8,14 +8,8 @@ import { tagSchema } from "@/lib/validations/tag";
 
 export async function POST(req: Request) {
     try {
-        const session = await auth();
-
-        if (!session || session.user.role !== "ADMIN") {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 403 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const body = await req.json();
 

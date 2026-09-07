@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 import { categorySchema } from "@/lib/validations/category";
 import { generateSlug } from "@/lib/blog/slug";
@@ -15,23 +15,8 @@ export async function PATCH(
     { params }: RouteContext
 ) {
     try {
-        // 1. Check authentication
-        const session = await auth();
-
-        if (!session?.user) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
-
-        // 2. Check admin role
-        if (session.user.role !== "ADMIN") {
-            return NextResponse.json(
-                { error: "Forbidden" },
-                { status: 403 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         // 3. Get category ID
         const { id } = await params;
@@ -135,23 +120,8 @@ export async function DELETE(
     { params }: RouteContext
 ) {
     try {
-        // 1. Authentication
-        const session = await auth();
-
-        if (!session?.user) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
-
-        // 2. Authorization
-        if (session.user.role !== "ADMIN") {
-            return NextResponse.json(
-                { error: "Forbidden" },
-                { status: 403 }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         // 3. Get category ID
         const { id } = await params;

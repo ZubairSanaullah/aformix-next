@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 
 import {
     calendarEventSchema,
@@ -62,18 +62,8 @@ import {
  */
 export async function GET(request: NextRequest) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    error: "Unauthorized",
-                },
-                {
-                    status: 401,
-                }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const searchParams = request.nextUrl.searchParams;
 
@@ -191,7 +181,7 @@ export async function GET(request: NextRequest) {
         }
 
         const events = await getCalendarEvents({
-            ownerId: session.user.id,
+            ownerId: user.id,
             startAt,
             endAt,
             status,
@@ -236,18 +226,8 @@ export async function GET(request: NextRequest) {
  */
 export async function POST(request: NextRequest) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    error: "Unauthorized",
-                },
-                {
-                    status: 401,
-                }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const rawBody = await request.json();
         const body = normalizeCalendarEventDateTimes(rawBody);
@@ -284,7 +264,7 @@ export async function POST(request: NextRequest) {
                 dealId: data.dealId ?? null,
                 taskId: data.taskId ?? null,
             },
-            session.user.id
+            user.id
         );
 
         return NextResponse.json(

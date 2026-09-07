@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 
-import { auth } from "@/auth";
 import {
     getCRMLead,
     updateCRMLead,
     deleteCRMLead,
 } from "@/lib/services/crm";
 import { leadSchema } from "@/lib/validations/lead";
+import { assertAdmin } from "@/lib/auth/authorization";
 
 interface LeadRouteProps {
     params: Promise<{
@@ -19,18 +19,8 @@ export async function GET(
     { params }: LeadRouteProps
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    error: "Unauthorized",
-                },
-                {
-                    status: 401,
-                }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await params;
 
@@ -83,18 +73,8 @@ export async function DELETE(
     { params }: LeadRouteProps
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    error: "Unauthorized",
-                },
-                {
-                    status: 401,
-                }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await params;
 
@@ -150,18 +130,8 @@ export async function PATCH(
     { params }: LeadRouteProps
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    error: "Unauthorized",
-                },
-                {
-                    status: 401,
-                }
-            );
-        }
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await params;
 

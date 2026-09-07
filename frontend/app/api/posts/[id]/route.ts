@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { auth } from "@/auth";
+import { assertOwnerOrAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 import { postSchema } from "@/lib/validations/post";
 import { generateSlug } from "@/lib/blog/slug";
@@ -59,6 +60,24 @@ export async function GET(
                     status: 404,
                 }
             );
+        }
+
+        const { error } = await assertOwnerOrAdmin(
+            post.authorId,
+            session.user,
+            NextResponse.json(
+                {
+                    success: false,
+                    error: "You do not have permission to access this resource.",
+                },
+                {
+                    status: 403,
+                }
+            )
+        );
+
+        if (error) {
+            return error;
         }
 
         return NextResponse.json({
@@ -286,15 +305,11 @@ export async function DELETE(
 
         const { id } = await params;
 
-        console.log("Delete ID:", id);
-
         const existingPost = await prisma.post.findUnique({
             where: {
                 id,
             },
         });
-
-        console.log(existingPost);
 
         if (!existingPost) {
             return NextResponse.json(
