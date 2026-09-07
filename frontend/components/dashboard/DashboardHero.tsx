@@ -1,5 +1,24 @@
-function getGreeting() {
-    const hour = new Date().getHours();
+"use client";
+
+import { useEffect, useState } from "react";
+
+function getGreeting(timeZone?: string) {
+    let hour: number;
+
+    if (timeZone) {
+        try {
+            const hourStr = new Intl.DateTimeFormat("en-US", {
+                hour: "numeric",
+                hour12: false,
+                timeZone,
+            }).format(new Date());
+            hour = parseInt(hourStr, 10);
+        } catch {
+            hour = new Date().getHours();
+        }
+    } else {
+        hour = new Date().getHours();
+    }
 
     if (hour >= 5 && hour < 12) {
         return "Good Morning";
@@ -16,19 +35,54 @@ function getGreeting() {
     return "Working Late?";
 }
 
-interface DashboardHeroProps {
-    userName?: string | null;
-}
-
-export default function DashboardHero({ userName }: DashboardHeroProps = {}) {
-    const greeting = getGreeting();
-    const displayName = userName?.trim() || "there";
-
-    const today = new Intl.DateTimeFormat("en-US", {
+function formatToday(timeZone?: string) {
+    const options: Intl.DateTimeFormatOptions = {
         weekday: "long",
         month: "long",
         day: "numeric",
-    }).format(new Date());
+    };
+
+    if (timeZone) {
+        try {
+            return new Intl.DateTimeFormat("en-US", {
+                ...options,
+                timeZone,
+            }).format(new Date());
+        } catch {
+            // fallback if timezone string is unrecognized
+        }
+    }
+
+    return new Intl.DateTimeFormat("en-US", options).format(new Date());
+}
+
+interface DashboardHeroProps {
+    userName?: string | null;
+    userTimezone?: string | null;
+}
+
+export default function DashboardHero({
+    userName,
+    userTimezone,
+}: DashboardHeroProps = {}) {
+    const displayName = userName?.trim() || "there";
+
+    // Initialize with server fallback, then reconcile to user's actual local time
+    const [greeting, setGreeting] = useState(() =>
+        getGreeting(userTimezone || undefined)
+    );
+    const [today, setToday] = useState(() =>
+        formatToday(userTimezone || undefined)
+    );
+
+    useEffect(() => {
+        // Resolve to user's explicit timezone preference, or browser's local time
+        const effectiveTimezone =
+            userTimezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+        setGreeting(getGreeting(effectiveTimezone));
+        setToday(formatToday(effectiveTimezone));
+    }, [userTimezone]);
 
     return (
         <section className="relative overflow-hidden rounded-2xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-5 py-6 sm:px-7 sm:py-7">
@@ -44,7 +98,10 @@ export default function DashboardHero({ userName }: DashboardHeroProps = {}) {
                         </span>
                     </div>
 
-                    <h1 className="text-2xl font-semibold tracking-tight text-[var(--workspace-text)] sm:text-3xl">
+                    <h1
+                        suppressHydrationWarning
+                        className="text-2xl font-semibold tracking-tight text-[var(--workspace-text)] sm:text-3xl"
+                    >
                         {greeting}, {displayName}.
                     </h1>
 
@@ -59,7 +116,10 @@ export default function DashboardHero({ userName }: DashboardHeroProps = {}) {
                         Today
                     </p>
 
-                    <p className="mt-1 text-xs font-medium text-[var(--workspace-text)]">
+                    <p
+                        suppressHydrationWarning
+                        className="mt-1 text-xs font-medium text-[var(--workspace-text)]"
+                    >
                         {today}
                     </p>
                 </div>
