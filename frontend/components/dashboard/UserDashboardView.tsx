@@ -38,11 +38,13 @@ export interface UserRecentPost {
 interface UserDashboardViewProps {
     stats: UserStatsData;
     recentPosts: UserRecentPost[];
+    userName?: string | null;
 }
 
 export default function UserDashboardView({
     stats,
     recentPosts,
+    userName,
 }: UserDashboardViewProps) {
     const statCards = [
         {
@@ -100,7 +102,7 @@ export default function UserDashboardView({
 
     return (
         <div className="space-y-8">
-            <DashboardHero />
+            <DashboardHero userName={userName} />
 
             {/* Author Stats */}
             <section>

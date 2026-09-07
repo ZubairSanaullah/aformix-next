@@ -16,8 +16,13 @@ function getGreeting() {
     return "Working Late?";
 }
 
-export default function DashboardHero() {
+interface DashboardHeroProps {
+    userName?: string | null;
+}
+
+export default function DashboardHero({ userName }: DashboardHeroProps = {}) {
     const greeting = getGreeting();
+    const displayName = userName?.trim() || "there";
 
     const today = new Intl.DateTimeFormat("en-US", {
         weekday: "long",
@@ -40,7 +45,7 @@ export default function DashboardHero() {
                     </div>
 
                     <h1 className="text-2xl font-semibold tracking-tight text-[var(--workspace-text)] sm:text-3xl">
-                        {greeting}, Zubair.
+                        {greeting}, {displayName}.
                     </h1>
 
                     <p className="mt-2 max-w-xl text-xs leading-5 text-[var(--workspace-text-muted)] sm:text-sm">

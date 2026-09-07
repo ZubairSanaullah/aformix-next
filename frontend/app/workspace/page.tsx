@@ -77,6 +77,8 @@ export default async function WorkspacePage() {
         }),
       ]);
 
+    const userName = session.user.name || session.user.email || "there";
+
     const userStats = {
       totalArticles,
       publishedArticles,
@@ -87,11 +89,16 @@ export default async function WorkspacePage() {
     return (
       <div className="mx-auto w-full max-w-[1600px]">
         <AutoRefresh interval={30000} />
-        <UserDashboardView stats={userStats} recentPosts={recentPosts} />
+        <UserDashboardView
+          stats={userStats}
+          recentPosts={recentPosts}
+          userName={userName}
+        />
       </div>
     );
   }
 
+  const userName = session.user.name || session.user.email || "there";
   const endDate = new Date();
   const startDate = new Date();
   startDate.setDate(startDate.getDate() - 30);
@@ -104,7 +111,7 @@ export default async function WorkspacePage() {
     <div className="mx-auto w-full max-w-[1600px]">
       <AutoRefresh interval={30000} />
       <div className="space-y-8">
-        <DashboardHero />
+        <DashboardHero userName={userName} />
         <StatsSection stats={overview} />
         <AnalyticsSection />
         <QuickActionsSection />
