@@ -74,6 +74,7 @@ describe("getWorkspaceBreadcrumbs", () => {
       { label: "Deals", href: "/workspace/crm/deals" },
       { label: "Pipelines", href: undefined },
     ]);
+    expect(contactsCrumbs.some((c) => c.label === "Overview")).toBe(false);
   });
 
   it("resolves nested Finance routes with Finance parent", () => {
@@ -83,6 +84,7 @@ describe("getWorkspaceBreadcrumbs", () => {
       { label: "Finance", href: "/workspace/finance" },
       { label: "Transactions", href: undefined },
     ]);
+    expect(txCrumbs.some((c) => c.label === "Dashboard")).toBe(false);
 
     const newTxCrumbs = getWorkspaceBreadcrumbs("/workspace/finance/transactions/new");
     expect(newTxCrumbs).toEqual([
