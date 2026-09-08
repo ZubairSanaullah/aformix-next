@@ -143,7 +143,7 @@ export default function Sidebar({
           `}
         >
           {isCollapsed ? (
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/15 p-1 transition-colors hover:bg-white/20">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-black/5 p-1.5 transition-transform hover:scale-105">
               <Image
                 src="/img/logo.png"
                 alt="Aformix logo"
@@ -155,7 +155,7 @@ export default function Sidebar({
             </div>
           ) : (
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/15 p-1 shrink-0">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-black/5 p-1.5 shrink-0">
                 <Image
                   src="/img/logo.png"
                   alt="Aformix logo"
@@ -326,27 +326,13 @@ export default function Sidebar({
               }
             `}
           >
-            <div
-              className="
-                flex
-                h-6
-                w-6
-                shrink-0
-                items-center
-                justify-center
-                rounded-md
-                bg-white/20
-                text-[9px]
-                font-bold
-                text-white
-              "
-            >
+            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white shadow-xs p-1">
               <Image
                 src="/img/logo.png"
                 alt="Aformix"
                 width={14}
                 height={22}
-                className="h-3.5 w-auto object-contain"
+                className="h-4 w-auto object-contain"
               />
             </div>
 
