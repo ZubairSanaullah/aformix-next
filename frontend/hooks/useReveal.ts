@@ -7,12 +7,9 @@ const useReveal = (selector = ".reveal", rootMargin = "0px 0px -8% 0px", trigger
   const pathname = usePathname();
 
   useEffect(() => {
-    const elements = document.querySelectorAll<HTMLElement>(selector);
-    if (!elements.length) return;
-
     // Fallback: if IntersectionObserver is unavailable, reveal everything
     if (!("IntersectionObserver" in window)) {
-      elements.forEach((el) => el.classList.add("reveal-visible"));
+      document.querySelectorAll<HTMLElement>(selector).forEach((el) => el.classList.add("reveal-visible"));
       return;
     }
 
@@ -26,17 +23,34 @@ const useReveal = (selector = ".reveal", rootMargin = "0px 0px -8% 0px", trigger
         });
       },
       {
-        threshold: 0.08,
+        threshold: 0.05,
         rootMargin,
       }
     );
 
-    elements.forEach((el) => observer.observe(el));
-
-    // Fallback: if for any reason IntersectionObserver didn't run (hydration edge-cases),
-    // ensure reveal elements are visible after a short delay to avoid blank pages.
-    const fallbackTimer = window.setTimeout(() => {
+    const observeElements = () => {
+      const elements = document.querySelectorAll<HTMLElement>(selector);
       elements.forEach((el) => {
+        if (!el.classList.contains("reveal-visible")) {
+          observer.observe(el);
+        }
+      });
+    };
+
+    observeElements();
+
+    let mutationObserver: MutationObserver | null = null;
+    if ("MutationObserver" in window) {
+      mutationObserver = new MutationObserver(() => {
+        observeElements();
+      });
+      mutationObserver.observe(document.body, { childList: true, subtree: true });
+    }
+
+    // Fallback: if for any reason IntersectionObserver didn't run,
+    // ensure reveal elements are visible after a short delay to avoid blank sections.
+    const fallbackTimer = window.setTimeout(() => {
+      document.querySelectorAll<HTMLElement>(selector).forEach((el) => {
         if (!el.classList.contains("reveal-visible")) {
           el.classList.add("reveal-visible");
           try {
@@ -46,10 +60,11 @@ const useReveal = (selector = ".reveal", rootMargin = "0px 0px -8% 0px", trigger
           }
         }
       });
-    }, 700);
+    }, 1000);
 
     return () => {
       observer.disconnect();
+      mutationObserver?.disconnect();
       clearTimeout(fallbackTimer);
     };
   }, [selector, rootMargin, pathname, trigger]);

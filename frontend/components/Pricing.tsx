@@ -17,7 +17,7 @@ const Pricing: React.FC = () => {
   const activePackages = activeCategory ? activeCategory.packages.map((pkgId) => pricingData[pkgId]).filter(Boolean) : [];
 
   return (
-    <section id="pricing" className="reveal section-padding relative overflow-hidden w-full" aria-labelledby="pricing-heading">
+    <section id="pricing" className="section-padding relative overflow-hidden w-full" aria-labelledby="pricing-heading">
       <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-primary/10 blur-3xl opacity-70 -z-10" aria-hidden="true"></div>
       <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full bg-secondary/10 blur-3xl opacity-50 -z-10" aria-hidden="true"></div>
       
@@ -29,8 +29,8 @@ const Pricing: React.FC = () => {
             Choose the right plan for your business and get the exact support you need to build, launch, and scale with confidence.
           </p>
           
-          {/* Currency Selector — explicit bg for dark theme */}
-          <div className="mt-6 inline-flex items-center gap-3 border border-[var(--color-border)] rounded-full px-5 py-2.5 shadow-sm" style={{ backgroundColor: 'var(--color-bg)' }}>
+          {/* Currency Selector */}
+          <div className="mt-6 inline-flex items-center gap-3 border border-[var(--color-border)] rounded-full px-5 py-2.5 shadow-sm" style={{ backgroundColor: 'var(--color-surface)' }}>
             <label htmlFor="pricing-currency" className="text-sm text-[var(--color-text-muted)] font-medium whitespace-nowrap">
               Currency:
             </label>
@@ -39,13 +39,13 @@ const Pricing: React.FC = () => {
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
               className="text-sm font-semibold cursor-pointer outline-none focus:ring-2 focus:ring-primary/50 rounded-md px-2 py-1 border border-[var(--color-border)]"
-              style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}
+              style={{ backgroundColor: 'var(--color-surface)', color: 'var(--color-text)' }}
             >
               {CURRENCIES.map((c) => (
                 <option
                   key={c}
                   value={c}
-                  style={{ backgroundColor: 'var(--color-bg)', color: 'var(--color-text)' }}
+                  style={{ backgroundColor: 'var(--color-surface)', color: 'var(--color-text)' }}
                 >
                   {c}
                 </option>
@@ -56,7 +56,7 @@ const Pricing: React.FC = () => {
 
         {/* Tab Navigation */}
         <div className="flex justify-center mb-10">
-          <div className="flex flex-wrap justify-center gap-2 border border-[var(--color-border)] p-2 rounded-2xl" role="tablist" aria-label="Pricing categories" style={{ backgroundColor: 'var(--color-bg)' }}>
+          <div className="flex flex-wrap justify-center gap-2 border border-[var(--color-border)] p-2 rounded-2xl shadow-xs" role="tablist" aria-label="Pricing categories" style={{ backgroundColor: 'var(--color-surface)' }}>
             {pricingCategories.map((category) => (
               <button
                 id={`tab-${category.id}`}
@@ -106,7 +106,7 @@ const Pricing: React.FC = () => {
                     ? "border-primary shadow-[0_20px_60px_rgba(39,184,144,0.15)] ring-1 ring-primary/30"
                     : "border-[var(--color-border)] hover:shadow-lg"
                 }`}
-                style={{ backgroundColor: 'var(--color-bg)' }}
+                style={{ backgroundColor: 'var(--color-surface)' }}
               >
                 {/* Most Popular Badge */}
                 {plan.popularBadge && (
@@ -152,14 +152,14 @@ const Pricing: React.FC = () => {
 
                 {/* CTA Button */}
                 <Link
-                  href={`/pricing/${plan.id}`}
+                  href={`/contact?plan=${plan.id}`}
                   className={`w-full text-center block py-3 px-6 rounded-xl font-semibold text-sm transition-all duration-300 ${
                     plan.popularBadge
                       ? "bg-gradient-to-br from-[var(--color-primary)] to-[#10b981] text-white shadow-[0_12px_35px_rgba(49,185,143,0.4)] hover:shadow-[0_16px_40px_rgba(49,185,143,0.6)] transform hover:-translate-y-1"
                       : "border border-[var(--color-border)] text-[var(--color-text)] hover:bg-[var(--color-primary)] hover:text-white hover:border-transparent shadow-sm hover:shadow-[0_16px_40px_rgba(49,185,143,0.4)] transform hover:-translate-y-1"
                   }`}
                 >
-                  View Details
+                  Get Started
                 </Link>
               </article>
             ))}

@@ -48,12 +48,12 @@ const TechMarquee: React.FC = () => {
           return (
             <div
               key={index}
-              className="flex items-center justify-center group cursor-default select-none opacity-40 hover:opacity-100 transition-opacity duration-500 min-w-[80px]"
+              className="flex items-center justify-center group cursor-default select-none opacity-70 dark:opacity-40 hover:opacity-100 transition-opacity duration-500 min-w-[80px]"
               title={tech}
             >
               {IconComp ? (
                 <IconComp
-                  className="h-12 w-12 md:h-14 md:w-14 group-hover:scale-110 transition-transform duration-500 light-mode-invert text-white fill-current"
+                  className="h-12 w-12 md:h-14 md:w-14 group-hover:scale-110 transition-transform duration-500 text-slate-800 dark:text-white fill-current"
                 />
               ) : (
                 <span className="text-2xl md:text-4xl font-black text-[var(--color-text-muted)] group-hover:text-[var(--color-text)] transition-colors">{tech}</span>
