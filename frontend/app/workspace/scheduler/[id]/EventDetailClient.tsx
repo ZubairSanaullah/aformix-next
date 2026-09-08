@@ -8,7 +8,7 @@ import { ArrowLeft, MapPin, Pencil } from "lucide-react";
 import WorkspaceButton from "@/components/workspace/ui/WorkspaceButton";
 import WorkspaceCard from "@/components/workspace/ui/WorkspaceCard";
 import WorkspacePageHeader from "@/components/workspace/ui/WorkspacePageHeader";
-import WorkspaceLoading from "@/components/workspace/ui/WorkspaceLoading";
+import WorkspaceSkeleton from "@/components/workspace/ui/WorkspaceSkeleton";
 import WorkspaceDivider from "@/components/workspace/ui/WorkspaceDivider";
 
 import EventTypeBadge from "@/components/workspace/scheduler/EventTypeBadge";
@@ -57,7 +57,72 @@ export default function EventDetailClient({ eventId }: Props) {
     }, [load]);
 
     if (isLoading) {
-        return <WorkspaceLoading fullPage label="Loading event..." />;
+        return (
+            <div className="mx-auto w-full max-w-[900px] space-y-6">
+                {/* Header Skeleton */}
+                <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                        <WorkspaceSkeleton className="h-4 w-20" />
+                        <span className="text-xs text-[var(--workspace-text-subtle)]">/</span>
+                        <WorkspaceSkeleton className="h-4 w-20" />
+                        <span className="text-xs text-[var(--workspace-text-subtle)]">/</span>
+                        <WorkspaceSkeleton className="h-4 w-32" />
+                    </div>
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pt-2">
+                        <div className="space-y-1">
+                            <WorkspaceSkeleton className="h-8 w-64 rounded-lg" />
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                            <WorkspaceSkeleton className="h-9 w-20 rounded-lg" />
+                            <WorkspaceSkeleton className="h-9 w-20 rounded-lg" />
+                        </div>
+                    </div>
+                </div>
+
+                {/* Card Skeleton */}
+                <WorkspaceCard padding="lg" className="space-y-5">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex items-center gap-2">
+                            <WorkspaceSkeleton className="h-6 w-20 rounded-full" />
+                            <WorkspaceSkeleton className="h-6 w-24 rounded-full" />
+                        </div>
+                        <WorkspaceSkeleton className="h-8 w-24 rounded-lg" />
+                    </div>
+
+                    <WorkspaceDivider />
+
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        <div className="space-y-2">
+                            <WorkspaceSkeleton className="h-3 w-16" />
+                            <WorkspaceSkeleton className="h-4 w-36" />
+                            <WorkspaceSkeleton className="h-3 w-28" />
+                        </div>
+                        <div className="space-y-2">
+                            <WorkspaceSkeleton className="h-3 w-16" />
+                            <WorkspaceSkeleton className="h-4 w-40" />
+                        </div>
+                    </div>
+
+                    <WorkspaceDivider />
+
+                    <div className="space-y-2">
+                        <WorkspaceSkeleton className="h-3 w-20" />
+                        <WorkspaceSkeleton className="h-4 w-full" />
+                        <WorkspaceSkeleton className="h-4 w-3/4" />
+                    </div>
+
+                    <WorkspaceDivider />
+
+                    <div className="space-y-2">
+                        <WorkspaceSkeleton className="h-3 w-24" />
+                        <div className="flex gap-2">
+                            <WorkspaceSkeleton className="h-7 w-28 rounded-full" />
+                            <WorkspaceSkeleton className="h-7 w-24 rounded-full" />
+                        </div>
+                    </div>
+                </WorkspaceCard>
+            </div>
+        );
     }
 
     if (!event) {

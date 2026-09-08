@@ -1107,17 +1107,19 @@ export default function MediaLibraryPage({
                 {/* Media */}
                 <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                        <h2 className="text-xs font-semibold text-[var(--workspace-text-muted)]">
-                            {isLoading
-                                ? "Loading..."
-                                : `${pagination?.total ??
+                        <h2 className="flex items-center text-xs font-semibold text-[var(--workspace-text-muted)]">
+                            {isLoading ? (
+                                <span className="inline-block h-3.5 w-14 animate-pulse rounded bg-muted align-middle" />
+                            ) : (
+                                `${pagination?.total ??
                                 media.length
                                 } item${(pagination?.total ??
                                     media.length) ===
                                     1
                                     ? ""
                                     : "s"
-                                }`}
+                                }`
+                            )}
                         </h2>
 
                         {pagination &&

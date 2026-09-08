@@ -5,7 +5,6 @@ import {
     Check,
     Folder as FolderIcon,
     FolderPlus,
-    Loader2,
     Pencil,
     Trash2,
     X,
@@ -288,8 +287,22 @@ export default function FolderSidebar({
             </button>
 
             {isLoading ? (
-                <div className="flex justify-center py-6">
-                    <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+                <div className="space-y-1 py-1" aria-label="Loading folders...">
+                    {[48, 64, 56, 40].map((width, i) => (
+                        <div
+                            key={i}
+                            className="flex items-center justify-between rounded-md px-2 py-1.5"
+                        >
+                            <div className="flex items-center gap-2">
+                                <div className="h-3.5 w-3.5 animate-pulse rounded bg-muted" />
+                                <div
+                                    className="h-3.5 animate-pulse rounded bg-muted"
+                                    style={{ width: `${width}px` }}
+                                />
+                            </div>
+                            <div className="h-3 w-4 animate-pulse rounded bg-muted" />
+                        </div>
+                    ))}
                 </div>
             ) : (
                 <div className="space-y-0.5">

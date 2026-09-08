@@ -9,7 +9,7 @@ import EventForm from "@/components/workspace/scheduler/EventForm";
 import WorkspaceButton from "@/components/workspace/ui/WorkspaceButton";
 import WorkspaceCard from "@/components/workspace/ui/WorkspaceCard";
 import WorkspacePageHeader from "@/components/workspace/ui/WorkspacePageHeader";
-import WorkspaceLoading from "@/components/workspace/ui/WorkspaceLoading";
+import WorkspaceSkeleton from "@/components/workspace/ui/WorkspaceSkeleton";
 
 import {
     fetchEvent,
@@ -107,7 +107,89 @@ export default function EditEventClient({
     };
 
     if (isLoading) {
-        return <WorkspaceLoading fullPage label="Loading event..." />;
+        return (
+            <div className="mx-auto w-full max-w-[1000px] space-y-6">
+                {/* Header Skeleton */}
+                <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                        <WorkspaceSkeleton className="h-4 w-20" />
+                        <span className="text-xs text-[var(--workspace-text-subtle)]">/</span>
+                        <WorkspaceSkeleton className="h-4 w-20" />
+                        <span className="text-xs text-[var(--workspace-text-subtle)]">/</span>
+                        <WorkspaceSkeleton className="h-4 w-32" />
+                        <span className="text-xs text-[var(--workspace-text-subtle)]">/</span>
+                        <WorkspaceSkeleton className="h-4 w-12" />
+                    </div>
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pt-2">
+                        <div className="space-y-1">
+                            <WorkspaceSkeleton className="h-8 w-44 rounded-lg" />
+                            <WorkspaceSkeleton className="h-4 w-60" />
+                        </div>
+                        <WorkspaceSkeleton className="h-9 w-32 rounded-lg" />
+                    </div>
+                </div>
+
+                {/* Form Card Skeleton */}
+                <WorkspaceCard padding="none" className="overflow-hidden">
+                    <div className="border-b border-[var(--workspace-border)] bg-[var(--workspace-background)] px-5 py-4 sm:px-6">
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                            <WorkspaceSkeleton className="h-5 w-28" />
+                            <WorkspaceSkeleton className="h-8 w-28 rounded-lg" />
+                        </div>
+                    </div>
+
+                    <div className="p-5 sm:p-6 space-y-5">
+                        {/* Event Title */}
+                        <div className="space-y-2">
+                            <WorkspaceSkeleton className="h-4 w-20" />
+                            <WorkspaceSkeleton className="h-10 w-full rounded-lg" />
+                        </div>
+
+                        {/* Date / Time Row */}
+                        <div className="grid gap-4 sm:grid-cols-2">
+                            <div className="space-y-2">
+                                <WorkspaceSkeleton className="h-4 w-20" />
+                                <WorkspaceSkeleton className="h-10 w-full rounded-lg" />
+                            </div>
+                            <div className="space-y-2">
+                                <WorkspaceSkeleton className="h-4 w-20" />
+                                <WorkspaceSkeleton className="h-10 w-full rounded-lg" />
+                            </div>
+                        </div>
+
+                        {/* All-Day Checkbox Row */}
+                        <div className="flex items-center gap-3">
+                            <WorkspaceSkeleton className="h-4 w-4 rounded" />
+                            <WorkspaceSkeleton className="h-4 w-24" />
+                        </div>
+
+                        {/* Description */}
+                        <div className="space-y-2">
+                            <WorkspaceSkeleton className="h-4 w-24" />
+                            <WorkspaceSkeleton className="h-24 w-full rounded-lg" />
+                        </div>
+
+                        {/* Location */}
+                        <div className="space-y-2">
+                            <WorkspaceSkeleton className="h-4 w-28" />
+                            <WorkspaceSkeleton className="h-10 w-full rounded-lg" />
+                        </div>
+
+                        {/* CRM Relationships */}
+                        <div className="grid gap-4 sm:grid-cols-2">
+                            <div className="space-y-2">
+                                <WorkspaceSkeleton className="h-4 w-20" />
+                                <WorkspaceSkeleton className="h-10 w-full rounded-lg" />
+                            </div>
+                            <div className="space-y-2">
+                                <WorkspaceSkeleton className="h-4 w-20" />
+                                <WorkspaceSkeleton className="h-10 w-full rounded-lg" />
+                            </div>
+                        </div>
+                    </div>
+                </WorkspaceCard>
+            </div>
+        );
     }
 
     if (!event) {
