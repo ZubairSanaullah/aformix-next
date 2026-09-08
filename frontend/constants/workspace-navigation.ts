@@ -1,4 +1,5 @@
 import {
+  LucideIcon,
   LayoutDashboard,
   FolderKanban,
   FileText,
@@ -14,10 +15,46 @@ import {
   FolderTree,
   Tags,
   Trash2,
-  FileUp
+  FileUp,
+  PenLine,
+  ImagePlus,
+  PlusCircle,
+  CalendarPlus,
 } from "lucide-react";
 
-export const workspaceNavigation = [
+export interface NavSubItem {
+  title: string;
+  href: string;
+  adminOnly?: boolean;
+}
+
+export interface NavItem {
+  title: string;
+  href: string;
+  icon: LucideIcon;
+  adminOnly?: boolean;
+  children?: NavSubItem[];
+}
+
+export interface NavSection {
+  title: string;
+  items: NavItem[];
+}
+
+export interface QuickActionItem {
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  href: string;
+  adminOnly?: boolean;
+}
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export const workspaceNavigation: NavSection[] = [
   {
     title: "Main",
     items: [
@@ -35,6 +72,11 @@ export const workspaceNavigation = [
         title: "Blog CMS",
         href: "/workspace/blog",
         icon: FileText,
+        children: [
+          { title: "All Posts", href: "/workspace/blog" },
+          { title: "New Post", href: "/workspace/blog/create" },
+          { title: "Trash", href: "/workspace/blog/trash" },
+        ],
       },
       {
         title: "Media",
@@ -63,18 +105,31 @@ export const workspaceNavigation = [
         href: "/workspace/portfolio",
         icon: Briefcase,
         adminOnly: true,
+        children: [
+          { title: "Projects", href: "/workspace/portfolio" },
+          { title: "New Project", href: "/workspace/portfolio/create" },
+          { title: "Categories", href: "/workspace/portfolio/categories" },
+        ],
       },
       {
         title: "Knowledge Base",
         href: "/workspace/knowledge",
         icon: BookOpen,
         adminOnly: true,
+        children: [
+          { title: "Articles", href: "/workspace/knowledge" },
+          { title: "Categories", href: "/workspace/knowledge/categories" },
+        ],
       },
       {
         title: "SEO",
         href: "/workspace/seo",
         icon: Search,
         adminOnly: true,
+        children: [
+          { title: "Pages", href: "/workspace/seo/pages" },
+          { title: "Settings", href: "/workspace/seo/settings" },
+        ],
       },
     ],
   },
@@ -98,6 +153,16 @@ export const workspaceNavigation = [
         href: "/workspace/crm",
         icon: Users,
         adminOnly: true,
+        children: [
+          { title: "Overview", href: "/workspace/crm" },
+          { title: "Contacts", href: "/workspace/crm/contacts" },
+          { title: "Companies", href: "/workspace/crm/companies" },
+          { title: "Leads", href: "/workspace/crm/leads" },
+          { title: "Deals", href: "/workspace/crm/deals" },
+          { title: "Pipelines", href: "/workspace/crm/deals/pipelines" },
+          { title: "Activities", href: "/workspace/crm/activities" },
+          { title: "Notes", href: "/workspace/crm/notes" },
+        ],
       },
       {
         title: "Scheduler",
@@ -121,6 +186,12 @@ export const workspaceNavigation = [
         href: "/workspace/finance",
         icon: Wallet,
         adminOnly: true,
+        children: [
+          { title: "Dashboard", href: "/workspace/finance" },
+          { title: "Transactions", href: "/workspace/finance/transactions" },
+          { title: "Categories", href: "/workspace/finance/categories" },
+          { title: "Imports", href: "/workspace/finance/imports" },
+        ],
       },
     ],
   },
@@ -135,3 +206,124 @@ export const workspaceNavigation = [
     ],
   },
 ];
+
+/**
+ * CRM sub-navigation derived directly from the workspace navigation hierarchy.
+ */
+export const crmNavigation: NavSubItem[] =
+  workspaceNavigation
+    .find((s) => s.title === "Operations")
+    ?.items.find((i) => i.href === "/workspace/crm")?.children ?? [];
+
+/**
+ * Verified workspace quick actions linking to real, existing pages.
+ */
+export const workspaceQuickActions: QuickActionItem[] = [
+  {
+    title: "New Blog Post",
+    description: "Create a new blog article.",
+    icon: PenLine,
+    href: "/workspace/blog/create",
+  },
+  {
+    title: "Upload Portfolio",
+    description: "Add a portfolio project.",
+    icon: ImagePlus,
+    href: "/workspace/portfolio/create",
+    adminOnly: true,
+  },
+  {
+    title: "New Transaction",
+    description: "Record income or expense.",
+    icon: PlusCircle,
+    href: "/workspace/finance/transactions/new",
+    adminOnly: true,
+  },
+  {
+    title: "Schedule Event",
+    description: "Create an event or meeting.",
+    icon: CalendarPlus,
+    href: "/workspace/scheduler/create",
+    adminOnly: true,
+  },
+];
+
+/**
+ * Generates breadcrumb items from a given pathname using the workspace navigation hierarchy.
+ */
+export function getWorkspaceBreadcrumbs(
+  pathname: string,
+  dynamicLeaf?: string
+): BreadcrumbItem[] {
+  if (!pathname || pathname === "/workspace") {
+    return [{ label: "Workspace" }];
+  }
+
+  const breadcrumbs: BreadcrumbItem[] = [
+    { label: "Workspace", href: "/workspace" },
+  ];
+
+  // Map of explicit known paths to titles
+  const routeTitleMap: Record<string, string> = {};
+
+  for (const section of workspaceNavigation) {
+    for (const item of section.items) {
+      routeTitleMap[item.href] = item.title;
+      if (item.children) {
+        for (const child of item.children) {
+          routeTitleMap[child.href] = child.title;
+        }
+      }
+    }
+  }
+
+  // Additional known routes
+  routeTitleMap["/workspace/finance/import"] = "Import";
+  routeTitleMap["/workspace/finance/transactions/new"] = "New Transaction";
+  routeTitleMap["/workspace/finance/categories/new"] = "New Category";
+  routeTitleMap["/workspace/finance/imports/new"] = "New Import";
+  routeTitleMap["/workspace/scheduler/create"] = "Create Event";
+  routeTitleMap["/workspace/crm/deals/board"] = "Board";
+  routeTitleMap["/workspace/search"] = "Search";
+  routeTitleMap["/workspace/notes"] = "Notes";
+
+  // Split path segments after /workspace
+  const cleanPath = pathname.split("?")[0].replace(/\/$/, "");
+  const segments = cleanPath.split("/").filter(Boolean);
+
+  // Build breadcrumb segments progressively
+  let currentPath = "";
+  for (let i = 0; i < segments.length; i++) {
+    const segment = segments[i];
+    currentPath += `/${segment}`;
+
+    if (currentPath === "/workspace") {
+      continue;
+    }
+
+    const isLast = i === segments.length - 1;
+    let label = routeTitleMap[currentPath];
+
+    if (!label) {
+      if (isLast && dynamicLeaf) {
+        label = dynamicLeaf;
+      } else if (segment === "create" || segment === "new") {
+        label = "Create";
+      } else if (segment === "edit") {
+        label = "Edit";
+      } else if (segment.length > 20) {
+        // Likely an ID
+        label = dynamicLeaf || "Details";
+      } else {
+        label = segment.charAt(0).toUpperCase() + segment.slice(1);
+      }
+    }
+
+    breadcrumbs.push({
+      label,
+      href: isLast ? undefined : currentPath,
+    });
+  }
+
+  return breadcrumbs;
+}

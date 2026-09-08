@@ -1,20 +1,35 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronRight, Home } from "lucide-react";
+import {
+    getWorkspaceBreadcrumbs,
+    BreadcrumbItem,
+} from "@/constants/workspace-navigation";
 
-interface BreadcrumbItem {
-    label: string;
-    href?: string;
-}
+export type { BreadcrumbItem };
 
-interface WorkspaceBreadcrumbsProps {
-    items: BreadcrumbItem[];
+export interface WorkspaceBreadcrumbsProps {
+    items?: BreadcrumbItem[];
+    dynamicLeaf?: string;
+    className?: string;
 }
 
 export default function WorkspaceBreadcrumbs({
     items,
+    dynamicLeaf,
+    className,
 }: WorkspaceBreadcrumbsProps) {
+    const pathname = usePathname();
+
+    const resolvedItems =
+        items && items.length > 0
+            ? items
+            : getWorkspaceBreadcrumbs(pathname, dynamicLeaf);
+
     return (
-        <nav aria-label="Breadcrumb">
+        <nav aria-label="Breadcrumb" className={className}>
             <ol className="flex items-center gap-1.5 overflow-x-auto text-[10px]">
                 <li className="shrink-0">
                     <Link
@@ -26,8 +41,16 @@ export default function WorkspaceBreadcrumbs({
                     </Link>
                 </li>
 
-                {items.map((item, index) => {
-                    const isLast = index === items.length - 1;
+                {resolvedItems.map((item, index) => {
+                    // Suppress duplicate leading "Workspace" since Home icon links to /workspace
+                    if (
+                        index === 0 &&
+                        item.label.toLowerCase() === "workspace"
+                    ) {
+                        return null;
+                    }
+
+                    const isLast = index === resolvedItems.length - 1;
 
                     return (
                         <li

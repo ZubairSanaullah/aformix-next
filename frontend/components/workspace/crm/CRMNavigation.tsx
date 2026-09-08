@@ -3,42 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { crmNavigation } from "@/constants/workspace-navigation";
 import GlobalSearchBar from "@/components/workspace/crm/GlobalSearchBar";
-
-const crmNavigation = [
-    {
-        title: "Overview",
-        href: "/workspace/crm",
-    },
-    {
-        title: "Contacts",
-        href: "/workspace/crm/contacts",
-    },
-    {
-        title: "Companies",
-        href: "/workspace/crm/companies",
-    },
-    {
-        title: "Leads",
-        href: "/workspace/crm/leads",
-    },
-    {
-        title: "Deals",
-        href: "/workspace/crm/deals",
-    },
-    {
-        title: "Pipelines",
-        href: "/workspace/crm/deals/pipelines",
-    },
-    {
-        title: "Activities",
-        href: "/workspace/crm/activities",
-    },
-    {
-        title: "Notes",
-        href: "/workspace/crm/notes",
-    },
-];
 
 export default function CRMNavigation() {
     const pathname = usePathname();
