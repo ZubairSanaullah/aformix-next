@@ -191,7 +191,7 @@ export default function MediaDetailsDrawer({
         >
             <SheetContent
                 side="right"
-                className="w-full sm:max-w-md overflow-y-auto"
+                className="w-full max-w-full sm:max-w-md overflow-y-auto p-4 sm:p-6"
             >
                 <SheetHeader>
                     <SheetTitle>

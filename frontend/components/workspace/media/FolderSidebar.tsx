@@ -31,12 +31,16 @@ interface FolderSidebarProps {
      * move, single move) may have changed folder counts.
      */
     refreshSignal?: number;
+    className?: string;
+    onFolderSelected?: () => void;
 }
 
 export default function FolderSidebar({
     selectedFolderId,
     onSelectFolder,
     refreshSignal,
+    className,
+    onFolderSelected,
 }: FolderSidebarProps) {
     const [folders, setFolders] = useState<FolderItem[]>([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -207,7 +211,7 @@ export default function FolderSidebar({
     );
 
     return (
-        <div className="w-56 shrink-0 space-y-1">
+        <div className={cn("w-full space-y-2", className)}>
             <div className="flex items-center justify-between px-2">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     Folders
@@ -265,7 +269,10 @@ export default function FolderSidebar({
 
             <button
                 type="button"
-                onClick={() => onSelectFolder(null)}
+                onClick={() => {
+                    onSelectFolder(null);
+                    onFolderSelected?.();
+                }}
                 className={cn(
                     "flex w-full items-center justify-between rounded-md px-2 py-1.5 text-sm transition-colors",
                     selectedFolderId === null
@@ -390,8 +397,11 @@ export default function FolderSidebar({
                                 >
                                     <button
                                         type="button"
-                                        onClick={() => onSelectFolder(folder.id)}
-                                        className="flex min-w-0 flex-1 items-center gap-1.5 text-left"
+                                        onClick={() => {
+                                            onSelectFolder(folder.id);
+                                            onFolderSelected?.();
+                                        }}
+                                        className="flex min-w-0 flex-1 items-center gap-1.5 text-left py-0.5"
                                     >
                                         <FolderIcon className="h-3.5 w-3.5 shrink-0" />
 
@@ -406,7 +416,7 @@ export default function FolderSidebar({
                                         </span>
 
                                         {!folder.isProtected && (
-                                            <div className="hidden items-center gap-0.5 group-hover:flex">
+                                            <div className="flex items-center gap-0.5 sm:hidden sm:group-hover:flex">
                                                 <button
                                                     type="button"
                                                     onClick={() => startRename(folder)}

@@ -5,6 +5,7 @@ import {
     ChevronRight,
     RefreshCw,
     CheckSquare,
+    Folder,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -17,6 +18,13 @@ import MediaDetailsDrawer from "@/components/workspace/media/MediaDetailsDrawer"
 import FolderSidebar, {
     type FolderItem,
 } from "@/components/workspace/media/FolderSidebar";
+import {
+    Sheet,
+    SheetContent,
+    SheetHeader,
+    SheetTitle,
+    SheetDescription,
+} from "@/components/ui/sheet";
 import { toast } from "sonner";
 
 import WorkspacePageHeader from "@/components/workspace/ui/WorkspacePageHeader";
@@ -137,6 +145,9 @@ export default function MediaLibraryPage({
 
     const [folderRefreshSignal, setFolderRefreshSignal] =
         useState(0);
+
+    const [mobileFoldersOpen, setMobileFoldersOpen] =
+        useState(false);
 
     const bumpFolderRefresh = useCallback(() => {
         setFolderRefreshSignal((v) => v + 1);
@@ -805,12 +816,35 @@ export default function MediaLibraryPage({
     };
 
     return (
-        <div className="mx-auto flex max-w-7xl gap-6 p-6">
-            <FolderSidebar
-                selectedFolderId={selectedFolderId}
-                onSelectFolder={setSelectedFolderId}
-                refreshSignal={folderRefreshSignal}
-            />
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 p-0 lg:flex-row">
+            {/* Desktop Folder Sidebar */}
+            <aside className="hidden w-56 shrink-0 lg:block">
+                <FolderSidebar
+                    selectedFolderId={selectedFolderId}
+                    onSelectFolder={setSelectedFolderId}
+                    refreshSignal={folderRefreshSignal}
+                />
+            </aside>
+
+            {/* Mobile Folder Sheet */}
+            <Sheet open={mobileFoldersOpen} onOpenChange={setMobileFoldersOpen}>
+                <SheetContent side="left" className="w-[85vw] max-w-xs overflow-y-auto p-4">
+                    <SheetHeader className="p-0 pb-3">
+                        <SheetTitle className="text-sm font-semibold">Media Folders</SheetTitle>
+                        <SheetDescription className="text-xs">
+                            Select or manage folders to organize your media.
+                        </SheetDescription>
+                    </SheetHeader>
+                    <div className="mt-2">
+                        <FolderSidebar
+                            selectedFolderId={selectedFolderId}
+                            onSelectFolder={setSelectedFolderId}
+                            refreshSignal={folderRefreshSignal}
+                            onFolderSelected={() => setMobileFoldersOpen(false)}
+                        />
+                    </div>
+                </SheetContent>
+            </Sheet>
 
             <div className="min-w-0 flex-1 space-y-6">
                 <WorkspacePageHeader
@@ -822,6 +856,16 @@ export default function MediaLibraryPage({
                     ]}
                     actions={
                         <WorkspacePageActions>
+                            <WorkspaceButton
+                                variant={selectedFolderId ? "primary" : "secondary"}
+                                size="md"
+                                onClick={() => setMobileFoldersOpen(true)}
+                                className="lg:hidden"
+                            >
+                                <Folder className="h-3.5 w-3.5" />
+                                Folders
+                            </WorkspaceButton>
+
                             {tab === "active" && (
                                 <WorkspaceButton
                                     variant={bulkMode ? "primary" : "secondary"}
@@ -914,20 +958,39 @@ export default function MediaLibraryPage({
                     </div>
                 </div>
 
+                {/* Active Folder Indicator */}
+                {selectedFolderId && (
+                    <div className="flex items-center justify-between rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 py-2 text-xs">
+                        <div className="flex items-center gap-2">
+                            <Folder className="h-4 w-4 text-[var(--workspace-primary)]" />
+                            <span className="font-medium text-[var(--workspace-text)]">
+                                Filtered by folder
+                            </span>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setSelectedFolderId(null)}
+                            className="text-[11px] font-medium text-[var(--workspace-primary)] hover:underline"
+                        >
+                            Clear filter
+                        </button>
+                    </div>
+                )}
+
                 {/* Bulk action bar */}
                 {bulkMode && (
-                    <WorkspaceCard padding="sm" className="flex items-center justify-between">
+                    <WorkspaceCard padding="sm" className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <span className="text-xs font-semibold text-[var(--workspace-text)]">
                             {bulkSelectedIds.size} selected
                         </span>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
                             <select
                                 value={bulkMoveTargetId}
                                 onChange={(e) =>
                                     setBulkMoveTargetId(e.target.value)
                                 }
-                                className="h-9 rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 text-xs text-[var(--workspace-text)] outline-none transition-all focus:border-[var(--workspace-primary)] focus:ring-2 focus:ring-[var(--workspace-primary)]/10"
+                                className="h-9 w-full sm:w-auto flex-1 sm:flex-initial rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 text-xs text-[var(--workspace-text)] outline-none transition-all focus:border-[var(--workspace-primary)] focus:ring-2 focus:ring-[var(--workspace-primary)]/10"
                                 disabled={isBulkMoving}
                             >
                                 <option value="">Move to folder...</option>
@@ -956,16 +1019,16 @@ export default function MediaLibraryPage({
                 )}
 
                 {!bulkMode && selectedMedia && (
-                    <WorkspaceCard padding="sm" className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
+                    <WorkspaceCard padding="sm" className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div className="flex items-center gap-3 min-w-0">
                             <img
                                 src={selectedMedia.url}
                                 alt={selectedMedia.alt ?? selectedMedia.originalName}
-                                className="h-12 w-12 rounded-lg object-cover"
+                                className="h-12 w-12 shrink-0 rounded-lg object-cover"
                             />
 
-                            <div>
-                                <p className="text-xs font-semibold text-[var(--workspace-text)]">
+                            <div className="min-w-0 flex-1">
+                                <p className="truncate text-xs font-semibold text-[var(--workspace-text)]">
                                     {selectedMedia.originalName}
                                 </p>
 
@@ -975,16 +1038,30 @@ export default function MediaLibraryPage({
                             </div>
                         </div>
 
+                        <div className="flex items-center gap-2 shrink-0">
+                            <WorkspaceButton
+                                size="sm"
+                                variant={onSelect ? "primary" : "secondary"}
+                                onClick={() => {
+                                    if (onSelect) {
+                                        onSelect(selectedMedia);
+                                    } else {
+                                        setDetailsOpen(true);
+                                    }
+                                }}
+                            >
+                                {onSelect ? "Insert Image" : "View Details"}
+                            </WorkspaceButton>
 
-                        <WorkspaceButton
-                            size="sm"
-                            variant="primary"
-                            onClick={() => {
-                                onSelect?.(selectedMedia);
-                            }}
-                        >
-                            Insert Image
-                        </WorkspaceButton>
+                            <WorkspaceButton
+                                size="sm"
+                                variant="ghost"
+                                onClick={() => setSelectedMedia(null)}
+                                className="text-xs"
+                            >
+                                Deselect
+                            </WorkspaceButton>
+                        </div>
                     </WorkspaceCard>
                 )}
 
@@ -994,10 +1071,10 @@ export default function MediaLibraryPage({
                         value={searchInput}
                         onChange={setSearchInput}
                         placeholder="Search by filename or alt text..."
-                        className="sm:w-72"
+                        className="w-full sm:w-72"
                     />
 
-                    <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-background)] p-1">
+                    <div className="flex items-center gap-1 overflow-x-auto rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-background)] p-1 no-scrollbar sm:flex-wrap">
                         {MEDIA_FILTERS.map(
                             (filter) => (
                                 <button
@@ -1011,10 +1088,10 @@ export default function MediaLibraryPage({
                                         )
                                     }
                                     className={cn(
-                                        "rounded-md px-3 py-1.5 text-[11px] font-medium transition-colors",
+                                        "shrink-0 rounded-md px-3 py-1.5 text-[11px] font-medium transition-colors",
                                         mediaFilter ===
                                             filter.value
-                                            ? "bg-[var(--workspace-surface)] text-[var(--workspace-text)] shadow-sm"
+                                            ? "bg-[var(--workspace-surface)] text-[var(--workspace-text)] shadow-xs"
                                             : "text-[var(--workspace-text-muted)] hover:text-[var(--workspace-text)]"
                                     )}
                                 >
@@ -1088,7 +1165,7 @@ export default function MediaLibraryPage({
                     {pagination &&
                         pagination.totalPages >
                         1 && (
-                            <div className="flex items-center justify-center gap-1.5 pt-4">
+                            <div className="flex flex-wrap items-center justify-center gap-1.5 pt-4">
                                 <WorkspaceButton
                                     variant="secondary"
                                     size="sm"
@@ -1105,9 +1182,7 @@ export default function MediaLibraryPage({
                                 </WorkspaceButton>
 
                                 <div className="flex h-8 items-center rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 text-[10px] font-medium text-[var(--workspace-text-muted)]">
-                                    {
-                                        pagination.page
-                                    }
+                                    {pagination.page} / {pagination.totalPages}
                                 </div>
 
                                 <WorkspaceButton

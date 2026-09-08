@@ -317,7 +317,7 @@ export default function MediaCard({
                         e.stopPropagation();
                         onDetailsClick();
                     }}
-                    className="absolute left-2 top-2 z-20 rounded-full bg-white/90 p-1.5 text-foreground opacity-0 shadow transition-opacity group-hover:opacity-100 hover:bg-white"
+                    className="absolute left-2 top-2 z-20 rounded-full bg-white/90 dark:bg-black/80 p-1.5 text-foreground opacity-100 sm:opacity-0 sm:group-hover:opacity-100 shadow transition-opacity hover:bg-white dark:hover:bg-black"
                     title="View details"
                 >
                     <Info className="h-3.5 w-3.5" />

@@ -508,7 +508,7 @@ export function UploadDropzone({
                     }
                 }}
                 className={cn(
-                    "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed p-10 text-center transition-colors",
+                    "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed p-6 sm:p-10 text-center transition-colors",
                     isDragging
                         ? "border-primary bg-primary/5"
                         : "border-muted-foreground/25 hover:border-muted-foreground/50"
@@ -542,7 +542,7 @@ export function UploadDropzone({
             </div>
 
             {files.length > 0 && (
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 md:grid-cols-4">
                     {files.map((f) => {
                         const type =
                             getFileType(
