@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
@@ -77,95 +78,103 @@ export default function Sidebar({
         aria-hidden="true"
         onClick={onClose}
         className={`
-                    fixed
-                    inset-0
-                    z-40
-                    bg-slate-950/40
-                    backdrop-blur-[2px]
-                    transition-opacity
-                    duration-200
-                    lg:hidden
-                    ${isOpen
+          fixed
+          inset-0
+          z-40
+          bg-slate-950/40
+          backdrop-blur-[2px]
+          transition-opacity
+          duration-200
+          lg:hidden
+          ${isOpen
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0"
           }
-                `}
+        `}
       />
 
       <aside
         id="workspace-sidebar"
         className={`
-                    fixed
-                    inset-y-0
-                    left-0
-                    z-50
-                    flex
-                    flex-col
-                    border-r
-                    border-[var(--workspace-border)]
-                    bg-[var(--workspace-surface)]
-                    transition-[width,transform]
-                    duration-200
-                    ease-out
+          fixed
+          inset-y-0
+          left-0
+          z-50
+          flex
+          flex-col
+          border-r
+          border-white/15
+          bg-[var(--workspace-primary)]
+          text-white
+          shadow-xl
+          transition-[width,transform]
+          duration-200
+          ease-out
 
-                    ${isOpen
+          ${isOpen
             ? "translate-x-0"
             : "-translate-x-full"
           }
 
-                    lg:static
-                    lg:translate-x-0
+          lg:static
+          lg:translate-x-0
 
-                    ${isCollapsed
+          ${isCollapsed
             ? "lg:w-[72px]"
             : "lg:w-[248px]"
           }
 
-                    w-[248px]
-                `}
+          w-[248px]
+        `}
       >
         {/* Brand */}
         <div
           className={`
-                        flex
-                        h-[68px]
-                        shrink-0
-                        items-center
-                        border-b
-                        border-[var(--workspace-border)]
-                        ${isCollapsed
+            flex
+            h-[68px]
+            shrink-0
+            items-center
+            border-b
+            border-white/15
+            ${isCollapsed
               ? "justify-center px-3"
               : "justify-between px-4"
             }
-                    `}
+          `}
         >
           {isCollapsed ? (
-            <div
-              className="
-                                flex
-                                h-8
-                                w-8
-                                items-center
-                                justify-center
-                                rounded-lg
-                                bg-[var(--workspace-primary)]
-                                text-sm
-                                font-bold
-                                text-white
-                                shadow-sm
-                            "
-            >
-              A
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/15 p-1 transition-colors hover:bg-white/20">
+              <Image
+                src="/img/logo.png"
+                alt="Aformix logo"
+                width={24}
+                height={36}
+                className="h-6 w-auto object-contain"
+                priority
+              />
             </div>
           ) : (
-            <div className="min-w-0">
-              <p className="truncate text-sm font-bold tracking-[-0.02em] text-[var(--workspace-text)]">
-                Aformix
-              </p>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/15 p-1 shrink-0">
+                <Image
+                  src="/img/logo.png"
+                  alt="Aformix logo"
+                  width={24}
+                  height={36}
+                  className="h-6 w-auto object-contain"
+                  priority
+                />
+              </div>
 
-              <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--workspace-text-subtle)]">
-                Workspace
-              </p>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold tracking-tight text-white">
+                  Aformix
+                </p>
+
+                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-100/75">
+                  Workspace
+                </p>
+              </div>
             </div>
           )}
 
@@ -175,14 +184,14 @@ export default function Sidebar({
             onClick={onClose}
             aria-label="Close navigation"
             className="
-                            rounded-md
-                            p-1.5
-                            text-[var(--workspace-text-muted)]
-                            transition-colors
-                            hover:bg-[var(--workspace-background)]
-                            hover:text-[var(--workspace-text)]
-                            lg:hidden
-                        "
+              rounded-lg
+              p-1.5
+              text-white/80
+              transition-colors
+              hover:bg-white/15
+              hover:text-white
+              lg:hidden
+            "
           >
             <X className="h-4 w-4" />
           </button>
@@ -190,27 +199,25 @@ export default function Sidebar({
 
         {/* Navigation */}
         <nav className="workspace-scrollbar flex-1 overflow-y-auto px-2.5 py-4">
-            {workspaceNavigation.map((group) => {
-              const visibleItems = group.items.filter(
-                (item) => !("adminOnly" in item && item.adminOnly) || user?.role === "ADMIN"
-              );
+          {workspaceNavigation.map((group) => {
+            const visibleItems = group.items.filter(
+              (item) => !("adminOnly" in item && item.adminOnly) || user?.role === "ADMIN"
+            );
 
-              if (visibleItems.length === 0) return null;
+            if (visibleItems.length === 0) return null;
 
-              return (
-                <div key={group.title}>
-                  {!isCollapsed && (
-                    <p className="mb-2 px-2.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-[var(--workspace-text-subtle)]">
-                      {group.title}
-                    </p>
-                  )}
+            return (
+              <div key={group.title}>
+                {!isCollapsed && (
+                  <p className="mb-2 px-2.5 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-100/75">
+                    {group.title}
+                  </p>
+                )}
 
-                  <ul className="space-y-0.5">
-                    {visibleItems.map((item) => {
+                <ul className="space-y-0.5">
+                  {visibleItems.map((item) => {
                     const Icon = item.icon;
-                    const isActive = isItemActive(
-                      item.href
-                    );
+                    const isActive = isItemActive(item.href);
 
                     return (
                       <li key={item.href}>
@@ -223,54 +230,53 @@ export default function Sidebar({
                           }
                           onClick={onClose}
                           className={`
-                                                        group
-                                                        relative
-                                                        flex
-                                                        h-9
-                                                        items-center
-                                                        rounded-lg
-                                                        text-xs
-                                                        font-medium
-                                                        transition-all
-                                                        duration-150
+                            group
+                            relative
+                            flex
+                            h-9
+                            items-center
+                            rounded-lg
+                            text-xs
+                            font-medium
+                            transition-all
+                            duration-150
 
-                                                        ${isCollapsed
+                            ${isCollapsed
                               ? "justify-center"
                               : "gap-2.5 px-2.5"
                             }
 
-                                                        ${isActive
-                              ? "bg-[var(--workspace-primary-soft)] text-[var(--workspace-primary)]"
-                              : "text-[var(--workspace-text-muted)] hover:bg-[var(--workspace-background)] hover:text-[var(--workspace-text)]"
+                            ${isActive
+                              ? "bg-white text-[#196b52] font-semibold shadow-sm"
+                              : "text-white/85 hover:bg-white/15 hover:text-white"
                             }
-                                                    `}
+                          `}
                         >
-                          {/* Active indicator */}
-                          {isActive && (
+                          {isActive && isCollapsed && (
                             <span
                               className="
-                                                                absolute
-                                                                left-0
-                                                                h-4
-                                                                w-0.5
-                                                                rounded-r-full
-                                                                bg-[var(--workspace-primary)]
-                                                            "
+                                absolute
+                                left-0
+                                h-4
+                                w-0.5
+                                rounded-r-full
+                                bg-white
+                              "
                             />
                           )}
 
                           <Icon
                             className={`
-                                                            h-[16px]
-                                                            w-[16px]
-                                                            shrink-0
-                                                            transition-transform
-                                                            duration-150
-                                                            ${!isActive
+                              h-[16px]
+                              w-[16px]
+                              shrink-0
+                              transition-transform
+                              duration-150
+                              ${!isActive
                                 ? "group-hover:scale-105"
-                                : ""
+                                : "text-[#196b52]"
                               }
-                                                        `}
+                            `}
                             strokeWidth={
                               isActive
                                 ? 2
@@ -296,53 +302,61 @@ export default function Sidebar({
         {/* Footer */}
         <div
           className={`
-                        shrink-0
-                        border-t
-                        border-[var(--workspace-border)]
-                        p-2.5
-                        ${isCollapsed
+            shrink-0
+            border-t
+            border-white/15
+            p-2.5
+            ${isCollapsed
               ? "flex justify-center"
               : ""
             }
-                    `}
+          `}
         >
           <div
             className={`
-                            flex
-                            items-center
-                            rounded-lg
-                            bg-[var(--workspace-background)]
-                            ${isCollapsed
+              flex
+              items-center
+              rounded-lg
+              bg-black/10
+              border
+              border-white/10
+              ${isCollapsed
                 ? "h-9 w-9 justify-center"
                 : "gap-2.5 px-2.5 py-2"
               }
-                        `}
+            `}
           >
             <div
               className="
-                                flex
-                                h-6
-                                w-6
-                                shrink-0
-                                items-center
-                                justify-center
-                                rounded-md
-                                bg-[var(--workspace-primary)]
-                                text-[9px]
-                                font-bold
-                                text-white
-                            "
+                flex
+                h-6
+                w-6
+                shrink-0
+                items-center
+                justify-center
+                rounded-md
+                bg-white/20
+                text-[9px]
+                font-bold
+                text-white
+              "
             >
-              A
+              <Image
+                src="/img/logo.png"
+                alt="Aformix"
+                width={14}
+                height={22}
+                className="h-3.5 w-auto object-contain"
+              />
             </div>
 
             {!isCollapsed && (
               <div className="min-w-0">
-                <p className="truncate text-[10px] font-semibold text-[var(--workspace-text)]">
+                <p className="truncate text-[10px] font-semibold text-white">
                   Aformix Workspace
                 </p>
 
-                <p className="truncate text-[9px] text-[var(--workspace-text-subtle)]">
+                <p className="truncate text-[9px] text-emerald-100/70">
                   Business OS
                 </p>
               </div>
