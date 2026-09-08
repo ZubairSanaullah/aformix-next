@@ -3,7 +3,7 @@ import { Prisma } from "@prisma/client";
 
 import {
     isAuthorizationError,
-    requireAdmin,
+    assertAdmin,
 } from "@/lib/auth/authorization";
 import {
     deleteFinanceTransaction,
@@ -75,7 +75,8 @@ export async function GET(
     context: RouteContext
 ) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
         const id = await getValidatedId(context);
         const transaction = await getFinanceTransactionById(id);
 
@@ -90,7 +91,8 @@ export async function PATCH(
     context: RouteContext
 ) {
     try {
-        const user = await requireAdmin();
+        const { user, error } = await assertAdmin();
+        if (error) return error;
         const id = await getValidatedId(context);
 
         let body: unknown;
@@ -133,7 +135,8 @@ export async function DELETE(
     context: RouteContext
 ) {
     try {
-        const user = await requireAdmin();
+        const { user, error } = await assertAdmin();
+        if (error) return error;
         const id = await getValidatedId(context);
         const transaction = await deleteFinanceTransaction(id, user.id);
 

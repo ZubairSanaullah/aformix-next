@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import {
-    requireAdmin,
+    assertAdmin,
     isAuthorizationError,
 } from "@/lib/auth/authorization";
 
@@ -12,7 +12,8 @@ import {
 
 export async function GET() {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const stats =
             await getKnowledgeBaseStats();

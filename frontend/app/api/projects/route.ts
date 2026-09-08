@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 
 import {
-    requireAdmin,
+    assertAdmin,
     isAuthorizationError,
 } from "@/lib/auth/authorization";
 import {
@@ -75,7 +75,8 @@ function handleRouteError(error: unknown) {
 
 export async function GET(request: NextRequest) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const searchParams = request.nextUrl.searchParams;
 
@@ -126,7 +127,8 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
     try {
-        const admin = await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         let body: unknown;
 

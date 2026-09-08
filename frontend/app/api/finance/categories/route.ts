@@ -3,7 +3,7 @@ import { Prisma } from "@prisma/client";
 
 import {
     isAuthorizationError,
-    requireAdmin,
+    assertAdmin,
 } from "@/lib/auth/authorization";
 import {
     createFinanceCategory,
@@ -56,7 +56,8 @@ function handleRouteError(error: unknown) {
 
 export async function GET(request: NextRequest) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const searchParams = Object.fromEntries(
             request.nextUrl.searchParams.entries()
@@ -90,7 +91,8 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
     try {
-        const user = await requireAdmin();
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         let body: unknown;
 

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { requireAdmin, isAuthorizationError } from "@/lib/auth/authorization";
+import { assertAdmin, isAuthorizationError } from "@/lib/auth/authorization";
 import { getFinanceImportById } from "@/lib/services/finance-imports";
 
 export async function GET(
@@ -8,7 +8,8 @@ export async function GET(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await params;
 

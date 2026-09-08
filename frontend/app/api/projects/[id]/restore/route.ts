@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import {
-    requireAdmin,
+    assertAdmin,
     isAuthorizationError,
 } from "@/lib/auth/authorization";
 import { projectIdSchema } from "@/lib/validations/projects";
@@ -18,9 +18,8 @@ export async function POST(
     context: RouteContext
 ) {
     try {
-        // CHANGED: see archive/route.ts — restoreProject() requires
-        // (id, userId); the admin's id is now passed through.
-        const admin = await requireAdmin();
+        const { user: admin, error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await context.params;
 

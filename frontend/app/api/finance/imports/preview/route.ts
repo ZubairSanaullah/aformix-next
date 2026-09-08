@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
     isAuthorizationError,
-    requireAdmin,
+    assertAdmin,
 } from "@/lib/auth/authorization";
 
 import * as XLSX from "xlsx";
@@ -60,7 +60,8 @@ async function parseExcel(
 
 export async function POST(request: NextRequest) {
     try {
-        const admin = await requireAdmin();
+        const { user: admin, error } = await assertAdmin();
+        if (error) return error;
 
         const formData = await request.formData();
         const file = formData.get("file") as File;

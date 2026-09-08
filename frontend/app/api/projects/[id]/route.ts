@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 
 import {
-    requireAdmin,
+    assertAdmin,
     isAuthorizationError,
 } from "@/lib/auth/authorization";
 import {
@@ -107,7 +107,8 @@ export async function GET(
     context: RouteContext
 ) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await context.params;
 
@@ -156,7 +157,8 @@ export async function PATCH(
     context: RouteContext
 ) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await context.params;
 
@@ -241,7 +243,8 @@ export async function DELETE(
         // (id, userId) for its activity-log entry, but the original
         // handler only passed id. Same class of fix as
         // archive/route.ts and restore/route.ts.
-        const admin = await requireAdmin();
+        const { user: admin, error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await context.params;
 

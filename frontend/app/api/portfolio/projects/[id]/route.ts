@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import {
-    requireAdmin,
+    assertAdmin,
     isAuthorizationError,
 } from "@/lib/auth/authorization";
 
@@ -57,7 +57,8 @@ async function getValidatedId(context: RouteContext) {
 
 export async function GET(_request: NextRequest, context: RouteContext) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
         const id = await getValidatedId(context);
         const project = await getPortfolioProjectById(id, {
             includeDeleted: true,
@@ -71,7 +72,8 @@ export async function GET(_request: NextRequest, context: RouteContext) {
 
 export async function PATCH(request: NextRequest, context: RouteContext) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
         const id = await getValidatedId(context);
 
         let body: unknown;
@@ -107,7 +109,8 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
 
 export async function DELETE(_request: NextRequest, context: RouteContext) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
         const id = await getValidatedId(context);
         const project = await deletePortfolioProject(id);
 

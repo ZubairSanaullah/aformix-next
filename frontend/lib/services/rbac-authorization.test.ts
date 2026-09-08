@@ -42,6 +42,10 @@ import { POST as postCategory } from "@/app/api/categories/route";
 import { POST as postTag } from "@/app/api/tags/route";
 import { POST as postBulkPosts } from "@/app/api/posts/bulk/route";
 import { DELETE as deleteTrashPosts } from "@/app/api/posts/trash/route";
+import { GET as getFolders, POST as postFolder } from "@/app/api/folders/route";
+import { GET as getAnalyticsOverview } from "@/app/api/analytics/overview/route";
+import { POST as postProject } from "@/app/api/projects/route";
+import { GET as getFinanceAudit } from "@/app/api/finance/audit/route";
 
 // Import layouts to test direct URL access behavior
 import { AccessRestricted } from "@/components/workspace/ui";
@@ -51,6 +55,11 @@ import SchedulerLayout from "@/app/workspace/scheduler/layout";
 import TasksLayout from "@/app/workspace/tasks/layout";
 import CategoriesLayout from "@/app/workspace/categories/layout";
 import TagsLayout from "@/app/workspace/tags/layout";
+import ProjectsLayout from "@/app/workspace/projects/layout";
+import FinanceLayout from "@/app/workspace/finance/layout";
+import AnalyticsLayout from "@/app/workspace/analytics/layout";
+import KnowledgeLayout from "@/app/workspace/knowledge/layout";
+import PortfolioLayout from "@/app/workspace/portfolio/layout";
 
 describe("Phase 1.2 — Server-Side RBAC & Authorization Hardening", () => {
     beforeEach(() => {
@@ -342,6 +351,87 @@ describe("Phase 1.2 — Server-Side RBAC & Authorization Hardening", () => {
             const json = await res.json();
             expect(json.error).toBe("Administrator access required.");
         });
+
+        it("Rejects unauthenticated call to /api/folders with 401", async () => {
+            vi.mocked(auth).mockResolvedValue(null as any);
+
+            const res = await getFolders();
+            expect(res.status).toBe(401);
+            const json = await res.json();
+            expect(json.error).toBe("Authentication required.");
+        });
+
+        it("Rejects USER call to /api/folders with 403", async () => {
+            vi.mocked(auth).mockResolvedValue({
+                user: { id: "user-1", role: "USER" },
+            } as any);
+            vi.mocked(prisma.user.findUnique).mockResolvedValue({
+                id: "user-1",
+                role: "USER",
+            } as any);
+
+            const req = new NextRequest("http://localhost:3000/api/folders", {
+                method: "POST",
+                body: JSON.stringify({ name: "New Folder" }),
+            });
+
+            const res = await postFolder(req);
+            expect(res.status).toBe(403);
+            const json = await res.json();
+            expect(json.error).toBe("Administrator access required.");
+        });
+
+        it("Rejects USER call to /api/analytics/overview with 403", async () => {
+            vi.mocked(auth).mockResolvedValue({
+                user: { id: "user-1", role: "USER" },
+            } as any);
+            vi.mocked(prisma.user.findUnique).mockResolvedValue({
+                id: "user-1",
+                role: "USER",
+            } as any);
+
+            const req = new NextRequest("http://localhost:3000/api/analytics/overview");
+            const res = await getAnalyticsOverview(req);
+            expect(res.status).toBe(403);
+            const json = await res.json();
+            expect(json.error).toBe("Administrator access required.");
+        });
+
+        it("Rejects USER call to /api/projects with 403", async () => {
+            vi.mocked(auth).mockResolvedValue({
+                user: { id: "user-1", role: "USER" },
+            } as any);
+            vi.mocked(prisma.user.findUnique).mockResolvedValue({
+                id: "user-1",
+                role: "USER",
+            } as any);
+
+            const req = new NextRequest("http://localhost:3000/api/projects", {
+                method: "POST",
+                body: JSON.stringify({ name: "Classified Project" }),
+            });
+
+            const res = await postProject(req);
+            expect(res.status).toBe(403);
+            const json = await res.json();
+            expect(json.error).toBe("Administrator access required.");
+        });
+
+        it("Rejects USER call to /api/finance/audit with 403", async () => {
+            vi.mocked(auth).mockResolvedValue({
+                user: { id: "user-1", role: "USER" },
+            } as any);
+            vi.mocked(prisma.user.findUnique).mockResolvedValue({
+                id: "user-1",
+                role: "USER",
+            } as any);
+
+            const req = new NextRequest("http://localhost:3000/api/finance/audit");
+            const res = await getFinanceAudit(req);
+            expect(res.status).toBe(403);
+            const json = await res.json();
+            expect(json.error).toBe("Administrator access required.");
+        });
     });
 
     describe("Case 7: Direct URL Layout Access Guards", () => {
@@ -446,6 +536,86 @@ describe("Phase 1.2 — Server-Side RBAC & Authorization Hardening", () => {
             expect((result as any).type).toBe(AccessRestricted);
             expect((result as any).props.title).toBe("Tags");
             expect(JSON.stringify(result)).not.toContain("TAGS_SECRET");
+        });
+
+        it("Direct URL to /workspace/projects layout by USER renders AccessRestricted", async () => {
+            vi.mocked(auth).mockResolvedValue({
+                user: { id: "user-123", role: "USER" },
+            } as any);
+            vi.mocked(prisma.user.findUnique).mockResolvedValue({
+                id: "user-123",
+                role: "USER",
+            } as any);
+
+            const result = await ProjectsLayout({ children: "PROJECTS_SECRET" as any });
+            expect(result).toBeDefined();
+            expect((result as any).type).toBe(AccessRestricted);
+            expect((result as any).props.title).toBe("Projects");
+            expect(JSON.stringify(result)).not.toContain("PROJECTS_SECRET");
+        });
+
+        it("Direct URL to /workspace/finance layout by USER renders AccessRestricted", async () => {
+            vi.mocked(auth).mockResolvedValue({
+                user: { id: "user-123", role: "USER" },
+            } as any);
+            vi.mocked(prisma.user.findUnique).mockResolvedValue({
+                id: "user-123",
+                role: "USER",
+            } as any);
+
+            const result = await FinanceLayout({ children: "FINANCE_SECRET" as any });
+            expect(result).toBeDefined();
+            expect((result as any).type).toBe(AccessRestricted);
+            expect((result as any).props.title).toBe("Finance");
+            expect(JSON.stringify(result)).not.toContain("FINANCE_SECRET");
+        });
+
+        it("Direct URL to /workspace/analytics layout by USER renders AccessRestricted", async () => {
+            vi.mocked(auth).mockResolvedValue({
+                user: { id: "user-123", role: "USER" },
+            } as any);
+            vi.mocked(prisma.user.findUnique).mockResolvedValue({
+                id: "user-123",
+                role: "USER",
+            } as any);
+
+            const result = await AnalyticsLayout({ children: "ANALYTICS_SECRET" as any });
+            expect(result).toBeDefined();
+            expect((result as any).type).toBe(AccessRestricted);
+            expect((result as any).props.title).toBe("Analytics");
+            expect(JSON.stringify(result)).not.toContain("ANALYTICS_SECRET");
+        });
+
+        it("Direct URL to /workspace/knowledge layout by USER renders AccessRestricted", async () => {
+            vi.mocked(auth).mockResolvedValue({
+                user: { id: "user-123", role: "USER" },
+            } as any);
+            vi.mocked(prisma.user.findUnique).mockResolvedValue({
+                id: "user-123",
+                role: "USER",
+            } as any);
+
+            const result = await KnowledgeLayout({ children: "KNOWLEDGE_SECRET" as any });
+            expect(result).toBeDefined();
+            expect((result as any).type).toBe(AccessRestricted);
+            expect((result as any).props.title).toBe("Knowledge Base");
+            expect(JSON.stringify(result)).not.toContain("KNOWLEDGE_SECRET");
+        });
+
+        it("Direct URL to /workspace/portfolio layout by USER renders AccessRestricted", async () => {
+            vi.mocked(auth).mockResolvedValue({
+                user: { id: "user-123", role: "USER" },
+            } as any);
+            vi.mocked(prisma.user.findUnique).mockResolvedValue({
+                id: "user-123",
+                role: "USER",
+            } as any);
+
+            const result = await PortfolioLayout({ children: "PORTFOLIO_SECRET" as any });
+            expect(result).toBeDefined();
+            expect((result as any).type).toBe(AccessRestricted);
+            expect((result as any).props.title).toBe("Portfolio");
+            expect(JSON.stringify(result)).not.toContain("PORTFOLIO_SECRET");
         });
     });
 });

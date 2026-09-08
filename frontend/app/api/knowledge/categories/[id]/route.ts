@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import {
-    requireAdmin,
+    assertAdmin,
     isAuthorizationError,
 } from "@/lib/auth/authorization";
 
@@ -81,7 +81,8 @@ export async function GET(
     context: RouteContext
 ) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const id = await getValidatedId(context);
 
@@ -110,7 +111,8 @@ export async function PATCH(
     context: RouteContext
 ) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const id = await getValidatedId(context);
 
@@ -169,7 +171,8 @@ export async function DELETE(
     context: RouteContext
 ) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const id = await getValidatedId(context);
 

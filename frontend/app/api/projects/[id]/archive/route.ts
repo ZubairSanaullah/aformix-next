@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import {
-    requireAdmin,
+    assertAdmin,
     isAuthorizationError,
 } from "@/lib/auth/authorization";
 import { projectIdSchema } from "@/lib/validations/projects";
@@ -18,12 +18,8 @@ export async function POST(
     context: RouteContext
 ) {
     try {
-        // CHANGED: capture the admin user so their id can be passed to
-        // archiveProject() for the activity-log entry. archiveProject()
-        // requires (id, userId) — the original handler only passed id,
-        // which does not match lib/services/projects.ts and fails
-        // `tsc --noEmit`.
-        const admin = await requireAdmin();
+        const { user: admin, error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await context.params;
 

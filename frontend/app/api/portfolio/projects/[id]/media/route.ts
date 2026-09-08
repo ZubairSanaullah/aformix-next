@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import {
-    requireAdmin,
+    assertAdmin,
     isAuthorizationError,
 } from "@/lib/auth/authorization";
 
@@ -21,7 +21,8 @@ interface RouteContext {
 
 export async function PUT(request: NextRequest, context: RouteContext) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await context.params;
         const parsedId = portfolioProjectIdSchema.safeParse({ id });

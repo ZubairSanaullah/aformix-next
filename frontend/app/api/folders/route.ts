@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
+import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 
 const createFolderSchema = z.object({
@@ -18,6 +20,14 @@ const createFolderSchema = z.object({
  */
 export async function GET() {
     try {
+        const session = await auth();
+        if (!session?.user?.id) {
+            return NextResponse.json(
+                { error: "Authentication required." },
+                { status: 401 }
+            );
+        }
+
         const folders = await prisma.folder.findMany({
             orderBy: {
                 name: "asc",
@@ -67,6 +77,9 @@ export async function GET() {
  */
 export async function POST(request: Request) {
     try {
+        const { error } = await assertAdmin();
+        if (error) return error;
+
         const body = await request.json();
 
         const result = createFolderSchema.safeParse(body);

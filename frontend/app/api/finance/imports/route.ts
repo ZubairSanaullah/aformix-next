@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { requireAdmin, isAuthorizationError } from "@/lib/auth/authorization";
+import { assertAdmin, isAuthorizationError } from "@/lib/auth/authorization";
 import { getFinanceImports, createFinanceImport } from "@/lib/services/finance-imports";
 import { financeImportQuerySchema } from "@/lib/validations/finance";
 
 export async function GET(request: NextRequest) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const searchParams = Object.fromEntries(request.nextUrl.searchParams.entries());
         const parsed = financeImportQuerySchema.safeParse(searchParams);
@@ -43,7 +44,8 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
     try {
-        const admin = await requireAdmin();
+        const { user: admin, error } = await assertAdmin();
+        if (error) return error;
 
         const contentType = request.headers.get("content-type") || "";
 

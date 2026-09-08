@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { requireAdmin, isAuthorizationError } from "@/lib/auth/authorization";
+import { assertAdmin, isAuthorizationError } from "@/lib/auth/authorization";
 import { createFinanceAuditLog, getFinanceAuditLogs } from "@/lib/services/finance-audit";
 
 export async function GET(request: NextRequest) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const searchParams = Object.fromEntries(request.nextUrl.searchParams.entries());
         const page = Number(searchParams.page ?? 1);
@@ -34,7 +35,8 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const body = await request.json();
 

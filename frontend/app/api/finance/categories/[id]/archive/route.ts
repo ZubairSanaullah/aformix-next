@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 import {
     isAuthorizationError,
-    requireAdmin,
+    assertAdmin,
 } from "@/lib/auth/authorization";
 import {
     archiveFinanceCategory,
@@ -19,7 +19,8 @@ export async function POST(
     context: RouteContext
 ) {
     try {
-        const user = await requireAdmin();
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await context.params;
         const parsed = financeCategoryIdSchema.safeParse({ id });

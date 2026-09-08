@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 
-import { requireAdmin, isAuthorizationError } from "@/lib/auth/authorization";
+import { assertAdmin, isAuthorizationError } from "@/lib/auth/authorization";
 import { getFinanceReport } from "@/lib/services/finance-reports";
 import { financeReportQuerySchema } from "@/lib/validations/finance";
 
 export async function GET(request: NextRequest) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const searchParams = Object.fromEntries(request.nextUrl.searchParams.entries());
         const parsed = financeReportQuerySchema.safeParse(searchParams);

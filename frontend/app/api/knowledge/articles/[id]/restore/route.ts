@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 import {
-    requireAdmin,
+    assertAdmin,
     isAuthorizationError,
 } from "@/lib/auth/authorization";
 
@@ -25,7 +25,8 @@ export async function POST(
     context: RouteContext
 ) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await context.params;
 

@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
-import { requireAdmin, isAuthorizationError } from "@/lib/auth/authorization";
+import { assertAdmin } from "@/lib/auth/authorization";
 import { getCrmAnalytics } from "@/lib/services/analytics/crm";
 import { analyticsQuerySchema } from "@/lib/validations/analytics";
 import { getDateRange, getPreviousPeriod, calculatePercentageChange } from "@/lib/services/analytics/utils";
 
 export async function GET(request: Request) {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const url = new URL(request.url);
         const periodParam = url.searchParams.get("period") || undefined;
@@ -50,9 +51,6 @@ export async function GET(request: Request) {
             data: { current, previous, comparisons } 
         }, { status: 200 });
     } catch (error) {
-        if (isAuthorizationError(error)) {
-            return NextResponse.json({ error: error.message }, { status: error.status });
-        }
         console.error("[ANALYTICS_CRM_API]", error);
         return NextResponse.json({ error: "Internal server error." }, { status: 500 });
     }

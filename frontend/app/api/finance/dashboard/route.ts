@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 
-import { requireAdmin, isAuthorizationError } from "@/lib/auth/authorization";
+import { assertAdmin, isAuthorizationError } from "@/lib/auth/authorization";
 import { getFinanceDashboardStats } from "@/lib/services/finance-dashboard";
 
 export async function GET() {
     try {
-        await requireAdmin();
+        const { error } = await assertAdmin();
+        if (error) return error;
 
         const stats = await getFinanceDashboardStats();
 
