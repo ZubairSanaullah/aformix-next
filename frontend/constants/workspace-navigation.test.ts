@@ -3,6 +3,8 @@ import {
   workspaceNavigation,
   crmNavigation,
   getWorkspaceBreadcrumbs,
+  workspaceQuickActions,
+  workspaceUserQuickActions,
 } from "./workspace-navigation";
 
 describe("workspace-navigation source of truth", () => {
@@ -126,5 +128,42 @@ describe("getWorkspaceBreadcrumbs", () => {
 
     const notesCrumbs = getWorkspaceBreadcrumbs("/workspace/notes");
     expect(notesCrumbs.some((c) => c.label === "CRM")).toBe(false);
+  });
+});
+
+describe("quick actions source of truth", () => {
+  it("workspaceQuickActions contains verified valid workspace actions", () => {
+    expect(workspaceQuickActions.length).toBe(4);
+    for (const action of workspaceQuickActions) {
+      expect(action.title).toBeTruthy();
+      expect(action.description).toBeTruthy();
+      expect(action.icon).toBeTruthy();
+      expect(action.href.startsWith("/workspace/")).toBe(true);
+    }
+
+    const adminActions = workspaceQuickActions.filter((a) => a.adminOnly);
+    expect(adminActions.map((a) => a.href)).toEqual([
+      "/workspace/portfolio/create",
+      "/workspace/finance/transactions/new",
+      "/workspace/scheduler/create",
+    ]);
+  });
+
+  it("workspaceUserQuickActions contains only accessible, non-admin actions", () => {
+    expect(workspaceUserQuickActions.length).toBe(4);
+    for (const action of workspaceUserQuickActions) {
+      expect(action.title).toBeTruthy();
+      expect(action.description).toBeTruthy();
+      expect(action.icon).toBeTruthy();
+      expect(action.href.startsWith("/workspace/")).toBe(true);
+      expect(action.adminOnly).toBeFalsy();
+    }
+
+    expect(workspaceUserQuickActions.map((a) => a.href)).toEqual([
+      "/workspace/blog/create",
+      "/workspace/media",
+      "/workspace/blog",
+      "/workspace/settings",
+    ]);
   });
 });

@@ -13,6 +13,7 @@ import {
 import DashboardHero from "./DashboardHero";
 import StatCard from "./StatCard";
 import QuickActionCard from "./QuickActionCard";
+import { userQuickActions } from "@/constants/dashboard";
 import WorkspaceCard from "@/components/workspace/ui/WorkspaceCard";
 import WorkspaceBadge from "@/components/workspace/ui/WorkspaceBadge";
 import WorkspaceButton from "@/components/workspace/ui/WorkspaceButton";
@@ -73,33 +74,6 @@ export default function UserDashboardView({
         },
     ];
 
-    const quickActions = [
-        {
-            title: "Write Article",
-            description: "Create and publish a new blog article.",
-            icon: PenLine,
-            href: "/workspace/blog/create",
-        },
-        {
-            title: "Upload Media",
-            description: "Add images and files to your media library.",
-            icon: FileUp,
-            href: "/workspace/media",
-        },
-        {
-            title: "My Articles",
-            description: "Manage, edit, or archive your blog posts.",
-            icon: FileText,
-            href: "/workspace/blog",
-        },
-        {
-            title: "Settings & Security",
-            description: "Update your profile and password.",
-            icon: Settings,
-            href: "/workspace/settings",
-        },
-    ];
-
     return (
         <div className="space-y-8">
             <DashboardHero userName={userName} />
@@ -134,7 +108,7 @@ export default function UserDashboardView({
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    {quickActions.map((action) => (
+                    {userQuickActions.map((action) => (
                         <QuickActionCard key={action.title} {...action} />
                     ))}
                 </div>

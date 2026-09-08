@@ -249,6 +249,36 @@ export const workspaceQuickActions: QuickActionItem[] = [
 ];
 
 /**
+ * Verified quick actions tailored for non-admin workspace users.
+ */
+export const workspaceUserQuickActions: QuickActionItem[] = [
+  {
+    title: "Write Article",
+    description: "Create and publish a new blog article.",
+    icon: PenLine,
+    href: "/workspace/blog/create",
+  },
+  {
+    title: "Upload Media",
+    description: "Add images and files to your media library.",
+    icon: FileUp,
+    href: "/workspace/media",
+  },
+  {
+    title: "My Articles",
+    description: "Manage, edit, or archive your blog posts.",
+    icon: FileText,
+    href: "/workspace/blog",
+  },
+  {
+    title: "Settings & Security",
+    description: "Update your profile and password.",
+    icon: Settings,
+    href: "/workspace/settings",
+  },
+];
+
+/**
  * Generates breadcrumb items from a given pathname using the workspace navigation hierarchy.
  */
 export function getWorkspaceBreadcrumbs(
