@@ -89,7 +89,7 @@ export default async function WorkspacePage() {
 
     return (
       <div className="mx-auto w-full max-w-[1600px]">
-        <AutoRefresh interval={30000} />
+        <AutoRefresh interval={60000} />
         <UserDashboardView
           stats={userStats}
           recentPosts={recentPosts}
@@ -113,7 +113,7 @@ export default async function WorkspacePage() {
 
   return (
     <div className="mx-auto w-full max-w-[1600px]">
-      <AutoRefresh interval={30000} />
+      <AutoRefresh interval={60000} />
       <div className="space-y-8">
         <DashboardHero userName={userName} />
         <StatsSection stats={overview} />
