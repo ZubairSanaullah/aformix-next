@@ -5,17 +5,15 @@ import bcrypt from "bcryptjs";
 
 import { prisma } from "@/lib/prisma";
 import { loginSchema } from "@/lib/validations/auth";
+import { authConfig } from "./auth.config";
 
 export class EmailNotVerifiedError extends CredentialsSignin {
     code = "email_not_verified";
 }
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
+    ...authConfig,
     adapter: PrismaAdapter(prisma),
-
-    session: {
-        strategy: "jwt",
-    },
 
     providers: [
         Credentials({
@@ -77,11 +75,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         }),
     ],
 
-    pages: {
-        signIn: "/login",
-    },
-
     callbacks: {
+        ...authConfig.callbacks,
         async jwt({ token, user, trigger, session }) {
             if (user) {
                 token.role = user.role;
