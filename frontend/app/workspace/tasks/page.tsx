@@ -81,13 +81,7 @@ export default async function TasksPage({
 
     return (
         <div className="space-y-6">
-            <WorkspaceBreadcrumbs
-                items={[
-                    {
-                        label: "Tasks",
-                    },
-                ]}
-            />
+            <WorkspaceBreadcrumbs />
 
             <WorkspacePageHeader
                 title="Tasks"

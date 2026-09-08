@@ -79,17 +79,7 @@ export default async function TaskDetailPage({
     if (!task) {
         return (
             <div className="space-y-6">
-                <WorkspaceBreadcrumbs
-                    items={[
-                        {
-                            label: "Tasks",
-                            href: "/workspace/tasks",
-                        },
-                        {
-                            label: "Task Not Found",
-                        },
-                    ]}
-                />
+                <WorkspaceBreadcrumbs dynamicLeaf="Task Not Found" />
 
                 <WorkspaceCard className="p-8">
                     <div className="text-center">
@@ -117,17 +107,7 @@ export default async function TaskDetailPage({
 
     return (
         <div className="space-y-6">
-            <WorkspaceBreadcrumbs
-                items={[
-                    {
-                        label: "Tasks",
-                        href: "/workspace/tasks",
-                    },
-                    {
-                        label: task.title,
-                    },
-                ]}
-            />
+            <WorkspaceBreadcrumbs dynamicLeaf={task.title} />
 
             <WorkspacePageHeader
                 title={task.title}

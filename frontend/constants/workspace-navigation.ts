@@ -1,5 +1,5 @@
+import type { LucideIcon } from "lucide-react";
 import {
-  LucideIcon,
   LayoutDashboard,
   FolderKanban,
   FileText,
@@ -271,7 +271,9 @@ export function getWorkspaceBreadcrumbs(
       routeTitleMap[item.href] = item.title;
       if (item.children) {
         for (const child of item.children) {
-          routeTitleMap[child.href] = child.title;
+          if (child.href !== item.href) {
+            routeTitleMap[child.href] = child.title;
+          }
         }
       }
     }
@@ -282,10 +284,18 @@ export function getWorkspaceBreadcrumbs(
   routeTitleMap["/workspace/finance/transactions/new"] = "New Transaction";
   routeTitleMap["/workspace/finance/categories/new"] = "New Category";
   routeTitleMap["/workspace/finance/imports/new"] = "New Import";
+  routeTitleMap["/workspace/finance/imports/preview"] = "Import Preview";
   routeTitleMap["/workspace/scheduler/create"] = "Create Event";
   routeTitleMap["/workspace/crm/deals/board"] = "Board";
+  routeTitleMap["/workspace/crm/deals/pipelines"] = "Pipelines";
   routeTitleMap["/workspace/search"] = "Search";
   routeTitleMap["/workspace/notes"] = "Notes";
+  routeTitleMap["/workspace/tasks/create"] = "Create Task";
+  routeTitleMap["/workspace/blog/create"] = "New Post";
+  routeTitleMap["/workspace/blog/trash"] = "Trash";
+  routeTitleMap["/workspace/portfolio/create"] = "New Project";
+  routeTitleMap["/workspace/knowledge/articles/new"] = "New Article";
+  routeTitleMap["/workspace/seo/pages/create"] = "Create Page";
 
   // Split path segments after /workspace
   const cleanPath = pathname.split("?")[0].replace(/\/$/, "");
@@ -302,18 +312,28 @@ export function getWorkspaceBreadcrumbs(
     }
 
     const isLast = i === segments.length - 1;
+    const nextSegment = i < segments.length - 1 ? segments[i + 1] : undefined;
     let label = routeTitleMap[currentPath];
 
     if (!label) {
-      if (isLast && dynamicLeaf) {
-        label = dynamicLeaf;
-      } else if (segment === "create" || segment === "new") {
+      if (segment === "create" || segment === "new") {
         label = "Create";
       } else if (segment === "edit") {
         label = "Edit";
-      } else if (segment.length > 20) {
-        // Likely an ID
-        label = dynamicLeaf || "Details";
+      } else if (segment === "analysis") {
+        label = "Analysis";
+      } else if (segment === "trash") {
+        label = "Trash";
+      } else if (isLast && dynamicLeaf) {
+        label = dynamicLeaf;
+      } else if (!isLast && dynamicLeaf && (nextSegment === "edit" || nextSegment === "analysis")) {
+        label = dynamicLeaf;
+      } else if (
+        segment.length > 20 ||
+        /^[0-9a-f-]{6,}$/i.test(segment) ||
+        /^c[a-z0-9]{20,}$/i.test(segment)
+      ) {
+        label = "Details";
       } else {
         label = segment.charAt(0).toUpperCase() + segment.slice(1);
       }

@@ -36,17 +36,7 @@ export default async function CreateTaskPage() {
 
     return (
         <div className="space-y-6">
-            <WorkspaceBreadcrumbs
-                items={[
-                    {
-                        label: "Tasks",
-                        href: "/workspace/tasks",
-                    },
-                    {
-                        label: "Create Task",
-                    },
-                ]}
-            />
+            <WorkspaceBreadcrumbs />
 
             <WorkspacePageHeader
                 title="Create Task"

@@ -53,17 +53,7 @@ export default async function EditTaskPage({
     if (!task) {
         return (
             <div className="space-y-6">
-                <WorkspaceBreadcrumbs
-                    items={[
-                        {
-                            label: "Tasks",
-                            href: "/workspace/tasks",
-                        },
-                        {
-                            label: "Task not found",
-                        },
-                    ]}
-                />
+                <WorkspaceBreadcrumbs dynamicLeaf="Task not found" />
 
                 <WorkspaceCard>
                     <div className="py-12 text-center">
@@ -93,21 +83,7 @@ export default async function EditTaskPage({
 
     return (
         <div className="space-y-6">
-            <WorkspaceBreadcrumbs
-                items={[
-                    {
-                        label: "Tasks",
-                        href: "/workspace/tasks",
-                    },
-                    {
-                        label: task.title,
-                        href: `/workspace/tasks/${task.id}`,
-                    },
-                    {
-                        label: "Edit",
-                    },
-                ]}
-            />
+            <WorkspaceBreadcrumbs dynamicLeaf={task.title} />
 
             <WorkspacePageHeader
                 title="Edit Task"

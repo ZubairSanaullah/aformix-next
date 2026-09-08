@@ -65,12 +65,7 @@ export default async function NotesPage({
 
     return (
         <div className="space-y-6">
-            <WorkspaceBreadcrumbs
-                items={[
-                    { label: "CRM", href: "/workspace/crm" },
-                    { label: "Notes" },
-                ]}
-            />
+            <WorkspaceBreadcrumbs />
 
             <WorkspacePageHeader
                 title="Notes"

@@ -68,12 +68,7 @@ export default async function SearchPage({
 
     return (
         <div className="space-y-6">
-            <WorkspaceBreadcrumbs
-                items={[
-                    { label: "CRM", href: "/workspace/crm" },
-                    { label: "Search" },
-                ]}
-            />
+            <WorkspaceBreadcrumbs />
 
             <WorkspacePageHeader
                 title="Search Results"
