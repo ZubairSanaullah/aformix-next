@@ -319,7 +319,6 @@ export function getWorkspaceBreadcrumbs(
   routeTitleMap["/workspace/crm/deals/board"] = "Board";
   routeTitleMap["/workspace/crm/deals/pipelines"] = "Pipelines";
   routeTitleMap["/workspace/search"] = "Search";
-  routeTitleMap["/workspace/notes"] = "Notes";
   routeTitleMap["/workspace/tasks/create"] = "Create Task";
   routeTitleMap["/workspace/blog/create"] = "New Post";
   routeTitleMap["/workspace/blog/trash"] = "Trash";

@@ -122,12 +122,17 @@ describe("getWorkspaceBreadcrumbs", () => {
     ]);
   });
 
-  it("never attaches CRM as a parent to global Search or global Notes", () => {
+  it("never attaches CRM as a parent to global Search and correctly attaches CRM to CRM Notes", () => {
     const searchCrumbs = getWorkspaceBreadcrumbs("/workspace/search");
     expect(searchCrumbs.some((c) => c.label === "CRM")).toBe(false);
 
-    const notesCrumbs = getWorkspaceBreadcrumbs("/workspace/notes");
-    expect(notesCrumbs.some((c) => c.label === "CRM")).toBe(false);
+    const crmNotesCrumbs = getWorkspaceBreadcrumbs("/workspace/crm/notes");
+    expect(crmNotesCrumbs.some((c) => c.label === "CRM")).toBe(true);
+    expect(crmNotesCrumbs).toEqual([
+      { label: "Workspace", href: "/workspace" },
+      { label: "CRM", href: "/workspace/crm" },
+      { label: "Notes", href: undefined },
+    ]);
   });
 });
 

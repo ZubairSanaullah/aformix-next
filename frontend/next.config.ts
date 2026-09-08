@@ -28,6 +28,20 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/workspace/notes",
+        destination: "/workspace/crm/notes",
+        permanent: true,
+      },
+      {
+        source: "/workspace/notes/:id/edit",
+        destination: "/workspace/crm/notes/:id/edit",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
