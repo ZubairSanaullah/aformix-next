@@ -3,6 +3,7 @@ export { default as WorkspaceCardHeader } from "./WorkspaceCardHeader";
 export { default as WorkspaceButton } from "./WorkspaceButton";
 export { default as WorkspaceSkeleton } from "./WorkspaceSkeleton";
 export { default as WorkspaceEmptyState } from "./WorkspaceEmptyState";
+export { default as WorkspaceErrorState } from "./WorkspaceErrorState";
 export { default as WorkspaceAlert } from "./WorkspaceAlert";
 export { default as WorkspaceBadge } from "./WorkspaceBadge";
 
