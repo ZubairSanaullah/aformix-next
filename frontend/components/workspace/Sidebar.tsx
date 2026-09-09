@@ -171,7 +171,7 @@ export default function Sidebar({
                   Aformix
                 </p>
 
-                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-200/90">
+                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-100/75">
                   Workspace
                 </p>
               </div>
@@ -212,7 +212,7 @@ export default function Sidebar({
             return (
               <div key={group.title}>
                 {!isCollapsed && (
-                  <p className="mb-2 px-2.5 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-200/90">
+                  <p className="mb-2 px-2.5 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-100/75">
                     {group.title}
                   </p>
                 )}
@@ -254,7 +254,7 @@ export default function Sidebar({
                             }
 
                             ${isActive
-                              ? "bg-white text-[#092e22] font-semibold shadow-sm"
+                              ? "bg-white text-[#196b52] font-semibold shadow-sm"
                               : "text-white/90 hover:bg-white/15 hover:text-white"
                             }
                           `}
@@ -281,7 +281,7 @@ export default function Sidebar({
                               duration-150
                               ${!isActive
                                 ? "group-hover:scale-105"
-                                : "text-[#092e22]"
+                                : "text-[#196b52]"
                               }
                             `}
                             strokeWidth={
@@ -349,7 +349,7 @@ export default function Sidebar({
                   Aformix Workspace
                 </p>
 
-                <p className="truncate text-[9px] text-emerald-200/90">
+                <p className="truncate text-[9px] text-emerald-100/70">
                   Business OS
                 </p>
               </div>
