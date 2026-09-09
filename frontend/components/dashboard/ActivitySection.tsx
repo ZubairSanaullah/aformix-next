@@ -1,4 +1,5 @@
 import { Phone, Mail, Users, CheckCircle, FileText, Activity as ActivityIcon } from "lucide-react";
+import { WorkspaceEmptyState } from "@/components/workspace/ui";
 import ActivityItem from "./ActivityItem";
 import { formatDistanceToNow } from "date-fns";
 
@@ -71,8 +72,13 @@ export default function ActivitySection({ activities }: ActivitySectionProps) {
                         ))}
                     </ul>
                 ) : (
-                    <div className="px-4 py-8 text-center text-xs text-[var(--workspace-text-muted)]">
-                        No recent activities.
+                    <div className="p-3">
+                        <WorkspaceEmptyState
+                            compact
+                            icon={ActivityIcon}
+                            title="No recent activity"
+                            description="Recent actions and updates will appear here as you work."
+                        />
                     </div>
                 )}
             </div>

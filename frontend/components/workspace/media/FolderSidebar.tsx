@@ -304,6 +304,12 @@ export default function FolderSidebar({
                         </div>
                     ))}
                 </div>
+            ) : folders.length === 0 ? (
+                <div className="px-2 py-4 text-center">
+                    <p className="text-xs text-[var(--workspace-text-subtle)]">
+                        No custom folders yet
+                    </p>
+                </div>
             ) : (
                 <div className="space-y-0.5">
                     {folders.map((folder) => (

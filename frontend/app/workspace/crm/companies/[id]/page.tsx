@@ -504,7 +504,7 @@ export default async function CompanyDetailPage({
                                 title="No leads yet"
                                 description="There are no leads associated with this company yet."
                                 actionLabel="View Leads"
-                                actionHref="/workspace/crm/leads"
+                                actionHref={`/workspace/crm/leads?companyId=${company.id}`}
                             />
                         </div>
                     ) : (
@@ -561,7 +561,7 @@ export default async function CompanyDetailPage({
                                 title="No deals yet"
                                 description="There are no deals associated with this company yet."
                                 actionLabel="View Deals"
-                                actionHref="/workspace/crm/deals"
+                                actionHref={`/workspace/crm/deals?companyId=${company.id}`}
                             />
                         </div>
                     ) : (

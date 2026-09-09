@@ -7,6 +7,7 @@ import {
     CalendarDays,
     StickyNote,
     Search,
+    SearchX,
 } from "lucide-react";
 
 import {
@@ -81,11 +82,13 @@ export default async function SearchPage({
 
             {!query.trim() ? (
                 <WorkspaceEmptyState
+                    icon={Search}
                     title="Start typing to search"
                     description="Use the search bar above to find records across your entire CRM."
                 />
             ) : totalResults === 0 ? (
                 <WorkspaceEmptyState
+                    icon={SearchX}
                     title={`No results for "${query}"`}
                     description="Try a different search term, or check the spelling."
                 />

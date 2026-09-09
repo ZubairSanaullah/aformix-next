@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowUpRight, BookOpen, Star } from "lucide-react";
 
 import {
     WorkspaceEmptyState,
@@ -27,8 +27,11 @@ export default function KnowledgeArticleTable({
     if (!articles.length) {
         return (
             <WorkspaceEmptyState
+                icon={BookOpen}
                 title="No articles found"
                 description="No articles match your current filters. Create an article or adjust your search criteria."
+                actionLabel="New Article"
+                actionHref="/workspace/knowledge/articles/new"
             />
         );
     }

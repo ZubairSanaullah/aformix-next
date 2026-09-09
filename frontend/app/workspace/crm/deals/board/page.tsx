@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LayoutList } from "lucide-react";
+import { LayoutList, GitFork } from "lucide-react";
 
 import {
     WorkspaceBreadcrumbs,
@@ -45,8 +45,11 @@ export default async function DealBoardPage({
                 />
 
                 <WorkspaceEmptyState
+                    icon={GitFork}
                     title="No pipelines found"
                     description="Create a pipeline and stages before using the deal board."
+                    actionLabel="Manage Pipelines"
+                    actionHref="/workspace/crm/deals/pipelines"
                 />
             </div>
         );
@@ -128,8 +131,11 @@ export default async function DealBoardPage({
 
             {activePipeline.stages.length === 0 ? (
                 <WorkspaceEmptyState
+                    icon={GitFork}
                     title="No stages in this pipeline"
                     description="Add stages to this pipeline before using the board."
+                    actionLabel="Configure Stages"
+                    actionHref="/workspace/crm/deals/pipelines"
                 />
             ) : (
                 <DealKanbanBoard

@@ -677,7 +677,7 @@ export default async function LeadDetailPage({
                                 title="No deals yet"
                                 description="There are no deals associated with this lead yet."
                                 actionLabel="View Deals"
-                                actionHref="/workspace/crm/deals"
+                                actionHref={`/workspace/crm/deals?leadId=${lead.id}`}
                             />
                         </div>
                     ) : (
@@ -751,7 +751,7 @@ export default async function LeadDetailPage({
                                 title="No activities yet"
                                 description="Activities related to this lead will appear here."
                                 actionLabel="View Activities"
-                                actionHref="/workspace/crm/activities"
+                                actionHref={`/workspace/crm/activities?leadId=${lead.id}`}
                             />
                         </div>
                     ) : (
@@ -840,7 +840,7 @@ export default async function LeadDetailPage({
                                 title="No notes yet"
                                 description="Notes associated with this lead will appear here."
                                 actionLabel="View Notes"
-                                actionHref="/workspace/crm/notes"
+                                actionHref={`/workspace/crm/notes?leadId=${lead.id}`}
                             />
                         </div>
                     ) : (

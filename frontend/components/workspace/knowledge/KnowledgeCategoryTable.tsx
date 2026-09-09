@@ -1,3 +1,5 @@
+import { FolderTree } from "lucide-react";
+
 import {
     WorkspaceEmptyState,
     WorkspaceTable,
@@ -23,9 +25,12 @@ export default function KnowledgeCategoryTable({
     if (!categories.length) {
         return (
             <WorkspaceEmptyState
+                icon={FolderTree}
                 title="No categories found"
                 description="No categories match your current search. Create a category to start organizing articles."
-            />
+            >
+                <KnowledgeCategoryFormDialog mode="create" />
+            </WorkspaceEmptyState>
         );
     }
 
