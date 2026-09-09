@@ -157,42 +157,58 @@ export default function PortfolioCategoryFormDialog({
                         className="mt-5 space-y-4"
                     >
                         <div className="space-y-1.5">
-                            <label className="text-xs font-medium text-[var(--workspace-text)]">
+                            <label
+                                htmlFor="portfolio-cat-name"
+                                className="text-xs font-medium text-[var(--workspace-text)]"
+                            >
                                 Name
                             </label>
                             <Input
+                                id="portfolio-cat-name"
                                 placeholder="e.g. Web Development"
+                                aria-invalid={Boolean(errors.name)}
+                                aria-describedby={errors.name ? "portfolio-cat-name-error" : undefined}
                                 {...register("name")}
                             />
                             {errors.name && (
-                                <p className="text-xs text-red-500">
+                                <p id="portfolio-cat-name-error" role="alert" className="text-xs text-red-500">
                                     {errors.name.message}
                                 </p>
                             )}
                         </div>
 
                         <div className="space-y-1.5">
-                            <label className="text-xs font-medium text-[var(--workspace-text)]">
+                            <label
+                                htmlFor="portfolio-cat-slug"
+                                className="text-xs font-medium text-[var(--workspace-text)]"
+                            >
                                 Slug
                             </label>
                             <Input
+                                id="portfolio-cat-slug"
                                 placeholder="web-development"
+                                aria-invalid={Boolean(errors.slug)}
+                                aria-describedby={errors.slug ? "portfolio-cat-slug-error" : undefined}
                                 {...register("slug", {
                                     onChange: () => setSlugTouched(true),
                                 })}
                             />
                             {errors.slug && (
-                                <p className="text-xs text-red-500">
+                                <p id="portfolio-cat-slug-error" role="alert" className="text-xs text-red-500">
                                     {errors.slug.message}
                                 </p>
                             )}
                         </div>
 
                         <div className="space-y-1.5">
-                            <label className="text-xs font-medium text-[var(--workspace-text)]">
+                            <label
+                                htmlFor="portfolio-cat-description"
+                                className="text-xs font-medium text-[var(--workspace-text)]"
+                            >
                                 Description
                             </label>
                             <Textarea
+                                id="portfolio-cat-description"
                                 rows={3}
                                 placeholder="Optional short description..."
                                 {...register("description")}
@@ -200,10 +216,14 @@ export default function PortfolioCategoryFormDialog({
                         </div>
 
                         <div className="space-y-1.5">
-                            <label className="text-xs font-medium text-[var(--workspace-text)]">
+                            <label
+                                htmlFor="portfolio-cat-icon"
+                                className="text-xs font-medium text-[var(--workspace-text)]"
+                            >
                                 Icon
                             </label>
                             <Input
+                                id="portfolio-cat-icon"
                                 placeholder="Optional icon name (e.g. lucide icon key)"
                                 {...register("icon")}
                             />

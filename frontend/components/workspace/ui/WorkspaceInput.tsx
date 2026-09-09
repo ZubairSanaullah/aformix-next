@@ -32,6 +32,10 @@ const WorkspaceInput = forwardRef<
             ? label.toLowerCase().replace(/\s+/g, "-")
             : undefined);
 
+    const errorId = inputId && error ? `${inputId}-error` : undefined;
+    const hintId = inputId && hint ? `${inputId}-hint` : undefined;
+    const describedBy = [errorId, hintId].filter(Boolean).join(" ") || undefined;
+
     return (
         <div className="space-y-1.5">
             {label && (
@@ -46,6 +50,8 @@ const WorkspaceInput = forwardRef<
             <input
                 ref={ref}
                 id={inputId}
+                aria-invalid={Boolean(error)}
+                aria-describedby={describedBy}
                 className={cn(
                     "h-9 w-full rounded-lg border bg-[var(--workspace-surface)] px-3 text-xs text-[var(--workspace-text)] outline-none transition-all",
                     "placeholder:text-[var(--workspace-text-subtle)]",
@@ -60,11 +66,11 @@ const WorkspaceInput = forwardRef<
             />
 
             {error ? (
-                <p className="text-[10px] text-[var(--workspace-danger)]">
+                <p id={errorId} role="alert" className="text-[10px] text-[var(--workspace-danger)]">
                     {error}
                 </p>
             ) : hint ? (
-                <p className="text-[10px] text-[var(--workspace-text-muted)]">
+                <p id={hintId} className="text-[10px] text-[var(--workspace-text-muted)]">
                     {hint}
                 </p>
             ) : null}

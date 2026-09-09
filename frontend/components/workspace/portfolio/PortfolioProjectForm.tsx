@@ -218,34 +218,57 @@ export default function PortfolioProjectForm({
 
                 <div className="space-y-5">
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-title"
+                            className="text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             Project title
                         </label>
-                        <Input placeholder="Enter project title..." {...register("title")} />
+                        <Input
+                            id="project-title"
+                            placeholder="Enter project title..."
+                            aria-invalid={Boolean(errors.title)}
+                            aria-describedby={errors.title ? "project-title-error" : undefined}
+                            {...register("title")}
+                        />
                         {errors.title && (
-                            <p className="text-xs text-red-500">{errors.title.message}</p>
+                            <p id="project-title-error" role="alert" className="text-xs text-red-500">
+                                {errors.title.message}
+                            </p>
                         )}
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-slug"
+                            className="text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             Slug
                         </label>
                         <Input
+                            id="project-slug"
                             placeholder="project-slug"
+                            aria-invalid={Boolean(errors.slug)}
+                            aria-describedby={errors.slug ? "project-slug-error" : undefined}
                             {...register("slug", { onChange: () => setSlugTouched(true) })}
                         />
                         {errors.slug && (
-                            <p className="text-xs text-red-500">{errors.slug.message}</p>
+                            <p id="project-slug-error" role="alert" className="text-xs text-red-500">
+                                {errors.slug.message}
+                            </p>
                         )}
                     </div>
 
                     <div className="grid gap-5 md:grid-cols-2">
                         <div className="space-y-2">
-                            <label className="text-xs font-medium text-[var(--workspace-text)]">
+                            <label
+                                htmlFor="project-category"
+                                className="text-xs font-medium text-[var(--workspace-text)]"
+                            >
                                 Category
                             </label>
                             <select
+                                id="project-category"
                                 {...register("categoryId")}
                                 className="h-10 w-full rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 text-sm text-[var(--workspace-text)] outline-none transition focus:border-[var(--workspace-primary)] focus:ring-2 focus:ring-[var(--workspace-primary)]/10"
                             >
@@ -259,7 +282,10 @@ export default function PortfolioProjectForm({
                         </div>
 
                         <div className="space-y-2">
-                            <label className="text-xs font-medium text-[var(--workspace-text)]">
+                            <label
+                                id="project-technologies-label"
+                                className="text-xs font-medium text-[var(--workspace-text)]"
+                            >
                                 Technologies
                             </label>
                             <Controller
@@ -276,10 +302,14 @@ export default function PortfolioProjectForm({
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-excerpt"
+                            className="text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             Excerpt
                         </label>
                         <Textarea
+                            id="project-excerpt"
                             rows={3}
                             placeholder="Short summary shown in listings..."
                             {...register("excerpt")}
@@ -287,10 +317,14 @@ export default function PortfolioProjectForm({
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-description"
+                            className="text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             Description
                         </label>
                         <Textarea
+                            id="project-description"
                             rows={4}
                             placeholder="Longer overview of the project..."
                             {...register("description")}
@@ -309,57 +343,105 @@ export default function PortfolioProjectForm({
 
                 <div className="grid gap-5 md:grid-cols-2">
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-client-name"
+                            className="text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             Client name
                         </label>
-                        <Input placeholder="Acme Inc." {...register("clientName")} />
+                        <Input
+                            id="project-client-name"
+                            placeholder="Acme Inc."
+                            {...register("clientName")}
+                        />
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-client-industry"
+                            className="text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             Client industry
                         </label>
-                        <Input placeholder="Fintech" {...register("clientIndustry")} />
+                        <Input
+                            id="project-client-industry"
+                            placeholder="Fintech"
+                            {...register("clientIndustry")}
+                        />
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-url"
+                            className="text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             Project URL
                         </label>
-                        <Input placeholder="https://..." {...register("projectUrl")} />
+                        <Input
+                            id="project-url"
+                            placeholder="https://..."
+                            aria-invalid={Boolean(errors.projectUrl)}
+                            aria-describedby={errors.projectUrl ? "project-url-error" : undefined}
+                            {...register("projectUrl")}
+                        />
                         {errors.projectUrl && (
-                            <p className="text-xs text-red-500">
+                            <p id="project-url-error" role="alert" className="text-xs text-red-500">
                                 {errors.projectUrl.message}
                             </p>
                         )}
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-repository-url"
+                            className="text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             Repository URL
                         </label>
-                        <Input placeholder="https://github.com/..." {...register("repositoryUrl")} />
+                        <Input
+                            id="project-repository-url"
+                            placeholder="https://github.com/..."
+                            aria-invalid={Boolean(errors.repositoryUrl)}
+                            aria-describedby={errors.repositoryUrl ? "project-repository-url-error" : undefined}
+                            {...register("repositoryUrl")}
+                        />
                         {errors.repositoryUrl && (
-                            <p className="text-xs text-red-500">
+                            <p id="project-repository-url-error" role="alert" className="text-xs text-red-500">
                                 {errors.repositoryUrl.message}
                             </p>
                         )}
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-start-date"
+                            className="text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             Start date
                         </label>
-                        <Input type="date" {...register("startDate")} />
+                        <Input
+                            id="project-start-date"
+                            type="date"
+                            {...register("startDate")}
+                        />
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-completion-date"
+                            className="text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             Completion date
                         </label>
-                        <Input type="date" {...register("completionDate")} />
+                        <Input
+                            id="project-completion-date"
+                            type="date"
+                            aria-invalid={Boolean(errors.completionDate)}
+                            aria-describedby={errors.completionDate ? "project-completion-date-error" : undefined}
+                            {...register("completionDate")}
+                        />
                         {errors.completionDate && (
-                            <p className="text-xs text-red-500">
+                            <p id="project-completion-date-error" role="alert" className="text-xs text-red-500">
                                 {errors.completionDate.message}
                             </p>
                         )}
@@ -401,10 +483,14 @@ export default function PortfolioProjectForm({
 
                 <div className="grid gap-5 md:grid-cols-3">
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-status"
+                            className="text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             Status
                         </label>
                         <select
+                            id="project-status"
                             {...register("status")}
                             className="h-10 w-full rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 text-sm text-[var(--workspace-text)] outline-none transition focus:border-[var(--workspace-primary)] focus:ring-2 focus:ring-[var(--workspace-primary)]/10"
                         >
@@ -415,10 +501,14 @@ export default function PortfolioProjectForm({
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-visibility"
+                            className="text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             Visibility
                         </label>
                         <select
+                            id="project-visibility"
                             {...register("visibility")}
                             className="h-10 w-full rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 text-sm text-[var(--workspace-text)] outline-none transition focus:border-[var(--workspace-primary)] focus:ring-2 focus:ring-[var(--workspace-primary)]/10"
                         >
@@ -428,8 +518,12 @@ export default function PortfolioProjectForm({
                     </div>
 
                     <div className="flex items-end pb-2.5">
-                        <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-featured"
+                            className="flex cursor-pointer items-center gap-2 text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             <input
+                                id="project-featured"
                                 type="checkbox"
                                 {...register("featured")}
                                 className="h-3.5 w-3.5 accent-[var(--workspace-primary)]"
@@ -456,33 +550,63 @@ export default function PortfolioProjectForm({
 
                 <div className="space-y-5">
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-seo-title"
+                            className="text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             SEO title
                         </label>
-                        <Input placeholder="SEO optimized title..." {...register("seoTitle")} />
+                        <Input
+                            id="project-seo-title"
+                            placeholder="SEO optimized title..."
+                            {...register("seoTitle")}
+                        />
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-seo-description"
+                            className="text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             SEO description
                         </label>
-                        <Textarea rows={3} {...register("seoDescription")} />
+                        <Textarea
+                            id="project-seo-description"
+                            rows={3}
+                            {...register("seoDescription")}
+                        />
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-seo-keywords"
+                            className="text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             SEO keywords
                         </label>
-                        <Input placeholder="Comma-separated keywords" {...register("seoKeywords")} />
+                        <Input
+                            id="project-seo-keywords"
+                            placeholder="Comma-separated keywords"
+                            {...register("seoKeywords")}
+                        />
                     </div>
 
                     <div className="space-y-2">
-                        <label className="text-xs font-medium text-[var(--workspace-text)]">
+                        <label
+                            htmlFor="project-canonical-url"
+                            className="text-xs font-medium text-[var(--workspace-text)]"
+                        >
                             Canonical URL
                         </label>
-                        <Input placeholder="https://..." {...register("canonicalUrl")} />
+                        <Input
+                            id="project-canonical-url"
+                            placeholder="https://..."
+                            aria-invalid={Boolean(errors.canonicalUrl)}
+                            aria-describedby={errors.canonicalUrl ? "project-canonical-url-error" : undefined}
+                            {...register("canonicalUrl")}
+                        />
                         {errors.canonicalUrl && (
-                            <p className="text-xs text-red-500">
+                            <p id="project-canonical-url-error" role="alert" className="text-xs text-red-500">
                                 {errors.canonicalUrl.message}
                             </p>
                         )}

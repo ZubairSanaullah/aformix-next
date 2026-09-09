@@ -60,17 +60,20 @@ export default function CategoryForm({
 
             {/* Name */}
             <div className="space-y-2">
-                <label className="text-sm font-medium">
+                <label htmlFor="category-name" className="text-sm font-medium">
                     Name
                 </label>
 
                 <Input
+                    id="category-name"
                     placeholder="Category name..."
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "category-name-error" : undefined}
                     {...register("name")}
                 />
 
                 {errors.name && (
-                    <p className="text-sm text-red-500">
+                    <p id="category-name-error" role="alert" className="text-sm text-red-500">
                         {errors.name.message}
                     </p>
                 )}
@@ -78,18 +81,21 @@ export default function CategoryForm({
 
             {/* Description */}
             <div className="space-y-2">
-                <label className="text-sm font-medium">
+                <label htmlFor="category-description" className="text-sm font-medium">
                     Description
                 </label>
 
                 <Textarea
+                    id="category-description"
                     rows={4}
                     placeholder="Optional description..."
+                    aria-invalid={Boolean(errors.description)}
+                    aria-describedby={errors.description ? "category-description-error" : undefined}
                     {...register("description")}
                 />
 
                 {errors.description && (
-                    <p className="text-sm text-red-500">
+                    <p id="category-description-error" role="alert" className="text-sm text-red-500">
                         {errors.description.message}
                     </p>
                 )}

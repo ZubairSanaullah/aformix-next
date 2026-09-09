@@ -59,35 +59,41 @@ export default function TagForm({
             </div>
 
             <div className="space-y-2">
-                <label className="text-sm font-medium">
+                <label htmlFor="tag-name" className="text-sm font-medium">
                     Name
                 </label>
 
                 <Input
+                    id="tag-name"
                     placeholder="Tag name..."
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "tag-name-error" : undefined}
                     {...register("name")}
                 />
 
                 {errors.name && (
-                    <p className="text-sm text-red-500">
+                    <p id="tag-name-error" role="alert" className="text-sm text-red-500">
                         {errors.name.message}
                     </p>
                 )}
             </div>
 
             <div className="space-y-2">
-                <label className="text-sm font-medium">
+                <label htmlFor="tag-description" className="text-sm font-medium">
                     Description
                 </label>
 
                 <Textarea
+                    id="tag-description"
                     rows={4}
                     placeholder="Optional description..."
+                    aria-invalid={Boolean(errors.description)}
+                    aria-describedby={errors.description ? "tag-description-error" : undefined}
                     {...register("description")}
                 />
 
                 {errors.description && (
-                    <p className="text-sm text-red-500">
+                    <p id="tag-description-error" role="alert" className="text-sm text-red-500">
                         {errors.description.message}
                     </p>
                 )}

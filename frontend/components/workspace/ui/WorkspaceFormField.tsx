@@ -2,6 +2,8 @@ import { ReactNode } from "react";
 
 interface WorkspaceFormFieldProps {
     label?: string;
+    htmlFor?: string;
+    id?: string;
     description?: string;
     required?: boolean;
     error?: string;
@@ -10,16 +12,23 @@ interface WorkspaceFormFieldProps {
 
 export default function WorkspaceFormField({
     label,
+    htmlFor,
+    id,
     description,
     required,
     error,
     children,
 }: WorkspaceFormFieldProps) {
+    const fieldId = htmlFor ?? id;
+
     return (
         <div className="space-y-1.5">
             {label && (
                 <div>
-                    <label className="text-xs font-medium text-[var(--workspace-text)]">
+                    <label
+                        htmlFor={fieldId}
+                        className="text-xs font-medium text-[var(--workspace-text)]"
+                    >
                         {label}
 
                         {required && (
@@ -30,7 +39,10 @@ export default function WorkspaceFormField({
                     </label>
 
                     {description && (
-                        <p className="mt-0.5 text-[11px] text-[var(--workspace-text-subtle)]">
+                        <p
+                            id={fieldId ? `${fieldId}-description` : undefined}
+                            className="mt-0.5 text-[11px] text-[var(--workspace-text-subtle)]"
+                        >
                             {description}
                         </p>
                     )}
@@ -40,7 +52,11 @@ export default function WorkspaceFormField({
             {children}
 
             {error && (
-                <p className="text-[11px] text-red-600">
+                <p
+                    id={fieldId ? `${fieldId}-error` : undefined}
+                    role="alert"
+                    className="text-[11px] text-red-600"
+                >
                     {error}
                 </p>
             )}
