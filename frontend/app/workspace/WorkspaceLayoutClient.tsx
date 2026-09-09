@@ -134,6 +134,14 @@ export default function WorkspaceLayoutClient({
 
     return (
         <div className="flex min-h-screen min-w-0 flex-1 bg-[var(--workspace-background)]">
+            {/* Skip to main content link for keyboard users (WCAG 2.4.1) */}
+            <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-[var(--workspace-primary)] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
+            >
+                Skip to main content
+            </a>
+
             {/* Identify the authenticated user in PostHog — uses stable internal ID only */}
             <PostHogIdentify userId={user.id} role={user.role} />
 

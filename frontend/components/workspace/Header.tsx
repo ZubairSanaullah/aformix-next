@@ -122,6 +122,9 @@ export default function Header({
                         transition-colors
                         hover:bg-[var(--workspace-background)]
                         hover:text-[var(--workspace-text)]
+                        focus-visible:outline-none
+                        focus-visible:ring-2
+                        focus-visible:ring-[var(--workspace-primary)]
                         lg:hidden
                     "
         >
@@ -145,6 +148,9 @@ export default function Header({
                         transition-colors
                         hover:bg-[var(--workspace-background)]
                         hover:text-[var(--workspace-text)]
+                        focus-visible:outline-none
+                        focus-visible:ring-2
+                        focus-visible:ring-[var(--workspace-primary)]
                         lg:flex
                     "
         >
@@ -183,7 +189,9 @@ export default function Header({
           <Search className="absolute left-3 h-3.5 w-3.5 text-[var(--workspace-text-subtle)]" />
           <input
             ref={searchInputRef}
+            id="workspace-search-input"
             type="text"
+            aria-label="Search workspace"
             placeholder="Search... (Shift + K)"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -215,6 +223,8 @@ export default function Header({
             type="button"
             onClick={() => setShowNotifications(!showNotifications)}
             aria-label="Notifications"
+            aria-expanded={showNotifications}
+            aria-haspopup="dialog"
             className="
                           relative
                           rounded-lg
@@ -223,6 +233,9 @@ export default function Header({
                           transition-colors
                           hover:bg-[var(--workspace-background)]
                           hover:text-[var(--workspace-text)]
+                          focus-visible:outline-none
+                          focus-visible:ring-2
+                          focus-visible:ring-[var(--workspace-primary)]
                       "
           >
             <Bell className="h-[16px] w-[16px]" />
@@ -263,6 +276,9 @@ export default function Header({
                         transition-colors
                         hover:bg-[var(--workspace-background)]
                         hover:text-[var(--workspace-text)]
+                        focus-visible:outline-none
+                        focus-visible:ring-2
+                        focus-visible:ring-[var(--workspace-primary)]
                     "
         >
           <ThemeIcon className="h-[16px] w-[16px]" />
@@ -301,6 +317,9 @@ export default function Header({
                             duration-150
                             hover:scale-[1.03]
                             active:scale-95
+                            focus-visible:outline-none
+                            focus-visible:ring-2
+                            focus-visible:ring-[var(--workspace-primary)]
                         "
           >
             {initials}

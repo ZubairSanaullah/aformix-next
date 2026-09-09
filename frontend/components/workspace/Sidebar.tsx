@@ -104,7 +104,7 @@ export default function Sidebar({
           flex-col
           border-r
           border-white/15
-          bg-[var(--workspace-primary)]
+          bg-[var(--workspace-sidebar-bg)]
           text-white
           shadow-xl
           transition-[width,transform]
@@ -171,7 +171,7 @@ export default function Sidebar({
                   Aformix
                 </p>
 
-                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-100/75">
+                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-200/90">
                   Workspace
                 </p>
               </div>
@@ -190,6 +190,9 @@ export default function Sidebar({
               transition-colors
               hover:bg-white/15
               hover:text-white
+              focus-visible:outline-none
+              focus-visible:ring-2
+              focus-visible:ring-white
               lg:hidden
             "
           >
@@ -209,7 +212,7 @@ export default function Sidebar({
             return (
               <div key={group.title}>
                 {!isCollapsed && (
-                  <p className="mb-2 px-2.5 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-100/75">
+                  <p className="mb-2 px-2.5 text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-200/90">
                     {group.title}
                   </p>
                 )}
@@ -223,6 +226,7 @@ export default function Sidebar({
                       <li key={item.href}>
                         <Link
                           href={item.href}
+                          aria-current={isActive ? "page" : undefined}
                           title={
                             isCollapsed
                               ? item.title
@@ -240,6 +244,9 @@ export default function Sidebar({
                             font-medium
                             transition-all
                             duration-150
+                            focus-visible:outline-none
+                            focus-visible:ring-2
+                            focus-visible:ring-white
 
                             ${isCollapsed
                               ? "justify-center"
@@ -247,8 +254,8 @@ export default function Sidebar({
                             }
 
                             ${isActive
-                              ? "bg-white text-[#196b52] font-semibold shadow-sm"
-                              : "text-white/85 hover:bg-white/15 hover:text-white"
+                              ? "bg-white text-[#092e22] font-semibold shadow-sm"
+                              : "text-white/90 hover:bg-white/15 hover:text-white"
                             }
                           `}
                         >
@@ -274,7 +281,7 @@ export default function Sidebar({
                               duration-150
                               ${!isActive
                                 ? "group-hover:scale-105"
-                                : "text-[#196b52]"
+                                : "text-[#092e22]"
                               }
                             `}
                             strokeWidth={
@@ -342,7 +349,7 @@ export default function Sidebar({
                   Aformix Workspace
                 </p>
 
-                <p className="truncate text-[9px] text-emerald-100/70">
+                <p className="truncate text-[9px] text-emerald-200/90">
                   Business OS
                 </p>
               </div>

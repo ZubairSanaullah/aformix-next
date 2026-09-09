@@ -99,6 +99,7 @@
     --workspace-primary-hover: #279f7a;
     --workspace-primary-soft: rgba(49, 185, 143, 0.09);
     --workspace-primary-softer: rgba(49, 185, 143, 0.05);
+    --workspace-sidebar-bg: #092e22;
 
     /* Workspace text */
     --workspace-text: #0f172a;
@@ -173,6 +174,7 @@
     --workspace-primary-hover: #3ac99d;
     --workspace-primary-soft: rgba(49, 185, 143, 0.10);
     --workspace-primary-subtle: rgba(49, 185, 143, 0.16);
+    --workspace-sidebar-bg: #062319;
 
     --workspace-success: #22c55e;
     --workspace-success-soft: rgba(34, 197, 94, 0.10);
