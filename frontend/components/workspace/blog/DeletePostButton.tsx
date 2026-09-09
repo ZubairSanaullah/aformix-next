@@ -57,8 +57,10 @@ export default function DeletePostButton({
         <AlertDialog open={open} onOpenChange={setOpen}>
             <AlertDialogTrigger asChild>
                 <button
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--workspace-border)] text-red-500 transition-colors hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                    type="button"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--workspace-border)] text-red-500 transition-colors hover:bg-red-50 hover:text-red-600 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                     title="Delete post"
+                    aria-label="Delete post"
                 >
                     <Trash2 className="h-4 w-4" />
                 </button>

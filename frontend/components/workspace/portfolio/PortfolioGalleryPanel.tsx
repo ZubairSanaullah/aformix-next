@@ -193,7 +193,7 @@ function SortableGalleryRow({
                 type="button"
                 {...attributes}
                 {...listeners}
-                className="flex h-8 w-8 shrink-0 cursor-grab items-center justify-center rounded-lg text-[var(--workspace-text-subtle)] hover:bg-[var(--workspace-background)] active:cursor-grabbing"
+                className="flex h-8 w-8 shrink-0 cursor-grab items-center justify-center rounded-lg text-[var(--workspace-text-subtle)] hover:bg-[var(--workspace-background)] active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--workspace-primary)]"
                 aria-label="Reorder image"
             >
                 <GripVertical className="h-4 w-4" />
@@ -213,6 +213,7 @@ function SortableGalleryRow({
                 value={image.caption}
                 onChange={(event) => onCaptionChange(event.target.value)}
                 placeholder="Optional caption..."
+                aria-label="Image caption"
                 className="h-9 flex-1 rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 text-xs text-[var(--workspace-text)] outline-none focus:border-[var(--workspace-primary)] focus:ring-2 focus:ring-[var(--workspace-primary)]/10"
             />
 
@@ -220,7 +221,8 @@ function SortableGalleryRow({
                 type="button"
                 onClick={onSetPrimary}
                 title={image.isPrimary ? "Primary image" : "Set as primary"}
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition ${
+                aria-label={image.isPrimary ? "Primary image" : "Set as primary image"}
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
                     image.isPrimary
                         ? "border-amber-300 bg-amber-50 text-amber-500"
                         : "border-[var(--workspace-border)] text-[var(--workspace-text-subtle)] hover:text-amber-500"
@@ -232,7 +234,7 @@ function SortableGalleryRow({
             <button
                 type="button"
                 onClick={onRemove}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--workspace-border)] text-red-500 hover:bg-red-50"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--workspace-border)] text-red-500 hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                 aria-label="Remove image"
             >
                 <Trash2 className="h-4 w-4" />

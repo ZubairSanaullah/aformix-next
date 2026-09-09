@@ -94,7 +94,9 @@ export default function DeleteActivityButton({
             <AlertDialogTrigger asChild>
                 <button
                     type="button"
-                    className="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-[var(--workspace-surface)] px-3 py-2 text-xs font-medium text-red-600 transition-colors hover:border-red-300 hover:bg-red-50"
+                    aria-label={`Delete activity ${activityTitle}`}
+                    title={`Delete activity ${activityTitle}`}
+                    className="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-[var(--workspace-surface)] px-3 py-2 text-xs font-medium text-red-600 transition-colors hover:border-red-300 hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                 >
                     <Trash2 className="h-3.5 w-3.5" />
                 </button>

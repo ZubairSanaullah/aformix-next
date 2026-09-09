@@ -53,8 +53,9 @@ export default function TrashPortfolioProjectButton({
             <AlertDialogTrigger asChild>
                 <button
                     type="button"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--workspace-border)] text-red-500 transition-colors hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--workspace-border)] text-red-500 transition-colors hover:bg-red-50 hover:text-red-600 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                     title="Move to trash"
+                    aria-label="Move project to trash"
                 >
                     <Trash2 className="h-4 w-4" />
                 </button>

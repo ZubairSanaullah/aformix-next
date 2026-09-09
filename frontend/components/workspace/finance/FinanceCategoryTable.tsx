@@ -113,7 +113,9 @@ export default function FinanceCategoryTable({
                                 <td className="py-3 px-4 text-center">
                                     <Link
                                         href={`/workspace/finance/categories/${category.id}`}
-                                        className="inline-flex items-center justify-center h-8 w-8 rounded-lg text-[var(--workspace-text-muted)] transition-colors hover:bg-[var(--workspace-card-background)] hover:text-[var(--workspace-text)]"
+                                        aria-label={`View category ${category.name}`}
+                                        title="View category details"
+                                        className="inline-flex items-center justify-center h-8 w-8 rounded-lg text-[var(--workspace-text-muted)] transition-colors hover:bg-[var(--workspace-card-background)] hover:text-[var(--workspace-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--workspace-primary)]"
                                     >
                                         <MoreVertical className="h-4 w-4" />
                                     </Link>
