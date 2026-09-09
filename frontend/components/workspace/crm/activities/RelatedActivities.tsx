@@ -7,6 +7,7 @@ import { Plus, CalendarDays } from "lucide-react";
 import {
     WorkspaceCard,
     WorkspaceCardHeader,
+    WorkspaceEmptyState,
 } from "@/components/workspace/ui";
 
 import ActivityForm from "@/components/workspace/crm/activities/ActivityForm";
@@ -85,19 +86,15 @@ export default function RelatedActivities({
 
             <div className="divide-y divide-[var(--workspace-border)]">
                 {activities.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)]">
-                            <CalendarDays className="h-5 w-5 text-[var(--workspace-text-subtle)]" />
-                        </div>
-
-                        <h3 className="mt-4 text-sm font-semibold text-[var(--workspace-text)]">
-                            No activities yet
-                        </h3>
-
-                        <p className="mt-1 max-w-sm text-xs leading-5 text-[var(--workspace-text-muted)]">
-                            Log a call, email, meeting, or follow-up to
-                            start tracking activity here.
-                        </p>
+                    <div className="p-4">
+                        <WorkspaceEmptyState
+                            compact
+                            icon={CalendarDays}
+                            title="No activities yet"
+                            description="Log a call, email, meeting, or follow-up to start tracking activity here."
+                            actionLabel="Log Activity"
+                            onAction={() => setIsAdding(true)}
+                        />
                     </div>
                 ) : (
                     activities.map((activity) => (

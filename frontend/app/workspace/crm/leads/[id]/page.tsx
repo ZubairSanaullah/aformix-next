@@ -9,6 +9,7 @@ import {
     ExternalLink,
     Mail,
     Phone,
+    StickyNote,
     Target,
     User,
     BriefcaseBusiness,
@@ -18,6 +19,7 @@ import {
     WorkspaceBreadcrumbs,
     WorkspaceCard,
     WorkspaceCardHeader,
+    WorkspaceEmptyState,
     WorkspacePageActions,
 } from "@/components/workspace/ui";
 
@@ -668,25 +670,15 @@ export default async function LeadDetailPage({
 
                 <div className="divide-y divide-[var(--workspace-border)]">
                     {!lead.deal?.length ? (
-                        <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)]">
-                                <BriefcaseBusiness className="h-5 w-5 text-[var(--workspace-text-subtle)]" />
-                            </div>
-
-                            <h3 className="mt-4 text-sm font-semibold text-[var(--workspace-text)]">
-                                No deals yet
-                            </h3>
-
-                            <p className="mt-1 max-w-sm text-xs leading-5 text-[var(--workspace-text-muted)]">
-                                There are no deals associated with this lead yet.
-                            </p>
-
-                            <Link
-                                href="/workspace/crm/deals"
-                                className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 py-2 text-xs font-medium text-[var(--workspace-text)] transition-colors hover:bg-[var(--workspace-background)]"
-                            >
-                                View Deals
-                            </Link>
+                        <div className="p-4">
+                            <WorkspaceEmptyState
+                                compact
+                                icon={BriefcaseBusiness}
+                                title="No deals yet"
+                                description="There are no deals associated with this lead yet."
+                                actionLabel="View Deals"
+                                actionHref="/workspace/crm/deals"
+                            />
                         </div>
                     ) : (
                         lead.deal.map(
@@ -752,18 +744,15 @@ export default async function LeadDetailPage({
 
                 <div className="divide-y divide-[var(--workspace-border)]">
                     {!lead.activities?.length ? (
-                        <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)]">
-                                <CalendarDays className="h-5 w-5 text-[var(--workspace-text-subtle)]" />
-                            </div>
-
-                            <h3 className="mt-4 text-sm font-semibold text-[var(--workspace-text)]">
-                                No activities yet
-                            </h3>
-
-                            <p className="mt-1 max-w-sm text-xs leading-5 text-[var(--workspace-text-muted)]">
-                                Activities related to this lead will appear here.
-                            </p>
+                        <div className="p-4">
+                            <WorkspaceEmptyState
+                                compact
+                                icon={CalendarDays}
+                                title="No activities yet"
+                                description="Activities related to this lead will appear here."
+                                actionLabel="View Activities"
+                                actionHref="/workspace/crm/activities"
+                            />
                         </div>
                     ) : (
                         lead.activities.map(
@@ -844,18 +833,15 @@ export default async function LeadDetailPage({
 
                 <div className="divide-y divide-[var(--workspace-border)]">
                     {!lead.notes?.length ? (
-                        <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)]">
-                                <Mail className="h-5 w-5 text-[var(--workspace-text-subtle)]" />
-                            </div>
-
-                            <h3 className="mt-4 text-sm font-semibold text-[var(--workspace-text)]">
-                                No notes yet
-                            </h3>
-
-                            <p className="mt-1 max-w-sm text-xs leading-5 text-[var(--workspace-text-muted)]">
-                                Notes associated with this lead will appear here.
-                            </p>
+                        <div className="p-4">
+                            <WorkspaceEmptyState
+                                compact
+                                icon={StickyNote}
+                                title="No notes yet"
+                                description="Notes associated with this lead will appear here."
+                                actionLabel="View Notes"
+                                actionHref="/workspace/crm/notes"
+                            />
                         </div>
                     ) : (
                         lead.notes.map(

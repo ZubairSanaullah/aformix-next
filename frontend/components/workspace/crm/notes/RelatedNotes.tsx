@@ -7,6 +7,7 @@ import { Plus, StickyNote, Pencil } from "lucide-react";
 import {
     WorkspaceCard,
     WorkspaceCardHeader,
+    WorkspaceEmptyState,
 } from "@/components/workspace/ui";
 
 import NoteForm from "@/components/workspace/crm/notes/NoteForm";
@@ -85,18 +86,15 @@ export default function RelatedNotes({
 
             <div className="divide-y divide-[var(--workspace-border)]">
                 {notes.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)]">
-                            <StickyNote className="h-5 w-5 text-[var(--workspace-text-subtle)]" />
-                        </div>
-
-                        <h3 className="mt-4 text-sm font-semibold text-[var(--workspace-text)]">
-                            No notes yet
-                        </h3>
-
-                        <p className="mt-1 max-w-sm text-xs leading-5 text-[var(--workspace-text-muted)]">
-                            Add a note to keep context on this record.
-                        </p>
+                    <div className="p-4">
+                        <WorkspaceEmptyState
+                            compact
+                            icon={StickyNote}
+                            title="No notes yet"
+                            description="Add a note to keep context on this record."
+                            actionLabel="Add Note"
+                            onAction={() => setIsAdding(true)}
+                        />
                     </div>
                 ) : (
                     notes.map((note) => (

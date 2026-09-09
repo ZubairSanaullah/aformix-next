@@ -18,6 +18,7 @@ import {
     WorkspaceBreadcrumbs,
     WorkspaceCard,
     WorkspaceCardHeader,
+    WorkspaceEmptyState,
     WorkspacePageActions,
 } from "@/components/workspace/ui";
 
@@ -422,25 +423,15 @@ export default async function CompanyDetailPage({
 
                 <div className="divide-y divide-[var(--workspace-border)]">
                     {company.contacts.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)]">
-                                <Users className="h-5 w-5 text-[var(--workspace-text-subtle)]" />
-                            </div>
-
-                            <h3 className="mt-4 text-sm font-semibold text-[var(--workspace-text)]">
-                                No contacts yet
-                            </h3>
-
-                            <p className="mt-1 max-w-sm text-xs leading-5 text-[var(--workspace-text-muted)]">
-                                There are no contacts associated with this company yet.
-                            </p>
-
-                            <Link
-                                href={`/workspace/crm/contacts?companyId=${company.id}`}
-                                className="mt-4 inline-flex items-center rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 py-2 text-xs font-medium text-[var(--workspace-text)] transition-colors hover:bg-[var(--workspace-background)]"
-                            >
-                                View Contacts
-                            </Link>
+                        <div className="p-4">
+                            <WorkspaceEmptyState
+                                compact
+                                icon={Users}
+                                title="No contacts yet"
+                                description="There are no contacts associated with this company yet."
+                                actionLabel="View Contacts"
+                                actionHref={`/workspace/crm/contacts?companyId=${company.id}`}
+                            />
                         </div>
                     ) : (
                         company.contacts.map((contact: any) => {
@@ -506,25 +497,15 @@ export default async function CompanyDetailPage({
 
                 <div className="divide-y divide-[var(--workspace-border)]">
                     {company.leads.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)]">
-                                <Target className="h-5 w-5 text-[var(--workspace-text-subtle)]" />
-                            </div>
-
-                            <h3 className="mt-4 text-sm font-semibold text-[var(--workspace-text)]">
-                                No leads yet
-                            </h3>
-
-                            <p className="mt-1 max-w-sm text-xs leading-5 text-[var(--workspace-text-muted)]">
-                                There are no leads associated with this company yet.
-                            </p>
-
-                            <Link
-                                href="/workspace/crm/leads"
-                                className="mt-4 inline-flex items-center rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 py-2 text-xs font-medium text-[var(--workspace-text)] transition-colors hover:bg-[var(--workspace-background)]"
-                            >
-                                View Leads
-                            </Link>
+                        <div className="p-4">
+                            <WorkspaceEmptyState
+                                compact
+                                icon={Target}
+                                title="No leads yet"
+                                description="There are no leads associated with this company yet."
+                                actionLabel="View Leads"
+                                actionHref="/workspace/crm/leads"
+                            />
                         </div>
                     ) : (
                         company.leads.map((lead: any) => (
@@ -573,25 +554,15 @@ export default async function CompanyDetailPage({
 
                 <div className="divide-y divide-[var(--workspace-border)]">
                     {company.deals.length === 0 ? (
-                        <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)]">
-                                <BriefcaseBusiness className="h-5 w-5 text-[var(--workspace-text-subtle)]" />
-                            </div>
-
-                            <h3 className="mt-4 text-sm font-semibold text-[var(--workspace-text)]">
-                                No deals yet
-                            </h3>
-
-                            <p className="mt-1 max-w-sm text-xs leading-5 text-[var(--workspace-text-muted)]">
-                                There are no deals associated with this company yet.
-                            </p>
-
-                            <Link
-                                href="/workspace/crm/deals"
-                                className="mt-4 inline-flex items-center rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 py-2 text-xs font-medium text-[var(--workspace-text)] transition-colors hover:bg-[var(--workspace-background)]"
-                            >
-                                View Deals
-                            </Link>
+                        <div className="p-4">
+                            <WorkspaceEmptyState
+                                compact
+                                icon={BriefcaseBusiness}
+                                title="No deals yet"
+                                description="There are no deals associated with this company yet."
+                                actionLabel="View Deals"
+                                actionHref="/workspace/crm/deals"
+                            />
                         </div>
                     ) : (
                         company.deals.map((deal: any) => (

@@ -3,12 +3,13 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2, Check, X, Star } from "lucide-react";
+import { Plus, Pencil, Trash2, Check, X, Star, GitFork } from "lucide-react";
 
 import {
     WorkspaceButton,
     WorkspaceCard,
     WorkspaceCardHeader,
+    WorkspaceEmptyState,
 } from "@/components/workspace/ui";
 
 import PipelineStageManager from "@/components/workspace/crm/deals/PipelineStageManager";
@@ -367,9 +368,14 @@ export default function PipelineManager({
                             initialStages={activePipeline.stages}
                         />
                     ) : (
-                        <p className="text-xs text-[var(--workspace-text-subtle)]">
-                            Create a pipeline to manage its stages.
-                        </p>
+                        <WorkspaceEmptyState
+                            compact
+                            icon={GitFork}
+                            title="No pipeline selected"
+                            description="Select a pipeline on the left or create a new one to manage its stages."
+                            actionLabel="Create Pipeline"
+                            onAction={() => setIsCreating(true)}
+                        />
                     )}
                 </div>
             </WorkspaceCard>
