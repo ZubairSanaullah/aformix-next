@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
     Building2,
     ExternalLink,
+    Handshake,
     Mail,
     User,
 } from "lucide-react";
@@ -80,6 +81,7 @@ export interface CRMDeal {
 
 interface DealTableProps {
     deals: CRMDeal[];
+    onAddDeal?: () => void;
 }
 
 function formatValue(value: unknown) {
@@ -125,12 +127,16 @@ function getStageStyle(color: string | null) {
 
 export default function DealTable({
     deals,
+    onAddDeal,
 }: DealTableProps) {
     if (!deals.length) {
         return (
             <WorkspaceEmptyState
+                icon={Handshake}
                 title="No deals found"
                 description="No deals match your current filters. Add a deal or adjust your search criteria."
+                actionLabel={onAddDeal ? "Add Deal" : undefined}
+                onAction={onAddDeal}
             />
         );
     }

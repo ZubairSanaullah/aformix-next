@@ -87,7 +87,10 @@ export default function NotesPageClient({
                         deals={deals}
                     />
 
-                    <NoteList notes={notes} />
+                    <NoteList
+                        notes={notes}
+                        onAddNote={() => setIsAdding(true)}
+                    />
                 </>
             )}
         </>

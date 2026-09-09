@@ -46,7 +46,10 @@ export default function CompaniesPageClient({
 
             <CompanyFilters />
 
-            <CompanyTable companies={companies} />
+            <CompanyTable
+                companies={companies}
+                onAddCompany={() => setIsAdding(true)}
+            />
         </>
     );
 }

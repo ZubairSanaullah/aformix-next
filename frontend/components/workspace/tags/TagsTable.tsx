@@ -1,6 +1,7 @@
 import { Prisma } from "@prisma/client";
+import { Tag } from "lucide-react";
 
-import EmptyState from "@/components/ui/EmptyState";
+import { WorkspaceEmptyState } from "@/components/workspace/ui";
 import TagActions from "./TagActions";
 
 import {
@@ -31,9 +32,12 @@ export default function TagsTable({
 }: TagsTableProps) {
     if (tags.length === 0) {
         return (
-            <EmptyState
+            <WorkspaceEmptyState
+                icon={Tag}
                 title="No tags found"
                 description="Create your first tag to organize your blog posts."
+                actionLabel="Create Tag"
+                actionHref="/workspace/tags/create"
             />
         );
     }

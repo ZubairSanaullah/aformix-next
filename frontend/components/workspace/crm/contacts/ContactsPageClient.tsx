@@ -77,7 +77,10 @@ export default function ContactsPageClient({
                 companies={companies}
             />
 
-            <ContactTable contacts={contacts} />
+            <ContactTable
+                contacts={contacts}
+                onAddContact={() => setShowAddForm(true)}
+            />
         </>
     );
 }

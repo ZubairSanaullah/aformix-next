@@ -74,6 +74,7 @@ export default function LeadsPageClient({
 
                     <LeadTable
                         leads={leads}
+                        onAddLead={() => setIsAdding(true)}
                     />
                 </>
             )}

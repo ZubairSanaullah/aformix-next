@@ -55,6 +55,7 @@ export interface CRMNote {
 
 interface NoteListProps {
     notes: CRMNote[];
+    onAddNote?: () => void;
 }
 
 function RelatedTo({ note }: { note: CRMNote }) {
@@ -122,12 +123,15 @@ function RelatedTo({ note }: { note: CRMNote }) {
     );
 }
 
-export default function NoteList({ notes }: NoteListProps) {
+export default function NoteList({ notes, onAddNote }: NoteListProps) {
     if (!notes.length) {
         return (
             <WorkspaceEmptyState
+                icon={StickyNote}
                 title="No notes found"
                 description="No notes match your current filters. Add a note or adjust your search criteria."
+                actionLabel={onAddNote ? "Add Note" : undefined}
+                onAction={onAddNote}
             />
         );
     }

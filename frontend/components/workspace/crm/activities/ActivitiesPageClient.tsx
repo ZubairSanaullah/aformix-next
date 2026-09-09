@@ -87,7 +87,10 @@ export default function ActivitiesPageClient({
                         deals={deals}
                     />
 
-                    <ActivityTable activities={activities} />
+                    <ActivityTable
+                        activities={activities}
+                        onAddActivity={() => setIsAdding(true)}
+                    />
                 </>
             )}
         </>

@@ -6,6 +6,7 @@ import {
     Building2,
     ExternalLink,
     Mail,
+    Target,
     User,
 } from "lucide-react";
 
@@ -81,6 +82,7 @@ export interface CRMLead {
 
 interface LeadTableProps {
     leads: CRMLead[];
+    onAddLead?: () => void;
 }
 
 function formatValue(value: unknown) {
@@ -169,12 +171,16 @@ function formatSource(
 
 export default function LeadTable({
     leads,
+    onAddLead,
 }: LeadTableProps) {
     if (!leads.length) {
         return (
             <WorkspaceEmptyState
+                icon={Target}
                 title="No leads found"
                 description="No leads match your current filters. Add a lead or adjust your search criteria."
+                actionLabel={onAddLead ? "Add Lead" : undefined}
+                onAction={onAddLead}
             />
         );
     }

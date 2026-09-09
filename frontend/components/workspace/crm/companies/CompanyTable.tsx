@@ -54,16 +54,21 @@ export interface CRMCompany {
 
 interface CompanyTableProps {
     companies: CRMCompany[];
+    onAddCompany?: () => void;
 }
 
 export default function CompanyTable({
     companies,
+    onAddCompany,
 }: CompanyTableProps) {
     if (!companies.length) {
         return (
             <WorkspaceEmptyState
+                icon={Building2}
                 title="No companies found"
                 description="No companies match your current filters. Add a company or adjust your search criteria."
+                actionLabel={onAddCompany ? "Add Company" : undefined}
+                onAction={onAddCompany}
             />
         );
     }

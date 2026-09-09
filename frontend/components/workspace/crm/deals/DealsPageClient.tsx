@@ -96,6 +96,7 @@ export default function DealsPageClient({
 
                     <DealTable
                         deals={deals}
+                        onAddDeal={() => setIsAdding(true)}
                     />
                 </>
             )}

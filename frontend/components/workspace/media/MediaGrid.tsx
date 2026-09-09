@@ -1,7 +1,8 @@
 "use client";
 
-import { ImageIcon } from "lucide-react";
+import { ImageIcon, SearchX, Trash2 } from "lucide-react";
 
+import { WorkspaceEmptyState } from "@/components/workspace/ui";
 import MediaCard, {
     type MediaItem,
 } from "./MediaCard";
@@ -104,18 +105,32 @@ export default function MediaGrid({
      * Empty state
      */
     if (media.length === 0) {
-        return (
-            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed py-16 text-center">
-                <ImageIcon className="mb-3 h-8 w-8 text-muted-foreground" />
+        if (search) {
+            return (
+                <WorkspaceEmptyState
+                    icon={SearchX}
+                    title="No media matches your search"
+                    description={`No files matching "${search}" were found. Try a different search term.`}
+                />
+            );
+        }
 
-                <p className="text-sm text-muted-foreground">
-                    {search
-                        ? "No media matches your search."
-                        : tab === "trash"
-                            ? "Trash is empty."
-                            : "No media uploaded yet."}
-                </p>
-            </div>
+        if (tab === "trash") {
+            return (
+                <WorkspaceEmptyState
+                    icon={Trash2}
+                    title="Trash is empty"
+                    description="Deleted media files will appear here until permanently deleted."
+                />
+            );
+        }
+
+        return (
+            <WorkspaceEmptyState
+                icon={ImageIcon}
+                title="No media uploaded yet"
+                description="Upload images, documents, and videos to use across your workspace."
+            />
         );
     }
 

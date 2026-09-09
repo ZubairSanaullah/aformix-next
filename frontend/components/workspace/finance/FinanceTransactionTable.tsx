@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpDown, Trash2, MoreVertical, ExternalLink } from "lucide-react";
+import { ArrowUpDown, Trash2, MoreVertical, ExternalLink, Receipt, FilterX } from "lucide-react";
 import { Prisma } from "@prisma/client";
+import { WorkspaceEmptyState } from "@/components/workspace/ui";
 import { formatDate } from "@/utils/format-date";
 
 interface Company {
@@ -72,26 +73,26 @@ export default function FinanceTransactionTable({
     onClearFilters,
 }: FinanceTransactionTableProps) {
     if (transactions.length === 0) {
+        if (hasActiveFilters) {
+            return (
+                <WorkspaceEmptyState
+                    icon={FilterX}
+                    title="No transactions match your filters"
+                    description="Try adjusting or clearing your filters to find what you're looking for."
+                    actionLabel="Clear filters"
+                    onAction={onClearFilters}
+                />
+            );
+        }
+
         return (
-            <div className="flex flex-col items-center justify-center gap-2 py-12 text-center">
-                <p className="text-sm font-medium text-[var(--workspace-text)]">
-                    {hasActiveFilters
-                        ? "No transactions match your filters"
-                        : "No transactions yet"}
-                </p>
-                <p className="text-xs text-[var(--workspace-text-muted)]">
-                    {hasActiveFilters ? (
-                        <button
-                            onClick={onClearFilters}
-                            className="font-medium text-[var(--workspace-primary)] transition-colors hover:opacity-80"
-                        >
-                            Clear filters
-                        </button>
-                    ) : (
-                        "Create your first financial transaction to get started."
-                    )}
-                </p>
-            </div>
+            <WorkspaceEmptyState
+                icon={Receipt}
+                title="No transactions yet"
+                description="Create your first financial transaction to get started."
+                actionLabel="New Transaction"
+                actionHref="/workspace/finance/transactions/new"
+            />
         );
     }
 

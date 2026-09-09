@@ -7,9 +7,10 @@ import {
     AlertCircle,
     Clock,
     ArrowUpRight,
+    FileSpreadsheet,
 } from "lucide-react";
 
-import { WorkspaceCard } from "@/components/workspace/ui";
+import { WorkspaceCard, WorkspaceEmptyState } from "@/components/workspace/ui";
 import FinanceImportsPagination from "./FinanceImportsPagination";
 import { formatDateTime } from "@/utils/format-date";
 
@@ -87,16 +88,13 @@ export default function FinanceImportsPageClient({
 }: FinanceImportsPageClientProps) {
     if (imports.length === 0) {
         return (
-            <WorkspaceCard padding="lg">
-                <div className="flex flex-col items-center justify-center gap-2 py-12 text-center">
-                    <p className="text-sm font-medium text-[var(--workspace-text)]">
-                        No imports yet
-                    </p>
-                    <p className="text-xs text-[var(--workspace-text-muted)]">
-                        Upload your first file to get started.
-                    </p>
-                </div>
-            </WorkspaceCard>
+            <WorkspaceEmptyState
+                icon={FileSpreadsheet}
+                title="No imports yet"
+                description="Import transactions from a CSV or bank export file to get started."
+                actionLabel="Import CSV"
+                actionHref="/workspace/finance/imports/new"
+            />
         );
     }
 

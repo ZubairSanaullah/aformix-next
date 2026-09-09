@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Building2, Mail, Phone } from "lucide-react";
+import { Building2, Mail, Phone, Users } from "lucide-react";
 
 import {
     WorkspaceTable,
@@ -8,6 +8,7 @@ import {
     WorkspaceTableBody,
     WorkspaceTableRow,
     WorkspaceTableCell,
+    WorkspaceEmptyState,
 } from "@/components/workspace/ui";
 
 import ContactStatusBadge from "./ContactStatusBadge";
@@ -29,22 +30,22 @@ interface Contact {
 
 interface ContactTableProps {
     contacts: Contact[];
+    onAddContact?: () => void;
 }
 
 export default function ContactTable({
     contacts = [],
+    onAddContact,
 }: ContactTableProps) {
     if (contacts.length === 0) {
         return (
-            <div className="rounded-2xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-6 py-12 text-center">
-                <p className="text-sm font-medium text-[var(--workspace-text)]">
-                    No contacts found
-                </p>
-
-                <p className="mt-1 text-xs text-[var(--workspace-text-muted)]">
-                    Add your first contact to start building your CRM.
-                </p>
-            </div>
+            <WorkspaceEmptyState
+                icon={Users}
+                title="No contacts found"
+                description="Add your first contact to start building your CRM."
+                actionLabel={onAddContact ? "Add Contact" : undefined}
+                onAction={onAddContact}
+            />
         );
     }
 

@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ExternalLink, MoreVertical } from "lucide-react";
+import { ExternalLink, MoreVertical, FolderTree, FilterX } from "lucide-react";
 
 import type { FinanceCategory } from "@prisma/client";
+import { WorkspaceEmptyState } from "@/components/workspace/ui";
 
 interface FinanceCategoryTableProps {
     categories: FinanceCategory[];
@@ -17,26 +18,26 @@ export default function FinanceCategoryTable({
     onClearFilters,
 }: FinanceCategoryTableProps) {
     if (categories.length === 0) {
+        if (hasActiveFilters) {
+            return (
+                <WorkspaceEmptyState
+                    icon={FilterX}
+                    title="No categories match your filters"
+                    description="Try adjusting or clearing your filters to see categories."
+                    actionLabel="Clear filters"
+                    onAction={onClearFilters}
+                />
+            );
+        }
+
         return (
-            <div className="flex flex-col items-center justify-center gap-2 py-12 text-center">
-                <p className="text-sm font-medium text-[var(--workspace-text)]">
-                    {hasActiveFilters
-                        ? "No categories match your filters"
-                        : "No categories yet"}
-                </p>
-                <p className="text-xs text-[var(--workspace-text-muted)]">
-                    {hasActiveFilters ? (
-                        <button
-                            onClick={onClearFilters}
-                            className="font-medium text-[var(--workspace-primary)] transition-colors hover:opacity-80"
-                        >
-                            Clear filters
-                        </button>
-                    ) : (
-                        "Create your first category to get started."
-                    )}
-                </p>
-            </div>
+            <WorkspaceEmptyState
+                icon={FolderTree}
+                title="No categories yet"
+                description="Create your first category to organize your financial transactions."
+                actionLabel="New Category"
+                actionHref="/workspace/finance/categories/new"
+            />
         );
     }
 

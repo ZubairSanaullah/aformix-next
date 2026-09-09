@@ -1,5 +1,7 @@
 import { Prisma } from "@prisma/client";
+import { FolderTree } from "lucide-react";
 
+import { WorkspaceEmptyState } from "@/components/workspace/ui";
 import CategoryActions from "./CategoryActions";
 
 type CategoryWithCount = Prisma.CategoryGetPayload<{
@@ -21,9 +23,13 @@ export default function CategoriesTable({
 }: CategoriesTableProps) {
     if (categories.length === 0) {
         return (
-            <div className="rounded-2xl border bg-card p-10 text-center text-muted-foreground">
-                No categories found.
-            </div>
+            <WorkspaceEmptyState
+                icon={FolderTree}
+                title="No categories found"
+                description="Create your first category to organize your blog posts."
+                actionLabel="Create Category"
+                actionHref="/workspace/categories/create"
+            />
         );
     }
 

@@ -6,6 +6,7 @@ import {
     Building2,
     CalendarDays,
     CheckCircle2,
+    CheckSquare,
     Circle,
     Clock3,
     UserRound,
@@ -177,8 +178,11 @@ export default function TaskTable({
     if (!tasks.length) {
         return (
             <WorkspaceEmptyState
+                icon={CheckSquare}
                 title="No tasks found"
                 description="No tasks match your current filters. Create a task or adjust your search criteria."
+                actionLabel="Create Task"
+                actionHref="/workspace/tasks/create"
             />
         );
     }

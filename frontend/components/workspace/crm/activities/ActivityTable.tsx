@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {
     Building2,
+    CalendarDays,
     ExternalLink,
     Target,
     BriefcaseBusiness,
@@ -72,6 +73,7 @@ export interface CRMActivity {
 
 interface ActivityTableProps {
     activities: CRMActivity[];
+    onAddActivity?: () => void;
 }
 
 function RelatedTo({ activity }: { activity: CRMActivity }) {
@@ -148,12 +150,16 @@ function RelatedTo({ activity }: { activity: CRMActivity }) {
 
 export default function ActivityTable({
     activities,
+    onAddActivity,
 }: ActivityTableProps) {
     if (!activities.length) {
         return (
             <WorkspaceEmptyState
+                icon={CalendarDays}
                 title="No activities found"
                 description="No activities match your current filters. Log an activity or adjust your search criteria."
+                actionLabel={onAddActivity ? "Log Activity" : undefined}
+                onAction={onAddActivity}
             />
         );
     }
