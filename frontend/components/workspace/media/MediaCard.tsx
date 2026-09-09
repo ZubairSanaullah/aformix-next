@@ -122,8 +122,8 @@ function MediaPreview({ item }: { item: MediaItem }) {
 
         case "VIDEO":
             return (
-                <div className="relative flex h-full w-full items-center justify-center bg-muted">
-                    <FileVideo className="h-12 w-12 text-muted-foreground" />
+                <div className="relative flex h-full w-full items-center justify-center bg-[var(--workspace-surface-elevated)]">
+                    <FileVideo className="h-12 w-12 text-[var(--workspace-text-muted)]" />
 
                     <span className="absolute bottom-2 rounded bg-black/60 px-2 py-1 text-[10px] font-medium text-white">
                         VIDEO
@@ -133,8 +133,8 @@ function MediaPreview({ item }: { item: MediaItem }) {
 
         case "AUDIO":
             return (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-muted px-4">
-                    <FileAudio className="h-12 w-12 text-muted-foreground" />
+                <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[var(--workspace-surface-elevated)] px-4">
+                    <FileAudio className="h-12 w-12 text-[var(--workspace-text-muted)]" />
 
                     <audio
                         controls
@@ -148,10 +148,10 @@ function MediaPreview({ item }: { item: MediaItem }) {
 
         case "DOCUMENT":
             return (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-muted">
-                    <FileText className="h-12 w-12 text-muted-foreground" />
+                <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[var(--workspace-surface-elevated)]">
+                    <FileText className="h-12 w-12 text-[var(--workspace-text-muted)]" />
 
-                    <span className="rounded bg-background px-2 py-1 text-[10px] font-medium text-muted-foreground">
+                    <span className="rounded border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-2 py-1 text-[10px] font-medium text-[var(--workspace-text-muted)]">
                         DOCUMENT
                     </span>
                 </div>
@@ -159,10 +159,10 @@ function MediaPreview({ item }: { item: MediaItem }) {
 
         default:
             return (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-muted">
-                    <FileText className="h-12 w-12 text-muted-foreground" />
+                <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[var(--workspace-surface-elevated)]">
+                    <FileText className="h-12 w-12 text-[var(--workspace-text-muted)]" />
 
-                    <span className="rounded bg-background px-2 py-1 text-[10px] font-medium text-muted-foreground">
+                    <span className="rounded border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-2 py-1 text-[10px] font-medium text-[var(--workspace-text-muted)]">
                         FILE
                     </span>
                 </div>
@@ -198,10 +198,10 @@ export default function MediaCard({
                 }
             }}
             className={cn(
-                "group relative overflow-hidden rounded-md border bg-muted/30 transition",
+                "group relative overflow-hidden rounded-md border border-[var(--workspace-border)] bg-[var(--workspace-surface)] transition",
                 (selectionMode || multiSelectMode) &&
-                "cursor-pointer hover:ring-2 hover:ring-primary",
-                (selected || multiSelected) && "ring-2 ring-primary"
+                "cursor-pointer hover:ring-2 hover:ring-[var(--workspace-primary)]",
+                (selected || multiSelected) && "ring-2 ring-[var(--workspace-primary)]"
             )}
         > <div className="aspect-square"> <MediaPreview item={item} /> </div>
 
@@ -210,7 +210,7 @@ export default function MediaCard({
                     className={cn(
                         "absolute right-2 top-2 z-20 flex h-5 w-5 items-center justify-center rounded border-2 shadow",
                         multiSelected
-                            ? "border-primary bg-primary text-primary-foreground"
+                            ? "border-[var(--workspace-primary)] bg-[var(--workspace-primary)] text-white"
                             : "border-white bg-white/70"
                     )}
                 >
@@ -221,7 +221,7 @@ export default function MediaCard({
             )}
 
             {!multiSelectMode && selectionMode && selected && (
-                <div className="absolute right-2 top-2 z-20 rounded-full bg-primary p-1 text-primary-foreground shadow">
+                <div className="absolute right-2 top-2 z-20 rounded-full bg-[var(--workspace-primary)] p-1 text-white shadow">
                     <Check className="h-3.5 w-3.5" />
                 </div>
             )}
@@ -288,7 +288,7 @@ export default function MediaCard({
                                         e.stopPropagation();
                                         onDetailsClick();
                                     }}
-                                    className="rounded-full bg-white/90 p-2 text-foreground hover:bg-white"
+                                    className="rounded-full bg-white/90 p-2 text-slate-700 hover:text-slate-900 hover:bg-white"
                                     title="View details"
                                 >
                                     <Info className="h-4 w-4" />
@@ -317,7 +317,7 @@ export default function MediaCard({
                         e.stopPropagation();
                         onDetailsClick();
                     }}
-                    className="absolute left-2 top-2 z-20 rounded-full bg-white/90 dark:bg-black/80 p-1.5 text-foreground opacity-100 sm:opacity-0 sm:group-hover:opacity-100 shadow transition-opacity hover:bg-white dark:hover:bg-black"
+                    className="absolute left-2 top-2 z-20 rounded-full bg-white/90 dark:bg-slate-800/90 p-1.5 text-[var(--workspace-text)] opacity-100 sm:opacity-0 sm:group-hover:opacity-100 shadow transition-opacity hover:bg-white dark:hover:bg-slate-800"
                     title="View details"
                 >
                     <Info className="h-3.5 w-3.5" />
@@ -328,17 +328,17 @@ export default function MediaCard({
         <div className="min-w-0 px-1">
             <div className="flex items-center gap-1.5">
                 {item.type === "IMAGE" ? (
-                    <ImageIcon className="h-3 w-3 shrink-0 text-muted-foreground" />
+                    <ImageIcon className="h-3 w-3 shrink-0 text-[var(--workspace-text-muted)]" />
                 ) : item.type === "VIDEO" ? (
-                    <FileVideo className="h-3 w-3 shrink-0 text-muted-foreground" />
+                    <FileVideo className="h-3 w-3 shrink-0 text-[var(--workspace-text-muted)]" />
                 ) : item.type === "AUDIO" ? (
-                    <FileAudio className="h-3 w-3 shrink-0 text-muted-foreground" />
+                    <FileAudio className="h-3 w-3 shrink-0 text-[var(--workspace-text-muted)]" />
                 ) : (
-                    <FileText className="h-3 w-3 shrink-0 text-muted-foreground" />
+                    <FileText className="h-3 w-3 shrink-0 text-[var(--workspace-text-muted)]" />
                 )}
 
                 <span
-                    className="truncate text-[11px] font-medium"
+                    className="truncate text-[11px] font-medium text-[var(--workspace-text)]"
                     title={item.originalName}
                 >
                     {item.originalName}
@@ -346,11 +346,11 @@ export default function MediaCard({
             </div>
 
             <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-[10px] text-[var(--workspace-text-muted)]">
                     {getTypeLabel(item.type)}
                 </span>
 
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-[10px] text-[var(--workspace-text-muted)]">
                     {formatFileSize(item.size)}
                 </span>
             </div>

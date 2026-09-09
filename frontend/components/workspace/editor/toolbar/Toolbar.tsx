@@ -18,7 +18,7 @@ export default function Toolbar({
     editor,
 }: Props) {
     return (
-        <div className="flex flex-wrap items-center gap-1 border-b bg-card p-2">
+        <div className="flex flex-wrap items-center gap-1 border-b border-[var(--workspace-border)] bg-[var(--workspace-surface)] p-2">
 
             <HeadingMenu editor={editor} />
 

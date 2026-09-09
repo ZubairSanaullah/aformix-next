@@ -212,14 +212,14 @@ export default function FolderSidebar({
     return (
         <div className={cn("w-full space-y-2", className)}>
             <div className="flex items-center justify-between px-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--workspace-text-muted)]">
                     Folders
                 </h3>
 
                 <button
                     type="button"
                     onClick={() => setIsCreating((v) => !v)}
-                    className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                    className="rounded p-1 text-[var(--workspace-text-muted)] hover:bg-[var(--workspace-surface-elevated)] hover:text-[var(--workspace-text)]"
                     title="New folder"
                 >
                     <FolderPlus className="h-3.5 w-3.5" />
@@ -248,7 +248,7 @@ export default function FolderSidebar({
                         type="button"
                         onClick={handleCreate}
                         disabled={isSaving || !newFolderName.trim()}
-                        className="rounded p-1 text-green-600 hover:bg-muted disabled:opacity-40"
+                        className="rounded p-1 text-green-600 hover:bg-[var(--workspace-surface-elevated)] disabled:opacity-40"
                     >
                         <Check className="h-3.5 w-3.5" />
                     </button>
@@ -259,7 +259,7 @@ export default function FolderSidebar({
                             setIsCreating(false);
                             setNewFolderName("");
                         }}
-                        className="rounded p-1 text-muted-foreground hover:bg-muted"
+                        className="rounded p-1 text-[var(--workspace-text-muted)] hover:bg-[var(--workspace-surface-elevated)]"
                     >
                         <X className="h-3.5 w-3.5" />
                     </button>
@@ -275,13 +275,13 @@ export default function FolderSidebar({
                 className={cn(
                     "flex w-full items-center justify-between rounded-md px-2 py-1.5 text-sm transition-colors",
                     selectedFolderId === null
-                        ? "bg-primary/10 font-medium text-primary"
-                        : "text-foreground hover:bg-muted"
+                        ? "bg-[var(--workspace-primary-soft)] font-medium text-[var(--workspace-primary)]"
+                        : "text-[var(--workspace-text)] hover:bg-[var(--workspace-surface-elevated)]"
                 )}
             >
                 <span>All Media</span>
 
-                <span className="text-xs text-muted-foreground">
+                <span className="text-xs text-[var(--workspace-text-muted)]">
                     {totalActive}
                 </span>
             </button>
@@ -294,13 +294,13 @@ export default function FolderSidebar({
                             className="flex items-center justify-between rounded-md px-2 py-1.5"
                         >
                             <div className="flex items-center gap-2">
-                                <div className="h-3.5 w-3.5 animate-pulse rounded bg-muted" />
+                                <div className="h-3.5 w-3.5 animate-pulse rounded bg-[var(--workspace-skeleton)]" />
                                 <div
-                                    className="h-3.5 animate-pulse rounded bg-muted"
+                                    className="h-3.5 animate-pulse rounded bg-[var(--workspace-skeleton)]"
                                     style={{ width: `${width}px` }}
                                 />
                             </div>
-                            <div className="h-3 w-4 animate-pulse rounded bg-muted" />
+                            <div className="h-3 w-4 animate-pulse rounded bg-[var(--workspace-skeleton)]" />
                         </div>
                     ))}
                 </div>
@@ -336,7 +336,7 @@ export default function FolderSidebar({
                                         type="button"
                                         onClick={() => handleRename(folder.id)}
                                         disabled={isSaving}
-                                        className="rounded p-1 text-green-600 hover:bg-muted"
+                                        className="rounded p-1 text-green-600 hover:bg-[var(--workspace-surface-elevated)]"
                                     >
                                         <Check className="h-3.5 w-3.5" />
                                     </button>
@@ -344,14 +344,14 @@ export default function FolderSidebar({
                                     <button
                                         type="button"
                                         onClick={() => setRenamingId(null)}
-                                        className="rounded p-1 text-muted-foreground hover:bg-muted"
+                                        className="rounded p-1 text-[var(--workspace-text-muted)] hover:bg-[var(--workspace-surface-elevated)]"
                                     >
                                         <X className="h-3.5 w-3.5" />
                                     </button>
                                 </div>
                             ) : deleteTargetId === folder.id ? (
-                                <div className="space-y-1.5 rounded-md border bg-muted/40 p-2">
-                                    <p className="text-[11px] text-muted-foreground">
+                                <div className="space-y-1.5 rounded-md border border-[var(--workspace-border)] bg-[var(--workspace-surface-elevated)] p-2">
+                                    <p className="text-[11px] text-[var(--workspace-text-muted)]">
                                         {folder.mediaCount > 0
                                             ? `Move ${folder.mediaCount} item(s) to:`
                                             : `Delete "${folder.name}"?`}
@@ -363,7 +363,7 @@ export default function FolderSidebar({
                                             onChange={(e) =>
                                                 setReassignToId(e.target.value)
                                             }
-                                            className="h-7 w-full rounded border bg-background px-1.5 text-xs"
+                                            className="h-7 w-full rounded border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-1.5 text-xs text-[var(--workspace-text)]"
                                         >
                                             <option value="">
                                                 Select folder...
@@ -410,8 +410,8 @@ export default function FolderSidebar({
                                     className={cn(
                                         "flex items-center justify-between rounded-md px-2 py-1.5 text-sm transition-colors",
                                         selectedFolderId === folder.id
-                                            ? "bg-primary/10 font-medium text-primary"
-                                            : "text-foreground hover:bg-muted"
+                                            ? "bg-[var(--workspace-primary-soft)] font-medium text-[var(--workspace-primary)]"
+                                            : "text-[var(--workspace-text)] hover:bg-[var(--workspace-surface-elevated)]"
                                     )}
                                 >
                                     <button
@@ -430,7 +430,7 @@ export default function FolderSidebar({
                                     </button>
 
                                     <div className="flex items-center gap-1">
-                                        <span className="text-xs text-muted-foreground">
+                                        <span className="text-xs text-[var(--workspace-text-muted)]">
                                             {folder.mediaCount}
                                         </span>
 
@@ -439,7 +439,7 @@ export default function FolderSidebar({
                                                 <button
                                                     type="button"
                                                     onClick={() => startRename(folder)}
-                                                    className="rounded p-0.5 text-muted-foreground hover:bg-background hover:text-foreground"
+                                                    className="rounded p-0.5 text-[var(--workspace-text-muted)] hover:bg-[var(--workspace-surface-elevated)] hover:text-[var(--workspace-text)]"
                                                     title="Rename"
                                                 >
                                                     <Pencil className="h-3 w-3" />
@@ -448,7 +448,7 @@ export default function FolderSidebar({
                                                 <button
                                                     type="button"
                                                     onClick={() => startDelete(folder)}
-                                                    className="rounded p-0.5 text-muted-foreground hover:bg-background hover:text-red-600"
+                                                    className="rounded p-0.5 text-[var(--workspace-text-muted)] hover:bg-[var(--workspace-surface-elevated)] hover:text-red-600"
                                                     title="Delete"
                                                 >
                                                     <Trash2 className="h-3 w-3" />

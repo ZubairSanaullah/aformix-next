@@ -510,17 +510,17 @@ export function UploadDropzone({
                 className={cn(
                     "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed p-6 sm:p-10 text-center transition-colors",
                     isDragging
-                        ? "border-primary bg-primary/5"
-                        : "border-muted-foreground/25 hover:border-muted-foreground/50"
+                        ? "border-[var(--workspace-primary)] bg-[var(--workspace-primary-soft)]"
+                        : "border-[var(--workspace-border)] hover:border-[var(--workspace-primary)]/40"
                 )}
             >
-                <UploadCloud className="h-8 w-8 text-muted-foreground" />
+                <UploadCloud className="h-8 w-8 text-[var(--workspace-text-muted)]" />
 
-                <p className="text-sm font-medium">
+                <p className="text-sm font-medium text-[var(--workspace-text)]">
                     Drag & drop files here, or click to browse
                 </p>
 
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-[var(--workspace-text-muted)]">
                     Images, videos, audio, PDFs and documents up to{" "}
                     {maxSizeMb}MB
                 </p>
@@ -552,7 +552,7 @@ export function UploadDropzone({
                         return (
                             <div
                                 key={f.id}
-                                className="relative overflow-hidden rounded-lg border bg-muted/30 shadow-sm"
+                                className="relative overflow-hidden rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] shadow-sm"
                             >
                                 <div className="relative aspect-square">
                                     {f.previewUrl ? (
@@ -567,7 +567,7 @@ export function UploadDropzone({
                                             className="h-full w-full object-cover"
                                         />
                                     ) : (
-                                        <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-muted text-muted-foreground">
+                                        <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[var(--workspace-surface-elevated)] text-[var(--workspace-text-muted)]">
                                             {getPreviewIcon(
                                                 f.file
                                             )}
@@ -642,19 +642,19 @@ export function UploadDropzone({
                                     <div className="flex items-center gap-1">
                                         {type ===
                                             "IMAGE" ? (
-                                            <ImageIcon className="h-3 w-3 shrink-0 text-muted-foreground" />
+                                            <ImageIcon className="h-3 w-3 shrink-0 text-[var(--workspace-text-muted)]" />
                                         ) : type ===
                                             "VIDEO" ? (
-                                            <FileVideo className="h-3 w-3 shrink-0 text-muted-foreground" />
+                                            <FileVideo className="h-3 w-3 shrink-0 text-[var(--workspace-text-muted)]" />
                                         ) : type ===
                                             "AUDIO" ? (
-                                            <FileAudio className="h-3 w-3 shrink-0 text-muted-foreground" />
+                                            <FileAudio className="h-3 w-3 shrink-0 text-[var(--workspace-text-muted)]" />
                                         ) : (
-                                            <FileText className="h-3 w-3 shrink-0 text-muted-foreground" />
+                                            <FileText className="h-3 w-3 shrink-0 text-[var(--workspace-text-muted)]" />
                                         )}
 
                                         <span
-                                            className="truncate text-[11px] font-medium"
+                                            className="truncate text-[11px] font-medium text-[var(--workspace-text)]"
                                             title={
                                                 f.file
                                                     .name
@@ -668,7 +668,7 @@ export function UploadDropzone({
                                         </span>
                                     </div>
 
-                                    <p className="text-[10px] text-muted-foreground">
+                                    <p className="text-[10px] text-[var(--workspace-text-muted)]">
                                         {(
                                             f
                                                 .file

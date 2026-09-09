@@ -65,7 +65,7 @@ export default function CategoryActions({
         <div className="flex justify-end gap-2">
             <Link
                 href={`/workspace/categories/edit/${category.id}`}
-                className="rounded-md border px-3 py-1.5 text-sm hover:bg-muted"
+                className="rounded-md border border-[var(--workspace-border)] px-3 py-1.5 text-xs text-[var(--workspace-text)] transition hover:bg-[var(--workspace-surface-elevated)]"
             >
                 Edit
             </Link>
@@ -75,7 +75,7 @@ export default function CategoryActions({
                     <button
                         type="button"
                         disabled={isDeleting}
-                        className="rounded-md border border-destructive px-3 py-1.5 text-sm text-destructive hover:bg-destructive/10 disabled:opacity-50"
+                        className="rounded-md border border-[var(--workspace-danger)]/30 px-3 py-1.5 text-xs text-[var(--workspace-danger)] transition hover:bg-[var(--workspace-danger)]/10 disabled:opacity-50"
                     >
                         {isDeleting ? "Deleting..." : "Delete"}
                     </button>

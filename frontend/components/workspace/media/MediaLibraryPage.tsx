@@ -1109,7 +1109,7 @@ export default function MediaLibraryPage({
                     <div className="flex items-center justify-between">
                         <h2 className="flex items-center text-xs font-semibold text-[var(--workspace-text-muted)]">
                             {isLoading ? (
-                                <span className="inline-block h-3.5 w-14 animate-pulse rounded bg-muted align-middle" />
+                                <span className="inline-block h-3.5 w-14 animate-pulse rounded bg-[var(--workspace-skeleton)] align-middle" />
                             ) : (
                                 `${pagination?.total ??
                                 media.length

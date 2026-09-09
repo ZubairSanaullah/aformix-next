@@ -2,7 +2,7 @@
 
 import { ImageIcon, SearchX, Trash2 } from "lucide-react";
 
-import { WorkspaceEmptyState, WorkspaceErrorState } from "@/components/workspace/ui";
+import { WorkspaceEmptyState, WorkspaceErrorState, WorkspaceSkeleton } from "@/components/workspace/ui";
 import MediaCard, {
     type MediaItem,
 } from "./MediaCard";
@@ -91,9 +91,9 @@ export default function MediaGrid({
                 {Array.from({
                     length: 10,
                 }).map((_, index) => (
-                    <div
+                    <WorkspaceSkeleton
                         key={index}
-                        className="aspect-square animate-pulse rounded-md bg-muted"
+                        className="aspect-square rounded-md"
                     />
                 ))}
             </div>

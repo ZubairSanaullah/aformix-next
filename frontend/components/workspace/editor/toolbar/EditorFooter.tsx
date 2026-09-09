@@ -28,7 +28,7 @@ export default function EditorFooter({
     );
 
     return (
-        <div className="flex items-center justify-between border-t bg-muted/40 px-4 py-2 text-xs text-muted-foreground">
+        <div className="flex items-center justify-between border-t border-[var(--workspace-border)] bg-[var(--workspace-background)] px-4 py-2 text-xs text-[var(--workspace-text-muted)]">
             <div className="flex items-center gap-5">
                 <span>
                     <strong>{words}</strong> words

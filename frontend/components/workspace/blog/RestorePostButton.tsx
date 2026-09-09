@@ -46,7 +46,7 @@ export default function RestorePostButton({
             type="button"
             onClick={handleRestore}
             disabled={isPending}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--workspace-border)] transition hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--workspace-primary)] disabled:opacity-50"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--workspace-border)] transition hover:bg-[var(--workspace-surface-elevated)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--workspace-primary)] disabled:opacity-50"
             title="Restore post"
             aria-label="Restore post"
         >

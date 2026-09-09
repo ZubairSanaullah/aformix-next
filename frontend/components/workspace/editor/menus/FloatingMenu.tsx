@@ -24,7 +24,7 @@ export default function FloatingMenu({ editor }: Props) {
         <TiptapFloatingMenu
             editor={editor}
         >
-            <div className="flex items-center gap-1 rounded-xl border bg-background p-1 shadow-lg">
+            <div className="flex items-center gap-1 rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] p-1 shadow-[var(--workspace-shadow-lg)]">
                 <ToolbarButton
                     icon={Heading1}
                     title="Heading 1"

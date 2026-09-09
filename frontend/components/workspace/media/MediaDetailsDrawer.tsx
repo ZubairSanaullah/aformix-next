@@ -12,7 +12,7 @@ import {
     SheetTitle,
 } from "@/components/ui/sheet";
 import Textarea from "@/components/ui/Textarea";
-import { Button } from "@/components/ui/button";
+import { WorkspaceButton } from "@/components/workspace/ui";
 
 import type { MediaItem } from "./MediaCard";
 import type { FolderItem } from "./FolderSidebar";
@@ -207,7 +207,7 @@ export default function MediaDetailsDrawer({
                 <div className="mt-6 space-y-6">
 
                     {/* Preview */}
-                    <div className="overflow-hidden rounded-lg border bg-muted">
+                    <div className="overflow-hidden rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface-elevated)]">
                         {media.type === "IMAGE" ? (
                             <img
                                 src={media.url}
@@ -218,7 +218,7 @@ export default function MediaDetailsDrawer({
                                 className="aspect-square w-full object-cover"
                             />
                         ) : (
-                            <div className="flex aspect-square items-center justify-center text-muted-foreground">
+                            <div className="flex aspect-square items-center justify-center text-[var(--workspace-text-muted)]">
                                 {getTypeIcon(media.type)}
                             </div>
                         )}
@@ -229,11 +229,11 @@ export default function MediaDetailsDrawer({
                     <div className="space-y-3">
 
                         <div>
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-xs text-[var(--workspace-text-muted)]">
                                 Filename
                             </p>
 
-                            <p className="truncate text-sm font-medium">
+                            <p className="truncate text-sm font-medium text-[var(--workspace-text)]">
                                 {media.originalName}
                             </p>
                         </div>
@@ -242,11 +242,11 @@ export default function MediaDetailsDrawer({
                         <div className="grid grid-cols-2 gap-4">
 
                             <div>
-                                <p className="text-xs text-muted-foreground">
+                                <p className="text-xs text-[var(--workspace-text-muted)]">
                                     Type
                                 </p>
 
-                                <div className="mt-1 flex items-center gap-2 text-sm">
+                                <div className="mt-1 flex items-center gap-2 text-sm text-[var(--workspace-text)]">
                                     {getTypeIcon(
                                         media.type
                                     )}
@@ -257,11 +257,11 @@ export default function MediaDetailsDrawer({
 
 
                             <div>
-                                <p className="text-xs text-muted-foreground">
+                                <p className="text-xs text-[var(--workspace-text-muted)]">
                                     Size
                                 </p>
 
-                                <p className="mt-1 text-sm">
+                                <p className="mt-1 text-sm text-[var(--workspace-text)]">
                                     {formatFileSize(
                                         media.size
                                     )}
@@ -274,11 +274,11 @@ export default function MediaDetailsDrawer({
                         {(media.width &&
                             media.height) && (
                                 <div>
-                                    <p className="text-xs text-muted-foreground">
+                                    <p className="text-xs text-[var(--workspace-text-muted)]">
                                         Dimensions
                                     </p>
 
-                                    <p className="mt-1 text-sm">
+                                    <p className="mt-1 text-sm text-[var(--workspace-text)]">
                                         {media.width}
                                         {" × "}
                                         {media.height}
@@ -288,11 +288,11 @@ export default function MediaDetailsDrawer({
 
 
                         <div>
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-xs text-[var(--workspace-text-muted)]">
                                 MIME Type
                             </p>
 
-                            <p className="mt-1 text-sm">
+                            <p className="mt-1 text-sm text-[var(--workspace-text)]">
                                 {media.mimeType}
                             </p>
                         </div>
@@ -301,12 +301,12 @@ export default function MediaDetailsDrawer({
 
 
                     {/* Editable fields */}
-                    <div className="space-y-4 border-t pt-4">
+                    <div className="space-y-4 border-t border-[var(--workspace-border)] pt-4">
 
                         <div className="space-y-1.5">
                             <label
                                 htmlFor="media-folder"
-                                className="text-xs font-medium text-muted-foreground"
+                                className="text-xs font-medium text-[var(--workspace-text-muted)]"
                             >
                                 Folder
                             </label>
@@ -318,7 +318,7 @@ export default function MediaDetailsDrawer({
                                     setFolderIdInput(e.target.value)
                                 }
                                 disabled={isSaving || foldersLoading}
-                                className="h-9 w-full rounded-md border bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-ring"
+                                className="h-9 w-full rounded-md border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 text-xs text-[var(--workspace-text)] outline-none focus:border-[var(--workspace-primary)] focus:ring-2 focus:ring-[var(--workspace-primary)]/10"
                             >
                                 {/*
                                  * Ensure the media's current folder always
@@ -344,7 +344,7 @@ export default function MediaDetailsDrawer({
                         <div className="space-y-1.5">
                             <label
                                 htmlFor="media-alt"
-                                className="text-xs font-medium text-muted-foreground"
+                                className="text-xs font-medium text-[var(--workspace-text-muted)]"
                             >
                                 Alt Text
                             </label>
@@ -363,9 +363,10 @@ export default function MediaDetailsDrawer({
 
 
                         <div className="flex gap-2">
-                            <Button
+                            <WorkspaceButton
                                 type="button"
                                 size="sm"
+                                variant="primary"
                                 className="flex-1"
                                 onClick={handleSave}
                                 disabled={!isDirty || isSaving}
@@ -374,17 +375,17 @@ export default function MediaDetailsDrawer({
                                     <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
                                 )}
                                 Save Changes
-                            </Button>
+                            </WorkspaceButton>
 
-                            <Button
+                            <WorkspaceButton
                                 type="button"
                                 size="sm"
-                                variant="outline"
+                                variant="secondary"
                                 onClick={handleCancel}
                                 disabled={!isDirty || isSaving}
                             >
                                 Cancel
-                            </Button>
+                            </WorkspaceButton>
                         </div>
 
                     </div>
@@ -393,20 +394,20 @@ export default function MediaDetailsDrawer({
                     {/* URL */}
                     <div className="space-y-2">
 
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-xs text-[var(--workspace-text-muted)]">
                             Public URL
                         </p>
 
                         <div className="flex items-center gap-2">
 
-                            <p className="flex-1 truncate rounded-md border bg-muted px-3 py-2 text-xs">
+                            <p className="flex-1 truncate rounded-md border border-[var(--workspace-border)] bg-[var(--workspace-surface-elevated)] px-3 py-2 text-xs font-mono text-[var(--workspace-text)]">
                                 {media.url}
                             </p>
 
                             <button
                                 type="button"
                                 onClick={copyUrl}
-                                className="rounded-md border p-2 hover:bg-muted"
+                                className="rounded-md border border-[var(--workspace-border)] p-2 text-[var(--workspace-text)] hover:bg-[var(--workspace-surface-elevated)]"
                             >
                                 <Copy className="h-4 w-4" />
                             </button>

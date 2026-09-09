@@ -10,7 +10,7 @@ import {
     X,
 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { WorkspaceButton } from "@/components/workspace/ui";
 import Input from "@/components/ui/Input";
 import { UploadDropzone } from "@/components/workspace/media/UploadDropzone";
 import MediaGrid from "@/components/workspace/media/MediaGrid";
@@ -222,9 +222,9 @@ export default function MediaPickerDialog({
                     overflow-hidden
                     rounded-2xl
                     border
-                    bg-white
-                    shadow-2xl
-                    dark:bg-zinc-950
+                    border-[var(--workspace-border)]
+                    bg-[var(--workspace-surface)]
+                    shadow-[var(--workspace-shadow-lg)]
                 "
             >
                 {/* Header */}
@@ -234,16 +234,17 @@ export default function MediaPickerDialog({
                         items-center
                         justify-between
                         border-b
+                        border-[var(--workspace-border)]
                         px-6
                         py-4
                     "
                 >
                     <div>
-                        <h2 className="text-lg font-semibold">
+                        <h2 className="text-lg font-semibold text-[var(--workspace-text)]">
                             Select Media
                         </h2>
 
-                        <p className="text-sm text-muted-foreground">
+                        <p className="text-xs text-[var(--workspace-text-muted)]">
                             Choose an image from your library.
                         </p>
                     </div>
@@ -251,18 +252,18 @@ export default function MediaPickerDialog({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-full p-2 hover:bg-muted"
+                        className="rounded-full p-2 text-[var(--workspace-text-muted)] hover:bg-[var(--workspace-surface-elevated)] hover:text-[var(--workspace-text)]"
                     >
                         <X className="h-5 w-5" />
                     </button>
                 </div>
 
                 {/* Upload */}
-                <div className="border-b bg-muted/20 p-6">
+                <div className="border-b border-[var(--workspace-border)] bg-[var(--workspace-surface-elevated)] p-6">
                     {folderId && (
-                        <div className="mb-3 rounded-md border bg-background px-3 py-2 text-xs text-muted-foreground">
+                        <div className="mb-3 rounded-md border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 py-2 text-xs text-[var(--workspace-text-muted)]">
                             New uploads will be added to{" "}
-                            <span className="font-medium text-foreground">
+                            <span className="font-medium text-[var(--workspace-text)]">
                                 {folders.find(
                                     (folder) => folder.id === folderId
                                 )?.name ?? "selected folder"}
@@ -272,9 +273,9 @@ export default function MediaPickerDialog({
                     )}
 
                     {!folderId && (
-                        <div className="mb-3 rounded-md border bg-background px-3 py-2 text-xs text-muted-foreground">
+                        <div className="mb-3 rounded-md border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 py-2 text-xs text-[var(--workspace-text-muted)]">
                             New uploads will be added to the{" "}
-                            <span className="font-medium text-foreground">
+                            <span className="font-medium text-[var(--workspace-text)]">
                                 uploads
                             </span>{" "}
                             folder.
@@ -288,7 +289,7 @@ export default function MediaPickerDialog({
                 </div>
 
                 {/* Search + Folder */}
-                <div className="border-b px-6 py-4">
+                <div className="border-b border-[var(--workspace-border)] px-6 py-4">
                     <div className="flex items-center gap-2">
                         <div className="relative flex-1">
                             <Search
@@ -299,7 +300,7 @@ export default function MediaPickerDialog({
                                     h-4
                                     w-4
                                     -translate-y-1/2
-                                    text-muted-foreground
+                                    text-[var(--workspace-text-muted)]
                                 "
                             />
 
@@ -325,7 +326,7 @@ export default function MediaPickerDialog({
                                         right-3
                                         top-1/2
                                         -translate-y-1/2
-                                        text-muted-foreground
+                                        text-[var(--workspace-text-muted)]
                                     "
                                 >
                                     <X className="h-4 w-4" />
@@ -344,12 +345,15 @@ export default function MediaPickerDialog({
                                 h-10
                                 rounded-md
                                 border
-                                bg-background
+                                border-[var(--workspace-border)]
+                                bg-[var(--workspace-surface)]
                                 px-3
-                                text-sm
+                                text-xs
+                                text-[var(--workspace-text)]
                                 outline-none
+                                focus:border-[var(--workspace-primary)]
                                 focus:ring-2
-                                focus:ring-ring
+                                focus:ring-[var(--workspace-primary)]/10
                             "
                         >
                             <option value="">
@@ -399,13 +403,13 @@ export default function MediaPickerDialog({
                                 pagination.totalPages >
                                 1 && (
                                     <div className="flex items-center justify-between pt-6">
-                                        <span className="text-xs text-muted-foreground">
+                                        <span className="text-xs text-[var(--workspace-text-muted)]">
                                             {pagination.total}{" "}
                                             items
                                         </span>
 
                                         <div className="flex items-center gap-2">
-                                            <Button
+                                            <WorkspaceButton
                                                 variant="outline"
                                                 size="sm"
                                                 onClick={
@@ -418,9 +422,9 @@ export default function MediaPickerDialog({
                                             >
                                                 <ChevronLeft className="mr-1 h-4 w-4" />
                                                 Previous
-                                            </Button>
+                                            </WorkspaceButton>
 
-                                            <span className="min-w-16 text-center text-sm font-medium">
+                                            <span className="min-w-16 text-center text-xs font-medium text-[var(--workspace-text)]">
                                                 Page{" "}
                                                 {
                                                     pagination.page
@@ -431,7 +435,7 @@ export default function MediaPickerDialog({
                                                 }
                                             </span>
 
-                                            <Button
+                                            <WorkspaceButton
                                                 variant="outline"
                                                 size="sm"
                                                 onClick={
@@ -444,7 +448,7 @@ export default function MediaPickerDialog({
                                             >
                                                 Next
                                                 <ChevronRight className="ml-1 h-4 w-4" />
-                                            </Button>
+                                            </WorkspaceButton>
                                         </div>
                                     </div>
                                 )}
@@ -459,18 +463,20 @@ export default function MediaPickerDialog({
                         justify-end
                         gap-3
                         border-t
+                        border-[var(--workspace-border)]
                         px-6
                         py-4
                     "
                 >
-                    <Button
-                        variant="outline"
+                    <WorkspaceButton
+                        variant="secondary"
                         onClick={onClose}
                     >
                         Cancel
-                    </Button>
+                    </WorkspaceButton>
 
-                    <Button
+                    <WorkspaceButton
+                        variant="primary"
                         disabled={!selected}
                         onClick={() => {
                             if (!selected) return;
@@ -481,7 +487,7 @@ export default function MediaPickerDialog({
                     >
                         <Check className="mr-2 h-4 w-4" />
                         Insert Image
-                    </Button>
+                    </WorkspaceButton>
                 </div>
             </div>
         </div>
