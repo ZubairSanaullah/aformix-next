@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Plus } from "lucide-react";
 
 import { prisma } from "@/lib/prisma";
 import { requireAdmin, isAuthorizationError } from "@/lib/auth/authorization";
-import { AccessRestricted } from "@/components/workspace/ui";
-
-import SectionHeader from "@/components/ui/SectionHeader";
-import { Button } from "@/components/ui/button";
+import {
+    AccessRestricted,
+    WorkspaceButton,
+    WorkspacePageActions,
+    WorkspacePageHeader,
+} from "@/components/workspace/ui";
 import TagsTable from "@/components/workspace/tags/TagsTable";
 
 export default async function TagsPage() {
@@ -42,14 +45,24 @@ export default async function TagsPage() {
     });
 
     return (
-        <div className="space-y-8">
-            <SectionHeader
+        <div className="space-y-6">
+            <WorkspacePageHeader
                 title="Tags"
                 description="Organize posts with reusable tags."
-                action={
-                    <Link href="/workspace/tags/create">
-                        <Button>Create Tag</Button>
-                    </Link>
+                breadcrumbs={[
+                    { label: "Workspace", href: "/workspace" },
+                    { label: "Blog", href: "/workspace/blog" },
+                    { label: "Tags" },
+                ]}
+                actions={
+                    <WorkspacePageActions>
+                        <Link href="/workspace/tags/create">
+                            <WorkspaceButton variant="primary" size="md">
+                                <Plus className="h-4 w-4" />
+                                Create Tag
+                            </WorkspaceButton>
+                        </Link>
+                    </WorkspacePageActions>
                 }
             />
 

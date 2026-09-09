@@ -1,17 +1,16 @@
 import { Prisma } from "@prisma/client";
 import { Tag } from "lucide-react";
 
-import { WorkspaceEmptyState } from "@/components/workspace/ui";
-import TagActions from "./TagActions";
-
 import {
-    Table,
-    TableBody,
-    TableCell,
-    TableHead,
-    TableHeader,
-    TableRow,
-} from "@/components/ui/table";
+    WorkspaceEmptyState,
+    WorkspaceTable,
+    WorkspaceTableBody,
+    WorkspaceTableCell,
+    WorkspaceTableHead,
+    WorkspaceTableHeader,
+    WorkspaceTableRow,
+} from "@/components/workspace/ui";
+import TagActions from "./TagActions";
 
 type TagWithCount = Prisma.TagGetPayload<{
     include: {
@@ -75,41 +74,41 @@ export default function TagsTable({
             </div>
 
             {/* Desktop Table */}
-            <div className="hidden md:block rounded-xl border bg-card">
-                <Table>
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>Name</TableHead>
-                            <TableHead>Slug</TableHead>
-                            <TableHead>Posts</TableHead>
-                            <TableHead className="text-right">
+            <div className="hidden md:block">
+                <WorkspaceTable>
+                    <WorkspaceTableHeader>
+                        <WorkspaceTableRow>
+                            <WorkspaceTableHead>Name</WorkspaceTableHead>
+                            <WorkspaceTableHead>Slug</WorkspaceTableHead>
+                            <WorkspaceTableHead>Posts</WorkspaceTableHead>
+                            <WorkspaceTableHead className="text-right">
                                 Actions
-                            </TableHead>
-                        </TableRow>
-                    </TableHeader>
+                            </WorkspaceTableHead>
+                        </WorkspaceTableRow>
+                    </WorkspaceTableHeader>
 
-                    <TableBody>
+                    <WorkspaceTableBody>
                         {tags.map((tag) => (
-                            <TableRow key={tag.id}>
-                                <TableCell className="font-medium">
+                            <WorkspaceTableRow key={tag.id}>
+                                <WorkspaceTableCell className="font-medium text-[var(--workspace-text)]">
                                     {tag.name}
-                                </TableCell>
+                                </WorkspaceTableCell>
 
-                                <TableCell className="text-muted-foreground">
+                                <WorkspaceTableCell className="font-mono text-[var(--workspace-text-muted)]">
                                     {tag.slug}
-                                </TableCell>
+                                </WorkspaceTableCell>
 
-                                <TableCell>
+                                <WorkspaceTableCell className="text-[var(--workspace-text-muted)]">
                                     {tag._count.posts}
-                                </TableCell>
+                                </WorkspaceTableCell>
 
-                                <TableCell className="text-right">
+                                <WorkspaceTableCell className="text-right">
                                     <TagActions tag={tag} />
-                                </TableCell>
-                            </TableRow>
+                                </WorkspaceTableCell>
+                            </WorkspaceTableRow>
                         ))}
-                    </TableBody>
-                </Table>
+                    </WorkspaceTableBody>
+                </WorkspaceTable>
             </div>
         </div>
     );

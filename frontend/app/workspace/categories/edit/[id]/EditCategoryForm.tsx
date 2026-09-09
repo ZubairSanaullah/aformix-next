@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import type { Category } from "@prisma/client";
 
+import { WorkspacePageHeader } from "@/components/workspace/ui";
 import CategoryForm from "@/components/workspace/categories/CategoryForm";
 import type { CategoryInput } from "@/lib/validations/category";
 
@@ -51,13 +52,26 @@ export default function EditCategoryForm({
     };
 
     return (
-        <CategoryForm
-            mode="edit"
-            defaultValues={{
-                name: category.name,
-                description: category.description ?? "",
-            }}
-            onSubmit={onSubmit}
-        />
+        <div className="space-y-6">
+            <WorkspacePageHeader
+                title="Edit Category"
+                description={`Editing category "${category.name}".`}
+                breadcrumbs={[
+                    { label: "Workspace", href: "/workspace" },
+                    { label: "Blog", href: "/workspace/blog" },
+                    { label: "Categories", href: "/workspace/categories" },
+                    { label: "Edit" },
+                ]}
+            />
+
+            <CategoryForm
+                mode="edit"
+                defaultValues={{
+                    name: category.name,
+                    description: category.description ?? "",
+                }}
+                onSubmit={onSubmit}
+            />
+        </div>
     );
 }

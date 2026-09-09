@@ -3,6 +3,7 @@
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 
+import { WorkspacePageHeader } from "@/components/workspace/ui";
 import CategoryForm from "@/components/workspace/categories/CategoryForm";
 import type { CategoryInput } from "@/lib/validations/category";
 
@@ -37,16 +38,17 @@ export default function CreateCategoryPage() {
     };
 
     return (
-        <div className="space-y-8">
-            <div>
-                <h1 className="text-3xl font-bold tracking-tight">
-                    Create New Category
-                </h1>
-
-                <p className="mt-2 text-muted-foreground">
-                    Create a new category for your blog.
-                </p>
-            </div>
+        <div className="space-y-6">
+            <WorkspacePageHeader
+                title="Create Category"
+                description="Create a new category for your blog."
+                breadcrumbs={[
+                    { label: "Workspace", href: "/workspace" },
+                    { label: "Blog", href: "/workspace/blog" },
+                    { label: "Categories", href: "/workspace/categories" },
+                    { label: "Create" },
+                ]}
+            />
 
             <CategoryForm
                 mode="create"

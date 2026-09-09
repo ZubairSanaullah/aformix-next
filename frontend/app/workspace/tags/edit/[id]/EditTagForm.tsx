@@ -3,8 +3,8 @@
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
+import { WorkspacePageHeader } from "@/components/workspace/ui";
 import TagForm from "@/components/workspace/tags/TagForm";
-
 import { TagInput } from "@/lib/validations/tag";
 
 interface EditTagFormProps {
@@ -47,13 +47,26 @@ export default function EditTagForm({
     }
 
     return (
-        <TagForm
-            mode="edit"
-            defaultValues={{
-                name: tag.name,
-                description: tag.description ?? "",
-            }}
-            onSubmit={handleSubmit}
-        />
+        <div className="space-y-6">
+            <WorkspacePageHeader
+                title="Edit Tag"
+                description={`Editing tag "${tag.name}".`}
+                breadcrumbs={[
+                    { label: "Workspace", href: "/workspace" },
+                    { label: "Blog", href: "/workspace/blog" },
+                    { label: "Tags", href: "/workspace/tags" },
+                    { label: "Edit" },
+                ]}
+            />
+
+            <TagForm
+                mode="edit"
+                defaultValues={{
+                    name: tag.name,
+                    description: tag.description ?? "",
+                }}
+                onSubmit={handleSubmit}
+            />
+        </div>
     );
 }

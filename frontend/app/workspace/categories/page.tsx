@@ -1,8 +1,15 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Plus } from "lucide-react";
+
 import { prisma } from "@/lib/prisma";
 import { requireAdmin, isAuthorizationError } from "@/lib/auth/authorization";
-import { AccessRestricted } from "@/components/workspace/ui";
+import {
+    AccessRestricted,
+    WorkspaceButton,
+    WorkspacePageActions,
+    WorkspacePageHeader,
+} from "@/components/workspace/ui";
 import CategoriesTable from "@/components/workspace/categories/CategoriesTable";
 
 export default async function CategoriesPage() {
@@ -38,25 +45,26 @@ export default async function CategoriesPage() {
     });
 
     return (
-        <div className="space-y-8">
-            <div className="flex items-center justify-between">
-                <div>
-                    <h1 className="text-3xl font-bold">
-                        Categories
-                    </h1>
-
-                    <p className="mt-2 text-muted-foreground">
-                        Organize your blog posts into categories.
-                    </p>
-                </div>
-
-                <Link
-                    href="/workspace/categories/create"
-                    className="inline-flex items-center rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:opacity-90"
-                >
-                    New Category
-                </Link>
-            </div>
+        <div className="space-y-6">
+            <WorkspacePageHeader
+                title="Categories"
+                description="Organize your blog posts into categories."
+                breadcrumbs={[
+                    { label: "Workspace", href: "/workspace" },
+                    { label: "Blog", href: "/workspace/blog" },
+                    { label: "Categories" },
+                ]}
+                actions={
+                    <WorkspacePageActions>
+                        <Link href="/workspace/categories/create">
+                            <WorkspaceButton variant="primary" size="md">
+                                <Plus className="h-4 w-4" />
+                                New Category
+                            </WorkspaceButton>
+                        </Link>
+                    </WorkspacePageActions>
+                }
+            />
 
             <CategoriesTable categories={categories} />
         </div>

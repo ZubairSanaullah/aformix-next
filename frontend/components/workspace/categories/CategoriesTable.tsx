@@ -1,7 +1,15 @@
 import { Prisma } from "@prisma/client";
 import { FolderTree } from "lucide-react";
 
-import { WorkspaceEmptyState } from "@/components/workspace/ui";
+import {
+    WorkspaceEmptyState,
+    WorkspaceTable,
+    WorkspaceTableBody,
+    WorkspaceTableCell,
+    WorkspaceTableHead,
+    WorkspaceTableHeader,
+    WorkspaceTableRow,
+} from "@/components/workspace/ui";
 import CategoryActions from "./CategoryActions";
 
 type CategoryWithCount = Prisma.CategoryGetPayload<{
@@ -66,55 +74,52 @@ export default function CategoriesTable({
             </div>
 
             {/* Desktop Table */}
-            <div className="hidden md:block rounded-2xl border bg-card overflow-hidden">
-                <table className="w-full">
-                    <thead>
-                        <tr className="border-b">
-                            <th className="px-6 py-4 text-left font-medium">
+            <div className="hidden md:block">
+                <WorkspaceTable>
+                    <WorkspaceTableHeader>
+                        <WorkspaceTableRow>
+                            <WorkspaceTableHead>
                                 Name
-                            </th>
+                            </WorkspaceTableHead>
 
-                            <th className="px-6 py-4 text-left font-medium">
+                            <WorkspaceTableHead>
                                 Slug
-                            </th>
+                            </WorkspaceTableHead>
 
-                            <th className="px-6 py-4 text-left font-medium">
+                            <WorkspaceTableHead>
                                 Posts
-                            </th>
+                            </WorkspaceTableHead>
 
-                            <th className="px-6 py-4 text-right font-medium">
+                            <WorkspaceTableHead className="text-right">
                                 Actions
-                            </th>
-                        </tr>
-                    </thead>
+                            </WorkspaceTableHead>
+                        </WorkspaceTableRow>
+                    </WorkspaceTableHeader>
 
-                    <tbody>
+                    <WorkspaceTableBody>
                         {categories.map((category) => (
-                            <tr
-                                key={category.id}
-                                className="border-b last:border-0"
-                            >
-                                <td className="px-6 py-4 font-medium">
+                            <WorkspaceTableRow key={category.id}>
+                                <WorkspaceTableCell className="font-medium text-[var(--workspace-text)]">
                                     {category.name}
-                                </td>
+                                </WorkspaceTableCell>
 
-                                <td className="px-6 py-4 text-muted-foreground">
+                                <WorkspaceTableCell className="font-mono text-[var(--workspace-text-muted)]">
                                     {category.slug}
-                                </td>
+                                </WorkspaceTableCell>
 
-                                <td className="px-6 py-4">
+                                <WorkspaceTableCell className="text-[var(--workspace-text-muted)]">
                                     {category._count.posts}
-                                </td>
+                                </WorkspaceTableCell>
 
-                                <td className="px-6 py-4 text-right">
+                                <WorkspaceTableCell className="text-right">
                                     <CategoryActions
                                         category={category}
                                     />
-                                </td>
-                            </tr>
+                                </WorkspaceTableCell>
+                            </WorkspaceTableRow>
                         ))}
-                    </tbody>
-                </table>
+                    </WorkspaceTableBody>
+                </WorkspaceTable>
             </div>
         </div>
     );

@@ -3,8 +3,8 @@
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
+import { WorkspacePageHeader } from "@/components/workspace/ui";
 import TagForm from "@/components/workspace/tags/TagForm";
-
 import { TagInput } from "@/lib/validations/tag";
 
 export default function CreateTagPage() {
@@ -37,9 +37,22 @@ export default function CreateTagPage() {
     }
 
     return (
-        <TagForm
-            mode="create"
-            onSubmit={handleSubmit}
-        />
+        <div className="space-y-6">
+            <WorkspacePageHeader
+                title="Create Tag"
+                description="Create a reusable tag for your blog."
+                breadcrumbs={[
+                    { label: "Workspace", href: "/workspace" },
+                    { label: "Blog", href: "/workspace/blog" },
+                    { label: "Tags", href: "/workspace/tags" },
+                    { label: "Create" },
+                ]}
+            />
+
+            <TagForm
+                mode="create"
+                onSubmit={handleSubmit}
+            />
+        </div>
     );
 }

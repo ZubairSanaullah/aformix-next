@@ -3,8 +3,11 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import Input from "@/components/ui/Input";
-import Textarea from "@/components/ui/Textarea";
+import {
+    WorkspaceButton,
+    WorkspaceInput,
+    WorkspaceTextarea,
+} from "@/components/workspace/ui";
 
 import {
     categorySchema,
@@ -42,16 +45,16 @@ export default function CategoryForm({
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="space-y-6 rounded-xl border bg-card p-6"
+            className="space-y-6 rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] p-6 shadow-sm"
         >
             <div>
-                <h2 className="text-2xl font-semibold">
+                <h2 className="text-xl font-semibold text-[var(--workspace-text)]">
                     {mode === "create"
                         ? "Create Category"
                         : "Edit Category"}
                 </h2>
 
-                <p className="mt-2 text-sm text-muted-foreground">
+                <p className="mt-1 text-xs text-[var(--workspace-text-muted)]">
                     {mode === "create"
                         ? "Create a new category for your blog."
                         : "Update an existing category."}
@@ -59,59 +62,35 @@ export default function CategoryForm({
             </div>
 
             {/* Name */}
-            <div className="space-y-2">
-                <label htmlFor="category-name" className="text-sm font-medium">
-                    Name
-                </label>
-
-                <Input
-                    id="category-name"
-                    placeholder="Category name..."
-                    aria-invalid={Boolean(errors.name)}
-                    aria-describedby={errors.name ? "category-name-error" : undefined}
-                    {...register("name")}
-                />
-
-                {errors.name && (
-                    <p id="category-name-error" role="alert" className="text-sm text-red-500">
-                        {errors.name.message}
-                    </p>
-                )}
-            </div>
+            <WorkspaceInput
+                id="category-name"
+                label="Name"
+                placeholder="Category name..."
+                error={errors.name?.message}
+                {...register("name")}
+            />
 
             {/* Description */}
-            <div className="space-y-2">
-                <label htmlFor="category-description" className="text-sm font-medium">
-                    Description
-                </label>
+            <WorkspaceTextarea
+                id="category-description"
+                label="Description"
+                rows={4}
+                placeholder="Optional description..."
+                error={errors.description?.message}
+                {...register("description")}
+            />
 
-                <Textarea
-                    id="category-description"
-                    rows={4}
-                    placeholder="Optional description..."
-                    aria-invalid={Boolean(errors.description)}
-                    aria-describedby={errors.description ? "category-description-error" : undefined}
-                    {...register("description")}
-                />
-
-                {errors.description && (
-                    <p id="category-description-error" role="alert" className="text-sm text-red-500">
-                        {errors.description.message}
-                    </p>
-                )}
-            </div>
-
-            <button
+            <WorkspaceButton
                 type="submit"
+                variant="primary"
                 disabled={isSubmitting}
-                className="rounded-lg bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
             >
                 {isSubmitting
                     ? "Saving..."
                     : mode === "create"
                         ? "Create Category"
                         : "Update Category"}
-            </button>
+            </WorkspaceButton>
         </form>
     );
 }
