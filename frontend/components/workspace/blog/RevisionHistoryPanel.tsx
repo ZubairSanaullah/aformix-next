@@ -13,6 +13,7 @@ import Badge from "@/components/ui/Badge";
 import Divider from "@/components/ui/Divider";
 import Skeleton from "@/components/ui/Skeleton";
 import { Button } from "@/components/ui/button";
+import { WorkspaceErrorState } from "@/components/workspace/ui";
 
 import RevisionPreviewDrawer from "@/components/workspace/blog/revisions/RevisionPreviewDrawer";
 import RevisionDiffDrawer from "./revisions/RevisionDiffDrawer";
@@ -291,47 +292,12 @@ export default function RevisionHistoryPanel({
                 )}
 
                 {!loading && error && (
-                    <div
-                        className="
-                            rounded-xl
-                            border
-                            border-[var(--workspace-border)]
-                            bg-[var(--workspace-surface-elevated)]
-                            px-4
-                            py-6
-                            text-center
-                        "
-                    >
-                        <p
-                            className="
-                                text-xs
-                                font-medium
-                                text-[var(--workspace-text)]
-                            "
-                        >
-                            Unable to load revisions
-                        </p>
-
-                        <p
-                            className="
-                                mt-1
-                                text-[11px]
-                                text-[var(--workspace-text-muted)]
-                            "
-                        >
-                            {error}
-                        </p>
-
-                        <Button
-                            type="button"
-                            size="sm"
-                            variant="outline"
-                            onClick={fetchRevisions}
-                            className="mt-4 h-8 rounded-lg text-[11px]"
-                        >
-                            Try again
-                        </Button>
-                    </div>
+                    <WorkspaceErrorState
+                        compact
+                        title="Unable to load revisions"
+                        description="An unexpected error occurred while loading revision history. Please try again."
+                        onRetry={fetchRevisions}
+                    />
                 )}
 
                 {!loading &&
