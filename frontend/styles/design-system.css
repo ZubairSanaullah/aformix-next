@@ -131,46 +131,25 @@
 
   /* Workspace scrollbar */
 
-  .workspace-scrollbar,
-  .workspace-root [class*="overflow-x-auto"],
-  .workspace-root .overflow-x-auto,
-  #main-content [class*="overflow-x-auto"],
-  #main-content .overflow-x-auto {
+  .workspace-scrollbar {
     scrollbar-width: thin;
     scrollbar-color: var(--workspace-border-strong) transparent;
   }
 
-  .workspace-scrollbar::-webkit-scrollbar,
-  .workspace-root [class*="overflow-x-auto"]::-webkit-scrollbar,
-  .workspace-root .overflow-x-auto::-webkit-scrollbar,
-  #main-content [class*="overflow-x-auto"]::-webkit-scrollbar,
-  #main-content .overflow-x-auto::-webkit-scrollbar {
+  .workspace-scrollbar::-webkit-scrollbar {
     width: 5px;
-    height: 4px;
   }
 
-  .workspace-scrollbar::-webkit-scrollbar-track,
-  .workspace-root [class*="overflow-x-auto"]::-webkit-scrollbar-track,
-  .workspace-root .overflow-x-auto::-webkit-scrollbar-track,
-  #main-content [class*="overflow-x-auto"]::-webkit-scrollbar-track,
-  #main-content .overflow-x-auto::-webkit-scrollbar-track {
+  .workspace-scrollbar::-webkit-scrollbar-track {
     background: transparent;
   }
 
-  .workspace-scrollbar::-webkit-scrollbar-thumb,
-  .workspace-root [class*="overflow-x-auto"]::-webkit-scrollbar-thumb,
-  .workspace-root .overflow-x-auto::-webkit-scrollbar-thumb,
-  #main-content [class*="overflow-x-auto"]::-webkit-scrollbar-thumb,
-  #main-content .overflow-x-auto::-webkit-scrollbar-thumb {
+  .workspace-scrollbar::-webkit-scrollbar-thumb {
     border-radius: 999px;
     background: var(--workspace-border-strong);
   }
 
-  .workspace-scrollbar::-webkit-scrollbar-thumb:hover,
-  .workspace-root [class*="overflow-x-auto"]::-webkit-scrollbar-thumb:hover,
-  .workspace-root .overflow-x-auto::-webkit-scrollbar-thumb:hover,
-  #main-content [class*="overflow-x-auto"]::-webkit-scrollbar-thumb:hover,
-  #main-content .overflow-x-auto::-webkit-scrollbar-thumb:hover {
+  .workspace-scrollbar::-webkit-scrollbar-thumb:hover {
     background: var(--workspace-text-subtle);
   }
 
@@ -783,7 +762,6 @@ html.light .slider-nav-btn {
 /* ─── Global Scrollbar ──────────────────────────────── */
 ::-webkit-scrollbar {
   width: 8px;
-  height: 4px;
 }
 
 ::-webkit-scrollbar-track {
