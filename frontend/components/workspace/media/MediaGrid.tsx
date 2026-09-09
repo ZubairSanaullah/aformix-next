@@ -77,7 +77,7 @@ export default function MediaGrid({
         return (
             <WorkspaceErrorState
                 title="Failed to load media"
-                description={error}
+                description="An unexpected error occurred while loading media items. Please try again."
             />
         );
     }
