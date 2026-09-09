@@ -9,11 +9,13 @@ import {
     GitCompare,
 } from "lucide-react";
 
-import Badge from "@/components/ui/Badge";
-import Divider from "@/components/ui/Divider";
-import Skeleton from "@/components/ui/Skeleton";
-import { Button } from "@/components/ui/button";
-import { WorkspaceErrorState } from "@/components/workspace/ui";
+import {
+    WorkspaceBadge,
+    WorkspaceButton,
+    WorkspaceDivider,
+    WorkspaceErrorState,
+    WorkspaceSkeleton,
+} from "@/components/workspace/ui";
 
 import RevisionPreviewDrawer from "@/components/workspace/blog/revisions/RevisionPreviewDrawer";
 import RevisionDiffDrawer from "./revisions/RevisionDiffDrawer";
@@ -209,7 +211,7 @@ export default function RevisionHistoryPanel({
                         </div>
                     </div>
 
-                    <Button
+                    <WorkspaceButton
                         type="button"
                         size="sm"
                         variant="ghost"
@@ -234,7 +236,7 @@ export default function RevisionHistoryPanel({
                                     : ""
                                 }`}
                         />
-                    </Button>
+                    </WorkspaceButton>
                 </div>
 
                 <div className="mt-4 flex items-center justify-between gap-3">
@@ -253,12 +255,12 @@ export default function RevisionHistoryPanel({
                             : "revisions"}
                     </div>
 
-                    <Button
+                    <WorkspaceButton
                         type="button"
                         size="sm"
                         variant={
                             compareMode
-                                ? "default"
+                                ? "primary"
                                 : "outline"
                         }
                         onClick={() => {
@@ -275,19 +277,19 @@ export default function RevisionHistoryPanel({
                         {compareMode
                             ? "Cancel Compare"
                             : "Compare"}
-                    </Button>
+                    </WorkspaceButton>
                 </div>
             </div>
 
-            <Divider />
+            <WorkspaceDivider />
 
             {/* Content */}
             <div className="p-5">
                 {loading && (
                     <div className="space-y-3">
-                        <Skeleton className="h-24 rounded-xl" />
-                        <Skeleton className="h-24 rounded-xl" />
-                        <Skeleton className="h-24 rounded-xl" />
+                        <WorkspaceSkeleton className="h-24 rounded-xl" />
+                        <WorkspaceSkeleton className="h-24 rounded-xl" />
+                        <WorkspaceSkeleton className="h-24 rounded-xl" />
                     </div>
                 )}
 
@@ -433,13 +435,13 @@ export default function RevisionHistoryPanel({
                                                 </p>
                                             </div>
 
-                                            <Badge
+                                            <WorkspaceBadge
                                                 variant={getStatusVariant(
                                                     revision.status
                                                 )}
                                             >
                                                 {revision.status}
-                                            </Badge>
+                                            </WorkspaceBadge>
                                         </div>
 
                                         <div
@@ -545,7 +547,7 @@ export default function RevisionHistoryPanel({
                                 </p>
                             </div>
 
-                            <Button
+                            <WorkspaceButton
                                 type="button"
                                 size="sm"
                                 disabled={
@@ -561,7 +563,7 @@ export default function RevisionHistoryPanel({
                                 {loadingComparison
                                     ? "Loading..."
                                     : "Compare Selected"}
-                            </Button>
+                            </WorkspaceButton>
                         </div>
                     </div>
                 )}

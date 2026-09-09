@@ -89,6 +89,7 @@
     --workspace-background: #f8fafc;
     --workspace-surface: #ffffff;
     --workspace-surface-elevated: #ffffff;
+    --workspace-skeleton: #e2e8f0;
 
     /* Workspace borders */
     --workspace-border: #e2e8f0;
@@ -162,6 +163,7 @@
     --workspace-background: #0b1120;
     --workspace-surface: #111827;
     --workspace-surface-elevated: #172033;
+    --workspace-skeleton: #1e293b;
 
     --workspace-border: #263244;
     --workspace-border-strong: #334155;

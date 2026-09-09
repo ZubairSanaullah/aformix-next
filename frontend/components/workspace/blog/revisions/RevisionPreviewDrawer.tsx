@@ -17,10 +17,10 @@ const Editor = dynamic(() => import("@/components/workspace/editor/Editor"), {
     ssr: false,
     loading: () => (
         <div className="space-y-3 py-2">
-            <Skeleton className="h-6 w-3/4" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-5/6" />
-            <Skeleton className="h-4 w-2/3" />
+            <WorkspaceSkeleton className="h-6 w-3/4" />
+            <WorkspaceSkeleton className="h-4 w-full" />
+            <WorkspaceSkeleton className="h-4 w-5/6" />
+            <WorkspaceSkeleton className="h-4 w-2/3" />
         </div>
     ),
 });
@@ -44,10 +44,12 @@ import {
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 
-import Badge from "@/components/ui/Badge";
-import Divider from "@/components/ui/Divider";
-import Skeleton from "@/components/ui/Skeleton";
-import WorkspaceButton from "@/components/workspace/ui/WorkspaceButton";
+import {
+    WorkspaceBadge,
+    WorkspaceButton,
+    WorkspaceDivider,
+    WorkspaceSkeleton,
+} from "@/components/workspace/ui";
 import RevisionDiffDrawer from "./RevisionDiffDrawer";
 import type { Revision } from "./types";
 
@@ -280,18 +282,18 @@ export default function RevisionPreviewDrawer({
                     </SheetHeader>
 
 
-                    <Divider className="my-6 border-[var(--workspace-border)]" />
+                    <WorkspaceDivider className="my-6" />
 
 
                     {loading && (
 
                         <div className="space-y-4">
 
-                            <Skeleton className="h-8 w-2/3" />
+                            <WorkspaceSkeleton className="h-8 w-2/3" />
 
-                            <Skeleton className="h-5 w-1/3" />
+                            <WorkspaceSkeleton className="h-5 w-1/3" />
 
-                            <Skeleton className="h-80 rounded-xl" />
+                            <WorkspaceSkeleton className="h-80 rounded-xl" />
 
                         </div>
 
@@ -319,7 +321,7 @@ export default function RevisionPreviewDrawer({
                                 </div>
 
 
-                                <Badge
+                                <WorkspaceBadge
                                     variant={
                                         revision.status === "PUBLISHED"
                                             ? "success"
@@ -329,7 +331,7 @@ export default function RevisionPreviewDrawer({
                                     }
                                 >
                                     {revision.status}
-                                </Badge>
+                                </WorkspaceBadge>
 
                             </div>
 
@@ -380,7 +382,7 @@ export default function RevisionPreviewDrawer({
 
 
 
-                            <Divider className="border-[var(--workspace-border)]" />
+                            <WorkspaceDivider />
 
 
                             <div>
@@ -405,7 +407,7 @@ export default function RevisionPreviewDrawer({
 
 
 
-                            <Divider className="border-[var(--workspace-border)]" />
+                            <WorkspaceDivider />
 
 
 
