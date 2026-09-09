@@ -2,7 +2,7 @@
 
 import { ImageIcon, SearchX, Trash2 } from "lucide-react";
 
-import { WorkspaceEmptyState } from "@/components/workspace/ui";
+import { WorkspaceEmptyState, WorkspaceErrorState } from "@/components/workspace/ui";
 import MediaCard, {
     type MediaItem,
 } from "./MediaCard";
@@ -75,11 +75,10 @@ export default function MediaGrid({
      */
     if (error) {
         return (
-            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed py-16 text-center">
-                <p className="text-sm text-destructive">
-                    {error}
-                </p>
-            </div>
+            <WorkspaceErrorState
+                title="Failed to load media"
+                description={error}
+            />
         );
     }
 

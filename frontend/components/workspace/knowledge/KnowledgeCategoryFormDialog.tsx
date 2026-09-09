@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/dialog";
 
 import {
+    WorkspaceAlert,
     WorkspaceButton,
     WorkspaceInput,
     WorkspaceTextarea,
@@ -211,14 +212,12 @@ export default function KnowledgeCategoryFormDialog({
 
                     <div className="space-y-4 py-4">
                         {error && (
-                            <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3">
-                                <p className="text-xs font-medium text-red-800">
-                                    Unable to save category
-                                </p>
-                                <p className="mt-1 text-xs leading-5 text-red-700">
-                                    {error}
-                                </p>
-                            </div>
+                            <WorkspaceAlert
+                                variant="danger"
+                                title="Unable to save category"
+                            >
+                                {error}
+                            </WorkspaceAlert>
                         )}
 
                         <div>

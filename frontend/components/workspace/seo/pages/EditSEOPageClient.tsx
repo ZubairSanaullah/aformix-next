@@ -15,6 +15,7 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { WorkspaceAlert } from "@/components/workspace/ui";
 
 import SEOPageForm from "@/components/workspace/seo/forms/SEOPageForm";
 import type { SEOPageInput } from "@/lib/validations/seo";
@@ -147,14 +148,12 @@ export default function EditSEOPageClient({
                     </AlertDialogHeader>
 
                     {deleteError && (
-                        <div className="rounded-xl border border-[var(--workspace-danger)]/30 bg-[var(--workspace-danger)]/5 p-4">
-                            <p className="text-sm font-medium text-[var(--workspace-danger)]">
-                                Unable to delete this SEO page
-                            </p>
-                            <p className="mt-1 text-xs leading-5 text-[var(--workspace-text-muted)]">
-                                {deleteError}
-                            </p>
-                        </div>
+                        <WorkspaceAlert
+                            variant="danger"
+                            title="Unable to delete this SEO page"
+                        >
+                            {deleteError}
+                        </WorkspaceAlert>
                     )}
 
                     <AlertDialogFooter>

@@ -15,6 +15,7 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { WorkspaceAlert } from "@/components/workspace/ui";
 
 interface DeleteSEOPageButtonProps {
     pageId: string;
@@ -105,15 +106,12 @@ export default function DeleteSEOPageButton({
                 </AlertDialogHeader>
 
                 {error && (
-                    <div className="rounded-xl border border-[var(--workspace-danger)]/30 bg-[var(--workspace-danger)]/5 p-4">
-                        <p className="text-sm font-medium text-[var(--workspace-danger)]">
-                            Unable to delete this SEO page
-                        </p>
-
-                        <p className="mt-1 text-xs leading-5 text-[var(--workspace-text-muted)]">
-                            {error}
-                        </p>
-                    </div>
+                    <WorkspaceAlert
+                        variant="danger"
+                        title="Unable to delete this SEO page"
+                    >
+                        {error}
+                    </WorkspaceAlert>
                 )}
 
                 <AlertDialogFooter>

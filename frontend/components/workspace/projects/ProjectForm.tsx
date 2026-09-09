@@ -7,6 +7,7 @@ import { Building2, User, X } from "lucide-react";
 import type { ProjectPriority, ProjectStatus } from "@prisma/client";
 
 import {
+    WorkspaceAlert,
     WorkspaceButton,
     WorkspaceCard,
     WorkspaceCardHeader,
@@ -617,9 +618,12 @@ export default function ProjectForm({
                 </div>
 
                 {submitError && (
-                    <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+                    <WorkspaceAlert
+                        variant="danger"
+                        title="Unable to save project"
+                    >
                         {submitError}
-                    </div>
+                    </WorkspaceAlert>
                 )}
 
                 <div className="flex flex-col-reverse gap-2 border-t border-[var(--workspace-border)] pt-5 sm:flex-row sm:justify-end">

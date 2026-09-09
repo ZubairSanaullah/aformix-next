@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import {
+    WorkspaceAlert,
     WorkspaceButton,
     WorkspaceInput,
     WorkspaceSelect,
@@ -289,15 +290,12 @@ export default function TaskForm({
             {/* Error */}
 
             {error && (
-                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3">
-                    <p className="text-sm font-medium text-red-800">
-                        Unable to save task
-                    </p>
-
-                    <p className="mt-1 text-xs leading-5 text-red-700">
-                        {error}
-                    </p>
-                </div>
+                <WorkspaceAlert
+                    variant="danger"
+                    title="Unable to save task"
+                >
+                    {error}
+                </WorkspaceAlert>
             )}
 
             {/* =================================================

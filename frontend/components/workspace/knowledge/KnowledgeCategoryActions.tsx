@@ -16,6 +16,7 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { WorkspaceAlert } from "@/components/workspace/ui";
 
 interface KnowledgeCategoryActionsProps {
     categoryId: string;
@@ -176,15 +177,12 @@ export default function KnowledgeCategoryActions({
                     </AlertDialogHeader>
 
                     {deleteError && (
-                        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-                            <p className="text-sm font-medium text-amber-800">
-                                Unable to delete this category
-                            </p>
-
-                            <p className="mt-1 text-xs leading-5 text-amber-700">
-                                {deleteError}
-                            </p>
-                        </div>
+                        <WorkspaceAlert
+                            variant="danger"
+                            title="Unable to delete this category"
+                        >
+                            {deleteError}
+                        </WorkspaceAlert>
                     )}
 
                     <AlertDialogFooter>

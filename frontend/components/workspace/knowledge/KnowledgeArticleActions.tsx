@@ -23,6 +23,7 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { WorkspaceAlert } from "@/components/workspace/ui";
 
 interface KnowledgeArticleActionsProps {
     articleId: string;
@@ -189,15 +190,12 @@ export default function KnowledgeArticleActions({
                     </AlertDialogHeader>
 
                     {deleteError && (
-                        <div className="rounded-xl border border-red-200 bg-red-50 p-4">
-                            <p className="text-sm font-medium text-red-800">
-                                Unable to delete this article
-                            </p>
-
-                            <p className="mt-1 text-xs leading-5 text-red-700">
-                                {deleteError}
-                            </p>
-                        </div>
+                        <WorkspaceAlert
+                            variant="danger"
+                            title="Unable to delete this article"
+                        >
+                            {deleteError}
+                        </WorkspaceAlert>
                     )}
 
                     <AlertDialogFooter>

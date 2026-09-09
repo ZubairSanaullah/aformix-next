@@ -17,7 +17,7 @@ import {
     AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 
-import { WorkspaceButton } from "@/components/workspace/ui";
+import { WorkspaceAlert, WorkspaceButton } from "@/components/workspace/ui";
 
 type LifecycleAction = "archive" | "restore" | "delete";
 
@@ -187,14 +187,12 @@ function LifecycleButton({
                 </AlertDialogHeader>
 
                 {error && (
-                    <div className="rounded-xl border border-red-200 bg-red-50 p-4">
-                        <p className="text-sm font-medium text-red-800">
-                            Action failed
-                        </p>
-                        <p className="mt-1 text-xs leading-5 text-red-700">
-                            {error}
-                        </p>
-                    </div>
+                    <WorkspaceAlert
+                        variant="danger"
+                        title="Action failed"
+                    >
+                        {error}
+                    </WorkspaceAlert>
                 )}
 
                 <AlertDialogFooter>

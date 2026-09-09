@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import {
+    WorkspaceAlert,
     WorkspaceButton,
     WorkspaceCard,
     WorkspaceCardHeader,
@@ -188,9 +189,12 @@ export default function ActivityEditForm({
 
             <form onSubmit={handleSubmit} className="space-y-6 p-6">
                 {error && (
-                    <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+                    <WorkspaceAlert
+                        variant="danger"
+                        title="Unable to save activity"
+                    >
                         {error}
-                    </div>
+                    </WorkspaceAlert>
                 )}
 
                 <div className="grid gap-5 md:grid-cols-2">

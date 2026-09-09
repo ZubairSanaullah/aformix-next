@@ -4,7 +4,10 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
+import Link from "next/link";
+
 import {
+    WorkspaceAlert,
     WorkspaceButton,
     WorkspaceCard,
     WorkspaceInput,
@@ -224,30 +227,28 @@ export default function KnowledgeArticleForm({
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
             {error && (
-                <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3">
-                    <p className="text-sm font-medium text-red-800">
-                        Unable to save article
-                    </p>
-
-                    <p className="mt-1 text-xs leading-5 text-red-700">
-                        {error}
-                    </p>
-                </div>
+                <WorkspaceAlert
+                    variant="danger"
+                    title="Unable to save article"
+                >
+                    {error}
+                </WorkspaceAlert>
             )}
 
             {categories.length === 0 && (
-                <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
-                    <p className="text-xs leading-5 text-amber-800">
-                        You don&apos;t have any categories yet.{" "}
-                        <a
-                            href="/workspace/knowledge/categories"
-                            className="font-medium underline"
-                        >
-                            Create one first
-                        </a>{" "}
-                        so this article has somewhere to live.
-                    </p>
-                </div>
+                <WorkspaceAlert
+                    variant="warning"
+                    title="No categories available"
+                >
+                    You don&apos;t have any categories yet.{" "}
+                    <Link
+                        href="/workspace/knowledge/categories"
+                        className="font-medium underline"
+                    >
+                        Create one first
+                    </Link>{" "}
+                    so this article has somewhere to live.
+                </WorkspaceAlert>
             )}
 
             {/* =================================================

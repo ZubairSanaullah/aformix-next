@@ -1,43 +1,35 @@
 "use client";
 
 import { useEffect } from "react";
-import { AlertTriangle } from "lucide-react";
+import { FileText } from "lucide-react";
+import { WorkspaceErrorState } from "@/components/workspace/ui";
 
-import WorkspaceCard from "@/components/workspace/ui/WorkspaceCard";
-import WorkspaceButton from "@/components/workspace/ui/WorkspaceButton";
+interface CreateSEOPageErrorProps {
+    error: Error & { digest?: string };
+    reset: () => void;
+}
 
 export default function CreateSEOPageError({
     error,
     reset,
-}: {
-    error: Error & { digest?: string };
-    reset: () => void;
-}) {
+}: CreateSEOPageErrorProps) {
     useEffect(() => {
-        console.error("Create SEO page error:", error);
+        console.error("[CREATE_SEO_PAGE_ERROR]", error);
     }, [error]);
 
     return (
-        <WorkspaceCard
-            padding="lg"
-            className="flex flex-col items-center gap-4 py-16 text-center"
-        >
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--workspace-danger)]/10 text-[var(--workspace-danger)]">
-                <AlertTriangle className="h-5 w-5" />
+        <div className="flex min-h-[50vh] items-center justify-center p-4">
+            <div className="w-full max-w-md">
+                <WorkspaceErrorState
+                    icon={FileText}
+                    title="Couldn't load SEO page creator"
+                    description="Something went wrong while initializing the SEO page tracker. Please try again, or return to SEO pages."
+                    error={error}
+                    onRetry={reset}
+                    actionLabel="Back to SEO Pages"
+                    actionHref="/workspace/seo/pages"
+                />
             </div>
-
-            <div className="space-y-1">
-                <h2 className="text-sm font-semibold text-[var(--workspace-text)]">
-                    Couldn&apos;t load this page
-                </h2>
-                <p className="max-w-sm text-xs text-[var(--workspace-text-muted)]">
-                    Something went wrong. Please try again.
-                </p>
-            </div>
-
-            <WorkspaceButton size="sm" onClick={() => reset()}>
-                Try again
-            </WorkspaceButton>
-        </WorkspaceCard>
+        </div>
     );
 }
