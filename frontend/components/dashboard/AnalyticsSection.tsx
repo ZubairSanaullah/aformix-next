@@ -1,6 +1,21 @@
+"use client";
+
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import ChartCard from "./ChartCard";
-import ProjectGrowthChart, { ProjectGrowthDataPoint } from "./ProjectGrowthChart";
+import type { ProjectGrowthDataPoint } from "./ProjectGrowthChart";
+
+const ProjectGrowthChart = dynamic(
+    () => import("./ProjectGrowthChart"),
+    {
+        ssr: false,
+        loading: () => (
+            <div className="flex h-[280px] w-full items-center justify-center p-4">
+                <div className="h-full w-full animate-pulse rounded-lg bg-[var(--workspace-surface-subtle)]" />
+            </div>
+        ),
+    }
+);
 
 interface AnalyticsSectionProps {
     projectGrowthData?: ProjectGrowthDataPoint[];
