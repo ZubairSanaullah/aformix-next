@@ -25,19 +25,19 @@ export default function WorkspaceBadge({
             className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[10px] font-semibold leading-none",
                 {
-                    "bg-slate-100 text-slate-600":
+                    "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300":
                         variant === "default" || variant === "neutral",
 
-                    "bg-green-50 text-green-700":
+                    "bg-green-50 text-green-700 dark:bg-green-950/50 dark:text-green-300":
                         variant === "success",
 
-                    "bg-amber-50 text-amber-700":
+                    "bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300":
                         variant === "warning",
 
-                    "bg-red-50 text-red-700":
+                    "bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-300":
                         variant === "danger",
 
-                    "bg-sky-50 text-sky-700":
+                    "bg-sky-50 text-sky-700 dark:bg-sky-950/50 dark:text-sky-300":
                         variant === "info",
 
                     "bg-[var(--workspace-primary-soft)] text-[var(--workspace-primary)]":
@@ -50,19 +50,19 @@ export default function WorkspaceBadge({
                 className={cn(
                     "h-1.5 w-1.5 rounded-full",
                     {
-                        "bg-slate-400":
+                        "bg-slate-400 dark:bg-slate-500":
                             variant === "default" || variant === "neutral",
 
-                        "bg-green-500":
+                        "bg-green-500 dark:bg-green-400":
                             variant === "success",
 
-                        "bg-amber-500":
+                        "bg-amber-500 dark:bg-amber-400":
                             variant === "warning",
 
-                        "bg-red-500":
+                        "bg-red-500 dark:bg-red-400":
                             variant === "danger",
 
-                        "bg-sky-500":
+                        "bg-sky-500 dark:bg-sky-400":
                             variant === "info",
 
                         "bg-[var(--workspace-primary)]":

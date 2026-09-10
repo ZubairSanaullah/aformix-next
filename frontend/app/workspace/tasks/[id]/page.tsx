@@ -53,16 +53,16 @@ function formatPriority(priority: string) {
 function getPriorityClasses(priority: string) {
     switch (priority) {
         case "LOW":
-            return "bg-slate-50 text-slate-700 border-slate-200";
+            return "bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-800/60 dark:text-slate-300 dark:border-slate-800";
 
         case "MEDIUM":
-            return "bg-blue-50 text-blue-700 border-blue-200";
+            return "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-900/50";
 
         case "HIGH":
-            return "bg-amber-50 text-amber-700 border-amber-200";
+            return "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900/50";
 
         case "URGENT":
-            return "bg-red-50 text-red-700 border-red-200";
+            return "bg-red-50 text-red-700 border-red-200 dark:bg-red-950/40 dark:text-red-300 dark:border-red-900/50";
 
         default:
             return "bg-[var(--workspace-background)] text-[var(--workspace-text-muted)] border-[var(--workspace-border)]";

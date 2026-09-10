@@ -143,16 +143,16 @@ function getPriorityClasses(
 ) {
     switch (priority) {
         case "LOW":
-            return "border-slate-200 bg-slate-50 text-slate-700";
+            return "border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300";
 
         case "MEDIUM":
-            return "border-blue-200 bg-blue-50 text-blue-700";
+            return "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-900/50 dark:bg-blue-950/40 dark:text-blue-300";
 
         case "HIGH":
-            return "border-amber-200 bg-amber-50 text-amber-700";
+            return "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-300";
 
         case "URGENT":
-            return "border-red-200 bg-red-50 text-red-700";
+            return "border-red-200 bg-red-50 text-red-700 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300";
 
         default:
             return "border-[var(--workspace-border)] bg-[var(--workspace-background)] text-[var(--workspace-text-muted)]";

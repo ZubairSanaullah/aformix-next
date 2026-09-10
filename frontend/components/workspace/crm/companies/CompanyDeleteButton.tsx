@@ -147,7 +147,7 @@ export default function CompanyDeleteButton({
 
                         {hasRelationships && (
                             <div>
-                                <p className="text-xs font-medium text-red-800">
+                                <p className="text-xs font-medium text-red-800 dark:text-red-300">
                                     Related CRM records
                                 </p>
 
@@ -155,12 +155,12 @@ export default function CompanyDeleteButton({
                                     {Number(
                                         relationshipCounts?.contacts ?? 0
                                     ) > 0 && (
-                                            <div className="rounded-lg border border-red-200 bg-white px-3 py-2">
-                                                <p className="text-[11px] text-red-600">
+                                            <div className="rounded-lg border border-red-200 dark:border-red-900/50 bg-white dark:bg-[var(--workspace-surface)] px-3 py-2">
+                                                <p className="text-[11px] text-red-600 dark:text-red-400">
                                                     Contacts
                                                 </p>
 
-                                                <p className="mt-0.5 text-sm font-semibold text-red-800">
+                                                <p className="mt-0.5 text-sm font-semibold text-red-800 dark:text-red-300">
                                                     {
                                                         relationshipCounts
                                                             ?.contacts
@@ -172,12 +172,12 @@ export default function CompanyDeleteButton({
                                     {Number(
                                         relationshipCounts?.leads ?? 0
                                     ) > 0 && (
-                                            <div className="rounded-lg border border-red-200 bg-white px-3 py-2">
-                                                <p className="text-[11px] text-red-600">
+                                            <div className="rounded-lg border border-red-200 dark:border-red-900/50 bg-white dark:bg-[var(--workspace-surface)] px-3 py-2">
+                                                <p className="text-[11px] text-red-600 dark:text-red-400">
                                                     Leads
                                                 </p>
 
-                                                <p className="mt-0.5 text-sm font-semibold text-red-800">
+                                                <p className="mt-0.5 text-sm font-semibold text-red-800 dark:text-red-300">
                                                     {
                                                         relationshipCounts
                                                             ?.leads
@@ -189,12 +189,12 @@ export default function CompanyDeleteButton({
                                     {Number(
                                         relationshipCounts?.deals ?? 0
                                     ) > 0 && (
-                                            <div className="rounded-lg border border-red-200 bg-white px-3 py-2">
-                                                <p className="text-[11px] text-red-600">
+                                            <div className="rounded-lg border border-red-200 dark:border-red-900/50 bg-white dark:bg-[var(--workspace-surface)] px-3 py-2">
+                                                <p className="text-[11px] text-red-600 dark:text-red-400">
                                                     Deals
                                                 </p>
 
-                                                <p className="mt-0.5 text-sm font-semibold text-red-800">
+                                                <p className="mt-0.5 text-sm font-semibold text-red-800 dark:text-red-300">
                                                     {
                                                         relationshipCounts
                                                             ?.deals
@@ -206,12 +206,12 @@ export default function CompanyDeleteButton({
                                     {Number(
                                         relationshipCounts?.notes ?? 0
                                     ) > 0 && (
-                                            <div className="rounded-lg border border-red-200 bg-white px-3 py-2">
-                                                <p className="text-[11px] text-red-600">
+                                            <div className="rounded-lg border border-red-200 dark:border-red-900/50 bg-white dark:bg-[var(--workspace-surface)] px-3 py-2">
+                                                <p className="text-[11px] text-red-600 dark:text-red-400">
                                                     Notes
                                                 </p>
 
-                                                <p className="mt-0.5 text-sm font-semibold text-red-800">
+                                                <p className="mt-0.5 text-sm font-semibold text-red-800 dark:text-red-300">
                                                     {
                                                         relationshipCounts
                                                             ?.notes
@@ -223,12 +223,12 @@ export default function CompanyDeleteButton({
                                     {Number(
                                         relationshipCounts?.activities ?? 0
                                     ) > 0 && (
-                                            <div className="rounded-lg border border-red-200 bg-white px-3 py-2">
-                                                <p className="text-[11px] text-red-600">
+                                            <div className="rounded-lg border border-red-200 dark:border-red-900/50 bg-white dark:bg-[var(--workspace-surface)] px-3 py-2">
+                                                <p className="text-[11px] text-red-600 dark:text-red-400">
                                                     Activities
                                                 </p>
 
-                                                <p className="mt-0.5 text-sm font-semibold text-red-800">
+                                                <p className="mt-0.5 text-sm font-semibold text-red-800 dark:text-red-300">
                                                     {
                                                         relationshipCounts
                                                             ?.activities
@@ -241,7 +241,7 @@ export default function CompanyDeleteButton({
                         )}
 
                         {hasRelationships && (
-                            <p className="text-xs leading-5 text-red-700">
+                            <p className="text-xs leading-5 text-red-700 dark:text-red-300">
                                 Remove or reassign these related
                                 records before deleting the company.
                             </p>
