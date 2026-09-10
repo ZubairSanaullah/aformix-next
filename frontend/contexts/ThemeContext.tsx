@@ -49,6 +49,21 @@ export const ThemeProvider: React.FC<{
         let active = true;
 
         const loadTheme = async () => {
+            const savedTheme = localStorage.getItem(
+                THEME_STORAGE_KEY
+            ) as Theme | null;
+
+            if (
+                active &&
+                (
+                    savedTheme === "light" ||
+                    savedTheme === "dark" ||
+                    savedTheme === "system"
+                )
+            ) {
+                setThemeState(savedTheme);
+            }
+
             try {
                 const response = await fetch("/api/settings", {
                     cache: "no-store",
@@ -83,21 +98,6 @@ export const ThemeProvider: React.FC<{
                     "Failed to load theme preference:",
                     error
                 );
-            }
-
-            const savedTheme = localStorage.getItem(
-                THEME_STORAGE_KEY
-            ) as Theme | null;
-
-            if (
-                active &&
-                (
-                    savedTheme === "light" ||
-                    savedTheme === "dark" ||
-                    savedTheme === "system"
-                )
-            ) {
-                setThemeState(savedTheme);
             }
         };
 
