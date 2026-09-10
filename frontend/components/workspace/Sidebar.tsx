@@ -104,10 +104,8 @@ export default function Sidebar({
           flex-col
           border-r
           border-black/10
-          dark:border-[#173a2e]
           bg-[var(--workspace-sidebar-bg)]
           text-[#062a1e]
-          dark:text-[#cbd5e1]
           shadow-xl
           transition-[width,transform]
           duration-200
@@ -138,7 +136,6 @@ export default function Sidebar({
             items-center
             border-b
             border-white/15
-            dark:border-white/10
             ${isCollapsed
               ? "justify-center px-3"
               : "justify-between px-4"
@@ -170,11 +167,11 @@ export default function Sidebar({
               </div>
 
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold tracking-tight text-[#062a1e] dark:text-white">
+                <p className="truncate text-sm font-bold tracking-tight text-[#062a1e]">
                   Aformix
                 </p>
 
-                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0a3628] dark:text-[#a7f3d0]">
+                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0a3628]">
                   Workspace
                 </p>
               </div>
@@ -190,16 +187,12 @@ export default function Sidebar({
               rounded-lg
               p-1.5
               text-[#062a1e]/80
-              dark:text-[#cbd5e1]
               transition-colors
               hover:bg-black/10
-              dark:hover:bg-white/10
               hover:text-[#062a1e]
-              dark:hover:text-white
               focus-visible:outline-none
               focus-visible:ring-2
               focus-visible:ring-[#062a1e]
-              dark:focus-visible:ring-[#3ac99d]
               lg:hidden
             "
           >
@@ -219,7 +212,7 @@ export default function Sidebar({
             return (
               <div key={group.title}>
                 {!isCollapsed && (
-                  <p className="mb-2 px-2.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#062a1e] dark:text-[#a7f3d0]">
+                  <p className="mb-2 px-2.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#062a1e]">
                     {group.title}
                   </p>
                 )}
@@ -254,7 +247,6 @@ export default function Sidebar({
                             focus-visible:outline-none
                             focus-visible:ring-2
                             focus-visible:ring-[#062a1e]
-                            dark:focus-visible:ring-[#3ac99d]
 
                             ${isCollapsed
                               ? "justify-center"
@@ -262,8 +254,8 @@ export default function Sidebar({
                             }
 
                             ${isActive
-                              ? "bg-white text-[#196b52] font-semibold shadow-sm dark:bg-white/15 dark:text-white dark:shadow-none"
-                              : "text-[#062a1e] hover:bg-black/10 hover:text-[#022c22] dark:text-[#cbd5e1] dark:hover:bg-white/10 dark:hover:text-white"
+                              ? "bg-white text-[#196b52] font-semibold shadow-sm"
+                              : "text-[#062a1e] hover:bg-black/10 hover:text-[#022c22]"
                             }
                           `}
                         >
@@ -276,7 +268,6 @@ export default function Sidebar({
                                 w-0.5
                                 rounded-r-full
                                 bg-white
-                                dark:bg-[#3ac99d]
                               "
                             />
                           )}
@@ -289,8 +280,8 @@ export default function Sidebar({
                               transition-transform
                               duration-150
                               ${!isActive
-                                ? "group-hover:scale-105 text-[#062a1e] dark:text-[#cbd5e1] group-hover:dark:text-white"
-                                : "text-[#196b52] dark:text-[#3ac99d]"
+                                ? "group-hover:scale-105 text-[#062a1e]"
+                                : "text-[#196b52]"
                               }
                             `}
                             strokeWidth={
@@ -321,7 +312,6 @@ export default function Sidebar({
             shrink-0
             border-t
             border-white/15
-            dark:border-white/10
             p-2.5
             ${isCollapsed
               ? "flex justify-center"
@@ -337,8 +327,6 @@ export default function Sidebar({
               bg-black/10
               border
               border-white/10
-              dark:bg-white/5
-              dark:border-white/10
               ${isCollapsed
                 ? "h-9 w-9 justify-center"
                 : "gap-2.5 px-2.5 py-2"
@@ -357,11 +345,11 @@ export default function Sidebar({
 
             {!isCollapsed && (
               <div className="min-w-0">
-                <p className="truncate text-[10px] font-semibold text-[#062a1e] dark:text-white">
+                <p className="truncate text-[10px] font-semibold text-[#062a1e]">
                   Aformix Workspace
                 </p>
 
-                <p className="truncate text-[9px] text-[#0a3628] dark:text-[#a7f3d0]">
+                <p className="truncate text-[9px] text-[#0a3628]">
                   Business OS
                 </p>
               </div>
