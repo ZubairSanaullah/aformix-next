@@ -1,6 +1,15 @@
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import bcrypt from "bcryptjs";
 import { prisma } from "../prisma";
+
+// Mock email service to ensure integration tests run hermetically without triggering external SMTP relays
+vi.mock("@/lib/email", () => ({
+    sendVerificationEmail: vi.fn().mockResolvedValue({ success: true, messageId: "mock-verification-id" }),
+    sendWelcomeEmail: vi.fn().mockResolvedValue({ success: true, messageId: "mock-welcome-id" }),
+    sendPasswordResetEmail: vi.fn().mockResolvedValue({ success: true, messageId: "mock-reset-id" }),
+    sendPasswordChangedEmail: vi.fn().mockResolvedValue({ success: true, messageId: "mock-changed-id" }),
+}));
+
 import {
     createAndSendVerificationOtp,
     verifyUserEmailOtp,
