@@ -22,25 +22,25 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
         {/* Top Left */}
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5 sm:left-4 sm:top-4 sm:gap-2">
-          <span className="rounded-full bg-[var(--color-primary)] px-2.5 py-0.5 text-[11px] font-semibold text-white shadow-md sm:px-3 sm:py-1 sm:text-xs">
+        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5 sm:left-4 sm:top-4 sm:gap-2" data-theme-preserve-white>
+          <span className="resource-card-dark-badge rounded-full bg-[var(--color-primary)] px-2.5 py-0.5 text-[11px] font-semibold !text-white shadow-md sm:px-3 sm:py-1 sm:text-xs">
             {resource.type}
           </span>
 
-          <span className="rounded-full border border-white/30 bg-slate-950/80 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-md shadow-md sm:px-3 sm:py-1 sm:text-xs">
+          <span className="resource-card-dark-badge rounded-full border border-white/30 bg-slate-950/80 px-2.5 py-0.5 text-[11px] font-medium !text-white backdrop-blur-md shadow-md sm:px-3 sm:py-1 sm:text-xs">
             {resource.level}
           </span>
         </div>
 
         {/* Top Right */}
-        <div className="absolute right-3 top-3 flex flex-col items-end gap-1.5 sm:right-4 sm:top-4 sm:gap-2">
+        <div className="absolute right-3 top-3 flex flex-col items-end gap-1.5 sm:right-4 sm:top-4 sm:gap-2" data-theme-preserve-white>
           {resource.featured && (
             <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-bold text-slate-950 shadow-md sm:px-3 sm:py-1 sm:text-xs">
               ★ Featured
             </span>
           )}
 
-          <span className="rounded-full bg-[var(--color-primary)]/90 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur shadow-md sm:px-3 sm:py-1 sm:text-xs">
+          <span className="resource-card-dark-badge rounded-full bg-[var(--color-primary)]/90 px-2.5 py-0.5 text-[11px] font-semibold !text-white backdrop-blur shadow-md sm:px-3 sm:py-1 sm:text-xs">
             PDF
           </span>
         </div>

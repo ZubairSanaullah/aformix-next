@@ -4,7 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import ResourceAnalytics from "@/components/resources/ResourceAnalytics";
-import { getResourceBySlug, getRelatedResources } from "@/lib/resources";
+import { getResourceBySlug, getRelatedResources, getAllResources } from "@/lib/resources";
 import { generateSEO } from "@/lib/seo";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import DownloadButton from "@/components/resources/DownloadButton";
@@ -45,17 +45,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export async function generateStaticParams() {
-  return [
-    { slug: "seo-framework" },
-    { slug: "chatgpt-prompts" },
-    { slug: "landing-page-checklist" },
-    { slug: "website-audit" },
-    { slug: "ux-checklist" },
-    { slug: "local-seo" },
-    { slug: "technical-seo" },
-    { slug: "ai-productivity" },
-    { slug: "wordpress-guide" },
-  ];
+  return getAllResources().map((resource) => ({
+    slug: resource.slug,
+  }));
 }
 
 export default async function ResourcePage({ params }: Params) {
@@ -175,16 +167,16 @@ export default async function ResourcePage({ params }: Params) {
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/65 to-slate-950/20" />
-                  <div className="relative z-10 p-5 sm:p-8 lg:p-10">
+                  <div className="resource-hero-content relative z-10 p-5 sm:p-8 lg:p-10" data-theme-preserve-white>
                     <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                      <span className="rounded-full border border-white/30 bg-slate-900/80 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-white backdrop-blur shadow-md sm:px-3 sm:text-xs sm:tracking-[0.3em]">
+                      <span className="resource-hero-badge rounded-full border border-white/25 !bg-slate-950/85 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] !text-white backdrop-blur shadow-md sm:px-3 sm:text-xs sm:tracking-[0.3em]">
                         {resource.category}
                       </span>
-                      <span className="rounded-full bg-[var(--color-primary)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-white shadow-md sm:px-3 sm:text-xs sm:tracking-[0.3em]">
+                      <span className="rounded-full bg-[var(--color-primary)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] !text-white shadow-md sm:px-3 sm:text-xs sm:tracking-[0.3em]">
                         Free PDF
                       </span>
                     </div>
-                    <h1 className="mt-3 max-w-3xl text-2xl font-bold leading-tight text-white sm:mt-4 sm:text-4xl lg:text-5xl">
+                    <h1 className="mt-3 max-w-3xl text-2xl font-bold leading-tight !text-white drop-shadow-sm sm:mt-4 sm:text-4xl lg:text-5xl">
                       {resource.title}
                     </h1>
                     <p className="mt-2 max-w-2xl text-xs sm:text-base lg:text-lg leading-relaxed text-slate-200 sm:mt-3 sm:leading-relaxed">

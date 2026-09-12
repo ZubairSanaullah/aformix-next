@@ -797,14 +797,64 @@ html.light #faq {
   background-color: transparent;
 }
 
-/* Fix hardcoded dark text colors in component inline styles */
-html.light .text-white {
+/* Fix hardcoded dark text colors in component inline styles — exempting elements on dark surfaces/badges/buttons */
+html.light .text-white:not(
+  [data-theme-preserve-white],
+  [data-theme-preserve-white] *,
+  .resource-hero-content,
+  .resource-hero-content *,
+  .resource-preview-dark-box,
+  .resource-preview-dark-box *,
+  .resource-download-btn,
+  .resource-download-btn *,
+  .resource-card-dark-badge,
+  .resource-card-dark-badge *,
+  .btn-primary,
+  .btn-primary *,
+  .bg-primary,
+  .bg-primary *
+) {
   color: var(--color-text) !important;
 }
 
-html.light .text-slate-400,
-html.light .text-slate-300 {
+html.light .text-slate-400:not(
+  [data-theme-preserve-white] *,
+  .resource-hero-content *,
+  .resource-preview-dark-box *
+),
+html.light .text-slate-300:not(
+  [data-theme-preserve-white] *,
+  .resource-hero-content *,
+  .resource-preview-dark-box *
+) {
   color: var(--color-text-muted) !important;
+}
+
+/* Explicit high-contrast white text for dark hero banners, dark badges, and download buttons in light theme */
+html.light .resource-hero-content,
+html.light .resource-hero-content h1,
+html.light .resource-hero-content p,
+html.light .resource-hero-content span,
+html.light .resource-hero-content div,
+html.light .resource-preview-dark-box,
+html.light .resource-preview-dark-box p,
+html.light .resource-preview-dark-box span,
+html.light .resource-preview-dark-box svg,
+html.light .resource-download-btn,
+html.light .resource-download-btn span,
+html.light .resource-download-btn svg,
+html.light .resource-card-dark-badge,
+html.light .resource-card-dark-badge span,
+html.light [data-theme-preserve-white],
+html.light [data-theme-preserve-white] * {
+  color: #ffffff !important;
+}
+
+html.light .resource-hero-content .resource-hero-badge,
+html.light span.resource-hero-badge {
+  background-color: rgba(15, 23, 42, 0.85) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
 }
 
 html.light .border-white\/10 {

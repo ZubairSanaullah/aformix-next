@@ -35,8 +35,7 @@ Use the Resources system when you want to:
    │
    ├── 1. Places PDF in ────────────► frontend/public/downloads/<slug>.pdf
    ├── 2. Places Images in ─────────► frontend/public/images/resources/<slug>.svg (.png/.webp)
-   ├── 3. Adds Resource Object to ──► frontend/lib/resources.ts
-   └── 4. Adds Slug to ─────────────► frontend/app/(public)/resources/[slug]/page.tsx (generateStaticParams)
+   └── 3. Adds Resource Object to ──► frontend/lib/resources.ts (Automatic SSG generation)
    │
 [Git Commit & Push]
    │
@@ -116,25 +115,17 @@ Open `frontend/lib/resources.ts` and append your new resource object to the `res
 },
 ```
 
-### Step 4: Register the Slug in `generateStaticParams()`
-Open `frontend/app/(public)/resources/[slug]/page.tsx`. Locate `generateStaticParams()` around line 47 and add your slug to the array:
+### Step 4: Automatic Static Generation (Zero Config)
+`frontend/app/(public)/resources/[slug]/page.tsx` automatically pulls all resource slugs dynamically from `getAllResources()`:
 
 ```typescript
 export async function generateStaticParams() {
-  return [
-    { slug: "seo-framework" },
-    { slug: "chatgpt-prompts" },
-    { slug: "landing-page-checklist" },
-    { slug: "website-audit" },
-    { slug: "ux-checklist" },
-    { slug: "local-seo" },
-    { slug: "technical-seo" },
-    { slug: "ai-productivity" },
-    { slug: "wordpress-guide" },
-    { slug: "website-launch-checklist" }, // <--- Add your new slug here
-  ];
+  return getAllResources().map((resource) => ({
+    slug: resource.slug,
+  }));
 }
 ```
+You **do not** need to manually edit `page.tsx` when adding, editing, or deleting a resource. Any resource defined in `frontend/lib/resources.ts` is automatically indexed and statically generated at build time.
 
 ### Step 5: Verify & Deploy
 Run local verification:
@@ -296,8 +287,8 @@ Here is an end-to-end walkthrough for creating an Instagram lead magnet:
    - Set `slug: "website-launch-checklist"`
    - Set `category: "Web Design"`, `type: "Checklist"`, `level: "Beginner"`
    - Set `featured: true`
-6. **Register Slug in `frontend/app/(public)/resources/[slug]/page.tsx`:**
-   - Add `{ slug: "website-launch-checklist" }` to `generateStaticParams()`.
+6. **Automatic Route Generation:**
+   - Slugs are dynamically read via `getAllResources()` in `frontend/app/(public)/resources/[slug]/page.tsx` — no manual page edit required!
 7. **Deploy:** `git commit` and `git push origin main`.
 8. **Final URLs:**
    - **Public Page:** `https://aformix.com/resources/website-launch-checklist`
@@ -342,25 +333,18 @@ The resources module is pre-wired with Google Analytics 4 (`window.gtag`) via `f
 
 ## 13. Managing Dummy / Sample Data
 
-The repository includes 9 initial sample resources defined in `frontend/lib/resources.ts`:
-1. `seo-framework`
-2. `chatgpt-prompts`
-3. `landing-page-checklist`
-4. `website-audit`
-5. `ux-checklist`
-6. `local-seo`
-7. `technical-seo`
-8. `ai-productivity`
-9. `wordpress-guide`
+The repository includes 4 active lead magnets defined in `frontend/lib/resources.ts`:
+1. `30-ai-prompts-business-owners`
+2. `ai-automation-troubleshooting-guide`
+3. `ai-lead-automation-guide`
+4. `4-step-seo-framework-business-owners`
 
 ### Safe Replacement Procedure:
-- **Do not delete everything at once** if you still want the `/resources` catalog to look full while you create your actual lead magnets.
-- **To replace a sample resource:** Simply change its title, description, and asset paths in `frontend/lib/resources.ts`, and place your real PDF into `frontend/public/downloads/`.
-- **To delete an unwanted sample resource:**
+- **To replace a resource:** Simply change its title, description, and asset paths in `frontend/lib/resources.ts`, and place your real PDF into `frontend/public/downloads/`.
+- **To delete an unwanted resource:**
   1. Delete its object block from `frontend/lib/resources.ts`.
-  2. Remove its slug from `generateStaticParams()` in `frontend/app/(public)/resources/[slug]/page.tsx`.
-  3. Remove any references to its slug from the `relatedResources` array of other resources.
-  4. Run `npm run build` to confirm static generation passes with zero broken links.
+  2. Remove any references to its slug from the `relatedResources` array of other resources.
+  3. Run `npm run build` to confirm static generation passes with zero broken links.
 
 ---
 
@@ -371,8 +355,8 @@ The repository includes 9 initial sample resources defined in `frontend/lib/reso
 - **Fix:** Verify the exact filename in `frontend/public/downloads/` matches the string in `resources.ts` (case-sensitive on production Linux/Vercel servers).
 
 ### Issue 2: "New resource returns 404 or fails build"
-- **Cause:** You added the item to `resources.ts`, but omitted its slug from `generateStaticParams()` in `frontend/app/(public)/resources/[slug]/page.tsx`.
-- **Fix:** Add `{ slug: "your-slug" }` to `generateStaticParams()`.
+- **Cause:** The slug may contain invalid characters or spaces, or the asset files specified in `coverImage` or `pdf` do not exist.
+- **Fix:** Ensure the slug matches URL-safe formatting (lowercase, hyphens) and all asset files exist in `frontend/public/`.
 
 ### Issue 3: "Cover image fails to load or shows broken icon"
 - **Cause:** The image path is incorrect, or an external remote URL is used from a domain not whitelisted in `next.config.ts`.
@@ -392,8 +376,7 @@ Before launching an Instagram campaign, run through this pre-flight checklist:
 [ ] PDF placed in `frontend/public/downloads/<slug>.pdf`
 [ ] Cover image placed in `frontend/public/images/resources/<slug>.svg` (or `.webp`)
 [ ] Preview image placed in `frontend/public/images/resources/<slug>-preview.webp`
-[ ] Resource added to `resources` array in `frontend/lib/resources.ts`
-[ ] Slug added to `generateStaticParams()` in `frontend/app/(public)/resources/[slug]/page.tsx`
+[ ] Resource added to `resources` array in `frontend/lib/resources.ts` (dynamic routing is automatic)
 [ ] Local check: `npm run dev` -> open `http://localhost:3000/resources/<slug>`
 [ ] Click "Download Free PDF" locally to verify file opens
 [ ] Check mobile view (bottom action bar renders properly)

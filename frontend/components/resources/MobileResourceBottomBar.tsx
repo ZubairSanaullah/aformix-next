@@ -43,10 +43,11 @@ export default function MobileResourceBottomBar({
           target="_blank"
           rel="noopener noreferrer"
           onClick={handleDownload}
-          className="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-4 text-xs sm:text-sm font-semibold text-white shadow-md transition-all active:scale-[0.98] hover:bg-[var(--color-primary)]/90"
+          data-theme-preserve-white
+          className="resource-download-btn flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-4 text-xs sm:text-sm font-semibold !text-white shadow-md transition-all active:scale-[0.98] hover:bg-[var(--color-primary)]/90"
         >
-          <Download className="h-4 w-4" />
-          <span>Download Free PDF</span>
+          <Download className="h-4 w-4 !text-white" />
+          <span className="!text-white font-semibold">Download Free PDF</span>
         </a>
       </div>
 

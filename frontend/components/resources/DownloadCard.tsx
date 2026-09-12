@@ -67,8 +67,8 @@ export default function DownloadCard({
           className="w-full justify-center"
           onClick={handleDownload}
         >
-          <Download className="h-4 w-4 sm:h-5 sm:w-5" />
-          Download PDF
+          <Download className="h-4 w-4 sm:h-5 sm:w-5 !text-white" />
+          <span className="!text-white font-semibold">Download PDF</span>
         </DownloadButton>
       </div>
     </GlassCard>

@@ -31,14 +31,17 @@ export default function DownloadButton({
     >
       <Button
         size={compact ? "sm" : "lg"}
-        className="w-full h-12 text-sm sm:text-base font-semibold bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary)]/90 shadow-md transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] cursor-pointer rounded-xl flex items-center justify-center gap-2"
+        className={cn(
+          "resource-download-btn w-full h-12 text-sm sm:text-base font-semibold bg-[var(--color-primary)] !text-white hover:bg-[var(--color-primary)]/90 shadow-md transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] cursor-pointer rounded-xl flex items-center justify-center gap-2",
+        )}
+        data-theme-preserve-white
       >
         {children ? (
           children
         ) : (
           <>
-            <ArrowDownToLine size={18} className="text-white shrink-0" />
-            <span className="text-white font-semibold">{label}</span>
+            <ArrowDownToLine size={18} className="!text-white shrink-0" />
+            <span className="!text-white font-semibold">{label}</span>
           </>
         )}
       </Button>
