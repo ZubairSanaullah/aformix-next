@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { navLinks } from "../constants";
 import { serviceNavItems, getServicePath } from "../constants/serviceNav";
-import { Menu, X, ArrowRight, Sun, Moon, Monitor, Layout, Users, ChevronDown, Smartphone, BookOpen, BriefcaseBusiness, Calendar1, FileText } from "lucide-react";
+import { getAllProducts, getProductsByCategory } from "@/constants/productsData";
+import { Menu, X, ArrowRight, Sun, Moon, Monitor, Layout, Users, ChevronDown, Smartphone, BookOpen, BriefcaseBusiness, Calendar1, FileText, Layers, ChevronRight } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import Image from "next/image";
 import { trackEvent } from "@/lib/analytics";
@@ -16,6 +17,7 @@ const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileProductsOpen, setIsMobileProductsOpen] = useState(false);
   const [hoverStyle, setHoverStyle] = useState({ left: 0, width: 0, opacity: 0 });
   const [hoveredMenu, setHoveredMenu] = useState<string | null>(null);
   const [user, setUser] = useState<any>(null);
@@ -102,6 +104,18 @@ const Navbar: React.FC = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setHoveredMenu(null);
+        setIsMobileMenuOpen(false);
+        setIsMobileProfileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   return (
     <header>
       <nav
@@ -163,9 +177,14 @@ const Navbar: React.FC = () => {
                           destination: link.href,
                         })
                       }
+                      aria-haspopup={['Products', 'Services', 'Company'].includes(link.name) ? "true" : undefined}
+                      aria-expanded={['Products', 'Services', 'Company'].includes(link.name) ? hoveredMenu === link.name : undefined}
                       className="nav-link flex items-center gap-1.5 group-hover:opacity-50 hover:!opacity-100 transition-opacity"
                     >
                       {link.name}
+                      {['Products', 'Services', 'Company'].includes(link.name) && (
+                        <ChevronDown size={14} className={`transition-transform duration-300 ${hoveredMenu === link.name ? 'rotate-180 text-[var(--color-primary)]' : 'text-[var(--color-text-muted)]'}`} />
+                      )}
                     </Link>
                   ) : (
                     <a
@@ -176,6 +195,8 @@ const Navbar: React.FC = () => {
                           destination: link.href,
                         })
                       }
+                      aria-haspopup={['Products', 'Services', 'Company'].includes(link.name) ? "true" : undefined}
+                      aria-expanded={['Products', 'Services', 'Company'].includes(link.name) ? hoveredMenu === link.name : undefined}
                       className="nav-link flex items-center gap-1.5 group-hover:opacity-50 hover:!opacity-100 transition-opacity"
                     >
                       {link.name}
@@ -188,7 +209,7 @@ const Navbar: React.FC = () => {
                   {/* Dropdown Menu */}
                   {['Products', 'Services', 'Company'].includes(link.name) && (
                     <div
-                      className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 transition-all duration-300 ease-out z-50 ${link.name === 'Services' ? 'w-[520px]' : 'w-[340px]'
+                      className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 transition-all duration-300 ease-out z-50 ${link.name === 'Services' ? 'w-[520px]' : link.name === 'Products' ? 'w-[360px]' : 'w-[340px]'
                         } ${hoveredMenu === link.name
                           ? "opacity-100 translate-y-0 visible pointer-events-auto"
                           : "opacity-0 translate-y-4 invisible pointer-events-none"
@@ -200,35 +221,79 @@ const Navbar: React.FC = () => {
 
                         <div className="flex flex-col gap-1">
                           {link.name === 'Products' && (
-                            <>
-                              <a href="#" className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
-                                <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
-                                  <Monitor size={20} />
-                                </div>
-                                <div>
-                                  <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">Trading Platform</h4>
-                                  <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Advanced stock tracking & analytics.</p>
-                                </div>
-                              </a>
-                              <a href="#" className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
-                                <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
-                                  <Layout size={20} />
-                                </div>
-                                <div>
-                                  <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">SaaS Templates</h4>
-                                  <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Beautifully designed UI templates.</p>
-                                </div>
-                              </a>
-                              <a href="#" className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
-                                <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
-                                  <Smartphone size={20} />
-                                </div>
-                                <div>
-                                  <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">Mobile Toolkit</h4>
-                                  <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">React Native component library.</p>
-                                </div>
-                              </a>
-                            </>
+                            <div className="flex flex-col gap-1.5 p-1" role="menu" aria-label="Products menu">
+                              {([
+                                { category: "mobile-apps" as const, label: "Mobile Apps" },
+                                { category: "software" as const, label: "Software" },
+                              ] as const).map(({ category, label }) => {
+                                const products = getProductsByCategory(category);
+                                if (products.length === 0) return null;
+                                return (
+                                  <div key={category}>
+                                    <div className="px-3 pt-1 pb-1.5 text-[10px] font-bold tracking-wider uppercase text-[var(--color-text-muted)]">
+                                      {label}
+                                    </div>
+                                    {products.map((product) => {
+                                      const IconComponent =
+                                        product.category === "mobile-apps" ? Smartphone : Layers;
+                                      return (
+                                        <Link
+                                          key={product.id}
+                                          href={product.route}
+                                          onClick={() => {
+                                            trackEvent("navbar_product_click", {
+                                              product: product.name,
+                                              category: product.category,
+                                            });
+                                            setHoveredMenu(null);
+                                          }}
+                                          className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-3.5 items-start"
+                                          role="menuitem"
+                                        >
+                                          <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
+                                            <IconComponent size={20} />
+                                          </div>
+                                          <div className="min-w-0 flex-1">
+                                            <div className="flex items-center gap-2">
+                                              <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">
+                                                {product.name}
+                                              </h4>
+                                              {product.statusLabel && (
+                                                <span className="text-[10px] px-1.5 py-0.5 rounded-full font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                                                  {product.statusLabel}
+                                                </span>
+                                              )}
+                                            </div>
+                                            <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">
+                                              {product.tagline}
+                                            </p>
+                                          </div>
+                                        </Link>
+                                      );
+                                    })}
+                                  </div>
+                                );
+                              })}
+
+                              {/* VIEW ALL PRODUCTS */}
+                              <div className="pt-2 mt-1 border-t border-[var(--color-glass-border)]">
+                                <Link
+                                  href="/products"
+                                  onClick={() => {
+                                    trackEvent("navbar_product_click", {
+                                      product: "all",
+                                      category: "all",
+                                    });
+                                    setHoveredMenu(null);
+                                  }}
+                                  className="px-3 py-2 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 flex items-center justify-between text-xs font-semibold text-[var(--color-primary)] group/all"
+                                  role="menuitem"
+                                >
+                                  <span>View All Products</span>
+                                  <ArrowRight size={14} className="group-hover/all:translate-x-1 transition-transform" />
+                                </Link>
+                              </div>
+                            </div>
                           )}
                           {link.name === 'Services' && (
                             <div className="max-h-[420px] overflow-y-auto custom-scrollbar">
@@ -442,21 +507,84 @@ const Navbar: React.FC = () => {
         <div
           id="mobile-navigation"
           aria-hidden={!isMobileMenuOpen}
-          className={`md:hidden absolute top-full left-0 w-full px-4 pointer-events-auto transition-all duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] overflow-hidden ${isMobileMenuOpen ? "max-h-[500px] py-3 opacity-100" : "max-h-0 py-0 opacity-0 pointer-events-none"
+          className={`md:hidden absolute top-full left-0 w-full px-4 pointer-events-auto transition-all duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] overflow-hidden ${isMobileMenuOpen ? "max-h-[85vh] py-3 opacity-100 overflow-y-auto" : "max-h-0 py-0 opacity-0 pointer-events-none"
             }`}>
           <div className="glass-effect rounded-2xl p-5 flex flex-col gap-1 shadow-2xl border border-[var(--color-glass-border)]">
-            {navLinks.map((link, index) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="px-4 py-3 text-sm font-semibold text-[var(--color-text)] hover:text-primary hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 flex items-center gap-3"
-                onClick={() => setIsMobileMenuOpen(false)}
-                style={{ animationDelay: `${index * 50}ms` }}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] opacity-40"></span>
-                {link.name}
-              </Link>
-            ))}
+            {navLinks.map((link, index) => {
+              if (link.name === 'Products') {
+                return (
+                  <div key={link.name} className="flex flex-col">
+                    <div className="flex items-center justify-between px-4 py-3 text-sm font-semibold text-[var(--color-text)] hover:text-primary hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300">
+                      <Link
+                        href="/products"
+                        className="flex items-center gap-3 flex-1"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] opacity-40"></span>
+                        {link.name}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setIsMobileProductsOpen(!isMobileProductsOpen);
+                        }}
+                        aria-label="Toggle Products sub-menu"
+                        aria-expanded={isMobileProductsOpen}
+                        className="p-1 rounded-md text-[var(--color-text-muted)] hover:text-[var(--color-primary)] cursor-pointer"
+                      >
+                        <ChevronDown
+                          size={16}
+                          className={`transition-transform duration-300 ${
+                            isMobileProductsOpen ? "rotate-180 text-[var(--color-primary)]" : ""
+                          }`}
+                        />
+                      </button>
+                    </div>
+                    {isMobileProductsOpen && (
+                      <div className="pl-6 pr-2 py-1 flex flex-col gap-1 border-l border-[var(--color-glass-border)] ml-6 my-1">
+                        {getAllProducts().map((product) => (
+                          <Link
+                            key={product.id}
+                            href={product.route}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className="py-2 px-3 text-xs rounded-lg hover:bg-[var(--color-glass)] flex items-center justify-between text-[var(--color-text)] hover:text-[var(--color-primary)] transition-colors"
+                          >
+                            <span className="font-medium">{product.name}</span>
+                            {product.statusLabel && (
+                              <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                                {product.statusLabel}
+                              </span>
+                            )}
+                          </Link>
+                        ))}
+                        <Link
+                          href="/products"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className="py-2 px-3 text-xs font-semibold text-[var(--color-primary)] flex items-center gap-1 mt-0.5"
+                        >
+                          <span>View All Products</span>
+                          <ArrowRight size={12} />
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="px-4 py-3 text-sm font-semibold text-[var(--color-text)] hover:text-primary hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 flex items-center gap-3"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  style={{ animationDelay: `${index * 50}ms` }}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] opacity-40"></span>
+                  {link.name}
+                </Link>
+              );
+            })}
 
             <div className="h-px bg-[var(--color-border)] w-full my-2"></div>
             {/* 

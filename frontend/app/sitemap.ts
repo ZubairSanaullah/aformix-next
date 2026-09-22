@@ -1,18 +1,31 @@
 import type { MetadataRoute } from "next";
-
 import { getKbSitemapEntries } from "@/lib/kb/sitemap";
+import { getAllProducts } from "@/constants/productsData";
 
-/**
- * ⚠️ CHECK BEFORE DROPPING THIS IN: Next.js only uses ONE sitemap.ts per
- * route segment. If app/sitemap.ts already exists in your project (very
- * possible, given you already have a Blog CMS with its own SEO setup),
- * do NOT overwrite it with this file — instead, import
- * getKbSitemapEntries() from lib/kb/sitemap.ts into your existing
- * sitemap.ts and spread it into your existing array. See the usage
- * example in that file's docblock.
- *
- * Only use this file as-is if app/sitemap.ts doesn't exist yet.
- */
+const SITE_URL = "https://aformix.com";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    return getKbSitemapEntries();
+  const products = getAllProducts();
+
+  const productEntries: MetadataRoute.Sitemap = [
+    {
+      url: `${SITE_URL}/products`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    ...products.map((product) => ({
+      url: `${SITE_URL}${product.route}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+  ];
+
+  try {
+    const kbEntries = await getKbSitemapEntries();
+    return [...productEntries, ...kbEntries];
+  } catch (e) {
+    return productEntries;
+  }
 }
