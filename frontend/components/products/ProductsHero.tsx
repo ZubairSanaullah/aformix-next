@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 import { ArrowDown, Smartphone, Layers } from "lucide-react";
 import { getProductCategories } from "@/constants/productsData";
 

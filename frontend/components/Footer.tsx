@@ -37,10 +37,11 @@ const Footer: React.FC = () => {
             <h4 className="text-[var(--color-text)] font-black uppercase tracking-widest text-xs mb-6 sm:mb-10">Products</h4>
             <ul className="space-y-3 sm:space-y-5 text-left">
               {[
-                { label: "SaaS Platforms", href: "/services/saas-development" },
-                { label: "E-commerce", href: "/services/e-commerce-development" },
-                { label: "Mobile Apps", href: "/services/mobile-app-development" },
-                { label: "UI/UX Design", href: "/services/ui-ux-design" },
+                { label: "All Products", href: "/products" },
+                { label: "NYMBO", href: "/products/nymbo" },
+                { label: "Aforden", href: "/products/aforden" },
+                { label: "Mobile Apps", href: "/products#mobile-apps" },
+                { label: "Software & Platforms", href: "/products#software" },
               ].map((item) => (
                 <li key={item.label}>
                   <Link href={item.href} className="footer-link text-[var(--color-text-muted)] hover:text-primary font-bold transition-all block text-sm sm:text-base">

@@ -2,10 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { MobileAppProduct } from "@/types/product";
 import {
-  Smartphone,
   CheckCircle2,
-  Calendar,
-  Users,
   Shield,
   ArrowLeft,
   Bell,

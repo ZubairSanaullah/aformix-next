@@ -2,15 +2,12 @@ import React from "react";
 import Link from "next/link";
 import { SoftwareProduct } from "@/types/product";
 import {
-  Layers,
   ArrowLeft,
   ExternalLink,
-  CheckCircle2,
   Calendar,
   FileCheck,
   Package,
   CreditCard,
-  ShieldCheck,
   ArrowUpRight,
 } from "lucide-react";
 
