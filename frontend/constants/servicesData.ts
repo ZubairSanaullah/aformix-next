@@ -96,7 +96,7 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "pr1", title: "Discovery", description: "Deep-dive into your business goals, pain points, and user journeys.", icon: "Search" },
       { id: "pr2", title: "System Design", description: "Crafting technical architecture, database schemas, and UI wireframes.", icon: "Layers" },
       { id: "pr3", title: "Agile Development", description: "Iterative sprints with regular demos and feedback loops.", icon: "Code" },
-      { id: "pr4", title: "Launch & Support", description: "Smooth production deployment with structured support and monitoring.", icon: "Rocket" },
+      { id: "pr4", title: "Launch & Support", description: "Smooth production deployment with structured support.", icon: "Rocket" },
     ],
     techStack: [
       {
@@ -132,7 +132,7 @@ export const servicesData: Record<string, ServiceData> = {
       {
         id: "faq3",
         question: "What happens after the project is launched?",
-        answer: "We offer ongoing maintenance, performance monitoring, and feature development retainers so your software continuously evolves with your business.",
+        answer: "We offer ongoing maintenance and feature development retainers so your software continuously evolves with your business.",
       },
     ],
     ctaHeadline: "Let's Build Something Extraordinary",
@@ -246,7 +246,7 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "pr1", title: "Discovery & Planning", description: "Full product mapping from user stories to technical architecture.", icon: "Search" },
       { id: "pr2", title: "Design Sprint", description: "Wireframes, mockups, and design system before development begins.", icon: "PenTool" },
       { id: "pr3", title: "Full-Stack Build", description: "Concurrent frontend and backend development in synchronized sprints.", icon: "Code" },
-      { id: "pr4", title: "Deploy & Scale", description: "Production launch with monitoring, alerting, and scale-ready infrastructure.", icon: "Rocket" },
+      { id: "pr4", title: "Deploy & Scale", description: "Production launch and scale-ready infrastructure deployment.", icon: "Rocket" },
     ],
     techStack: [
       {
@@ -371,7 +371,7 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "pr1", title: "Discovery & UX", description: "Understanding user journeys and creating wireframes and prototypes.", icon: "Search" },
       { id: "pr2", title: "UI Design", description: "Platform-specific design language — following iOS HIG and Material Design.", icon: "PenTool" },
       { id: "pr3", title: "Development", description: "Agile sprints building features with continuous testing on real devices.", icon: "Code" },
-      { id: "pr4", title: "Launch & ASO", description: "App Store submission, App Store Optimization, and post-launch monitoring.", icon: "Rocket" },
+      { id: "pr4", title: "Launch & ASO", description: "App Store submission and App Store Optimization.", icon: "Rocket" },
     ],
     techStack: [
       {
@@ -885,7 +885,6 @@ export const servicesData: Record<string, ServiceData> = {
     caseStudies: [],
     faqs: [
       { id: "faq1", question: "Shopify vs. custom e-commerce — which should I choose?", answer: "Shopify is excellent for most standard e-commerce use cases and launches fastest. Custom development makes sense when you have unique business logic, need complex integrations, or want full ownership." },
-      { id: "faq2", question: "Can you handle high-traffic events like Black Friday?", answer: "Yes. We load-test e-commerce stores prior to launch and configure cloud hosting to support high-traffic events." },
     ],
     ctaHeadline: "Launch Your High-Converting Online Store",
     ctaDescription: "Let's build an e-commerce experience that turns browsers into buyers.",
@@ -922,7 +921,6 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     benefits: [
       { id: "b2", title: "Easy to Manage", description: "Your team can update content, add pages, and manage media without any technical knowledge." },
-      { id: "b3", title: "Security Hardened", description: "We implement standard security hardening to protect your WordPress installation." },
     ],
     process: [
       { id: "pr1", title: "Discovery & Design", description: "Content strategy, sitemap, and UI design before any development begins.", icon: "PenTool" },
@@ -948,7 +946,6 @@ export const servicesData: Record<string, ServiceData> = {
     faqs: [
       { id: "faq1", question: "Do you use Elementor or Divi page builders?", answer: "For premium builds, no. Page builders add significant code bloat that kills performance. We build custom block editor themes that are lean, fast, and future-proof with native WordPress APIs." },
       { id: "faq2", question: "Will I be able to update the site myself?", answer: "Absolutely. We build with the native WordPress Gutenberg editor, making it straightforward for non-technical users to add pages, update content, and manage media with confidence." },
-      { id: "faq3", question: "Do you offer WordPress maintenance plans?", answer: "Yes. We offer ongoing maintenance covering core, theme, and plugin updates, security monitoring, and regular backups." },
     ],
     ctaHeadline: "Build a WordPress Site Worth Showing Off",
     ctaDescription: "Let's create a fast, clean WordPress site tailored to your content requirements.",

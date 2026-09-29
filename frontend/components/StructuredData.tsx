@@ -27,7 +27,7 @@ export default function StructuredData() {
         ],
 
         sameAs: [
-          "https://www.linkedin.com/in/aformix-tech-173393413/",
+          "https://www.linkedin.com/company/aformix/",
           "https://www.instagram.com/aformixtech/",
           "https://x.com/Afromixtech"
         ]
