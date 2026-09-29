@@ -2,9 +2,9 @@ import { generateSEO } from "@/lib/seo";
 import Pricing from "@/components/Pricing";
 
 export const metadata = generateSEO({
-  title: "Website & App Pricing | Aformix",
+  title: "Ways to Work With Aformix | Digital Product Studio",
   description:
-    "Transparent pricing for websites, applications, and digital services.",
+    "From new products to existing systems, we build, rebuild, and extend digital products around the problem at hand.",
   path: "/pricing",
 });
 

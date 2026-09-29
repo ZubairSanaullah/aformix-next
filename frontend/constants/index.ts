@@ -221,3 +221,5 @@ export const faqs = [
     answer: "We start with a discovery session to align on goals, then move into planning, design, development, and launch milestones with clear checkpoints."
   }
 ];
+
+export { engagementPaths, type EngagementPath } from "./pricingData";
