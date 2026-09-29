@@ -40,18 +40,8 @@ const BenefitsSection: React.FC<BenefitsSectionProps> = ({ benefits }) => {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="heading-2"
           >
-            Engineering Value
+            Core Capabilities
           </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg mt-4"
-            style={{ color: "var(--color-text-muted)" }}
-          >
-            Structured software architecture designed for durability and performance.
-          </motion.p>
         </div>
 
         <div className={`grid gap-8 ${benefits.length <= 2 ? "md:grid-cols-2 max-w-3xl mx-auto" : "md:grid-cols-3"}`}>

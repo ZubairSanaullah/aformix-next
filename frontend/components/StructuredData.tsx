@@ -27,7 +27,7 @@ export default function StructuredData() {
         ],
 
         sameAs: [
-          "https://www.linkedin.com/company/aformix/",
+          "https://www.linkedin.com/in/aformix-tech-173393413/",
           "https://www.instagram.com/aformixtech/",
           "https://x.com/Afromixtech"
         ]
@@ -36,12 +36,12 @@ export default function StructuredData() {
       {
         "@type": "WebSite",
         "@id": "https://www.aformix.com/#website",
-        url: "https://www.aformix.com",
-        name: "Aformix",
-        publisher: {
+        "url": "https://www.aformix.com",
+        "name": "Aformix",
+        "publisher": {
           "@id": "https://www.aformix.com/#organization"
         },
-        inLanguage: "en"
+        "inLanguage": "en"
       }
     ]
   };

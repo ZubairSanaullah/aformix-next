@@ -229,8 +229,8 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     solution: {
       title: "One Team. Total Ownership.",
-      description: "Our full-stack teams own the entire product — from database design to UI animation. This eliminates coordination overhead, speeds delivery, and ensures cohesion at every layer.",
-      benefits: ["Single point of accountability", "Seamless frontend-backend integration", "Consistent code standards throughout", "Faster iteration cycles"],
+      description: "Our full-stack teams handle both frontend and backend development — from database design to user interface implementation.",
+      benefits: ["Single point of accountability", "Seamless frontend-backend integration", "Consistent code standards throughout", "Cohesive development across layers"],
     },
     features: [
       { id: "f1", title: "UI/UX Design", description: "Stunning, user-tested interfaces built before a single line of code is written.", icon: "PenTool" },
@@ -239,7 +239,6 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "f4", title: "DevOps & Cloud", description: "Containerized deployments on AWS, GCP, or Azure with CI/CD pipelines.", icon: "Server" },
     ],
     benefits: [
-      { id: "b1", title: "Faster Time-to-Market", description: "Integrated cross-functional teams ship faster and with fewer handoffs than siloed structures." },
       { id: "b2", title: "Cost Savings", description: "One team is significantly cheaper than hiring and coordinating multiple specialized agencies." },
       { id: "b3", title: "Higher Quality", description: "A unified team produces more cohesive, maintainable software." },
     ],
@@ -305,7 +304,6 @@ export const servicesData: Record<string, ServiceData> = {
     benefits: [
       { id: "b1", title: "Recurring Revenue Model", description: "Build a predictable, compounding revenue stream from subscription customers." },
       { id: "b2", title: "Low Churn Architecture", description: "Great UX and reliable performance translate directly into customer retention." },
-      { id: "b3", title: "Ready to Scale", description: "Cloud-native infrastructure designed to handle substantial traffic surges without code changes." },
     ],
     process: [
       { id: "pr1", title: "Product Strategy", description: "Defining ICP, core features, pricing model, and go-to-market plan.", icon: "Target" },
@@ -356,7 +354,7 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     solution: {
       title: "One Codebase. Two World-Class Apps.",
-      description: "Using React Native, we build a single codebase that delivers near-native performance on both iOS and Android. reducing cross-platform development overhead while maintaining responsive user experiences.",
+      description: "Using React Native, we build cross-platform mobile applications for iOS and Android from a single unified codebase.",
       benefits: ["iOS & Android from one codebase", "Native performance & feel", "Over-the-air updates without App Store approval", "Shared backend with web apps"],
     },
     features: [
@@ -367,8 +365,7 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     benefits: [
       { id: "b1", title: "Cost Savings", description: "Cross-platform development costs significantly less than building two separate native apps." },
-      { id: "b2", title: "Faster Release", description: "Ship features to iOS and Android simultaneously, cutting your release cycle in half." },
-      { id: "b3", title: "User Retention", description: "Smooth, native-feel experiences drive higher user retention and App Store ratings." },
+      { id: "b3", title: "Native Experience", description: "Cross-platform architecture built with native components and smooth interactions." },
     ],
     process: [
       { id: "pr1", title: "Discovery & UX", description: "Understanding user journeys and creating wireframes and prototypes.", icon: "Search" },
@@ -493,7 +490,6 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     benefits: [
       { id: "b1", title: "Free, Compounding Traffic", description: "Unlike PPC, organic traffic doesn't stop when you stop paying. It compounds over time." },
-      { id: "b2", title: "Higher Trust", description: "High-ranking organic search results build enduring brand authority and compound traffic over time." },
       { id: "b3", title: "Sustainable Growth", description: "SEO builds a long-term asset — your visibility — that appreciates in value." },
     ],
     process: [
@@ -619,9 +615,8 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "f4", title: "CMS Integration", description: "Add or update projects yourself without touching code, via a simple CMS.", icon: "Settings" },
     ],
     benefits: [
-      { id: "b1", title: "More Client Inquiries", description: "A premium portfolio directly translates to a higher quantity and quality of inbound leads." },
-      { id: "b2", title: "Command Higher Rates", description: "Premium presentation justifies premium pricing for your services." },
-      { id: "b3", title: "Continuous Showcase", description: "Your portfolio works around the clock, showcasing your work to prospective clients at all times." },
+      { id: "b1", title: "Custom Presentation", description: "Bespoke interface design tailored to showcase individual creative work and projects." },
+      { id: "b2", title: "Self-Managed Content", description: "Content management integration allowing straightforward portfolio updates without code changes." },
     ],
     process: [
       { id: "pr1", title: "Brand Discovery", description: "Understanding your story, target audience, and the impression you want to make.", icon: "Search" },
@@ -865,9 +860,7 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "f4", title: "Analytics Dashboard", description: "Revenue, conversion rate, AOV, and customer LTV tracking in one dashboard.", icon: "BarChart" },
     ],
     benefits: [
-      { id: "b1", title: "Conversion Rate", description: "Optimized checkout flows and page performance significantly increase purchase rates." },
-      { id: "b2", title: "Faster Load Times", description: "Optimized storefront performance and swift transitions directly improve buyer completion rates." },
-      { id: "b3", title: "Cart Recovery", description: "Automated abandoned cart recovery brings back lost revenue automatically." },
+      { id: "b1", title: "Streamlined Checkout", description: "Clear checkout flows with integrated payment processing." },
     ],
     process: [
       { id: "pr1", title: "Conversion Audit", description: "Analyzing your current funnel to identify the biggest conversion bottlenecks.", icon: "Search" },
@@ -892,7 +885,7 @@ export const servicesData: Record<string, ServiceData> = {
     caseStudies: [],
     faqs: [
       { id: "faq1", question: "Shopify vs. custom e-commerce — which should I choose?", answer: "Shopify is excellent for most standard e-commerce use cases and launches fastest. Custom development makes sense when you have unique business logic, need complex integrations, or want full ownership." },
-      { id: "faq2", question: "Can you handle high-traffic events like Black Friday?", answer: "Yes. We load-test all e-commerce builds before launch and configure auto-scaling cloud infrastructure to handle high-volume traffic surges without performance degradation." },
+      { id: "faq2", question: "Can you handle high-traffic events like Black Friday?", answer: "Yes. We load-test e-commerce stores prior to launch and configure cloud hosting to support high-traffic events." },
     ],
     ctaHeadline: "Launch Your High-Converting Online Store",
     ctaDescription: "Let's build an e-commerce experience that turns browsers into buyers.",
@@ -919,7 +912,7 @@ export const servicesData: Record<string, ServiceData> = {
     solution: {
       title: "WordPress Done the Right Way",
       description: "We build lean, custom WordPress solutions — using only what's needed, nothing more. Fast performance, enterprise security, and intuitive Gutenberg editing that empowers your team.",
-      benefits: ["Custom block themes — no page builder bloat", "Engineered for optimal Lighthouse performance", "Hardened security configuration", "Intuitive content management for your team"],
+      benefits: ["Custom block themes — no page builder bloat", "Hardened security configuration", "Intuitive content management for your team"],
     },
     features: [
       { id: "f1", title: "Custom Theme Development", description: "Pixel-perfect custom themes built from scratch — no bloated page builders.", icon: "PenTool" },
@@ -928,7 +921,6 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "f4", title: "Performance Optimization", description: "Server-level caching, image optimization, CDN, and Core Web Vitals tuning.", icon: "Zap" },
     ],
     benefits: [
-      { id: "b1", title: "Performance Score", description: "Lean block themes engineered for fast load speeds and strong Core Web Vitals." },
       { id: "b2", title: "Easy to Manage", description: "Your team can update content, add pages, and manage media without any technical knowledge." },
       { id: "b3", title: "Security Hardened", description: "We implement standard security hardening to protect your WordPress installation." },
     ],
