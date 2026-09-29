@@ -1,17 +1,26 @@
+import { Suspense } from "react";
 import { generateSEO } from "@/lib/seo";
 import Contact from "@/components/Contact";
 
 export const metadata = generateSEO({
-  title: "Contact Aformix | Start Your Project Today",
+  title: "Contact Aformix | Digital Product Studio",
   description:
-    "Contact Aformix to discuss web development, mobile apps, UI/UX design, SEO, and WordPress solutions for your business.",
+    "Contact Aformix to discuss building new digital products, modernizing existing software systems, or scaling engineering capacity.",
   path: "/contact",
 });
 
-export default function ContactPage() {
+interface ContactPageProps {
+  searchParams?: Promise<{ plan?: string }>;
+}
+
+export default async function ContactPage({ searchParams }: ContactPageProps) {
+  const resolvedParams = searchParams ? await searchParams : undefined;
+
   return (
     <main className="pt-24">
-      <Contact />
+      <Suspense fallback={null}>
+        <Contact initialPlan={resolvedParams?.plan} />
+      </Suspense>
     </main>
   );
 }

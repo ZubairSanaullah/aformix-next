@@ -118,8 +118,16 @@ export interface ContactFormStartedProperties {
 
 export interface ContactFormSubmittedProperties {
     form_name: string;
-    service_selected?: string;
     source_page?: string;
+    form_location?: "home_section" | "contact_page";
+    engagement_path?: string;
+    plan_at_landing?: string;
+    path_changed?: boolean;
+    timeline?: string;
+    has_existing_url?: boolean;
+    has_phone?: boolean;
+    service_selected?: string;
+    plan_selected?: string;
     // NOTE: Never include name, email, phone, or message content here
 }
 
