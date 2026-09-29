@@ -12,9 +12,6 @@ import FeatureGrid from "@/components/services/FeatureGrid";
 import BenefitsSection from "@/components/services/BenefitsSection";
 import TechnologyStack from "@/components/services/TechnologyStack";
 import ProcessTimeline from "@/components/services/ProcessTimeline";
-import CaseStudies from "@/components/services/CaseStudies";
-import ServiceTestimonials from "@/components/services/ServiceTestimonials";
-import ServicePricing from "@/components/services/ServicePricing";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
 
@@ -23,6 +20,24 @@ interface PageProps {
     slug: string;
   }>;
 }
+
+const servicePlanMap: Record<string, string> = {
+  "custom-development": "/contact?plan=build",
+  "saas-development": "/contact?plan=build",
+  "mobile-app-development": "/contact?plan=build",
+  "crm-development": "/contact?plan=build",
+  "web-application-development": "/contact?plan=rebuild",
+  "erp-solutions": "/contact?plan=rebuild",
+  "e-commerce-development": "/contact?plan=rebuild",
+  "hospital-management-systems": "/contact?plan=rebuild",
+  "mern-stack-development": "/contact?plan=scale",
+  "full-stack-solutions": "/contact?plan=scale",
+  // Ambiguous services use plain /contact:
+  seo: "/contact",
+  "ui-ux-design": "/contact",
+  "portfolio-websites": "/contact",
+  "wordpress-development": "/contact",
+};
 
 export async function generateMetadata({
   params,
@@ -56,38 +71,35 @@ export default async function ServicePage({
     notFound();
   }
 
-    return (
+  const contactHref = servicePlanMap[slug] || "/contact";
+
+  return (
     <>
-        <ServiceHero
+      <ServiceHero
         badge={service.badge}
         headline={service.heroHeadline}
         valueProposition={service.valueProposition}
         description={service.heroDescription}
         heroVariant={service.heroVariant}
-        />
+        contactHref={contactHref}
+      />
 
-        <ProblemSection problems={service.problems} />
+      <ProblemSection problems={service.problems} />
 
-        <SolutionSection solution={service.solution} />
+      <SolutionSection solution={service.solution} />
 
-        <FeatureGrid features={service.features} />
+      <FeatureGrid features={service.features} />
 
-        <BenefitsSection benefits={service.benefits} />
+      <BenefitsSection benefits={service.benefits} />
 
-        <ProcessTimeline process={service.process} />
+      <ProcessTimeline process={service.process} />
 
-        <TechnologyStack techStack={service.techStack} />
+      <TechnologyStack techStack={service.techStack} />
 
-        <CaseStudies caseStudies={service.caseStudies} />
+      <ServiceFAQ faqs={service.faqs} />
 
-        <ServiceTestimonials testimonials={service.testimonials} />
-
-        <ServicePricing pricingPlans={service.pricingPlans} />
-
-        <ServiceFAQ faqs={service.faqs} />
-
-        <ServiceCTA description={service.ctaDescription} />
+      <ServiceCTA description={service.ctaDescription} contactHref={contactHref} />
     </>
-    );
+  );
 }
 

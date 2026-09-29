@@ -22,6 +22,7 @@ interface ServiceHeroProps {
   valueProposition?: string;
   description: string;
   heroVariant?: HeroVariant;
+  contactHref?: string;
 }
 
 /* ── Mini Particle Field ── */
@@ -61,6 +62,7 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
   valueProposition,
   description,
   heroVariant = "code",
+  contactHref = "/contact",
 }) => {
   const heroRef = useRef<HTMLElement>(null);
 
@@ -184,7 +186,7 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
               className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4 mb-12"
             >
               <Link
-                href="/contact"
+                href={contactHref}
                 className="btn-primary flex items-center gap-2 group text-base px-8 py-4"
               >
                 Get a Free Proposal
@@ -211,7 +213,7 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
             >
               {[
                 { icon: <Zap size={13} />, label: "Fast Delivery" },
-                { icon: <CheckCircle2 size={13} />, label: "Quality Guaranteed" },
+                { icon: <CheckCircle2 size={13} />, label: "Production Ready" },
                 { icon: <Cpu size={13} />, label: "Modern Stack" },
               ].map((item, i) => (
                 <div

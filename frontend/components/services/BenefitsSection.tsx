@@ -31,7 +31,7 @@ const BenefitsSection: React.FC<BenefitsSectionProps> = ({ benefits }) => {
             style={{ background: "rgba(49,185,143,0.12)", color: "var(--color-primary)", border: "1px solid rgba(49,185,143,0.25)" }}
           >
             <TrendingUp size={16} />
-            Business Impact
+            Core Capabilities
           </motion.div>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -40,7 +40,7 @@ const BenefitsSection: React.FC<BenefitsSectionProps> = ({ benefits }) => {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="heading-2"
           >
-            Measurable ROI
+            Engineering Value
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -50,7 +50,7 @@ const BenefitsSection: React.FC<BenefitsSectionProps> = ({ benefits }) => {
             className="text-lg mt-4"
             style={{ color: "var(--color-text-muted)" }}
           >
-            Real results from businesses that have made the investment.
+            Structured software architecture designed for durability and performance.
           </motion.p>
         </div>
 

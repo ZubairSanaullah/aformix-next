@@ -7,7 +7,7 @@ interface ServiceHeroIllustrationProps {
   variant: HeroVariant;
 }
 
-const ServiceHeroIllustration: React.FC<ServiceHeroIllustrationProps> = ({ variant }) => {
+const ServiceHeroIllustration: React.FC<ServiceHeroIllustrationProps> = () => {
   return (
     <div className="hero-right w-full h-full min-h-[400px]">
       {/* Animated Glowing Rings behind Orbit */}
@@ -112,7 +112,7 @@ const ServiceHeroIllustration: React.FC<ServiceHeroIllustrationProps> = ({ varia
             <BsRobot size={16} className="text-white" />
           </div>
           <div className="agent-status-info">
-            <span className="agent-status-label">Orbit Assistant</span>
+            <span className="agent-status-label">Studio Engine</span>
             <span className="agent-status-message">Optimizing workflow...</span>
           </div>
         </div>
@@ -121,9 +121,9 @@ const ServiceHeroIllustration: React.FC<ServiceHeroIllustrationProps> = ({ varia
       {/* FLOATING CARD 3: Performance Metric */}
       <div className="floating-card-ui floating-card-ui--3">
         <div className="metric-card-layout">
-          <span className="metric-label">Efficiency Boost</span>
+          <span className="metric-label">System Performance</span>
           <div className="metric-value-row">
-            <span className="metric-value">+94%</span>
+            <span className="metric-value">Active</span>
             <Zap size={14} className="text-primary fill-primary" />
           </div>
           <div className="metric-bar-bg">

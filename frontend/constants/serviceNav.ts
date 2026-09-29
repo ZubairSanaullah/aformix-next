@@ -106,7 +106,7 @@ export const serviceNavItems: ServiceNavItem[] = [
   {
     id: "hospital-management-systems",
     title: "Hospital Management Systems",
-    shortDescription: "HIPAA-compliant healthcare platforms",
+    shortDescription: "Digital infrastructure for healthcare platforms",
     icon: HeartPulse,
     category: "Enterprise",
   },
@@ -134,7 +134,7 @@ export const serviceNavItems: ServiceNavItem[] = [
   {
     id: "portfolio-websites",
     title: "Portfolio Websites",
-    shortDescription: "Showcase work that wins clients",
+    shortDescription: "Showcase work and professional craft",
     icon: Briefcase,
     category: "Growth & Design",
   },
@@ -182,7 +182,7 @@ export const serviceHeroConfig: Record<
   },
   "hospital-management-systems": {
     variant: "healthcare",
-    valueProposition: "HIPAA-ready systems that streamline patient care",
+    valueProposition: "Digital systems that streamline patient care",
   },
   "crm-development": {
     variant: "crm",

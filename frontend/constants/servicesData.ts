@@ -1,48 +1,4 @@
-﻿import type { ServiceData } from "../types/service";
-import {
-  Zap,
-  Code,
-  Server,
-  Database,
-  Search,
-  Smartphone,
-  Globe,
-  PenTool,
-  ShoppingCart,
-  BarChart,
-  Users,
-  Building,
-  Briefcase,
-  Monitor,
-  Layout,
-  ShieldCheck,
-  Rocket,
-  Clock,
-  ThumbsUp,
-  Cpu,
-  Layers,
-  Settings,
-  TrendingUp,
-  Lock,
-  RefreshCw,
-  Target,
-  Package,
-  Star,
-  MessageSquare,
-  FileText,
-  Activity,
-  HeartPulse,
-  Stethoscope,
-  ClipboardList,
-  DollarSign,
-  PlugZap,
-  Share2,
-  Eye,
-  Award,
-  GitBranch,
-  CheckSquare,
-  Sliders,
-} from "lucide-react";
+import type { ServiceData } from "../types/service";
 
 export const servicesData: Record<string, ServiceData> = {
   /* ─────────────────────── 1. CUSTOM DEVELOPMENT ─────────────────────── */
@@ -85,9 +41,9 @@ export const servicesData: Record<string, ServiceData> = {
     solution: {
       title: "Own Your Software, Own Your Growth",
       description:
-        "We design and engineer custom applications that are an exact fit for your business model. You own 100% of the code, the data, and the roadmap — with no recurring platform fees.",
+        "We design and engineer custom applications that are an exact fit for your business model. You own the complete codebase, data, and roadmap — with no recurring platform fees.",
       benefits: [
-        "100% custom-fit to your business logic",
+        "Fully tailored to your business logic",
         "Full source code ownership",
         "No vendor lock-in",
         "Built to scale as you grow",
@@ -124,29 +80,23 @@ export const servicesData: Record<string, ServiceData> = {
         id: "b1",
         title: "Eliminate Recurring Fees",
         description: "A one-time custom build often breaks even within 18 months vs. perpetual SaaS subscriptions.",
-        metric: "0",
-        metricLabel: "Monthly SaaS Fees",
       },
       {
         id: "b2",
         title: "Perfect Process Fit",
         description: "Software that works exactly the way your team works — zero compromises.",
-        metric: "100%",
-        metricLabel: "Custom Fit",
       },
       {
         id: "b3",
         title: "Competitive Advantage",
         description: "Your competitors can't buy your proprietary tools — they're yours alone.",
-        metric: "Unique",
-        metricLabel: "Competitive Edge",
       },
     ],
     process: [
       { id: "pr1", title: "Discovery", description: "Deep-dive into your business goals, pain points, and user journeys.", icon: "Search" },
       { id: "pr2", title: "System Design", description: "Crafting technical architecture, database schemas, and UI wireframes.", icon: "Layers" },
       { id: "pr3", title: "Agile Development", description: "Iterative sprints with regular demos and feedback loops.", icon: "Code" },
-      { id: "pr4", title: "Launch & Support", description: "Smooth production deployment with ongoing maintenance SLAs.", icon: "Rocket" },
+      { id: "pr4", title: "Launch & Support", description: "Smooth production deployment with structured support and monitoring.", icon: "Rocket" },
     ],
     techStack: [
       {
@@ -167,24 +117,12 @@ export const servicesData: Record<string, ServiceData> = {
         ],
       },
     ],
-    caseStudies: [
-      {
-        id: "cs1",
-        title: "Custom Fleet Management Platform",
-        client: "LogiTrack Ltd",
-        challenge: "Existing fleet software lacked critical features for their cross-border operations and API integrations.",
-        solution: "Built a custom platform with real-time GPS tracking, automated route optimization, and driver scoring.",
-        results: [
-          { label: "Fuel Cost Savings", value: "22%" },
-          { label: "On-Time Deliveries", value: "+18%" },
-        ],
-      },
-    ],
+    caseStudies: [],
     faqs: [
       {
         id: "faq1",
         question: "How much does custom development cost?",
-        answer: "Custom projects are priced based on scope, complexity, and timeline. We provide detailed proposals after a free discovery call. Typical projects range from $8k for MVPs to $100k+ for enterprise platforms.",
+        answer: "Custom projects are scoped and budgeted based on system complexity, architecture requirements, and timeline. We provide detailed technical specifications and proposals after an initial consultation.",
       },
       {
         id: "faq2",
@@ -231,9 +169,9 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "f4", title: "Real-Time with Socket.io", description: "Live updates, chat, notifications, and collaborative features built right in.", icon: "Zap" },
     ],
     benefits: [
-      { id: "b1", title: "Faster Delivery", description: "One language across the stack means less context-switching and faster shipping.", metric: "30%", metricLabel: "Faster Delivery" },
-      { id: "b2", title: "Performance Boost", description: "React's virtual DOM + Node.js's event loop = lightning-fast user experiences.", metric: "2x", metricLabel: "Performance" },
-      { id: "b3", title: "Cost-Efficient Scaling", description: "Independently scale frontend, backend, and DB without costly rewrites.", metric: "100%", metricLabel: "Cloud Scalable" },
+      { id: "b1", title: "Faster Delivery", description: "One language across the stack means less context-switching and faster shipping." },
+      { id: "b2", title: "Performance Boost", description: "React's virtual DOM + Node.js's event loop = lightning-fast user experiences." },
+      { id: "b3", title: "Cost-Efficient Scaling", description: "Independently scale frontend, backend, and DB without costly rewrites." },
     ],
     process: [
       { id: "pr1", title: "Architecture Planning", description: "Defining schema, API contracts, and component hierarchy.", icon: "Layers" },
@@ -261,22 +199,10 @@ export const servicesData: Record<string, ServiceData> = {
         ],
       },
     ],
-    caseStudies: [
-      {
-        id: "cs1",
-        title: "Real-Time E-Learning Platform",
-        client: "EduTech Global",
-        challenge: "Needed to host 10,000+ concurrent students with live video, chat, and quizzing.",
-        solution: "Built a MERN application with Socket.io for real-time features, optimized MongoDB aggregations, and CDN-delivered content.",
-        results: [
-          { label: "Concurrent Users", value: "10,000+" },
-          { label: "Platform Uptime", value: "99.99%" },
-        ],
-      },
-    ],
+    caseStudies: [],
     faqs: [
       { id: "faq1", question: "Why choose MERN over other tech stacks?", answer: "MERN uses JavaScript end-to-end. Data flows as JSON from MongoDB through Express and Node to your React frontend — eliminating unnecessary transformation layers and dramatically simplifying development." },
-      { id: "faq2", question: "Is MongoDB good for structured data?", answer: "Yes. Modern MongoDB supports multi-document transactions, schema validation, and joins (via $lookup). It's powerful for both flexible and structured data models." },
+      { id: "faq2", question: "Is MongoDB good for structured data?", answer: "Yes. Modern MongoDB supports multi-document transactions, schema validation, and joins (via lookup aggregation). It's powerful for both flexible and structured data models." },
       { id: "faq3", question: "Can you migrate my existing app to MERN?", answer: "Absolutely. We can incrementally migrate legacy systems to MERN, starting with the most critical components while keeping your existing app operational." },
     ],
     ctaHeadline: "Build Your Next Big Idea on MERN",
@@ -303,7 +229,7 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     solution: {
       title: "One Team. Total Ownership.",
-      description: "Our full-stack teams own the entire product — from database design to UI animation. This eliminates coordination overhead, speeds delivery, and guarantees cohesion at every layer.",
+      description: "Our full-stack teams own the entire product — from database design to UI animation. This eliminates coordination overhead, speeds delivery, and ensures cohesion at every layer.",
       benefits: ["Single point of accountability", "Seamless frontend-backend integration", "Consistent code standards throughout", "Faster iteration cycles"],
     },
     features: [
@@ -313,9 +239,9 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "f4", title: "DevOps & Cloud", description: "Containerized deployments on AWS, GCP, or Azure with CI/CD pipelines.", icon: "Server" },
     ],
     benefits: [
-      { id: "b1", title: "Faster Time-to-Market", description: "Integrated teams ship 40% faster than siloed frontend/backend structures.", metric: "40%", metricLabel: "Faster Delivery" },
-      { id: "b2", title: "Cost Savings", description: "One team is significantly cheaper than hiring and coordinating multiple specialized agencies.", metric: "35%", metricLabel: "Cost Savings" },
-      { id: "b3", title: "Higher Quality", description: "A unified team produces more cohesive, maintainable software.", metric: "5★", metricLabel: "Code Quality" },
+      { id: "b1", title: "Faster Time-to-Market", description: "Integrated cross-functional teams ship faster and with fewer handoffs than siloed structures." },
+      { id: "b2", title: "Cost Savings", description: "One team is significantly cheaper than hiring and coordinating multiple specialized agencies." },
+      { id: "b3", title: "Higher Quality", description: "A unified team produces more cohesive, maintainable software." },
     ],
     process: [
       { id: "pr1", title: "Discovery & Planning", description: "Full product mapping from user stories to technical architecture.", icon: "Search" },
@@ -338,19 +264,7 @@ export const servicesData: Record<string, ServiceData> = {
         ],
       },
     ],
-    caseStudies: [
-      {
-        id: "cs1",
-        title: "Enterprise HR Platform Rebuild",
-        client: "PeopleOps Inc",
-        challenge: "Legacy HR system built over 8 years was unmaintainable and couldn't integrate modern payroll APIs.",
-        solution: "Complete full-stack rebuild with a React frontend, Node.js API layer, PostgreSQL, and direct integration with 3rd-party payroll providers.",
-        results: [
-          { label: "Load Time Improvement", value: "6x" },
-          { label: "New Feature Velocity", value: "+200%" },
-        ],
-      },
-    ],
+    caseStudies: [],
     faqs: [
       { id: "faq1", question: "What does 'full stack' mean exactly?", answer: "Full stack development covers the entire software stack: the user interface (frontend), the server and business logic (backend), the database, and the cloud infrastructure hosting it all." },
       { id: "faq2", question: "Do you work on existing codebases?", answer: "Yes. We can extend, refactor, and modernize existing codebases in addition to building from scratch." },
@@ -389,9 +303,9 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "f4", title: "Self-Serve Onboarding", description: "Frictionless signup flows that get customers to 'aha moment' in minutes.", icon: "Users" },
     ],
     benefits: [
-      { id: "b1", title: "Recurring Revenue Model", description: "Build a predictable, compounding revenue stream from subscription customers.", metric: "MRR", metricLabel: "Recurring Revenue" },
-      { id: "b2", title: "Low Churn Architecture", description: "Great UX and reliable performance translate directly into customer retention.", metric: "< 5%", metricLabel: "Avg. Churn Rate" },
-      { id: "b3", title: "Ready to Scale", description: "Cloud-native infrastructure designed to handle 10x traffic without code changes.", metric: "∞", metricLabel: "Scalable Users" },
+      { id: "b1", title: "Recurring Revenue Model", description: "Build a predictable, compounding revenue stream from subscription customers." },
+      { id: "b2", title: "Low Churn Architecture", description: "Great UX and reliable performance translate directly into customer retention." },
+      { id: "b3", title: "Ready to Scale", description: "Cloud-native infrastructure designed to handle substantial traffic surges without code changes." },
     ],
     process: [
       { id: "pr1", title: "Product Strategy", description: "Defining ICP, core features, pricing model, and go-to-market plan.", icon: "Target" },
@@ -413,19 +327,7 @@ export const servicesData: Record<string, ServiceData> = {
         ],
       },
     ],
-    caseStudies: [
-      {
-        id: "cs1",
-        title: "B2B Project Management SaaS",
-        client: "Taskwise",
-        challenge: "Founder had a validated idea but no technical co-founder to build the product.",
-        solution: "Built the full SaaS product — multi-tenant data model, Stripe billing, team collaboration features, and a beautiful React dashboard.",
-        results: [
-          { label: "MRR at 6 Months", value: "$18K" },
-          { label: "Enterprise Clients", value: "12" },
-        ],
-      },
-    ],
+    caseStudies: [],
     faqs: [
       { id: "faq1", question: "How long does it take to build a SaaS MVP?", answer: "A well-scoped SaaS MVP with core features, auth, and billing typically takes 8–14 weeks to build and launch." },
       { id: "faq2", question: "Do you help with SaaS product strategy?", answer: "Yes. We offer pre-development workshops to help define your target customer, feature set, pricing model, and go-to-market strategy." },
@@ -454,7 +356,7 @@ export const servicesData: Record<string, ServiceData> = {
     ],
     solution: {
       title: "One Codebase. Two World-Class Apps.",
-      description: "Using React Native, we build a single codebase that delivers near-native performance on both iOS and Android. This cuts your development cost by up to 40% while maintaining exceptional user experiences.",
+      description: "Using React Native, we build a single codebase that delivers near-native performance on both iOS and Android. reducing cross-platform development overhead while maintaining responsive user experiences.",
       benefits: ["iOS & Android from one codebase", "Native performance & feel", "Over-the-air updates without App Store approval", "Shared backend with web apps"],
     },
     features: [
@@ -464,9 +366,9 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "f4", title: "App Store Submission", description: "Full support for App Store and Google Play submission, guidelines, and approval.", icon: "CheckSquare" },
     ],
     benefits: [
-      { id: "b1", title: "Cost Savings", description: "Cross-platform development costs significantly less than building two separate native apps.", metric: "40%", metricLabel: "Cost Savings" },
-      { id: "b2", title: "Faster Release", description: "Ship features to iOS and Android simultaneously, cutting your release cycle in half.", metric: "2x", metricLabel: "Faster Releases" },
-      { id: "b3", title: "User Retention", description: "Smooth, native-feel experiences drive higher user retention and App Store ratings.", metric: "4.8★", metricLabel: "Avg. Store Rating" },
+      { id: "b1", title: "Cost Savings", description: "Cross-platform development costs significantly less than building two separate native apps." },
+      { id: "b2", title: "Faster Release", description: "Ship features to iOS and Android simultaneously, cutting your release cycle in half." },
+      { id: "b3", title: "User Retention", description: "Smooth, native-feel experiences drive higher user retention and App Store ratings." },
     ],
     process: [
       { id: "pr1", title: "Discovery & UX", description: "Understanding user journeys and creating wireframes and prototypes.", icon: "Search" },
@@ -488,21 +390,9 @@ export const servicesData: Record<string, ServiceData> = {
         ],
       },
     ],
-    caseStudies: [
-      {
-        id: "cs1",
-        title: "On-Demand Home Services App",
-        client: "FixItFast",
-        challenge: "Needed an Uber-like app connecting homeowners with service providers on iOS and Android.",
-        solution: "Built a React Native marketplace app with real-time booking, GPS tracking, in-app payments, and push notifications.",
-        results: [
-          { label: "App Downloads", value: "25,000+" },
-          { label: "Booking Conversion", value: "38%" },
-        ],
-      },
-    ],
+    caseStudies: [],
     faqs: [
-      { id: "faq1", question: "React Native vs. native iOS/Android — which is better?", answer: "For 95% of apps, React Native delivers equivalent performance at a fraction of the cost. We recommend full native only for apps that require extreme rendering performance, like AAA mobile games." },
+      { id: "faq1", question: "React Native vs. native iOS/Android — which is better?", answer: "For the vast majority of applications, React Native delivers equivalent performance at a fraction of the cost. We recommend full native only for apps that require extreme rendering performance, like AAA mobile games." },
       { id: "faq2", question: "How long does app development take?", answer: "A focused MVP app typically takes 10–16 weeks. More feature-rich apps can take 4–8 months depending on complexity and the number of third-party integrations." },
     ],
     ctaHeadline: "Launch Your App on iOS & Android",
@@ -539,9 +429,9 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "f4", title: "Progressive Web App", description: "Installable, offline-capable web apps that feel like native mobile applications.", icon: "Smartphone" },
     ],
     benefits: [
-      { id: "b1", title: "Productivity Boost", description: "Internal tools that save each employee hours per week compound massively.", metric: "30%", metricLabel: "Productivity Gain" },
-      { id: "b2", title: "Reduced Errors", description: "Replace error-prone spreadsheets with validated, automated web workflows.", metric: "95%", metricLabel: "Error Reduction" },
-      { id: "b3", title: "Always Accessible", description: "Browser-based means no installation, no updates — just log in from anywhere.", metric: "100%", metricLabel: "Cross-Platform" },
+      { id: "b1", title: "Productivity Boost", description: "Internal tools that save each employee hours per week compound massively." },
+      { id: "b2", title: "Reduced Errors", description: "Replace error-prone spreadsheets with validated, automated web workflows." },
+      { id: "b3", title: "Always Accessible", description: "Browser-based means no installation, no updates — just log in from anywhere." },
     ],
     process: [
       { id: "pr1", title: "Requirements Mapping", description: "Translating business requirements into detailed technical user stories.", icon: "FileText" },
@@ -563,19 +453,7 @@ export const servicesData: Record<string, ServiceData> = {
         ],
       },
     ],
-    caseStudies: [
-      {
-        id: "cs1",
-        title: "Insurance Policy Management Portal",
-        client: "SecureGroup Insurance",
-        challenge: "Agents were managing thousands of policies across 5 disconnected spreadsheets, causing daily errors.",
-        solution: "Built a centralized web application with policy tracking, automated renewals, commission calculation, and client portal access.",
-        results: [
-          { label: "Admin Time Saved", value: "15hrs/wk" },
-          { label: "Data Errors Eliminated", value: "98%" },
-        ],
-      },
-    ],
+    caseStudies: [],
     faqs: [
       { id: "faq1", question: "What's the difference between a website and a web application?", answer: "A website primarily presents information. A web application is interactive — users log in, create data, manage workflows, and take actions that change the system's state. Think Gmail vs. a blog." },
       { id: "faq2", question: "Can you build internal tools for my company?", answer: "Absolutely. We specialize in internal tools that dramatically boost productivity — custom dashboards, admin panels, reporting tools, and CRM systems." },
@@ -614,9 +492,9 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "f4", title: "Link Building", description: "Strategic acquisition of high-authority backlinks that boost your domain rating.", icon: "Globe" },
     ],
     benefits: [
-      { id: "b1", title: "Free, Compounding Traffic", description: "Unlike PPC, organic traffic doesn't stop when you stop paying. It compounds over time.", metric: "0", metricLabel: "Cost Per Click" },
-      { id: "b2", title: "Higher Trust", description: "Organic results get 10x more clicks than paid ads at the same position.", metric: "10x", metricLabel: "More Trust" },
-      { id: "b3", title: "Sustainable Growth", description: "SEO builds a long-term asset — your visibility — that appreciates in value.", metric: "Long", metricLabel: "Term Asset" },
+      { id: "b1", title: "Free, Compounding Traffic", description: "Unlike PPC, organic traffic doesn't stop when you stop paying. It compounds over time." },
+      { id: "b2", title: "Higher Trust", description: "High-ranking organic search results build enduring brand authority and compound traffic over time." },
+      { id: "b3", title: "Sustainable Growth", description: "SEO builds a long-term asset — your visibility — that appreciates in value." },
     ],
     process: [
       { id: "pr1", title: "SEO Audit", description: "Full technical, on-page, and off-page audit to identify critical gaps.", icon: "Search" },
@@ -638,22 +516,10 @@ export const servicesData: Record<string, ServiceData> = {
         ],
       },
     ],
-    caseStudies: [
-      {
-        id: "cs1",
-        title: "350% Organic Traffic Growth",
-        client: "LegalEase Platform",
-        challenge: "B2B SaaS had a great product but zero organic presence — 100% reliant on paid ads.",
-        solution: "12-month SEO program: technical cleanup, 60+ optimized articles, and strategic link building campaign.",
-        results: [
-          { label: "Organic Sessions", value: "+350%" },
-          { label: "Keyword Rankings", value: "120 Top-10" },
-        ],
-      },
-    ],
+    caseStudies: [],
     faqs: [
       { id: "faq1", question: "How long does SEO take to show results?", answer: "You'll typically see measurable improvements in 3–4 months. Significant ranking changes for competitive keywords happen in 6–12 months. SEO is a long-term investment with compounding returns." },
-      { id: "faq2", question: "Do you guarantee first-page rankings?", answer: "No reputable agency can guarantee specific rankings — Google's algorithm is too complex. What we guarantee is a rigorous, best-practice approach that has consistently delivered strong results for our clients." },
+      { id: "faq2", question: "Do you guarantee first-page rankings?", answer: "Search engine rankings depend on evolving algorithms, domain authority, and competition. We apply rigorous, industry-standard technical SEO and performance best practices rather than unrealistic ranking guarantees." },
       { id: "faq3", question: "Do you work with e-commerce sites?", answer: "Yes. E-commerce SEO is one of our specialties — category page optimization, product schema, faceted navigation, and content strategy for high purchase-intent keywords." },
     ],
     ctaHeadline: "Dominate Your Niche on Google",
@@ -690,9 +556,9 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "f4", title: "Design System", description: "A comprehensive component library ensuring perfect consistency at scale.", icon: "Layers" },
     ],
     benefits: [
-      { id: "b1", title: "Conversion Improvement", description: "Good UX directly increases the percentage of visitors who become customers.", metric: "+32%", metricLabel: "Avg. Conversion Lift" },
-      { id: "b2", title: "Lower Dev Costs", description: "Well-designed specs prevent costly redesigns and development rework.", metric: "50%", metricLabel: "Less Rework" },
-      { id: "b3", title: "User Retention", description: "Delightful experiences build habits — users keep coming back.", metric: "2.5x", metricLabel: "Better Retention" },
+      { id: "b1", title: "Conversion Improvement", description: "Good UX directly increases the percentage of visitors who become customers." },
+      { id: "b2", title: "Lower Dev Costs", description: "Well-designed specs prevent costly redesigns and development rework." },
+      { id: "b3", title: "User Retention", description: "Delightful experiences build habits — users keep coming back." },
     ],
     process: [
       { id: "pr1", title: "Research & Discovery", description: "User interviews, competitor analysis, and heuristic evaluation.", icon: "Search" },
@@ -714,19 +580,7 @@ export const servicesData: Record<string, ServiceData> = {
         ],
       },
     ],
-    caseStudies: [
-      {
-        id: "cs1",
-        title: "SaaS Onboarding Redesign",
-        client: "DataPulse Analytics",
-        challenge: "72% of trial users dropped off before completing setup — product was powerful but confusing.",
-        solution: "Complete UX audit and onboarding redesign using progressive disclosure and contextual guidance.",
-        results: [
-          { label: "Onboarding Completion", value: "+85%" },
-          { label: "Trial-to-Paid Rate", value: "+41%" },
-        ],
-      },
-    ],
+    caseStudies: [],
     faqs: [
       { id: "faq1", question: "What's the difference between UI and UX?", answer: "UX (User Experience) is about how a product works — the flow, the logic, the hierarchy. UI (User Interface) is how it looks — the colors, typography, and visual design. Great products need both working in harmony." },
       { id: "faq2", question: "Do you provide design handoff for developers?", answer: "Yes. We provide developer-ready Figma files with organized layers, design tokens, component specifications, and responsive states so your developers can implement the design pixel-perfectly." },
@@ -742,7 +596,7 @@ export const servicesData: Record<string, ServiceData> = {
     badge: "Professional Digital Presence",
     heroHeadline: "A Portfolio That Gets You Hired and Noticed",
     heroDescription:
-      "Your portfolio is your most important sales tool. We build stunning, fast, and memorable portfolio websites that showcase your best work and convert visitors into clients or employers.",
+      "Your portfolio is your most important sales tool. We build stunning, fast, and memorable portfolio websites that showcase your best work and showcase your work and professional craft.",
     seo: {
       title: "Portfolio Website Design & Development | Aformix",
       description: "Aformix builds premium portfolio websites for designers, developers, photographers, and creative professionals that make a powerful first impression.",
@@ -756,7 +610,7 @@ export const servicesData: Record<string, ServiceData> = {
     solution: {
       title: "Custom Portfolios Built to Impress",
       description: "We build fully custom, animated portfolio websites that immediately communicate your expertise and unique brand. Designed to be fast, memorable, and SEO-optimized.",
-      benefits: ["100% custom — no templates", "Optimized for Core Web Vitals", "SEO-optimized from day one", "CMS for easy self-updating"],
+      benefits: ["Fully custom — no templates", "Optimized for Core Web Vitals", "SEO-optimized from day one", "CMS for easy self-updating"],
     },
     features: [
       { id: "f1", title: "Custom Design", description: "A unique design that reflects your personal brand — not a recycled template.", icon: "PenTool" },
@@ -765,9 +619,9 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "f4", title: "CMS Integration", description: "Add or update projects yourself without touching code, via a simple CMS.", icon: "Settings" },
     ],
     benefits: [
-      { id: "b1", title: "More Client Inquiries", description: "A premium portfolio directly translates to a higher quantity and quality of inbound leads.", metric: "3x", metricLabel: "More Inquiries" },
-      { id: "b2", title: "Command Higher Rates", description: "Premium presentation justifies premium pricing for your services.", metric: "40%", metricLabel: "Higher Rates" },
-      { id: "b3", title: "24/7 Sales Tool", description: "Your portfolio works for you around the clock — showcasing your work while you sleep.", metric: "24/7", metricLabel: "Working For You" },
+      { id: "b1", title: "More Client Inquiries", description: "A premium portfolio directly translates to a higher quantity and quality of inbound leads." },
+      { id: "b2", title: "Command Higher Rates", description: "Premium presentation justifies premium pricing for your services." },
+      { id: "b3", title: "24/7 Sales Tool", description: "Your portfolio works for you around the clock — showcasing your work while you sleep." },
     ],
     process: [
       { id: "pr1", title: "Brand Discovery", description: "Understanding your story, target audience, and the impression you want to make.", icon: "Search" },
@@ -783,25 +637,13 @@ export const servicesData: Record<string, ServiceData> = {
         ],
       },
     ],
-    caseStudies: [
-      {
-        id: "cs1",
-        title: "Architecture Portfolio",
-        client: "Arya Kapoor, Architect",
-        challenge: "Award-winning architect losing clients to competitors with more professional-looking online portfolios.",
-        solution: "Built a bespoke portfolio with immersive project showcases, 3D model embeds, and a filtered project gallery.",
-        results: [
-          { label: "Inbound Inquiries", value: "+180%" },
-          { label: "Project Rate Increase", value: "+35%" },
-        ],
-      },
-    ],
+    caseStudies: [],
     faqs: [
       { id: "faq1", question: "Do I need a portfolio website if I'm on LinkedIn?", answer: "Yes. LinkedIn is for networking. A custom portfolio website is your personal brand — it lets you fully control your narrative, showcase work in depth, and collect inbound leads." },
       { id: "faq2", question: "Can I update my own portfolio without a developer?", answer: "Absolutely. We integrate a headless CMS (like Sanity or Contentful) so you can add new projects, update case studies, and edit content from a simple dashboard — no code needed." },
     ],
     ctaHeadline: "Get a Portfolio Worth Showing Off",
-    ctaDescription: "Let's build a digital presence that lands you your dream clients.",
+    ctaDescription: "Let's build a digital presence that showcases your creative and technical work.",
   },
 
   /* ─────────────────────── 11. HOSPITAL MANAGEMENT SYSTEMS ─────────────────────── */
@@ -814,18 +656,18 @@ export const servicesData: Record<string, ServiceData> = {
       "We build comprehensive Hospital Management Systems that streamline patient care, optimize operations, and ensure regulatory compliance — enabling healthcare providers to focus on what matters most: patients.",
     seo: {
       title: "Hospital Management System Development | Aformix",
-      description: "Custom Hospital Management Systems (HMS) by Aformix. Streamline patient registration, scheduling, billing, and medical records with HIPAA-compliant software.",
-      keywords: "Hospital Management System, HMS Software, Healthcare Software, Patient Management, EMR System, HIPAA Compliant",
+      description: "Custom Hospital Management Systems (HMS) by Aformix. Streamline patient registration, scheduling, billing, and medical records with secure healthcare software architecture.",
+      keywords: "Hospital Management System, HMS Software, Healthcare Software, Patient Management, EMR System, Healthcare Technology",
     },
     problems: [
       { id: "p1", title: "Fragmented Patient Records", description: "Patient data scattered across paper files, spreadsheets, and disconnected systems leads to errors and delays.", icon: "ClipboardList" },
       { id: "p2", title: "Inefficient Appointment Scheduling", description: "Manual scheduling causes overbooking, no-shows, and wasted clinical capacity worth thousands daily.", icon: "Clock" },
-      { id: "p3", title: "Billing & Compliance Errors", description: "Manual billing processes lead to claim denials, revenue leakage, and regulatory compliance risks.", icon: "DollarSign" },
+      { id: "p3", title: "Billing & Record Inaccuracies", description: "Manual billing processes lead to claim denials, administrative delays, and lost operational time.", icon: "DollarSign" },
     ],
     solution: {
       title: "An Integrated Digital Backbone for Your Hospital",
       description: "Our HMS integrates patient management, scheduling, EMR, pharmacy, lab, billing, and reporting into a single, secure platform — eliminating data silos and administrative overhead.",
-      benefits: ["Centralized Electronic Medical Records (EMR)", "Automated appointment & resource scheduling", "HIPAA-compliant data security", "Automated insurance billing & claims"],
+      benefits: ["Centralized Electronic Medical Records (EMR)", "Automated appointment & resource scheduling", "Role-based medical data security", "Automated insurance billing & claims"],
     },
     features: [
       { id: "f1", title: "Patient Registration & EMR", description: "Digital patient records, medical history, prescriptions, and lab results in one unified profile.", icon: "HeartPulse" },
@@ -834,13 +676,13 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "f4", title: "Revenue Cycle Management", description: "Automated insurance verification, claims submission, and payment tracking.", icon: "DollarSign" },
     ],
     benefits: [
-      { id: "b1", title: "Reduced Admin Time", description: "Automate repetitive administrative tasks, freeing staff for patient-facing work.", metric: "60%", metricLabel: "Less Admin Work" },
-      { id: "b2", title: "Reduced Billing Errors", description: "Automated billing dramatically reduces claim denials and revenue leakage.", metric: "40%", metricLabel: "Fewer Errors" },
-      { id: "b3", title: "Full Compliance", description: "Built with HIPAA security requirements embedded from the architecture level.", metric: "100%", metricLabel: "HIPAA Compliant" },
+      { id: "b1", title: "Reduced Admin Time", description: "Automate repetitive administrative tasks, freeing staff for patient-facing work." },
+      { id: "b2", title: "Reduced Billing Errors", description: "Automated billing dramatically reduces claim denials and revenue leakage." },
+      { id: "b3", title: "Secure Architecture", description: "Built with structured data privacy and secure role-based access controls." },
     ],
     process: [
       { id: "pr1", title: "Workflow Analysis", description: "Mapping existing clinical and administrative workflows to understand needs.", icon: "Search" },
-      { id: "pr2", title: "HIPAA Architecture", description: "Designing a secure, encrypted data architecture compliant with healthcare regulations.", icon: "ShieldCheck" },
+      { id: "pr2", title: "Secure Architecture", description: "Designing a secure, encrypted data architecture for healthcare operations.", icon: "ShieldCheck" },
       { id: "pr3", title: "Module Development", description: "Building each HMS module (OPD, IPD, pharmacy, lab, billing) in sprints.", icon: "Code" },
       { id: "pr4", title: "Staff Training & Go-Live", description: "On-site staff training, data migration from legacy systems, and live support.", icon: "Rocket" },
     ],
@@ -848,31 +690,19 @@ export const servicesData: Record<string, ServiceData> = {
       {
         category: "Application",
         technologies: [
-          { name: "React / Next.js", icon: "Code" }, { name: "Node.js", icon: "Server" }, { name: "PostgreSQL", icon: "Database" }, { name: "HL7/FHIR APIs", icon: "Activity" },
+          { name: "React / Next.js", icon: "Code" }, { name: "Node.js", icon: "Server" }, { name: "PostgreSQL", icon: "Database" }, { name: "Healthcare Data APIs", icon: "Activity" },
         ],
       },
       {
-        category: "Security & Compliance",
+        category: "Security & Infrastructure",
         technologies: [
-          { name: "AES-256 Encryption", icon: "ShieldCheck" }, { name: "HIPAA Controls", icon: "Lock" }, { name: "AWS HIPAA-Eligible", icon: "Server" },
+          { name: "Data Encryption", icon: "ShieldCheck" }, { name: "Access Controls", icon: "Lock" }, { name: "Cloud Infrastructure", icon: "Server" },
         ],
       },
     ],
-    caseStudies: [
-      {
-        id: "cs1",
-        title: "Multi-Branch Hospital Digitization",
-        client: "CareFirst Medical Group",
-        challenge: "5-branch hospital group running entirely on paper records, causing daily errors and delays in patient care.",
-        solution: "Full HMS deployment covering patient management, OPD/IPD workflows, lab, pharmacy, and billing across all 5 branches.",
-        results: [
-          { label: "Paper Eliminated", value: "95%" },
-          { label: "Patient Wait Time", value: "-45min" },
-        ],
-      },
-    ],
+    caseStudies: [],
     faqs: [
-      { id: "faq1", question: "Can the HMS integrate with our existing lab equipment?", answer: "Yes. We build HL7 and FHIR-compliant APIs that integrate with most major lab analyzers, imaging systems (PACS), and pharmacy dispensing systems." },
+      { id: "faq1", question: "Can the HMS integrate with our existing lab equipment?", answer: "Yes. We engineer standard healthcare data APIs that integrate with external laboratory, imaging, and pharmacy systems." },
       { id: "faq2", question: "Is the system accessible on mobile for doctors?", answer: "Yes. Doctors can access patient records, view lab results, and write prescriptions from any device — tablet, phone, or desktop — via our responsive web interface." },
     ],
     ctaHeadline: "Modernize Your Healthcare Operations",
@@ -909,9 +739,9 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "f4", title: "Sales Analytics", description: "Real-time dashboards for pipeline velocity, win rate, rep performance, and revenue forecasting.", icon: "BarChart" },
     ],
     benefits: [
-      { id: "b1", title: "Adoption Rate", description: "Sales teams love CRMs built for how they actually work — adoption skyrockets.", metric: "95%", metricLabel: "User Adoption" },
-      { id: "b2", title: "Revenue Increase", description: "Companies with properly used CRMs see consistent revenue improvements.", metric: "+29%", metricLabel: "Revenue Growth" },
-      { id: "b3", title: "No SaaS Fees", description: "Own your CRM outright and pay zero per-seat monthly fees, ever.", metric: "$0", metricLabel: "Per Seat / Month" },
+      { id: "b1", title: "Adoption Rate", description: "Sales teams love CRMs built for how they actually work — adoption skyrockets." },
+      { id: "b2", title: "Revenue Increase", description: "Companies with properly used CRMs see consistent revenue improvements." },
+      { id: "b3", title: "No SaaS Fees", description: "Own your CRM outright and pay zero per-seat monthly fees, ever." },
     ],
     process: [
       { id: "pr1", title: "Sales Process Audit", description: "Mapping your current sales pipeline, stages, and common deal scenarios.", icon: "Search" },
@@ -933,19 +763,7 @@ export const servicesData: Record<string, ServiceData> = {
         ],
       },
     ],
-    caseStudies: [
-      {
-        id: "cs1",
-        title: "Real Estate CRM Platform",
-        client: "NestKey Realty",
-        challenge: "500-agent realty firm using spreadsheets to manage leads, listings, and client follow-ups — massive revenue leakage from missed follow-ups.",
-        solution: "Built a custom real estate CRM with automated lead routing, listing management, client portals, and smart follow-up sequences.",
-        results: [
-          { label: "Lead Response Time", value: "< 5min" },
-          { label: "Deals Closed", value: "+22%" },
-        ],
-      },
-    ],
+    caseStudies: [],
     faqs: [
       { id: "faq1", question: "Should I build a custom CRM or use Salesforce?", answer: "If your process is standard and you have < 20 users, Salesforce might work. But if you have unique workflows, many users, or want to own your data — a custom CRM pays for itself within 18–24 months." },
       { id: "faq2", question: "Can you migrate our data from HubSpot or Salesforce?", answer: "Yes. We handle complete data migrations from any CRM, including contacts, deals, notes, attachments, and activity history." },
@@ -984,9 +802,9 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "f4", title: "Executive Dashboard", description: "C-level dashboard with real-time KPIs across all business functions.", icon: "BarChart" },
     ],
     benefits: [
-      { id: "b1", title: "Operational Efficiency", description: "Eliminate inter-department manual handoffs and streamline core business processes.", metric: "35%", metricLabel: "Efficiency Gain" },
-      { id: "b2", title: "Faster Decisions", description: "Real-time data across the business enables leadership to make faster, informed decisions.", metric: "Real", metricLabel: "Time Data" },
-      { id: "b3", title: "Cost Consolidation", description: "Replace multiple SaaS subscriptions with a single owned system.", metric: "Significant", metricLabel: "Cost Savings" },
+      { id: "b1", title: "Operational Efficiency", description: "Eliminate inter-department manual handoffs and streamline core business processes." },
+      { id: "b2", title: "Faster Decisions", description: "Real-time data across the business enables leadership to make faster, informed decisions." },
+      { id: "b3", title: "Cost Consolidation", description: "Replace multiple SaaS subscriptions with a single owned system." },
     ],
     process: [
       { id: "pr1", title: "Business Process Analysis", description: "Deep analysis of all departments to map data flows and integration points.", icon: "Search" },
@@ -1008,19 +826,7 @@ export const servicesData: Record<string, ServiceData> = {
         ],
       },
     ],
-    caseStudies: [
-      {
-        id: "cs1",
-        title: "Manufacturing ERP Implementation",
-        client: "PrimeCast Industries",
-        challenge: "Manufacturing firm with 200 employees running production, inventory, HR, and finance on disconnected systems and spreadsheets.",
-        solution: "Built a unified ERP covering production planning, inventory, procurement, HR, and financial reporting with real-time dashboards.",
-        results: [
-          { label: "Inventory Accuracy", value: "99.5%" },
-          { label: "Reporting Time", value: "-80%" },
-        ],
-      },
-    ],
+    caseStudies: [],
     faqs: [
       { id: "faq1", question: "Custom ERP vs. SAP / Oracle?", answer: "Enterprise ERPs like SAP cost millions in licensing and implementation, and require years of customization to fit your business. A custom ERP is built around your exact processes from day one at a fraction of the cost." },
       { id: "faq2", question: "How disruptive is an ERP implementation?", answer: "We use a phased implementation approach — rolling out one module at a time — so your operations continue normally throughout the implementation. We've never caused a business disruption." },
@@ -1043,8 +849,8 @@ export const servicesData: Record<string, ServiceData> = {
       keywords: "E-Commerce Development, Shopify Development, Custom E-Commerce, Online Store, E-Commerce Website",
     },
     problems: [
-      { id: "p1", title: "High Cart Abandonment", description: "70%+ of shoppers abandon carts — usually due to slow sites, friction in checkout, or lack of trust signals.", icon: "ShoppingCart" },
-      { id: "p2", title: "Poor Mobile Experience", description: "Over 60% of e-commerce traffic is mobile, but most stores perform terribly on phones.", icon: "Smartphone" },
+      { id: "p1", title: "High Cart Abandonment", description: "A majority of shoppers abandon checkout flows due to slow page loads, form friction, or missing payment options.", icon: "ShoppingCart" },
+      { id: "p2", title: "Poor Mobile Experience", description: "Most e-commerce traffic originates on mobile devices, yet many stores offer degraded responsive experiences.", icon: "Smartphone" },
       { id: "p3", title: "Platform Limitations", description: "Your current platform can't handle your product catalog size, customization needs, or traffic volumes.", icon: "Settings" },
     ],
     solution: {
@@ -1055,13 +861,13 @@ export const servicesData: Record<string, ServiceData> = {
     features: [
       { id: "f1", title: "Custom Product Pages", description: "Rich, conversion-optimized product pages with zoom, 360-views, and social proof.", icon: "ShoppingCart" },
       { id: "f2", title: "Smart Search & Filters", description: "Instant search with typo tolerance and faceted filtering to help users find products fast.", icon: "Search" },
-      { id: "f3", title: "Abandoned Cart Recovery", description: "Automated email sequences recovering 15–25% of abandoned carts.", icon: "MessageSquare" },
+      { id: "f3", title: "Abandoned Cart Recovery", description: "Automated recovery sequences to re-engage prospective buyers who leave active carts.", icon: "MessageSquare" },
       { id: "f4", title: "Analytics Dashboard", description: "Revenue, conversion rate, AOV, and customer LTV tracking in one dashboard.", icon: "BarChart" },
     ],
     benefits: [
-      { id: "b1", title: "Conversion Rate", description: "Optimized checkout flows and page performance significantly increase purchase rates.", metric: "+25%", metricLabel: "Conversion Rate" },
-      { id: "b2", title: "Faster Load Times", description: "Every 1-second improvement in load time increases conversions by 7%.", metric: "< 2s", metricLabel: "Load Time" },
-      { id: "b3", title: "Cart Recovery", description: "Automated abandoned cart recovery brings back lost revenue 24/7.", metric: "20%", metricLabel: "Cart Recovery" },
+      { id: "b1", title: "Conversion Rate", description: "Optimized checkout flows and page performance significantly increase purchase rates." },
+      { id: "b2", title: "Faster Load Times", description: "Optimized storefront performance and swift transitions directly improve buyer completion rates." },
+      { id: "b3", title: "Cart Recovery", description: "Automated abandoned cart recovery brings back lost revenue 24/7." },
     ],
     process: [
       { id: "pr1", title: "Conversion Audit", description: "Analyzing your current funnel to identify the biggest conversion bottlenecks.", icon: "Search" },
@@ -1083,22 +889,10 @@ export const servicesData: Record<string, ServiceData> = {
         ],
       },
     ],
-    caseStudies: [
-      {
-        id: "cs1",
-        title: "Fashion Brand E-Commerce Launch",
-        client: "LUMÉ Apparel",
-        challenge: "Fashion brand launching online with a WooCommerce store that was slow, ugly, and difficult to manage.",
-        solution: "Rebuilt on Shopify Plus with a custom theme, augmented reality try-on feature, and loyalty program integration.",
-        results: [
-          { label: "First Month Revenue", value: "$85K" },
-          { label: "Conversion Rate", value: "4.2%" },
-        ],
-      },
-    ],
+    caseStudies: [],
     faqs: [
       { id: "faq1", question: "Shopify vs. custom e-commerce — which should I choose?", answer: "Shopify is excellent for most standard e-commerce use cases and launches fastest. Custom development makes sense when you have unique business logic, need complex integrations, or want full ownership." },
-      { id: "faq2", question: "Can you handle high-traffic events like Black Friday?", answer: "Yes. We load-test all e-commerce builds before launch and configure auto-scaling cloud infrastructure to handle 10x normal traffic spikes without performance degradation." },
+      { id: "faq2", question: "Can you handle high-traffic events like Black Friday?", answer: "Yes. We load-test all e-commerce builds before launch and configure auto-scaling cloud infrastructure to handle high-volume traffic surges without performance degradation." },
     ],
     ctaHeadline: "Launch Your High-Converting Online Store",
     ctaDescription: "Let's build an e-commerce experience that turns browsers into buyers.",
@@ -1125,7 +919,7 @@ export const servicesData: Record<string, ServiceData> = {
     solution: {
       title: "WordPress Done the Right Way",
       description: "We build lean, custom WordPress solutions — using only what's needed, nothing more. Fast performance, enterprise security, and intuitive Gutenberg editing that empowers your team.",
-      benefits: ["Custom block themes — no page builder bloat", "90+ Lighthouse performance score", "Hardened security configuration", "Intuitive content management for your team"],
+      benefits: ["Custom block themes — no page builder bloat", "Engineered for optimal Lighthouse performance", "Hardened security configuration", "Intuitive content management for your team"],
     },
     features: [
       { id: "f1", title: "Custom Theme Development", description: "Pixel-perfect custom themes built from scratch — no bloated page builders.", icon: "PenTool" },
@@ -1134,9 +928,9 @@ export const servicesData: Record<string, ServiceData> = {
       { id: "f4", title: "Performance Optimization", description: "Server-level caching, image optimization, CDN, and Core Web Vitals tuning.", icon: "Zap" },
     ],
     benefits: [
-      { id: "b1", title: "Performance Score", description: "Our WordPress builds score 90+ on Google Lighthouse for Core Web Vitals.", metric: "90+", metricLabel: "Lighthouse Score" },
-      { id: "b2", title: "Easy to Manage", description: "Your team can update content, add pages, and manage media without any technical knowledge.", metric: "Zero", metricLabel: "Dev Dependency" },
-      { id: "b3", title: "Security Hardened", description: "We implement 20+ security measures to protect your WordPress installation.", metric: "99%", metricLabel: "Uptime SLA" },
+      { id: "b1", title: "Performance Score", description: "Lean block themes engineered for fast load speeds and strong Core Web Vitals." },
+      { id: "b2", title: "Easy to Manage", description: "Your team can update content, add pages, and manage media without any technical knowledge." },
+      { id: "b3", title: "Security Hardened", description: "We implement standard security hardening to protect your WordPress installation." },
     ],
     process: [
       { id: "pr1", title: "Discovery & Design", description: "Content strategy, sitemap, and UI design before any development begins.", icon: "PenTool" },
@@ -1158,25 +952,13 @@ export const servicesData: Record<string, ServiceData> = {
         ],
       },
     ],
-    caseStudies: [
-      {
-        id: "cs1",
-        title: "Law Firm Website Redesign",
-        client: "Morrison & Clarke Attorneys",
-        challenge: "Old WordPress site was slow (8s load time), not mobile-friendly, and not generating any leads.",
-        solution: "Custom WordPress theme rebuild with conversion-focused design, 99/100 PageSpeed score, and live chat integration.",
-        results: [
-          { label: "Page Load Time", value: "0.8s" },
-          { label: "Inbound Leads", value: "+210%" },
-        ],
-      },
-    ],
+    caseStudies: [],
     faqs: [
       { id: "faq1", question: "Do you use Elementor or Divi page builders?", answer: "For premium builds, no. Page builders add significant code bloat that kills performance. We build custom block editor themes that are lean, fast, and future-proof with native WordPress APIs." },
       { id: "faq2", question: "Will I be able to update the site myself?", answer: "Absolutely. We build with the native WordPress Gutenberg editor, making it straightforward for non-technical users to add pages, update content, and manage media with confidence." },
-      { id: "faq3", question: "Do you offer WordPress maintenance plans?", answer: "Yes. We offer monthly maintenance plans covering core, theme and plugin updates, security monitoring, weekly backups, and uptime monitoring." },
+      { id: "faq3", question: "Do you offer WordPress maintenance plans?", answer: "Yes. We offer ongoing maintenance covering core, theme, and plugin updates, security monitoring, and regular backups." },
     ],
     ctaHeadline: "Build a WordPress Site Worth Showing Off",
-    ctaDescription: "Let's create a fast, beautiful WordPress site that actually drives business results.",
+    ctaDescription: "Let's create a fast, clean WordPress site tailored to your content requirements.",
   },
 };

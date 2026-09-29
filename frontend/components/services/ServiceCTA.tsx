@@ -7,10 +7,12 @@ import Link from "next/link";
 
 interface ServiceCTAProps {
   description?: string;
+  contactHref?: string;
 }
 
 const ServiceCTA: React.FC<ServiceCTAProps> = ({
   description = "Get in touch today to discuss your project requirements and receive a custom proposal within 24 hours.",
+  contactHref = "/contact",
 }) => {
   return (
     <section
@@ -62,7 +64,7 @@ const ServiceCTA: React.FC<ServiceCTAProps> = ({
               transition={{ duration: 0.6, delay: 0.1 }}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold mb-8 border border-[var(--color-primary)]/20 bg-white/80 text-slate-800 shadow-lg backdrop-blur-md"
             >
-              <span>Let's Build the Future Together</span>
+              <span>Let&apos;s Build the Future Together</span>
             </motion.div>
 
             <h2 className="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight leading-[1.1]">
@@ -80,7 +82,7 @@ const ServiceCTA: React.FC<ServiceCTAProps> = ({
             </p>
 
             <div className="flex flex-col sm:flex-row gap-5 justify-center w-full sm:w-auto">
-              <Link href="https://calendly.com/aformixtech/30min" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+              <Link href={contactHref} className="w-full sm:w-auto">
                 <button
                   className="group relative flex items-center justify-center gap-3 px-8 py-4 w-full rounded-2xl font-bold text-base transition-all duration-300 overflow-hidden hover:scale-105 shadow-xl"
                   style={{
@@ -95,7 +97,7 @@ const ServiceCTA: React.FC<ServiceCTAProps> = ({
                 </button>
               </Link>
 
-              <Link href="/contact" className="w-full sm:w-auto">
+              <Link href={contactHref} className="w-full sm:w-auto">
                 <button
                   className="group relative flex items-center justify-center gap-3 px-8 py-4 w-full rounded-2xl font-bold text-base transition-all duration-300 border border-slate-300 hover:border-slate-400 bg-white/80 hover:bg-white text-slate-800 backdrop-blur-md hover:scale-105 shadow-sm"
                 >
@@ -108,10 +110,10 @@ const ServiceCTA: React.FC<ServiceCTAProps> = ({
             {/* Trust signals */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 w-full border-t border-[var(--color-border)] pt-10">
               {[
-                { label: "Free Consultation", icon: "🤝" },
-                { label: "No Hidden Fees", icon: "🛡️" },
-                { label: "Reply Within 24hrs", icon: "⚡" },
-                { label: "100% Satisfaction", icon: "⭐" }
+                { label: "Structured Scoping", icon: "🤝" },
+                { label: "Transparent Process", icon: "🛡️" },
+                { label: "Prompt Communication", icon: "⚡" },
+                { label: "High Code Standards", icon: "⭐" }
               ].map((trust) => (
                 <div key={trust.label} className="flex flex-col items-center gap-3 text-[var(--color-text-muted)]">
                   <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-2xl border border-[var(--color-border)]shadow-sm">
