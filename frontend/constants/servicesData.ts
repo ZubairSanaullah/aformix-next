@@ -621,7 +621,7 @@ export const servicesData: Record<string, ServiceData> = {
     benefits: [
       { id: "b1", title: "More Client Inquiries", description: "A premium portfolio directly translates to a higher quantity and quality of inbound leads." },
       { id: "b2", title: "Command Higher Rates", description: "Premium presentation justifies premium pricing for your services." },
-      { id: "b3", title: "24/7 Sales Tool", description: "Your portfolio works for you around the clock — showcasing your work while you sleep." },
+      { id: "b3", title: "Continuous Showcase", description: "Your portfolio works around the clock, showcasing your work to prospective clients at all times." },
     ],
     process: [
       { id: "pr1", title: "Brand Discovery", description: "Understanding your story, target audience, and the impression you want to make.", icon: "Search" },
@@ -867,7 +867,7 @@ export const servicesData: Record<string, ServiceData> = {
     benefits: [
       { id: "b1", title: "Conversion Rate", description: "Optimized checkout flows and page performance significantly increase purchase rates." },
       { id: "b2", title: "Faster Load Times", description: "Optimized storefront performance and swift transitions directly improve buyer completion rates." },
-      { id: "b3", title: "Cart Recovery", description: "Automated abandoned cart recovery brings back lost revenue 24/7." },
+      { id: "b3", title: "Cart Recovery", description: "Automated abandoned cart recovery brings back lost revenue automatically." },
     ],
     process: [
       { id: "pr1", title: "Conversion Audit", description: "Analyzing your current funnel to identify the biggest conversion bottlenecks.", icon: "Search" },
