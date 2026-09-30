@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import AnalyticsLink from "@/components/analytics/AnalyticsLink";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import Divider from "./Divider";
@@ -78,19 +79,37 @@ const Pricing: React.FC = () => {
               </ul>
 
               {/* CTA Button */}
-              <Link
+              <AnalyticsLink
                 href={path.href}
                 className={`w-full text-center block py-3.5 px-6 rounded-xl font-semibold text-sm transition-all duration-300 ${
                   path.recommended
                     ? "bg-gradient-to-br from-[var(--color-primary)] to-[#10b981] text-white shadow-[0_12px_35px_rgba(49,185,143,0.4)] hover:shadow-[0_16px_40px_rgba(49,185,143,0.6)] transform hover:-translate-y-1"
                     : "border border-[var(--color-border)] text-[var(--color-text)] hover:bg-[var(--color-primary)] hover:text-white hover:border-transparent shadow-sm hover:shadow-[0_16px_40px_rgba(49,185,143,0.4)] transform hover:-translate-y-1"
                 }`}
+                eventName="cta_click"
+                eventParams={{
+                  button: path.cta,
+                  location: "ways_to_work",
+                }}
+                trackCta
+                ctaName={path.cta}
+                ctaLocation="ways_to_work"
               >
                 {path.cta}
-              </Link>
+              </AnalyticsLink>
             </article>
           ))}
         </motion.div>
+
+        {/* Browse Capabilities Link */}
+        <div className="mt-12 text-center">
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-primary)] hover:underline transition-all"
+          >
+            Browse capabilities
+          </Link>
+        </div>
       </div>
       <Divider />
     </section>

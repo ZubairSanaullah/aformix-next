@@ -5,11 +5,10 @@ import Link from "next/link";
 import { FaLinkedin, FaInstagram, FaFacebookF, FaDiscord, FaTiktok, FaXTwitter, FaEnvelope } from "react-icons/fa6";
 import Image from "next/image";
 import FooterNewsletter from "./FooterNewsletter";
-import { serviceNavItems, getServicePath } from "../constants/serviceNav";
 import { trackPostHogEvent, POSTHOG_EVENTS } from "@/lib/analytics/events";
 
 const socialLinks = [
-  { name: "LinkedIn", icon: FaLinkedin, href: "https://www.linkedin.com/in/aformix-tech-173393413/" },
+  { name: "LinkedIn", icon: FaLinkedin, href: "https://www.linkedin.com/company/aformix/" },
   { name: "Instagram", icon: FaInstagram, href: "https://www.instagram.com/aformixtech/" },
   { name: "Facebook", icon: FaFacebookF, href: "https://www.facebook.com/groups/1307102654425341/" },
   { name: "Discord", icon: FaDiscord, href: "https://discord.com/channels/1510971122164699237/1510971123288899607" },
@@ -53,12 +52,17 @@ const Footer: React.FC = () => {
           </div>
 
           <div className="flex flex-col items-start text-left">
-            <h4 className="text-[var(--color-text)] font-black uppercase tracking-widest text-xs mb-6 sm:mb-10">Solutions</h4>
+            <h4 className="text-[var(--color-text)] font-black uppercase tracking-widest text-xs mb-6 sm:mb-10">Work with us</h4>
             <ul className="space-y-3 sm:space-y-5 text-left">
-              {serviceNavItems.slice(0, 8).map((item) => (
-                <li key={item.id}>
-                  <Link href={getServicePath(item.id)} className="footer-link text-[var(--color-text-muted)] hover:text-primary font-bold transition-all block text-sm sm:text-base">
-                    {item.title}
+              {[
+                { label: "Build", href: "/contact?plan=build" },
+                { label: "Rebuild", href: "/contact?plan=rebuild" },
+                { label: "Scale", href: "/contact?plan=scale" },
+                { label: "All services", href: "/services" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link href={item.href} className="footer-link text-[var(--color-text-muted)] hover:text-primary font-bold transition-all block text-sm sm:text-base">
+                    {item.label}
                   </Link>
                 </li>
               ))}

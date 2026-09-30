@@ -26,27 +26,20 @@ export const metadata: Metadata = {
   applicationName: "Aformix",
 
   title: {
-    default: "Aformix | Modern Web & App Development Agency",
+    default: "Aformix | Product Studio",
     template: "%s | Aformix",
   },
 
   description:
-    "Aformix builds modern websites, web applications, mobile apps, UI/UX designs, landing pages, WordPress websites, and SEO solutions for startups and growing businesses.",
+    "Aformix is a product studio building software, systems, and digital products, including Aforden and NYMBO.",
 
   keywords: [
     "Aformix",
-    "Web Development",
-    "App Development",
-    "UI UX Design",
-    "Landing Pages",
-    "Business Websites",
-    "Portfolio Websites",
-    "WordPress Development",
-    "SEO Services",
-    "Next.js Development",
-    "React Development",
-    "Software Company",
-    "Pakistan",
+    "product studio",
+    "software products",
+    "digital products",
+    "Aforden",
+    "NYMBO",
   ],
 
   authors: [
@@ -138,9 +131,9 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.aformix.com",
     siteName: "Aformix",
-    title: "Aformix | Modern Web & App Development Agency",
+    title: "Aformix | Product Studio",
     description:
-      "Premium web development, mobile app development, UI/UX design, SEO, and WordPress solutions for modern businesses.",
+      "Aformix is a product studio building software, systems, and digital products, including Aforden and NYMBO.",
     images: [
       {
         url: "/og-image.png",
@@ -153,9 +146,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Aformix | Modern Web & App Development Agency",
+    title: "Aformix | Product Studio",
     description:
-      "Premium web development, mobile app development, UI/UX design, SEO, and WordPress solutions.",
+      "Aformix is a product studio building software, systems, and digital products, including Aforden and NYMBO.",
     images: ["/og-image.png"],
     creator: "@Afromixtech",
   },

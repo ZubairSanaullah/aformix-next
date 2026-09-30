@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { navLinks } from "../constants";
-import { serviceNavItems, getServicePath } from "../constants/serviceNav";
 import { getAllProducts, getProductsByCategory } from "@/constants/productsData";
 import { Menu, X, ArrowRight, Sun, Moon, Monitor, Layout, Users, ChevronDown, Smartphone, BookOpen, BriefcaseBusiness, Calendar1, FileText, Layers, ChevronRight } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
@@ -177,12 +176,12 @@ const Navbar: React.FC = () => {
                           destination: link.href,
                         })
                       }
-                      aria-haspopup={['Products', 'Services', 'Company'].includes(link.name) ? "true" : undefined}
-                      aria-expanded={['Products', 'Services', 'Company'].includes(link.name) ? hoveredMenu === link.name : undefined}
+                      aria-haspopup={['Products', 'Company'].includes(link.name) ? "true" : undefined}
+                      aria-expanded={['Products', 'Company'].includes(link.name) ? hoveredMenu === link.name : undefined}
                       className="nav-link flex items-center gap-1.5 group-hover:opacity-50 hover:!opacity-100 transition-opacity"
                     >
                       {link.name}
-                      {['Products', 'Services', 'Company'].includes(link.name) && (
+                      {['Products', 'Company'].includes(link.name) && (
                         <ChevronDown size={14} className={`transition-transform duration-300 ${hoveredMenu === link.name ? 'rotate-180 text-[var(--color-primary)]' : 'text-[var(--color-text-muted)]'}`} />
                       )}
                     </Link>
@@ -195,21 +194,21 @@ const Navbar: React.FC = () => {
                           destination: link.href,
                         })
                       }
-                      aria-haspopup={['Products', 'Services', 'Company'].includes(link.name) ? "true" : undefined}
-                      aria-expanded={['Products', 'Services', 'Company'].includes(link.name) ? hoveredMenu === link.name : undefined}
+                      aria-haspopup={['Products', 'Company'].includes(link.name) ? "true" : undefined}
+                      aria-expanded={['Products', 'Company'].includes(link.name) ? hoveredMenu === link.name : undefined}
                       className="nav-link flex items-center gap-1.5 group-hover:opacity-50 hover:!opacity-100 transition-opacity"
                     >
                       {link.name}
-                      {['Products', 'Services', 'Company'].includes(link.name) && (
+                      {['Products', 'Company'].includes(link.name) && (
                         <ChevronDown size={14} className={`transition-transform duration-300 ${hoveredMenu === link.name ? 'rotate-180 text-[var(--color-primary)]' : 'text-[var(--color-text-muted)]'}`} />
                       )}
                     </a>
                   )}
 
                   {/* Dropdown Menu */}
-                  {['Products', 'Services', 'Company'].includes(link.name) && (
+                  {['Products', 'Company'].includes(link.name) && (
                     <div
-                      className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 transition-all duration-300 ease-out z-50 ${link.name === 'Services' ? 'w-[520px]' : link.name === 'Products' ? 'w-[360px]' : 'w-[340px]'
+                      className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 transition-all duration-300 ease-out z-50 ${link.name === 'Products' ? 'w-[360px]' : 'w-[340px]'
                         } ${hoveredMenu === link.name
                           ? "opacity-100 translate-y-0 visible pointer-events-auto"
                           : "opacity-0 translate-y-4 invisible pointer-events-none"
@@ -295,43 +294,9 @@ const Navbar: React.FC = () => {
                               </div>
                             </div>
                           )}
-                          {link.name === 'Services' && (
-                            <div className="max-h-[420px] overflow-y-auto custom-scrollbar">
-                              <div className="grid grid-cols-2 gap-1 p-1">
-                                {serviceNavItems.map((item) => {
-                                  const ItemIcon = item.icon;
-                                  return (
-                                    <Link
-                                      key={item.id}
-                                      href={getServicePath(item.id)}
-                                      onClick={() =>
-                                        trackEvent("navbar_service_click", {
-                                          service: item.title,
-                                          slug: item.id,
-                                        })
-                                      }
-                                      className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-3 items-start"
-                                    >
-                                      <div className="w-9 h-9 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
-                                        <ItemIcon size={18} />
-                                      </div>
-                                      <div className="min-w-0">
-                                        <h4 className="text-[var(--color-text)] font-semibold text-xs group-hover/item:text-[var(--color-primary)] transition-colors truncate">
-                                          {item.title}
-                                        </h4>
-                                        <p className="text-[var(--color-text-muted)] text-[11px] mt-0.5 leading-relaxed line-clamp-2">
-                                          {item.shortDescription}
-                                        </p>
-                                      </div>
-                                    </Link>
-                                  );
-                                })}
-                              </div>
-                            </div>
-                          )}
                           {link.name === 'Company' && (
                             <>
-                              <Link href="/about" className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
+                              <Link href="/about" onClick={() => setHoveredMenu(null)} className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
                                 <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
                                   <Users size={20} />
                                 </div>
@@ -340,7 +305,7 @@ const Navbar: React.FC = () => {
                                   <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Learn about our mission and vision.</p>
                                 </div>
                               </Link>
-                              <Link href="/blog" className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
+                              <Link href="/blog" onClick={() => setHoveredMenu(null)} className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
                                 <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
                                   <BookOpen size={20} />
                                 </div>
@@ -350,15 +315,15 @@ const Navbar: React.FC = () => {
                                 </div>
                               </Link>
 
-                              <a href="#portfolio" className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
+                              <Link href="/#portfolio" onClick={() => setHoveredMenu(null)} className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
                                 <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
                                   <BriefcaseBusiness size={20} />
                                 </div>
                                 <div>
                                   <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">Portfolio</h4>
-                                  <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Showcase of our best work</p>
+                                  <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Selected builds</p>
                                 </div>
-                              </a>
+                              </Link>
 
                               <Link href="https://calendly.com/aformixtech/30min" target="_blank" rel="noopener noreferrer" className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
                                 <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
@@ -431,18 +396,18 @@ const Navbar: React.FC = () => {
                       Login
                     </button>
                   </Link> */}
-                  <a
-                    href="#contact"
+                  <Link
+                    href="/#contact"
                     onClick={() =>
                       trackEvent("navbar_get_started", {
                         location: "navbar",
                       })
                     }
                   >
-                    <button className="btn-primary hidden lg:flex items-center gap-2 !py-2.5 !px-4 lg:!px-6 text-xs lg:text-sm cursor-pointer flex-shrink-0">
+                    <button className="btn-primary hidden md:flex items-center gap-2 !py-2.5 !px-4 lg:!px-6 text-xs lg:text-sm cursor-pointer flex-shrink-0">
                       Get Started <ArrowRight size={14} className="lg:w-4 lg:h-4" />
                     </button>
-                  </a>
+                  </Link>
                 </>
               )}
             </div>
@@ -596,7 +561,7 @@ const Navbar: React.FC = () => {
               </Link>
             )} */}
 
-            <Link href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="block">
+            <Link href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="block">
               <button className="btn-primary w-full cursor-pointer text-sm py-2.5 flex items-center justify-center gap-2">
                 Get Started <ArrowRight size={14} />
               </button>

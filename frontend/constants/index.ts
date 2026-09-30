@@ -1,11 +1,10 @@
 export const navLinks = [
-  // { name: "About", href: "#about" },
   { name: "Products", href: "/products" },
-  { name: "Services", href: "#services" },
-  { name: "Company", href: "#company" },
+  { name: "Services", href: "/services" },
+  { name: "Company", href: "/about" },
   { name: "Resources", href: "/resources" },
-  { name: "Pricing", href: "#pricing" },
-  { name: "Contact", href: "#contact" },
+  { name: "Pricing", href: "/#pricing" },
+  { name: "Contact", href: "/#contact" },
   { name: "Privacy", href: "/privacy-policy" },
 ];
 
