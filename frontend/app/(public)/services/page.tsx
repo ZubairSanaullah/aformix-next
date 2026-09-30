@@ -2,22 +2,23 @@ import { generateSEO } from "@/lib/seo";
 import Services from "@/components/Services";
 
 export const metadata = generateSEO({
-  title: "Professional Web Development Services | Aformix",
+  title: "Capabilities | Aformix",
   description:
-    "Explore professional web development, UI/UX design, SEO, WordPress, and app development services.",
+    "Software engineering capabilities from Aformix: build a new product, rebuild an existing one, or add engineering capacity.",
   path: "/services",
-  keywords: [
-    "Web Development",
-    "SEO",
-    "WordPress",
-    "UI UX",
-  ],
+  keywords: ["Aformix", "software engineering", "product development"],
 });
 
 export default function ServicesPage() {
   return (
-    <main className="pt-24">
-      <Services />
-    </main>
+    <div className="pt-24">
+      <Services
+        ids={[1, 3, 5, 8]}
+        eyebrow="Capabilities"
+        heading="What we build"
+        subline="Most engagements start as a Build, a Rebuild, or Scale. Pick the closest fit and tell us about your situation."
+        showEngagementPaths={true}
+      />
+    </div>
   );
 }
