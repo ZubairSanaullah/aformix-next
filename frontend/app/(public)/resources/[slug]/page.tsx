@@ -29,19 +29,31 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const resource = getResourceBySlug(slug);
 
   if (!resource) {
-    return generateSEO({
-      title: "Resource Not Found | Aformix",
-      description: "The requested resource could not be found.",
-      path: "/resources",
-    });
+    return {
+      ...generateSEO({
+        title: "Resource Not Found | Aformix",
+        description: "The requested resource could not be found.",
+        path: "/resources",
+      }),
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
   }
 
-  return generateSEO({
-    title: `${resource.title} | Aformix Resources`,
-    description: resource.description,
-    path: `/resources/${resource.slug}`,
-    keywords: resource.keywords,
-  });
+  return {
+    ...generateSEO({
+      title: `${resource.title} | Aformix Resources`,
+      description: resource.description,
+      path: `/resources/${resource.slug}`,
+      keywords: resource.keywords,
+    }),
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
 }
 
 export async function generateStaticParams() {
