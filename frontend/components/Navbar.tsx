@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { navLinks } from "../constants";
 import { getAllProducts, getProductsByCategory } from "@/constants/productsData";
-import { Menu, X, ArrowRight, Sun, Moon, Monitor, Layout, Users, ChevronDown, Smartphone, BookOpen, BriefcaseBusiness, Calendar1, FileText, Layers, ChevronRight } from "lucide-react";
+import { Menu, X, ArrowRight, Sun, Moon, Monitor, Layout, Users, ChevronDown, Smartphone, BriefcaseBusiness, Calendar1, FileText, Layers, ChevronRight } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import Image from "next/image";
 import { trackEvent } from "@/lib/analytics";
@@ -303,15 +303,6 @@ const Navbar: React.FC = () => {
                                 <div>
                                   <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">About Us</h4>
                                   <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Learn about our mission and vision.</p>
-                                </div>
-                              </Link>
-                              <Link href="/blog" onClick={() => setHoveredMenu(null)} className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
-                                <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
-                                  <BookOpen size={20} />
-                                </div>
-                                <div>
-                                  <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">Blog</h4>
-                                  <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Insights of Digital Growth</p>
                                 </div>
                               </Link>
 

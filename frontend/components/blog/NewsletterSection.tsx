@@ -80,14 +80,6 @@ export default function NewsletterSection() {
               >
                 Get Industry Insights
               </motion.h2>
-
-              {/* Subheading */}
-              <motion.p
-                className="text-lg md:text-xl max-w-2xl mx-auto text-[var(--color-text-muted)]"
-                variants={itemVariants}
-              >
-                Join 10,000+ tech professionals and entrepreneurs who receive curated insights on SaaS, digital transformation, and emerging technologies every week.
-              </motion.p>
             </motion.div>
 
             {/* Subscription Form */}
@@ -153,34 +145,9 @@ export default function NewsletterSection() {
               </motion.p>
             </motion.form>
 
-            {/* Trust Indicators */}
-            <motion.div
-              className="flex flex-wrap items-center justify-center gap-8 pt-8 mt-8 border-t border-[var(--color-border)]"
-              variants={containerVariants}
-            >
-              {[
-                { label: '10K+', value: 'Subscribers' },
-                { label: '95%', value: 'Open Rate' },
-                { label: '2/week', value: 'Newsletter' },
-              ].map((stat) => (
-                <motion.div
-                  key={stat.value}
-                  className="text-center"
-                  variants={itemVariants}
-                >
-                  <div className="text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                    {stat.label}
-                  </div>
-                  <div className="text-sm font-medium mt-1 text-[var(--color-text-muted)] uppercase tracking-wide">
-                    {stat.value}
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-
             {/* Benefits List */}
             <motion.div
-              className="mt-12 grid md:grid-cols-3 gap-6"
+              className="mt-12 grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto"
               variants={containerVariants}
             >
               {[
@@ -193,11 +160,6 @@ export default function NewsletterSection() {
                   icon: '⚡',
                   title: 'Weekly Digest',
                   description: 'Stay updated with the latest trends without information overload',
-                },
-                {
-                  icon: '🎁',
-                  title: 'Exclusive Offers',
-                  description: 'Get early access to webinars, courses, and special deals',
                 },
               ].map((benefit) => (
                 <motion.div

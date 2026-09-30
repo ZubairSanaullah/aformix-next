@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Eye, MessageCircle, Share2, Heart, BookmarkPlus } from 'lucide-react';
+import { Share2, Heart, BookmarkPlus } from 'lucide-react';
 import type { BlogArticle } from "@/constants/blogData";
 import Image from "next/image";
 
@@ -20,12 +20,9 @@ export default function BlogCard({
 
   const [isLiked, setIsLiked] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
-  const [likeCount, setLikeCount] = useState(article.reactions.likes);
-
   const handleLike = (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsLiked(!isLiked);
-    setLikeCount(isLiked ? likeCount - 1 : likeCount + 1);
   };
 
   const handleBookmark = (e: React.MouseEvent) => {
@@ -111,11 +108,6 @@ export default function BlogCard({
                   {article.publishDate}
                 </div>
               </div>
-            </div>
-
-            <div className="flex items-center gap-3 text-gray-500">
-              <Eye size={16} />
-              <span className="text-sm">{article.views.toLocaleString()}</span>
             </div>
           </div>
         </div>
@@ -261,18 +253,6 @@ export default function BlogCard({
                 <div className="text-xs text-[var(--color-text-muted)]">
                   {article.publishDate}
                 </div>
-              </div>
-            </div>
-
-            {/* Stats */}
-            <div className="flex items-center gap-4 text-xs text-gray-500">
-              <div className="flex items-center gap-1">
-                <Eye size={14} />
-                <span>{(article.views / 1000).toFixed(1)}k</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <MessageCircle size={14} />
-                <span>{article.reactions.comments}</span>
               </div>
             </div>
           </div>

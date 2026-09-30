@@ -89,7 +89,6 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onExplore, onSubscribe }) => 
       .fromTo(".hero-title-chunk", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.1 }, "-=0.5")
       .fromTo(".hero-description", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, "-=0.5")
       .fromTo(".hero-cta-btn", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.12 }, "-=0.4")
-      .fromTo(".hero-trust-badge", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, stagger: 0.08, ease: "back.out(1.5)" }, "-=0.3")
       .fromTo(".floating-card-ui", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, stagger: 0.12, ease: "back.out(1.6)" }, "-=0.7");
 
     // Scroll ScrollTrigger Animations
@@ -188,19 +187,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onExplore, onSubscribe }) => 
               </button>
             </div>
 
-            {/* Trust Elements: Floating Badges */}
-            <div className="hero-trust-badges">
-              {[
-                { label: "50+ Articles" },
-                { label: "20+ Authors" },
-                { label: "10K+ Readers" },
-              ].map((item) => (
-                <div key={item.label} className="hero-trust-badge">
-                  <span className="hero-trust-label">{item.label}</span>
-                </div>
-              ))}
             </div>
-          </div>
 
           {/* RIGHT SIDE: Visual Centerpiece */}
           <div className="hero-right">

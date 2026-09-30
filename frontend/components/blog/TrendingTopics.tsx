@@ -44,14 +44,11 @@ export default function TrendingTopics({
   onTopicClick,
 }: TrendingTopicsProps) {
 
-  // Add view counts and icons to trending topics
+  // Topics with icons
   const topicsWithMetrics = TRENDING_TOPICS.map((topic, index) => ({
-  topic,
-  views: 2000 + index * 850,
-  trend: index % 2 === 0 ? "up" : "down",
-  progress: Math.min(35 + index * 6, 100),
-  icon: TOPIC_ICONS[index % TOPIC_ICONS.length]
-}));
+    topic,
+    icon: TOPIC_ICONS[index % TOPIC_ICONS.length],
+  }));
 
   return (
     <section className="reveal section-padding relative w-full">
@@ -100,40 +97,15 @@ export default function TrendingTopics({
 
               {/* Content */}
               <div className="relative z-10 w-full flex flex-col flex-1 text-left">
-                {/* Icon & Trend */}
+                {/* Icon */}
                 <div className="flex items-start justify-between mb-4">
                   <span className="text-3xl" aria-hidden="true">{item.icon}</span>
-                  <span
-                    className={`text-xs font-bold px-2.5 py-1 rounded-full border ${
-                      item.trend === 'up'
-                        ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20'
-                        : 'bg-orange-500/10 text-orange-500 border-orange-500/20'
-                    }`}
-                  >
-                    {item.trend === 'up' ? '↑ Trending' : '→ Hot'}
-                  </span>
                 </div>
 
                 {/* Topic Name */}
-                <h3 className="text-xl font-bold mb-2 text-[var(--color-text)]">
+                <h3 className="text-xl font-bold text-[var(--color-text)]">
                   {item.topic}
                 </h3>
-
-                {/* Views */}
-                <p className="text-sm font-medium mb-4 text-[var(--color-text-muted)]">
-                  {Math.round(item.views / 100)} articles
-                </p>
-
-                {/* Progress Bar */}
-                <div className="h-1.5 w-full rounded-full overflow-hidden bg-[var(--color-bg)] mt-auto">
-                  <motion.div
-                    className="h-full bg-gradient-to-r from-cyan-500 to-emerald-500"
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${item.progress}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, delay: 0.1 }}
-                  />
-                </div>
               </div>
             </motion.button>
           ))}

@@ -235,28 +235,6 @@ export default function BlogClient() {
                       Copy Link
                     </button>
                   </div>
-
-                  {/* Stats */}
-                  <div className="grid grid-cols-3 gap-4 py-8 border-t border-[var(--color-border)]">
-                    <div className="text-center">
-                      <div className="text-2xl font-bold text-[var(--color-text)]">
-                        {selectedArticle.views.toLocaleString()}
-                      </div>
-                      <div className="text-[var(--color-text-muted)]">Views</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-2xl font-bold text-[var(--color-text)]">
-                        {selectedArticle.reactions.comments}
-                      </div>
-                      <div className="text-[var(--color-text-muted)]">Comments</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-2xl font-bold text-[var(--color-text)]">
-                        {selectedArticle.reactions.likes}
-                      </div>
-                      <div className="text-[var(--color-text-muted)]">Likes</div>
-                    </div>
-                  </div>
                 </article>
               </motion.div>
             </motion.div>

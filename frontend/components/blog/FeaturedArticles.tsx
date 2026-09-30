@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Eye } from 'lucide-react';
 import type { BlogArticle } from "@/constants/blogData";
 import { BLOG_ARTICLES } from "@/constants/blogData";
 import Image from "next/image";
@@ -140,13 +139,6 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({ onArticleClick }) =
                           </div>
                         </div>
                       </div>
-
-                      <div className="flex items-center gap-4 ml-auto">
-                        <div className="flex items-center gap-2 text-gray-400 bg-white/5 px-3 py-1.5 rounded-full backdrop-blur-sm border border-white/10">
-                          <Eye size={16} />
-                          <span className="text-sm font-medium">{featuredMain.views.toLocaleString()}</span>
-                        </div>
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -208,11 +200,6 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({ onArticleClick }) =
                       <span className="text-sm font-medium text-[var(--color-text-muted)]">
                         {article.author.name.split(' ')[0]}
                       </span>
-                    </div>
-
-                    <div className="flex items-center gap-2 text-[var(--color-text-muted)] bg-[var(--color-glass)] px-2.5 py-1 rounded-full border border-[var(--color-border)]">
-                      <Eye size={14} />
-                      <span className="text-xs font-medium">{article.views.toLocaleString()}</span>
                     </div>
                   </div>
                 </div>
