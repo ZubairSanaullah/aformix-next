@@ -24,6 +24,10 @@ export const metadata: Metadata = {
     twitter: {
         card: "summary",
     },
+    robots: {
+        index: false,
+        follow: false,
+    },
 };
 
 export default function KBLayout({

@@ -5,8 +5,7 @@ export default function robots(): MetadataRoute.Robots {
         rules: [
             {
                 userAgent: "*",
-                allow: "/kb",
-                disallow: ["/workspace", "/api"],
+                disallow: ["/workspace", "/api", "/downloads/"],
             },
         ],
         sitemap: "https://www.aformix.com/sitemap.xml",

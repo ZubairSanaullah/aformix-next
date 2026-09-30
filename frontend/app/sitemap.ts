@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { getKbSitemapEntries } from "@/lib/kb/sitemap";
 import { getAllProducts } from "@/constants/productsData";
 
 const SITE_URL = "https://www.aformix.com";
@@ -52,10 +51,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  try {
-    const kbEntries = await getKbSitemapEntries();
-    return [...staticEntries, ...kbEntries];
-  } catch (e) {
-    return staticEntries;
-  }
+  return staticEntries;
 }
