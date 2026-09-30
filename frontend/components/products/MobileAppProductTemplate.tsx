@@ -112,7 +112,12 @@ export default function MobileAppProductTemplate({
                           Household Hub
                         </span>
                       </div>
-                      <Bell size={14} className="text-[var(--color-text-muted)]" />
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                          Illustrative concept
+                        </span>
+                        <Bell size={14} className="text-[var(--color-text-muted)]" />
+                      </div>
                     </div>
 
                     {/* Commitments Card List */}
