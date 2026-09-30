@@ -9,16 +9,12 @@ const CookieConsent = dynamic(() => import("@/components/CookieConsent"), {
 const WhatsAppBtn = dynamic(() => import("@/components/WhatsAppBtn"), {
   ssr: false,
 });
-const OrbitAI = dynamic(() => import("@/components/OrbitAI"), {
-  ssr: false,
-});
 
 export default function FloatingWidgets() {
   return (
     <>
       <CookieConsent />
       <WhatsAppBtn />
-      <OrbitAI />
     </>
   );
 }

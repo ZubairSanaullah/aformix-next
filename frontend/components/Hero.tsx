@@ -4,19 +4,7 @@ import React, { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import {
-  ArrowRight,
-  ExternalLink,
-  Zap,
-  Globe,
-  Cpu,
-  Terminal,
-  Database,
-  CheckCircle2,
-  Cloud
-} from "lucide-react";
-import { BiMobile } from "react-icons/bi";
-import { BsRobot } from "react-icons/bs";
+import { ArrowRight } from "lucide-react";
 import AnalyticsLink from "@/components/analytics/AnalyticsLink";
 
 // Register ScrollTrigger plugin
@@ -97,10 +85,7 @@ const Hero: React.FC = () => {
       .fromTo(".hero-title-chunk", { y: 24 }, { y: 0, duration: 0.7, stagger: 0.08 }, "-=0.4")
       .fromTo(".hero-description", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, "-=0.4")
       .fromTo(".hero-cta-btn", { y: 15, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.1 }, "-=0.3")
-      .fromTo(".hero-trust-badge", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, stagger: 0.06, ease: "back.out(1.4)" }, "-=0.3")
-      .fromTo(".mascot-outer-container", { scale: 0.95, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9, ease: "power3.out" }, "-=0.7")
-      .fromTo(".floating-card-ui", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, stagger: 0.1, ease: "back.out(1.5)" }, "-=0.6")
-      .fromTo(".workflow-connector-line", { opacity: 0 }, { opacity: 1, duration: 0.8, stagger: 0.15 }, "-=0.4");
+      .fromTo(".mascot-outer-container", { scale: 0.95, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9, ease: "power3.out" }, "-=0.7");
 
     // Scroll ScrollTrigger Animations
     // 1. Mascot floats upward and scales up slightly
@@ -126,54 +111,6 @@ const Hero: React.FC = () => {
         scrub: 1,
       }
     });
-
-    // 3. Floating cards fly upward at staggered speeds
-    gsap.to(".floating-card-ui--1", {
-      y: -150,
-      x: -20,
-      scrollTrigger: {
-        trigger: heroRef.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: 0.8,
-      }
-    });
-
-    // 4. Floating cards fly upward at staggered speeds
-    gsap.to(".floating-card-ui--2", {
-      y: -180,
-      x: 10,
-      scrollTrigger: {
-        trigger: heroRef.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: 1,
-      }
-    });
-
-    // 5. Floating cards fly upward at staggered speeds
-    gsap.to(".floating-card-ui--3", {
-      y: -130,
-      x: -15,
-      scrollTrigger: {
-        trigger: heroRef.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: 0.9,
-      }
-    });
-
-    // 6. Connection Lines reveal & stroke-dash animate
-    gsap.to(".workflow-connector-line", {
-      strokeDashoffset: 0,
-      scrollTrigger: {
-        trigger: heroRef.current,
-        start: "top 20%",
-        end: "bottom top",
-        scrub: 0.5,
-      }
-    });
-
   }, { scope: heroRef });
 
   return (
@@ -203,81 +140,57 @@ const Hero: React.FC = () => {
             {/* Premium Badge */}
             <p className="hero-badge">
               <span className="hero-badge-pulse" />
-              <span className="hero-badge-text">OrbitAI - Intelligent Digital Solutions</span>
+              <span className="hero-badge-text">Product studio</span>
             </p>
 
             {/* Headline */}
             <h1 className="hero-headline">
-              <span className="hero-title-chunk">Building Intelligent</span>
+              <span className="hero-title-chunk">We build software</span>
               <br />
               <span className="hero-headline-gradient">
-                <span className="hero-title-chunk">Digital Experiences</span>
+                <span className="hero-title-chunk">products, systems,</span>
               </span>
               <br />
-              <span className="hero-title-chunk">That Scale</span>
+              <span className="hero-title-chunk">and IP.</span>
             </h1>
 
             {/* Subheadline */}
             <p className="hero-description text-xl text-[var(--color-text-muted)] leading-relaxed max-w-xl">
-              Aformix helps businesses make intelligent digital products, launch modern web platforms,
-              and transform ideas into powerful digital products.
+              Aformix builds its own software products and takes on selected engineering engagements: Build, Rebuild, and Scale.
             </p>
 
             {/* CTA Buttons */}
             <div className="hero-cta-group">
               <AnalyticsLink
-                href="/#contact"
+                href="/#pricing"
                 className="hero-cta-btn hero-cta-primary"
                 eventName="cta_click"
                 eventParams={{
-                  button: "hero_get_started",
+                  button: "hero_ways_to_work",
                   location: "homepage",
                 }}
                 trackCta
-                ctaName="Get Started"
+                ctaName="hero_ways_to_work"
                 ctaLocation="hero"
               >
-                <span>Get Started</span>
+                <span>See ways to work</span>
                 <ArrowRight size={18} className="hero-cta-arrow" />
               </AnalyticsLink>
               <AnalyticsLink
-                href="/#portfolio"
+                href="/products"
                 className="hero-cta-btn hero-cta-secondary"
                 eventName="cta_click"
                 eventParams={{
-                  button: "hero_view_portfolio",
+                  button: "hero_see_products",
                   location: "homepage",
                 }}
                 trackCta
-                ctaName="View Portfolio"
+                ctaName="hero_see_products"
                 ctaLocation="hero"
               >
-                <span>View Portfolio</span>
-                <ExternalLink size={16} />
+                <span>See our products</span>
+                <ArrowRight size={16} />
               </AnalyticsLink>
-              <button
-                aria-label="Open Orbit AI assistant"
-                onClick={(e) => { e.preventDefault(); window.dispatchEvent(new Event('open-orbit-ai')); }}
-                className="hero-cta-btn hero-cta-secondary"
-              >
-                <span>Open Orbit AI</span>
-                <BsRobot size={16} />
-              </button>
-            </div>
-
-            {/* Trust Elements: Floating Badges */}
-            <div className="hero-trust-badges">
-              {[
-                { icon: <Zap size={14} />, label: "Full-Stack Development" },
-                { icon: <BiMobile size={14} />, label: "Custom Web Apps" },
-                { icon: <Globe size={14} />, label: "Web Development" },
-                { icon: <Cloud size={14} />, label: "SaaS Solutions" },
-              ].map((item, i) => (
-                <div key={i} className="hero-trust-badge">
-                  <span className="hero-trust-icon">{item.icon}</span>
-                  <span className="hero-trust-label">{item.label}</span>
-                </div>
-              ))}
             </div>
           </div>
 
@@ -311,101 +224,6 @@ const Hero: React.FC = () => {
               </div>
             </div>
 
-            {/* SVG Connection Nodes & Data Streams */}
-            <svg className="workflow-connections-svg" viewBox="0 0 500 500" aria-hidden="true">
-              <defs>
-                <linearGradient id="lineGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#27b990" stopOpacity="0.8" />
-                  <stop offset="100%" stopColor="#00d4ff" stopOpacity="0.2" />
-                </linearGradient>
-                <linearGradient id="lineGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#684b9e" stopOpacity="0.8" />
-                  <stop offset="100%" stopColor="#27b990" stopOpacity="0.2" />
-                </linearGradient>
-              </defs>
-              {/* Path 1: From Workflow Card to Orbit */}
-              <path
-                className="workflow-connector-line"
-                d="M 90 310 C 120 280, 160 250, 210 240"
-                fill="none"
-                stroke="url(#lineGrad1)"
-                strokeWidth="1.5"
-                strokeDasharray="8 6"
-              />
-              {/* Path 2: From Network Status to Orbit */}
-              <path
-                className="workflow-connector-line"
-                d="M 400 130 C 370 170, 340 200, 290 220"
-                fill="none"
-                stroke="url(#lineGrad2)"
-                strokeWidth="1.5"
-                strokeDasharray="8 6"
-              />
-              {/* Path 3: From Stats Card to Orbit */}
-              <path
-                className="workflow-connector-line"
-                d="M 390 380 C 340 370, 300 340, 260 280"
-                fill="none"
-                stroke="url(#lineGrad1)"
-                strokeWidth="1.5"
-                strokeDasharray="8 6"
-              />
-            </svg>
-
-            {/* Floating UI Elements / Glassmorphism Cards */}
-
-            {/* FLOATING CARD 1: Development Workflow */}
-            <div className="floating-card-ui floating-card-ui--1" aria-hidden="true">
-              <div className="floating-card-hdr">
-                <Terminal size={14} className="text-primary" />
-                <span className="floating-card-title">Web App</span>
-                <span className="pulse-indicator" />
-              </div>
-              <div className="workflow-steps">
-                <div className="workflow-step active">
-                  <CheckCircle2 size={12} className="text-primary" />
-                  <span>Analyzing Request</span>
-                </div>
-                <div className="workflow-step-connector" />
-                <div className="workflow-step processing">
-                  <Cpu size={12} className="text-secondary-color text-pulse" />
-                  <span>Processing Request</span>
-                </div>
-                <div className="workflow-step-connector" />
-                <div className="workflow-step">
-                  <Database size={12} className="text-muted" />
-                  <span>Sending Response</span>
-                </div>
-              </div>
-            </div>
-
-            {/* FLOATING CARD 2: Network / Agent Status */}
-            <div className="floating-card-ui floating-card-ui--2">
-              <div className="agent-status-layout">
-                <div className="agent-avatar-ring">
-                  <BsRobot size={16} className="text-white" />
-                </div>
-                <div className="agent-status-info">
-                  <span className="agent-status-label">Orbit Assistant</span>
-                  <span className="agent-status-message">Optimizing workflow...</span>
-                </div>
-              </div>
-            </div>
-
-            {/* FLOATING CARD 3: Performance Metric */}
-            <div className="floating-card-ui floating-card-ui--3">
-              <div className="metric-card-layout">
-                <span className="metric-label">Efficiency Boost</span>
-                <div className="metric-value-row">
-                  <span className="metric-value">+94%</span>
-                  <Zap size={14} className="text-primary fill-primary" />
-                </div>
-                <div className="metric-bar-bg">
-                  <div className="metric-bar-fill" />
-                </div>
-              </div>
-            </div>
-
           </div>
 
         </div>
@@ -416,4 +234,3 @@ const Hero: React.FC = () => {
 };
 
 export default Hero;
-

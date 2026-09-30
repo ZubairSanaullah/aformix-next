@@ -155,30 +155,6 @@ export const projects = [
   }
 ];
 
-export const testimonials = [
-  {
-    id: 1,
-    name: "John Doe",
-    role: "CEO, TechInnovate",
-    content: "Aformix transformed our vision into a stunning reality. Their attention to detail is unmatched.",
-    avatar: "https://i.pravatar.cc/150?u=1"
-  },
-  {
-    id: 2,
-    name: "Sarah Smith",
-    role: "Product Manager, HealthFlow",
-    content: "The hospital system they built has streamlined our operations significantly. Highly recommend!",
-    avatar: "https://i.pravatar.cc/150?u=2"
-  },
-  {
-    id: 3,
-    name: "Ali Khan",
-    role: "Founder, CreativePulse",
-    content: "They delivered our product ahead of schedule with exceptional quality. The collaboration was seamless from start to finish.",
-    avatar: "https://i.pravatar.cc/150?u=3"
-  }
-];
-
 export const faqs = [
   {
     question: "What is your typical project timeline?",

@@ -1,7 +1,7 @@
 'use client';
 
 import React from "react";
-import { testimonials } from "../constants";
+const testimonials: Array<{ id: number; name: string; role: string; content: string; avatar: string }> = [];
 import { Quote, Star, ArrowRight, Bot } from "lucide-react";
 import Divider from "./Divider";
 import Image from "next/image";

@@ -16,10 +16,10 @@ const Portfolio: React.FC = () => {
       <div className="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[var(--color-bg)]/80 to-transparent pointer-events-none" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 relative">
         <div className="flex flex-col items-center mb-20 text-center">
-          <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block">Our Portfolio</span>
-          <h2 className="heading-2 mb-6" id="portfolio-heading">Recent Work That Drives Results</h2>
+          <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block">Selected Builds</span>
+          <h2 className="heading-2 mb-6" id="portfolio-heading">Selected builds</h2>
           <p className="text-[var(--color-text-muted)] text-lg max-w-2xl leading-relaxed">
-            Explore a curated selection of projects built for growth, engagement, and polished digital experiences.
+            Things Aformix has built. These are our own builds and demos, not client engagements.
           </p>
         </div>
 
@@ -58,7 +58,7 @@ const Portfolio: React.FC = () => {
                     />
                     <Image
                       src={project.image}
-                      alt={`${project.title} project preview`}
+                      alt={`${project.title} live demo`}
                       width={800}
                       height={1000}
                       className="absolute inset-0 h-full w-full object-contain transition-all duration-1000 group-hover:scale-110 group-hover:opacity-0"
@@ -67,7 +67,7 @@ const Portfolio: React.FC = () => {
                 ) : (
                   <Image
                     src={project.image}
-                    alt={`${project.title} project preview`}
+                    alt={`${project.title} live demo`}
                     width={800}
                     height={1000}
                     className="absolute inset-0 h-full w-full object-contain transition-transform duration-1000 group-hover:scale-110"
@@ -78,9 +78,6 @@ const Portfolio: React.FC = () => {
                   <div className="mb-4 inline-flex items-center rounded-full border border-[var(--color-border)] glass-effect px-4 py-2 text-[0.65rem] uppercase tracking-[0.35em] text-[var(--color-text)] shadow-sm">
                     {project.category}
                   </div>
-                  {isFeatured && (
-                    <span className="mb-3 inline-flex text-xs uppercase tracking-[0.4em] text-primary">Featured project</span>
-                  )}
                   <h3 className={`portfolio-title font-black text-[var(--color-text)] leading-tight ${isFeatured ? "text-4xl md:text-[3rem]" : "text-3xl"}`}>
                     {project.title}
                   </h3>
@@ -104,7 +101,7 @@ const Portfolio: React.FC = () => {
                       <ArrowUpRight size={18} aria-hidden="true" />
                     </a>
                     <span className="text-[var(--color-text-muted)] text-sm">
-                      {isFeatured ? "Top case study" : "Project preview"}
+                      Live demo
                     </span>
                   </div>
                 </div>
