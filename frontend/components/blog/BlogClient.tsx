@@ -166,20 +166,24 @@ export default function BlogClient() {
 
                   {/* Author Info */}
                   <div className="flex items-center gap-4 py-6 border-b border-[var(--color-border)]">
-                    <Image
-                      src={selectedArticle.author.avatar}
-                      alt={selectedArticle.author.name}
-                      width={48}
-                      height={48}
-                      className="w-12 h-12 rounded-full object-cover border-2 border-emerald-500"
-                    />
+                    {selectedArticle.author.avatar && (
+                      <Image
+                        src={selectedArticle.author.avatar}
+                        alt={selectedArticle.author.name}
+                        width={48}
+                        height={48}
+                        className="w-12 h-12 rounded-full object-cover border-2 border-emerald-500"
+                      />
+                    )}
                     <div>
                       <div className="font-bold text-[var(--color-text)]">
                         {selectedArticle.author.name}
                       </div>
-                      <div className="text-[var(--color-text-muted)]">
-                        {selectedArticle.author.bio}
-                      </div>
+                      {selectedArticle.author.bio && (
+                        <div className="text-[var(--color-text-muted)]">
+                          {selectedArticle.author.bio}
+                        </div>
+                      )}
                     </div>
                   </div>
 

@@ -93,14 +93,16 @@ export default function BlogCard({
           {/* Footer */}
           <div className="flex items-center justify-between pt-4 border-t border-[var(--color-border)]">
             <div className="flex items-center gap-3">
-              <Image
-                src={article.author.avatar}
-                alt={article.author.name}
-                width={32}
-                height={32}
-                loading="lazy"
-                className="w-8 h-8 rounded-full object-cover border border-emerald-500"
-              />
+              {article.author.avatar && (
+                <Image
+                  src={article.author.avatar}
+                  alt={article.author.name}
+                  width={32}
+                  height={32}
+                  loading="lazy"
+                  className="w-8 h-8 rounded-full object-cover border border-emerald-500"
+                />
+              )}
               <div>
                 <div className="text-sm font-semibold text-[var(--color-text)]">
                   {article.author.name}
@@ -242,14 +244,16 @@ export default function BlogCard({
           <div className="flex items-center justify-between">
             {/* Author */}
             <div className="flex items-center gap-2">
-              <Image
-                src={article.author.avatar}
-                alt={article.author.name}
-                width={32}
-                height={32}
-                loading="lazy"
-                className="w-8 h-8 rounded-full object-cover border-2 border-emerald-500"
-              />
+              {article.author.avatar && (
+                <Image
+                  src={article.author.avatar}
+                  alt={article.author.name}
+                  width={32}
+                  height={32}
+                  loading="lazy"
+                  className="w-8 h-8 rounded-full object-cover border-2 border-emerald-500"
+                />
+              )}
               <div>
                 <div className="text-xs font-semibold text-[var(--color-text)]">
                   {article.author.name.split(' ')[0]}

@@ -121,14 +121,16 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({ onArticleClick }) =
 
                     <div className="flex flex-wrap items-center gap-4 pt-6 border-t border-white/10">
                       <div className="flex items-center gap-3">
-                        <Image
-                          src={featuredMain.author.avatar}
-                          alt={featuredMain.author.name}
-                          width={40}
-                          height={40}
-                          loading="lazy"
-                          className="w-10 h-10 rounded-full object-cover border-2 border-primary"
-                        />
+                        {featuredMain.author.avatar && (
+                          <Image
+                            src={featuredMain.author.avatar}
+                            alt={featuredMain.author.name}
+                            width={40}
+                            height={40}
+                            loading="lazy"
+                            className="w-10 h-10 rounded-full object-cover border-2 border-primary"
+                          />
+                        )}
                         <div>
                           <div className="text-white font-semibold text-sm">
                             {featuredMain.author.name}
@@ -193,14 +195,16 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({ onArticleClick }) =
 
                   <div className="flex items-center justify-between pt-4 mt-auto border-t border-[var(--color-border)]">
                     <div className="flex items-center gap-2">
-                      <Image
-                        src={article.author.avatar}
-                        alt={article.author.name}
-                        width={28}
-                        height={28}
-                        loading="lazy"
-                        className="w-7 h-7 rounded-full object-cover border border-[var(--color-border)]"
-                      />
+                      {article.author.avatar && (
+                        <Image
+                          src={article.author.avatar}
+                          alt={article.author.name}
+                          width={28}
+                          height={28}
+                          loading="lazy"
+                          className="w-7 h-7 rounded-full object-cover border border-[var(--color-border)]"
+                        />
+                      )}
                       <span className="text-sm font-medium text-[var(--color-text-muted)]">
                         {article.author.name.split(' ')[0]}
                       </span>

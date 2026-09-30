@@ -7,8 +7,8 @@ export interface BlogArticle {
   image: string;
   author: {
     name: string;
-    avatar: string;
-    bio: string;
+    avatar?: string;
+    bio?: string;
   };
   publishDate: string;
   readingTime: string;
@@ -56,9 +56,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: "SaaS",
     image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=500&fit=crop",
     author: {
-      name: "Alex Chen",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
-      bio: "Full Stack Developer",
+      name: "Aformix",
     },
     publishDate: "2024-06-05",
     readingTime: "12 min",
@@ -82,9 +80,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: "Web Development",
     image: "https://images.unsplash.com/photo-1633356713697-98c78e16bab4?w=800&h=500&fit=crop",
     author: {
-      name: "Emma Davis",
-      avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop",
-      bio: "React Expert & Frontend Architect",
+      name: "Aformix",
     },
     publishDate: "2024-06-03",
     readingTime: "9 min",
@@ -108,9 +104,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: "SEO",
     image: "https://images.unsplash.com/photo-1460925895917-aae19e938282?w=800&h=500&fit=crop",
     author: {
-      name: "Michael Rodriguez",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
-      bio: "SEO Strategist & Digital Marketing Lead",
+      name: "Aformix",
     },
     publishDate: "2024-06-01",
     readingTime: "11 min",
@@ -134,9 +128,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: "Mobile Apps",
     image: "https://images.unsplash.com/photo-1512941691920-25beb77ce643?w=800&h=500&fit=crop",
     author: {
-      name: "Lisa Wang",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
-      bio: "Mobile Developer & React Native Expert",
+      name: "Aformix",
     },
     publishDate: "2024-05-30",
     readingTime: "13 min",
@@ -160,9 +152,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: "Web Development",
     image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=500&fit=crop",
     author: {
-      name: "David Park",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
-      bio: "Full Stack Engineer",
+      name: "Aformix",
     },
     publishDate: "2024-05-25",
     readingTime: "10 min",
@@ -186,9 +176,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: "Business Growth",
     image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=500&fit=crop",
     author: {
-      name: "Patricia Lee",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
-      bio: "Digital Strategy Executive",
+      name: "Aformix",
     },
     publishDate: "2024-05-22",
     readingTime: "8 min",
@@ -212,9 +200,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: "Web Development",
     image: "https://images.unsplash.com/photo-1633356713697-98c78e16bab4?w=800&h=500&fit=crop",
     author: {
-      name: "Kevin Martinez",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
-      bio: "Backend Architect",
+      name: "Aformix",
     },
     publishDate: "2024-05-20",
     readingTime: "11 min",
@@ -238,9 +224,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: "Web Development",
     image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=500&fit=crop",
     author: {
-      name: "Sophia Kim",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
-      bio: "DevOps Engineer",
+      name: "Aformix",
     },
     publishDate: "2024-05-18",
     readingTime: "12 min",
@@ -264,9 +248,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     category: "SaaS",
     image: "https://images.unsplash.com/photo-1633356713697-98c78e16bab4?w=800&h=500&fit=crop",
     author: {
-      name: "Robert Thompson",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
-      bio: "Security Specialist",
+      name: "Aformix",
     },
     publishDate: "2024-05-15",
     readingTime: "10 min",

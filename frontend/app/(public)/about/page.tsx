@@ -8,8 +8,6 @@ export const metadata = generateSEO({
   path: "/about",
   keywords: [
     "About Aformix",
-    "Web Development Company",
-    "Digital Agency",
   ],
 });
 
