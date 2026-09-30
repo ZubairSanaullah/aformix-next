@@ -107,10 +107,10 @@ export const resources: Resource[] = [
     ],
   },
   {
-    title: "AI Lead Automation Case Study & Implementation Blueprint",
+    title: "AI Lead Automation: An Illustrative Walkthrough",
     slug: "ai-lead-automation-guide",
     category: "AI",
-    type: "Case Study",
+    type: "Guide",
     level: "Beginner",
     description:
       "An illustrative walkthrough of how faster, automated lead follow-up can affect response time and conversion, with an example 7-step workflow.",

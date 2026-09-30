@@ -7,7 +7,6 @@ import SearchBar from "@/components/resources/SearchBar";
 import CategoryFilter from "@/components/resources/CategoryFilter";
 import Hero from "@/components/resources/Hero";
 import EmptyState from "@/components/resources/EmptyState";
-import ResourceStats from "@/components/resources/ResourceStats";
 import {
   getFilteredResources,
   getResourceCategories,
@@ -80,10 +79,6 @@ export default function ResourcesClient() {
 
   const totalResources = allResources.length;
 
-  const totalCategories = new Set(
-    allResources.map((resource) => resource.category)
-  ).size;
-
   const featuredResources = useMemo(
     () => getFeaturedResources(),
     []
@@ -106,8 +101,6 @@ export default function ResourcesClient() {
           ctaHref="/contact"
           ctaLabel="Book a consultation"
         />
-
-        <ResourceStats totalResources={totalResources} totalCategories={totalCategories} />
 
         <FeaturedResources resources={featuredResources} />
 
