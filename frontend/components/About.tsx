@@ -5,7 +5,11 @@ import Link from "next/link";
 import Divider from "./Divider";
 import { ArrowRight } from "lucide-react";
 
-const About: React.FC = () => {
+interface AboutProps {
+  showLink?: boolean;
+}
+
+const About: React.FC<AboutProps> = ({ showLink = true }) => {
   return (
     <section id="about" className="reveal section-padding relative overflow-hidden w-full" aria-labelledby="about-heading">
       <div 
@@ -23,15 +27,17 @@ const About: React.FC = () => {
           <p className="text-[var(--color-text-muted)] text-lg leading-relaxed mb-8">
             Aformix builds software, systems, and digital products, and shares the real process instead of polished claims.
           </p>
-          <div>
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] glass-effect px-6 py-3 text-sm font-semibold text-[var(--color-text)] transition-all duration-300 hover:bg-[var(--color-primary)] hover:text-white hover:border-[var(--color-primary)]"
-            >
-              <span>More about us</span>
-              <ArrowRight size={16} />
-            </Link>
-          </div>
+          {showLink && (
+            <div>
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] glass-effect px-6 py-3 text-sm font-semibold text-[var(--color-text)] transition-all duration-300 hover:bg-[var(--color-primary)] hover:text-white hover:border-[var(--color-primary)]"
+              >
+                <span>More about us</span>
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+          )}
         </div>
       </div>
       <Divider />
