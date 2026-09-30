@@ -2,12 +2,24 @@ import type { MetadataRoute } from "next";
 import { getKbSitemapEntries } from "@/lib/kb/sitemap";
 import { getAllProducts } from "@/constants/productsData";
 
-const SITE_URL = "https://aformix.com";
+const SITE_URL = "https://www.aformix.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = getAllProducts();
 
-  const productEntries: MetadataRoute.Sitemap = [
+  const staticEntries: MetadataRoute.Sitemap = [
+    {
+      url: SITE_URL,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 1.0,
+    },
+    {
+      url: `${SITE_URL}/about`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     {
       url: `${SITE_URL}/products`,
       lastModified: new Date(),
@@ -20,12 +32,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
+    {
+      url: `${SITE_URL}/services`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/pricing`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/contact`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
   ];
 
   try {
     const kbEntries = await getKbSitemapEntries();
-    return [...productEntries, ...kbEntries];
+    return [...staticEntries, ...kbEntries];
   } catch (e) {
-    return productEntries;
+    return staticEntries;
   }
 }
