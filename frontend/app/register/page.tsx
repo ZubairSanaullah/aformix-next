@@ -3,7 +3,9 @@ import Link from "next/link";
 import RegisterForm from "./RegisterForm";
 
 export const metadata: Metadata = {
-    title: "Register | Aformix",
+    title: {
+        absolute: "Register | Aformix",
+    },
     description: "Create an account with Aformix",
     robots: {
         index: false,

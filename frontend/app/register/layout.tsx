@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Register | Aformix",
+    title: {
+        absolute: "Register | Aformix",
+    },
     description: "Create an account with Aformix",
     robots: {
         index: false,

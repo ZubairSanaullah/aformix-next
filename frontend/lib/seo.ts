@@ -16,14 +16,17 @@ export function generateSEO({
   path = "",
   keywords = [],
 }: SEOProps): Metadata {
-  const cleanTitle = title.replace(/\s*\|\s*Aformix\s*$/i, "").trim();
+  const raw = title.replace(/\s*\|\s*Aformix\s*$/i, "").trim();
+  const finalTitle = /Aformix/i.test(raw) ? raw : `${raw} | ${SITE_NAME}`;
   const normalizedPath = path.startsWith("/") ? path : path ? `/${path}` : "";
   const url = `${SITE_URL}${normalizedPath}`;
 
   return {
     metadataBase: new URL(SITE_URL),
 
-    title: cleanTitle,
+    title: {
+      absolute: finalTitle,
+    },
     description,
 
     robots: {
@@ -45,21 +48,21 @@ export function generateSEO({
       locale: "en_US",
       url,
       siteName: SITE_NAME,
-      title: `${cleanTitle} | ${SITE_NAME}`,
+      title: finalTitle,
       description,
       images: [
         {
           url: DEFAULT_OG_IMAGE,
           width: 1200,
           height: 630,
-          alt: `${cleanTitle} | ${SITE_NAME}`,
+          alt: finalTitle,
         },
       ],
     },
 
     twitter: {
       card: "summary_large_image",
-      title: `${cleanTitle} | ${SITE_NAME}`,
+      title: finalTitle,
       description,
       images: [DEFAULT_OG_IMAGE],
 
