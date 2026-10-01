@@ -825,8 +825,8 @@ export async function getPublicPortfolioProjects(
             : {}),
     };
 
-    const safePage = Math.max(1, page);
-    const safeLimit = Math.max(1, limit);
+    const safePage = Math.min(Math.max(1, page), 1000);
+    const safeLimit = Math.min(Math.max(1, limit), 50);
 
     const [items, total] = await prisma.$transaction([
         prisma.portfolioProject.findMany({
