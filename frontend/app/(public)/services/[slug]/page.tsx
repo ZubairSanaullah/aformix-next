@@ -50,14 +50,20 @@ export async function generateMetadata({
     notFound();
   }
 
-  return generateSEO({
-    title: service.seo.title,
-    description: service.seo.description,
-    path: `/services/${slug}`,
-    keywords: service.seo.keywords
-      ? service.seo.keywords.split(",").map((keyword) => keyword.trim()).filter(Boolean)
-      : [],
-  });
+  return {
+    ...generateSEO({
+      title: service.seo.title,
+      description: service.seo.description,
+      path: `/services/${slug}`,
+      keywords: service.seo.keywords
+        ? service.seo.keywords.split(",").map((keyword) => keyword.trim()).filter(Boolean)
+        : [],
+    }),
+    robots: {
+      index: false,
+      follow: true,
+    },
+  };
 }
 
 export default async function ServicePage({
