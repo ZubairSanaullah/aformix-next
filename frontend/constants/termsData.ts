@@ -1,5 +1,5 @@
 export const TERMS_OF_SERVICE_DATA = {
-  lastUpdated: "January 2025",
+  lastUpdated: "October 1, 2026",
   
   sections: [
     {
@@ -90,8 +90,6 @@ These Terms apply to all individuals, businesses, and organizations engaging wit
 • Refund Policy: Deposits are non-refundable after project initiation. Partial refunds may be issued for incomplete services due to mutual termination. Completed work is non-refundable.
 
 • Late Payment Consequences: Projects may be paused if payment is not received within 7 days of the invoice date. Additional late fees of 1.5% per month may apply. Repeated late payments may result in service termination.
-
-• Subscription Services: If applicable, subscription renewals occur automatically on the date specified. Cancellation must be requested in writing before renewal.
 
 • Currency and Taxes: All fees are displayed in USD. Additional taxes or fees may apply based on location and applicable regulations.
 
@@ -258,9 +256,7 @@ This section incorporates our Privacy Policy by reference. Please review our com
 • Data retention policies
 • Your rights to access, modify, or delete data
 
-The relationship between these Terms and our Privacy Policy: These Terms govern the legal relationship regarding our services, while our Privacy Policy specifically addresses data handling practices. Both documents apply simultaneously, and in case of conflict, privacy-related matters are governed by the Privacy Policy.
-
-Data Protection Compliance: We comply with applicable data protection regulations including GDPR, CCPA, and other relevant laws.`
+The relationship between these Terms and our Privacy Policy: These Terms govern the legal relationship regarding our services, while our Privacy Policy specifically addresses data handling practices. Both documents apply simultaneously, and in case of conflict, privacy-related matters are governed by the Privacy Policy.`
     },
     {
       id: "changes",
@@ -286,7 +282,7 @@ No Individual Notice Required: Your continued engagement with our services after
       icon: "Gavel",
       content: `Governing Law:
 
-These Terms are governed by and construed in accordance with the laws of [Insert Jurisdiction - e.g., "United States of America"], without regard to its conflict of law principles.
+These Terms are governed by and construed in accordance with the laws of Pakistan, without regard to its conflict of law principles.
 
 Dispute Resolution:
 
@@ -294,7 +290,7 @@ Dispute Resolution:
 
 • Mediation: If negotiation fails, disputes may be subject to mediation before pursuing litigation.
 
-• Jurisdiction: You agree to submit to the exclusive jurisdiction of the courts located in [Insert Venue] for any legal proceedings.
+• Jurisdiction: You agree to submit to the exclusive jurisdiction of the courts located in Lahore, Pakistan for any legal proceedings.
 
 • Attorney's Fees: The prevailing party in any legal action may recover reasonable attorney's fees and court costs.
 
@@ -311,7 +307,7 @@ Dispute Resolution:
   ],
 
   contactInfo: {
-    email: "legal@aformix.com",
+    email: "hello@aformix.com",
     supportEmail: "support@aformix.com",
     hours: "Monday - Friday, 9 AM - 6 PM UTC"
   }

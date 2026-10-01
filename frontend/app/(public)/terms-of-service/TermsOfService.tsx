@@ -162,7 +162,7 @@ export default function TermsOfService() {
                 transition={{ delay: 0.4, duration: 0.6 }}
                 className="text-lg md:text-xl text-[var(--color-text-muted)] mb-4 max-w-3xl mx-auto"
               >
-                Legal agreement between Aformix and clients using our web development and digital solutions services.
+                Legal agreement between Aformix and clients using our services.
               </motion.p>
 
               <motion.p
@@ -378,18 +378,18 @@ export default function TermsOfService() {
 
                         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6">
                           <motion.a
-                            href="mailto:legal@aformix.com"
+                            href="mailto:hello@aformix.com"
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             className="px-8 py-3 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-semibold hover:shadow-lg transition-all duration-300 flex items-center gap-2"
                           >
                             <Mail className="w-5 h-5" />
-                            Contact Legal Team
+                            Contact Us
                           </motion.a>
 
                           <motion.button
                             type="button"
-                            onClick={() => copyToClipboard('legal@aformix.com')}
+                            onClick={() => copyToClipboard('hello@aformix.com')}
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             className="px-8 py-3 rounded-lg border border-primary/50 text-primary font-semibold hover:bg-primary/10 transition-all duration-300 flex items-center gap-2"
