@@ -4,7 +4,6 @@ import React from "react";
 import Link from "next/link";
 import { FaLinkedin, FaInstagram, FaFacebookF, FaDiscord, FaTiktok, FaXTwitter, FaEnvelope } from "react-icons/fa6";
 import Image from "next/image";
-import FooterNewsletter from "./FooterNewsletter";
 import { trackPostHogEvent, POSTHOG_EVENTS } from "@/lib/analytics/events";
 
 const socialLinks = [
@@ -27,9 +26,6 @@ const Footer: React.FC = () => {
             <div className="flex items-center gap-3 mb-4">
               <Image src="/images/logo.png" alt="Aformix company logo" className="w-8 sm:w-10 object-contain hover:scale-105 transition-all duration-300" width={35} height={35} />
               <h2 className="text-2xl font-bold tracking-wide text-[var(--color-text)]" id="footer-heading">Aformix</h2>
-            </div>
-            <div className="w-full">
-              <FooterNewsletter />
             </div>
           </div>
           <div className="flex flex-col items-start text-left">

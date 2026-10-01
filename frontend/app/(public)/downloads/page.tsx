@@ -3,11 +3,17 @@ import Link from "next/link";
 import { generateSEO } from "@/lib/seo";
 import { getAllResources } from "@/lib/resources";
 
-export const metadata: Metadata = generateSEO({
-  title: "Downloads | Aformix",
-  description: "Download premium Aformix resources, guides, and checklists for SEO, design, AI, and growth.",
-  path: "/downloads",
-});
+export const metadata: Metadata = {
+  ...generateSEO({
+    title: "Downloads | Aformix",
+    description: "Download premium Aformix resources, guides, and checklists for SEO, design, AI, and growth.",
+    path: "/downloads",
+  }),
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function DownloadsPage() {
   const resources = getAllResources();

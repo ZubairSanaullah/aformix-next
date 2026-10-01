@@ -6,7 +6,24 @@ import { registerSchema } from "@/lib/validations/auth";
 import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
 import { createAndSendVerificationOtp } from "@/lib/services/auth-security";
 
+export async function GET() {
+    if (process.env.ALLOW_PUBLIC_REGISTRATION !== "true") {
+        return NextResponse.json(
+            { error: "Registration is currently closed." },
+            { status: 403 }
+        );
+    }
+    return NextResponse.json({ message: "Registration is open." });
+}
+
 export async function POST(request: Request) {
+    if (process.env.ALLOW_PUBLIC_REGISTRATION !== "true") {
+        return NextResponse.json(
+            { error: "Registration is currently closed." },
+            { status: 403 }
+        );
+    }
+
     try {
         const ip = getClientIp(request);
         const rateLimit = checkRateLimit(`register:${ip}`, 5, 15 * 60 * 1000);

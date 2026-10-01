@@ -49,6 +49,7 @@ export const metadata: Metadata = {
     description,
     images: ["/og-image.png"],
     creator: "@Afromixtech",
+    site: "@Afromixtech",
   },
 };
 

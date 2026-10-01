@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { auth } from "@/auth";
-import { assertOwnerOrAdmin } from "@/lib/auth/authorization";
+import { assertAdmin, assertOwnerOrAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 
 export async function GET(
@@ -9,14 +8,8 @@ export async function GET(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await params;
 
@@ -32,17 +25,17 @@ export async function GET(
             );
         }
 
-        const { error } = await assertOwnerOrAdmin(
+        const { error: ownerError } = await assertOwnerOrAdmin(
             existing.userId,
-            session.user,
+            user,
             NextResponse.json(
                 { error: "Forbidden: You cannot view media uploaded by another user" },
                 { status: 403 }
             )
         );
 
-        if (error) {
-            return error;
+        if (ownerError) {
+            return ownerError;
         }
 
         return NextResponse.json(existing);
@@ -60,14 +53,8 @@ export async function DELETE(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await params;
 
@@ -82,17 +69,17 @@ export async function DELETE(
             );
         }
 
-        const { error } = await assertOwnerOrAdmin(
+        const { error: ownerError } = await assertOwnerOrAdmin(
             existing.userId,
-            session.user,
+            user,
             NextResponse.json(
                 { error: "Forbidden: You cannot delete media uploaded by another user" },
                 { status: 403 }
             )
         );
 
-        if (error) {
-            return error;
+        if (ownerError) {
+            return ownerError;
         }
 
         const deleted = await prisma.media.update({
@@ -128,14 +115,8 @@ export async function PATCH(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { error: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { user, error } = await assertAdmin();
+        if (error) return error;
 
         const { id } = await params;
         const body = await request.json().catch(() => ({}));
@@ -155,17 +136,17 @@ export async function PATCH(
                 );
             }
 
-            const { error } = await assertOwnerOrAdmin(
+            const { error: ownerError } = await assertOwnerOrAdmin(
                 existing.userId,
-                session.user,
+                user,
                 NextResponse.json(
                     { error: "Forbidden: You cannot restore media uploaded by another user" },
                     { status: 403 }
                 )
             );
 
-            if (error) {
-                return error;
+            if (ownerError) {
+                return ownerError;
             }
 
             const restored = await prisma.media.update({
@@ -213,17 +194,17 @@ export async function PATCH(
             );
         }
 
-        const { error } = await assertOwnerOrAdmin(
+        const { error: ownerError } = await assertOwnerOrAdmin(
             existing.userId,
-            session.user,
+            user,
             NextResponse.json(
                 { error: "Forbidden: You cannot update media uploaded by another user" },
                 { status: 403 }
             )
         );
 
-        if (error) {
-            return error;
+        if (ownerError) {
+            return ownerError;
         }
 
         if (folderId !== undefined) {

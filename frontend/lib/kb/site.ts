@@ -13,7 +13,7 @@ export function getSiteUrl(): string {
     const url = process.env.NEXT_PUBLIC_SITE_URL;
 
     if (!url) {
-        return "https://aformix.com";
+        return "https://www.aformix.com";
     }
 
     return url.replace(/\/+$/, "");

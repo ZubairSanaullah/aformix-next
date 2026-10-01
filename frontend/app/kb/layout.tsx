@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     // warning in your setup.
     metadataBase: new URL(getSiteUrl()),
     title: {
-        default: "Knowledge Base — Aformix",
+        default: "Knowledge Base",
         template: "%s — Aformix Docs",
     },
     description:
@@ -23,6 +23,12 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary",
+        site: "@Afromixtech",
+        creator: "@Afromixtech",
+    },
+    robots: {
+        index: false,
+        follow: false,
     },
 };
 

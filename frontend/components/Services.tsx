@@ -8,8 +8,26 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import Divider from "./Divider";
 import Image from "next/image";
 import { trackEvent } from "@/lib/analytics";
+import { engagementPaths } from "@/constants/pricingData";
+import AnalyticsLink from "@/components/analytics/AnalyticsLink";
 
-const Services: React.FC = () => {
+interface ServicesProps {
+  ids?: number[];
+  slugs?: string[];
+  eyebrow?: string;
+  heading?: string;
+  subline?: string;
+  showEngagementPaths?: boolean;
+}
+
+const Services: React.FC<ServicesProps> = ({
+  ids,
+  slugs,
+  eyebrow = "Our Services",
+  heading = "World-Class Solutions",
+  subline = "From custom architectures to enterprise-scale systems, we deliver technology that empowers your business to scale effortlessly.",
+  showEngagementPaths = false,
+}) => {
   const sliderRef = useRef<HTMLDivElement | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isDragged, setIsDragged] = useState(false);
@@ -53,6 +71,12 @@ const Services: React.FC = () => {
 
   };
 
+  const displayedServices = ids
+    ? services.filter((service) => ids.includes(service.id))
+    : slugs
+    ? services.filter((service) => slugs.includes(homepageServiceSlugs[service.id]))
+    : services;
+
   const scrollSlider = (direction: "left" | "right") => {
     if (!sliderRef.current) return;
     const distance = sliderRef.current.clientWidth * 0.85;
@@ -68,15 +92,15 @@ const Services: React.FC = () => {
 
       <div className="max-w-7xl mx-auto relative z-10 px-6 md:px-12 lg:px-24">
         <div className="flex flex-col items-center mb-20 text-center">
-          <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block">Our Services</span>
+          <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block">{eyebrow}</span>
           <h2
             id="services-heading"
             className="heading-2 mb-6"
           >
-            World-Class Solutions
+            {heading}
           </h2>
           <p className="text-[var(--color-text-muted)] text-lg max-w-2xl leading-relaxed">
-            From custom architectures to enterprise-scale systems, we deliver technology that empowers your business to scale effortlessly.
+            {subline}
           </p>
           <div className="flex items-center gap-3 mt-8">
             <button
@@ -127,7 +151,7 @@ const Services: React.FC = () => {
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
           >
-            {services.map((service) => {
+            {displayedServices.map((service) => {
               const slug = homepageServiceSlugs[service.id];
               return (
                 <Link
@@ -172,6 +196,28 @@ const Services: React.FC = () => {
             })}
           </div>
         </div>
+
+        {showEngagementPaths && (
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+            {engagementPaths.map((path) => (
+              <AnalyticsLink
+                key={path.id}
+                href={path.href}
+                eventName="cta_click"
+                eventParams={{
+                  button: path.cta,
+                  location: "services_page",
+                }}
+                trackCta
+                ctaName={path.cta}
+                ctaLocation="services_page"
+                className="inline-flex items-center justify-center rounded-full border border-[var(--color-border)] glass-effect px-6 py-3 text-sm font-semibold text-[var(--color-text)] transition-all duration-300 hover:bg-[var(--color-primary)] hover:text-white hover:border-[var(--color-primary)]"
+              >
+                {path.cta}
+              </AnalyticsLink>
+            ))}
+          </div>
+        )}
       </div>
       <Divider />
     </section>

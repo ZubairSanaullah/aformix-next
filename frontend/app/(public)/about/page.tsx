@@ -2,9 +2,9 @@ import About from "@/components/About";
 import { generateSEO } from "@/lib/seo";
 
 export const metadata = generateSEO({
-  title: "About Aformix | Our Story & Mission",
+  title: "About Aformix | Product Studio",
   description:
-    "Learn about Aformix, our mission, expertise, and commitment to building modern websites and digital experiences.",
+    "Aformix is a product studio building software, systems, and digital products, and sharing the real process along the way.",
   path: "/about",
   keywords: [
     "About Aformix",
@@ -13,8 +13,8 @@ export const metadata = generateSEO({
 
 export default function AboutPage() {
   return (
-    <main className="pt-24">
-      <About />
-    </main>
+    <div className="pt-24">
+      <About showLink={false} />
+    </div>
   );
 }

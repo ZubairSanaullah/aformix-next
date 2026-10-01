@@ -3,7 +3,7 @@ import crypto from "crypto";
 import sharp from "sharp";
 import { NextResponse } from "next/server";
 
-import { auth } from "@/auth";
+import { assertAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
@@ -12,18 +12,8 @@ import { getMediaType } from "@/lib/media";
 
 export async function POST(request: Request) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    message: "Unauthorized.",
-                },
-                {
-                    status: 401,
-                }
-            );
-        }
+        const { user, error: authError } = await assertAdmin();
+        if (authError) return authError;
 
         const formData = await request.formData();
 
@@ -216,7 +206,7 @@ export async function POST(request: Request) {
                 width,
                 height,
                 folderId: resolvedFolderId,
-                userId: session.user.id,
+                userId: user.id,
                 alt: null,
             },
 
