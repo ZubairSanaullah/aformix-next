@@ -151,6 +151,7 @@ export const metadata: Metadata = {
       "Aformix is a product studio building software, systems, and digital products, including Aforden and NYMBO.",
     images: ["/og-image.png"],
     creator: "@Afromixtech",
+    site: "@Afromixtech",
   },
 };
 

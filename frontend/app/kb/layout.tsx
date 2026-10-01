@@ -23,6 +23,8 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary",
+        site: "@Afromixtech",
+        creator: "@Afromixtech",
     },
     robots: {
         index: false,

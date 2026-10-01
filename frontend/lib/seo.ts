@@ -63,8 +63,8 @@ export function generateSEO({
       description,
       images: [DEFAULT_OG_IMAGE],
 
-      creator: "@aformix",
-      site: "@aformix",
+      creator: "@Afromixtech",
+      site: "@Afromixtech",
     }
   };
 }
