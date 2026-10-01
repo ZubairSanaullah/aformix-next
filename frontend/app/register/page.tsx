@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import RegisterForm from "./RegisterForm";
+import { SITE_NAME, SITE_URL } from "@/constants/seo";
 
 export const metadata: Metadata = {
     title: {
-        absolute: "Register | Aformix",
+        absolute: `Register | ${SITE_NAME}`,
     },
     description: "Create an account with Aformix",
+    alternates: {
+        canonical: `${SITE_URL}/register`,
+    },
+    openGraph: {
+        url: `${SITE_URL}/register`,
+    },
     robots: {
         index: false,
         follow: false,
