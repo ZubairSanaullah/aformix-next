@@ -13,13 +13,10 @@ import {
   ShieldAlert,
   Sparkles,
   ServerCog,
-  Shield,
   Clock3,
-  CreditCard,
   BarChart3,
   Bell,
   Users,
-  ShieldOff,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -81,12 +78,6 @@ const usageItems = [
     icon: ShieldCheck,
   },
   {
-    title: "Marketing Communications",
-    description:
-      "With consent, we share updates on new solutions, security practices, and agency announcements.",
-    icon: Globe,
-  },
-  {
     title: "Performance Analytics",
     description:
       "Aggregated insights inform product refinement, UX enhancements, and server-side improvements.",
@@ -131,29 +122,12 @@ const securityHighlights = [
   {
     title: "Secure Infrastructure",
     description:
-      "Our hosting and servers are chosen for redundancy, resilience, and verified compliance controls.",
+      "Our hosting and servers are chosen for redundancy, resilience.",
     icon: ServerCog,
-  },
-  {
-    title: "Data Protection Measures",
-    description:
-      "Access is limited by role, encrypted backups are maintained, and periodic audits ensure accountability.",
-    icon: Shield,
-  },
-  {
-    title: "Third-Party Security Tools",
-    description:
-      "We partner with trusted vendors for vulnerability scanning, fraud detection, and secure content delivery.",
-    icon: ShieldOff,
   },
 ];
 
 const thirdPartyPartners = [
-  {
-    title: "Payment Processors",
-    description: "Trusted providers process secure invoicing, billing, and subscription payments.",
-    icon: CreditCard,
-  },
   {
     title: "Analytics Providers",
     description: "We rely on partners for anonymous performance insights and product analytics.",
@@ -295,9 +269,7 @@ export default function PrivacyPolicyPage() {
 
             <div className="mt-10 grid gap-4 sm:grid-cols-3">
               {[
-                "Agency-grade security",
                 "Clear data ownership",
-                "Fast compliance-ready terms",
               ].map((item) => (
                 <div key={item} className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] px-4 py-3 text-sm text-[var(--color-text-muted)] shadow-xl">
                   {item}
@@ -307,7 +279,7 @@ export default function PrivacyPolicyPage() {
 
             <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-elevated)] px-4 py-2 text-sm text-[var(--color-text-muted)] shadow-lg">
               <Clock3 className="h-4 w-4 text-primary" />
-              Last updated: May 15, 2026
+              Last updated: October 1, 2026
             </div>
           </div>
         </motion.section>
@@ -484,9 +456,6 @@ export default function PrivacyPolicyPage() {
                       Aformix protects client data with a security-first approach across infrastructure, backup policies, and access controls.
                     </p>
                   </div>
-                  <div className="rounded-3xl border border-primary/20 bg-[var(--color-surface-elevated)] px-5 py-4 text-sm text-primary shadow-xl">
-                    Trusted controls with enterprise-grade reliability.
-                  </div>
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
@@ -523,7 +492,7 @@ export default function PrivacyPolicyPage() {
                   <div>
                     <h2 className="text-3xl font-semibold text-[var(--color-text)]">Third-Party Services</h2>
                     <p className="mt-3 text-base leading-8 text-[var(--color-text-muted)]">
-                      We work with carefully selected partners to deliver payments, analytics, hosting, and secure authentication.
+                      We work with carefully selected partners to deliver analytics, hosting, and secure authentication.
                     </p>
                   </div>
                   <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-elevated)] px-4 py-2 text-sm text-[var(--color-text-muted)]">
