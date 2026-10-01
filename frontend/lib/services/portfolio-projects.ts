@@ -698,20 +698,181 @@ export async function replacePortfolioProjectMedia(
     });
 }
 
-export async function getPublicPortfolioProjects(
-    query: Omit<PortfolioProjectListQuery, "status" | "visibility" | "includeDeleted">,
+function buildPublicSearchWhere(search?: string): Prisma.PortfolioProjectWhereInput {
+    const trimmed = search?.trim();
+    if (!trimmed) {
+        return {};
+    }
+
+    return {
+        OR: [
+            { title: { contains: trimmed, mode: "insensitive" } },
+            { slug: { contains: trimmed, mode: "insensitive" } },
+            { excerpt: { contains: trimmed, mode: "insensitive" } },
+            { description: { contains: trimmed, mode: "insensitive" } },
+            { content: { contains: trimmed, mode: "insensitive" } },
+        ],
+    };
+}
+
+export const publicPortfolioProjectSelect = {
+    id: true,
+    title: true,
+    slug: true,
+    excerpt: true,
+    description: true,
+    featured: true,
+    projectUrl: true,
+    startDate: true,
+    completionDate: true,
+    publishedAt: true,
+    category: {
+        select: {
+            id: true,
+            name: true,
+            slug: true,
+        },
+    },
+    technologies: {
+        select: {
+            id: true,
+            name: true,
+        },
+    },
+} satisfies Prisma.PortfolioProjectSelect;
+
+export const publicPortfolioProjectDetailSelect = {
+    ...publicPortfolioProjectSelect,
+    content: true,
+    media: {
+        select: {
+            sortOrder: true,
+            media: {
+                select: {
+                    url: true,
+                    alt: true,
+                    type: true,
+                },
+            },
+        },
+        orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
+    },
+} satisfies Prisma.PortfolioProjectSelect;
+
+function formatPublicProjectMedia(
+    media: Array<{
+        sortOrder: number;
+        media: {
+            url: string;
+            alt: string | null;
+            type: string;
+        };
+    }>,
 ) {
-    return getPortfolioProjects({
-        ...query,
+    return media.map((item) => ({
+        url: item.media.url,
+        alt: item.media.alt,
+        type: item.media.type,
+        sortOrder: item.sortOrder,
+    }));
+}
+
+export type PublicPortfolioProjectListQuery =
+    | Omit<PortfolioProjectListQuery, "status" | "visibility" | "includeDeleted">
+    | PortfolioProjectListQuery;
+
+export async function getPublicPortfolioProjects(
+    query: PublicPortfolioProjectListQuery,
+) {
+    const {
+        search,
+        categoryId,
+        featured,
+        technologyId,
+        startDateFrom,
+        startDateTo,
+        completionDateFrom,
+        completionDateTo,
+        page = 1,
+        limit = 20,
+        sortBy = "updatedAt",
+        sortOrder = "desc",
+    } = query;
+
+    const where: Prisma.PortfolioProjectWhereInput = {
+        deletedAt: null,
         status: PortfolioProjectStatus.PUBLISHED,
         visibility: PortfolioProjectVisibility.PUBLIC,
-        includeDeleted: false,
-    });
+        ...(categoryId ? { categoryId } : {}),
+        ...(featured !== undefined ? { featured } : {}),
+        ...(technologyId ? { technologies: { some: { id: technologyId } } } : {}),
+        ...buildPublicSearchWhere(search),
+        ...(startDateFrom || startDateTo
+            ? {
+                startDate: {
+                    ...(startDateFrom ? { gte: startDateFrom } : {}),
+                    ...(startDateTo ? { lte: startDateTo } : {}),
+                },
+            }
+            : {}),
+        ...(completionDateFrom || completionDateTo
+            ? {
+                completionDate: {
+                    ...(completionDateFrom ? { gte: completionDateFrom } : {}),
+                    ...(completionDateTo ? { lte: completionDateTo } : {}),
+                },
+            }
+            : {}),
+    };
+
+    const safePage = Math.max(1, page);
+    const safeLimit = Math.max(1, limit);
+
+    const [items, total] = await prisma.$transaction([
+        prisma.portfolioProject.findMany({
+            where,
+            select: publicPortfolioProjectSelect,
+            orderBy: buildSortOrder(sortBy, sortOrder),
+            skip: (safePage - 1) * safeLimit,
+            take: safeLimit,
+        }),
+        prisma.portfolioProject.count({ where }),
+    ]);
+
+    return {
+        items,
+        pagination: {
+            page: safePage,
+            limit: safeLimit,
+            total,
+            totalPages: Math.ceil(total / safeLimit),
+        },
+    };
 }
 
 export async function getPublicPortfolioProjectBySlug(slug: string) {
-    return getPortfolioProjectBySlug(slug, {
-        includeDeleted: false,
-        publicOnly: true,
+    const normalized = slug.trim().toLowerCase();
+
+    const project = await prisma.portfolioProject.findFirst({
+        where: {
+            slug: normalized,
+            deletedAt: null,
+            status: PortfolioProjectStatus.PUBLISHED,
+            visibility: PortfolioProjectVisibility.PUBLIC,
+        },
+        select: publicPortfolioProjectDetailSelect,
     });
+
+    if (!project) {
+        throw new PortfolioProjectServiceError(
+            "Portfolio project not found.",
+            404,
+        );
+    }
+
+    return {
+        ...project,
+        media: formatPublicProjectMedia(project.media),
+    };
 }
+
