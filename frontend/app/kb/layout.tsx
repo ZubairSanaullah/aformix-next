@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     // warning in your setup.
     metadataBase: new URL(getSiteUrl()),
     title: {
-        default: "Knowledge Base — Aformix",
+        default: "Knowledge Base",
         template: "%s — Aformix Docs",
     },
     description:
