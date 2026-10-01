@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import { DEFAULT_KEYWORDS } from "@/constants/seo";
-
-const SITE_NAME = "Aformix";
-const SITE_URL = "https://aformix.com";
+import { DEFAULT_KEYWORDS, SITE_NAME, SITE_URL } from "@/constants/seo";
 
 const DEFAULT_OG_IMAGE = "/og-image.png";
 
@@ -19,12 +16,14 @@ export function generateSEO({
   path = "",
   keywords = [],
 }: SEOProps): Metadata {
-  const url = `${SITE_URL}${path}`;
+  const cleanTitle = title.replace(/\s*\|\s*Aformix\s*$/i, "").trim();
+  const normalizedPath = path.startsWith("/") ? path : path ? `/${path}` : "";
+  const url = `${SITE_URL}${normalizedPath}`;
 
   return {
     metadataBase: new URL(SITE_URL),
 
-    title,
+    title: cleanTitle,
     description,
 
     robots: {
@@ -46,21 +45,21 @@ export function generateSEO({
       locale: "en_US",
       url,
       siteName: SITE_NAME,
-      title,
+      title: `${cleanTitle} | ${SITE_NAME}`,
       description,
       images: [
         {
           url: DEFAULT_OG_IMAGE,
           width: 1200,
           height: 630,
-          alt: title,
+          alt: `${cleanTitle} | ${SITE_NAME}`,
         },
       ],
     },
 
     twitter: {
       card: "summary_large_image",
-      title,
+      title: `${cleanTitle} | ${SITE_NAME}`,
       description,
       images: [DEFAULT_OG_IMAGE],
 
