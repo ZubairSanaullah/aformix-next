@@ -376,69 +376,67 @@ describe("Phase 1.3 (Revised) — User-Content Ownership Lockdown", () => {
             expect(delRes.status).toBe(401);
         });
 
-        it("Uploader can GET, PATCH, and DELETE their own media", async () => {
-            vi.mocked(auth).mockResolvedValue({ user: authorUser } as any);
-            vi.mocked(prisma.media.findUnique).mockResolvedValue(sampleMedia as any);
-            vi.mocked(prisma.media.update).mockResolvedValue({ ...sampleMedia, alt: "New Alt" } as any);
+        it("Non-admin (including media uploader) is denied (403) on GET, PATCH, DELETE of /api/media/[id], list, and upload", async () => {
+            const { GET: listMedia } = await import("@/app/api/media/route");
+            const { POST: uploadMedia } = await import("@/app/api/media/upload/route");
 
-            // GET
-            const getRes = await getMedia(new Request("http://localhost/api/media/media-300"), {
-                params: Promise.resolve({ id: "media-300" }),
-            });
-            expect(getRes.status).toBe(200);
-            const getJson = await getRes.json();
-            expect(getJson.id).toBe("media-300");
+            for (const user of [authorUser, otherUser]) {
+                vi.mocked(auth).mockResolvedValue({ user } as any);
+                vi.mocked(prisma.user.findUnique).mockResolvedValue(user as any);
+                vi.mocked(prisma.media.findUnique).mockResolvedValue(sampleMedia as any);
 
-            // PATCH
-            const patchRes = await patchMedia(
-                new Request("http://localhost/api/media/media-300", {
-                    method: "PATCH",
-                    body: JSON.stringify({ alt: "New Alt" }),
-                }),
-                { params: Promise.resolve({ id: "media-300" }) }
-            );
-            expect(patchRes.status).toBe(200);
+                // GET /api/media/[id]
+                const getRes = await getMedia(new Request("http://localhost/api/media/media-300"), {
+                    params: Promise.resolve({ id: "media-300" }),
+                });
+                expect(getRes.status).toBe(403);
+                const getJson = await getRes.json();
+                expect(getJson.error).toContain("Administrator access required");
 
-            // DELETE
-            const delRes = await deleteMedia(new Request("http://localhost/api/media/media-300", { method: "DELETE" }), {
-                params: Promise.resolve({ id: "media-300" }),
-            });
-            expect(delRes.status).toBe(200);
+                // PATCH /api/media/[id]
+                const patchRes = await patchMedia(
+                    new Request("http://localhost/api/media/media-300", {
+                        method: "PATCH",
+                        body: JSON.stringify({ alt: "New Alt" }),
+                    }),
+                    { params: Promise.resolve({ id: "media-300" }) }
+                );
+                expect(patchRes.status).toBe(403);
+
+                // DELETE /api/media/[id]
+                const delRes = await deleteMedia(new Request("http://localhost/api/media/media-300", { method: "DELETE" }), {
+                    params: Promise.resolve({ id: "media-300" }),
+                });
+                expect(delRes.status).toBe(403);
+
+                // list GET /api/media
+                const listRes = await listMedia(new Request("http://localhost/api/media"));
+                expect(listRes.status).toBe(403);
+
+                // upload POST /api/media/upload
+                const uploadRes = await uploadMedia(new Request("http://localhost/api/media/upload", { method: "POST" }));
+                expect(uploadRes.status).toBe(403);
+            }
         });
 
-        it("Different non-admin user is denied (403) on GET, PATCH, DELETE of someone else's media", async () => {
-            vi.mocked(auth).mockResolvedValue({ user: otherUser } as any);
-            vi.mocked(prisma.media.findUnique).mockResolvedValue(sampleMedia as any);
+        it("ADMIN user can GET, PATCH, and DELETE any media regardless of owner, and access list and upload", async () => {
+            const { GET: listMedia } = await import("@/app/api/media/route");
+            const { POST: uploadMedia } = await import("@/app/api/media/upload/route");
+            const { supabaseAdmin } = await import("@/lib/supabase-admin");
 
-            // GET
-            const getRes = await getMedia(new Request("http://localhost/api/media/media-300"), {
-                params: Promise.resolve({ id: "media-300" }),
-            });
-            expect(getRes.status).toBe(403);
-            const getJson = await getRes.json();
-            expect(getJson.error).toContain("Forbidden");
-
-            // PATCH
-            const patchRes = await patchMedia(
-                new Request("http://localhost/api/media/media-300", {
-                    method: "PATCH",
-                    body: JSON.stringify({ alt: "Hacked Alt" }),
-                }),
-                { params: Promise.resolve({ id: "media-300" }) }
-            );
-            expect(patchRes.status).toBe(403);
-
-            // DELETE
-            const delRes = await deleteMedia(new Request("http://localhost/api/media/media-300", { method: "DELETE" }), {
-                params: Promise.resolve({ id: "media-300" }),
-            });
-            expect(delRes.status).toBe(403);
-        });
-
-        it("ADMIN user can GET, PATCH, and DELETE any media regardless of owner", async () => {
             vi.mocked(auth).mockResolvedValue({ user: adminUser } as any);
+            vi.mocked(prisma.user.findUnique).mockResolvedValue(adminUser as any);
             vi.mocked(prisma.media.findUnique).mockResolvedValue(sampleMedia as any);
             vi.mocked(prisma.media.update).mockResolvedValue({ ...sampleMedia, alt: "Admin Updated" } as any);
+            (prisma.media as any).count = vi.fn().mockResolvedValue(1);
+            (prisma.media as any).findMany = vi.fn().mockResolvedValue([sampleMedia]);
+            (prisma.media as any).create = vi.fn().mockResolvedValue(sampleMedia);
+            (prisma.folder as any).upsert = vi.fn().mockResolvedValue({ id: "folder-1", name: "uploads" });
+
+            vi.spyOn(supabaseAdmin.storage, "from").mockReturnValue({
+                upload: vi.fn().mockResolvedValue({ data: {}, error: null }),
+                getPublicUrl: vi.fn().mockReturnValue({ data: { publicUrl: "https://example.com/test.txt" } }),
+            } as any);
 
             // GET
             const getRes = await getMedia(new Request("http://localhost/api/media/media-300"), {
@@ -461,6 +459,19 @@ describe("Phase 1.3 (Revised) — User-Content Ownership Lockdown", () => {
                 params: Promise.resolve({ id: "media-300" }),
             });
             expect(delRes.status).toBe(200);
+
+            // list GET /api/media
+            const listRes = await listMedia(new Request("http://localhost/api/media"));
+            expect(listRes.status).toBe(200);
+
+            // upload POST /api/media/upload
+            const formData = new FormData();
+            formData.append("file", new File(["sample document content"], "test.txt", { type: "text/plain" }));
+            const uploadRes = await uploadMedia(new Request("http://localhost/api/media/upload", {
+                method: "POST",
+                body: formData,
+            }));
+            expect(uploadRes.status).toBe(200);
         });
     });
 
