@@ -122,7 +122,7 @@ const securityHighlights = [
   {
     title: "Secure Infrastructure",
     description:
-      "Our hosting and servers are chosen for redundancy, resilience.",
+      "Our hosting and servers are chosen for redundancy and resilience.",
     icon: ServerCog,
   },
 ];
@@ -453,7 +453,7 @@ export default function PrivacyPolicyPage() {
                     <PolicyBadge text="Data Security" />
                     <h2 className="mt-4 text-3xl font-semibold text-[var(--color-text)]">Secure by design, privacy by default.</h2>
                     <p className="mt-3 max-w-3xl text-base leading-8 text-[var(--color-text-muted)]">
-                      Aformix protects client data with a security-first approach across infrastructure, backup policies, and access controls.
+                      Aformix protects client data with a security-first approach across infrastructure and access controls.
                     </p>
                   </div>
                 </div>
@@ -494,10 +494,6 @@ export default function PrivacyPolicyPage() {
                     <p className="mt-3 text-base leading-8 text-[var(--color-text-muted)]">
                       We work with carefully selected partners to deliver analytics, hosting, and secure authentication.
                     </p>
-                  </div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-elevated)] px-4 py-2 text-sm text-[var(--color-text-muted)]">
-                    <Globe className="h-4 w-4 text-primary" />
-                    Verified integration flow.
                   </div>
                 </div>
 
