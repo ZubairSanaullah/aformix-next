@@ -41,7 +41,7 @@ export const servicesData: Record<string, ServiceData> = {
     solution: {
       title: "Own Your Software, Own Your Growth",
       description:
-        "We design and engineer custom applications that are an exact fit for your business model. You own the complete codebase, data, and roadmap — with no recurring platform fees.",
+        "We design and engineer custom applications that are an exact fit for your business model.",
       benefits: [
         "Fully tailored to your business logic",
         "Full source code ownership",
