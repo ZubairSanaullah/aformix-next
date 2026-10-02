@@ -18,6 +18,7 @@ interface ServicesProps {
   heading?: string;
   subline?: string;
   showEngagementPaths?: boolean;
+  headingLevel?: "h1" | "h2";
 }
 
 const Services: React.FC<ServicesProps> = ({
@@ -27,7 +28,9 @@ const Services: React.FC<ServicesProps> = ({
   heading = "World-Class Solutions",
   subline = "From custom architectures to enterprise-scale systems, we deliver technology that empowers your business to scale effortlessly.",
   showEngagementPaths = false,
+  headingLevel = "h2",
 }) => {
+  const HeadingTag = headingLevel;
   const sliderRef = useRef<HTMLDivElement | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isDragged, setIsDragged] = useState(false);
@@ -93,12 +96,12 @@ const Services: React.FC<ServicesProps> = ({
       <div className="max-w-7xl mx-auto relative z-10 px-6 md:px-12 lg:px-24">
         <div className="flex flex-col items-center mb-20 text-center">
           <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block">{eyebrow}</span>
-          <h2
+          <HeadingTag
             id="services-heading"
             className="heading-2 mb-6"
           >
             {heading}
-          </h2>
+          </HeadingTag>
           <p className="text-[var(--color-text-muted)] text-lg max-w-2xl leading-relaxed">
             {subline}
           </p>

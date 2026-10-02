@@ -14,7 +14,7 @@ export const metadata = generateSEO({
 export default function AboutPage() {
   return (
     <div className="pt-24">
-      <About showLink={false} />
+      <About showLink={false} headingLevel="h1" />
     </div>
   );
 }

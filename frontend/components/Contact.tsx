@@ -129,9 +129,11 @@ function SearchParamsHandler({
 
 export interface ContactProps {
   initialPlan?: string;
+  headingLevel?: "h1" | "h2";
 }
 
-const Contact: React.FC<ContactProps> = ({ initialPlan }) => {
+const Contact: React.FC<ContactProps> = ({ initialPlan, headingLevel = "h2" }) => {
+  const HeadingTag = headingLevel;
   const sectionRef = useRef<HTMLElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const successHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -456,9 +458,9 @@ const Contact: React.FC<ContactProps> = ({ initialPlan }) => {
           <span className="contact-badge text-primary font-black tracking-[0.35em] uppercase mb-3 inline-block text-xs sm:text-sm">
             Contact
           </span>
-          <h2 className="contact-heading heading-2 mb-3" id="contact-heading">
+          <HeadingTag className="contact-heading heading-2 mb-3" id="contact-heading">
             {currentConfig.heading}
-          </h2>
+          </HeadingTag>
           <p className="contact-sub text-[var(--color-text-muted)] text-base sm:text-lg max-w-2xl leading-relaxed">
             Share a few details and we&apos;ll reply by email with next steps. No long questionnaire, and no budget needed to start.
           </p>

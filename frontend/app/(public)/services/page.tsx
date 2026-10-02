@@ -18,6 +18,7 @@ export default function ServicesPage() {
         heading="What we build"
         subline="Most engagements start as a Build, a Rebuild, or Scale. Pick the closest fit and tell us about your situation."
         showEngagementPaths={true}
+        headingLevel="h1"
       />
     </div>
   );

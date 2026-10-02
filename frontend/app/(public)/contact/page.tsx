@@ -19,7 +19,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   return (
     <main className="pt-24">
       <Suspense fallback={null}>
-        <Contact initialPlan={resolvedParams?.plan} />
+        <Contact initialPlan={resolvedParams?.plan} headingLevel="h1" />
       </Suspense>
     </main>
   );

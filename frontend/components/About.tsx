@@ -7,9 +7,12 @@ import { ArrowRight } from "lucide-react";
 
 interface AboutProps {
   showLink?: boolean;
+  headingLevel?: "h1" | "h2";
 }
 
-const About: React.FC<AboutProps> = ({ showLink = true }) => {
+const About: React.FC<AboutProps> = ({ showLink = true, headingLevel = "h2" }) => {
+  const HeadingTag = headingLevel;
+
   return (
     <section id="about" className="reveal section-padding relative overflow-hidden w-full" aria-labelledby="about-heading">
       <div 
@@ -21,9 +24,9 @@ const About: React.FC<AboutProps> = ({ showLink = true }) => {
           <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block text-xs sm:text-sm">
             About Aformix
           </span>
-          <h2 className="heading-2 mb-6" id="about-heading">
+          <HeadingTag className="heading-2 mb-6" id="about-heading">
             A product studio that builds in the open.
-          </h2>
+          </HeadingTag>
           <p className="text-[var(--color-text-muted)] text-lg leading-relaxed mb-8">
             Aformix builds software, systems, and digital products, and shares the real process instead of polished claims.
           </p>

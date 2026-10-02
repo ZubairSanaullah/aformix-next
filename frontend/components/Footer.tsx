@@ -54,6 +54,7 @@ const Footer: React.FC = () => {
                 { label: "Build", href: "/contact?plan=build" },
                 { label: "Rebuild", href: "/contact?plan=rebuild" },
                 { label: "Scale", href: "/contact?plan=scale" },
+                { label: "Pricing", href: "/pricing" },
                 { label: "All services", href: "/services" },
               ].map((item) => (
                 <li key={item.label}>
@@ -71,7 +72,7 @@ const Footer: React.FC = () => {
               {[
                 { label: "About Us", href: "/about" },
                 { label: "Resources", href: "/resources" },
-                { label: "Contact", href: "/#contact" },
+                { label: "Contact", href: "/contact" },
                 { label: "Book a Meeting", href: "https://calendly.com/aformixtech/30min", target: "_blank", rel: "noopener noreferrer", isCalendly: true },
               ].map((item) => (
                 <li key={item.label}>
