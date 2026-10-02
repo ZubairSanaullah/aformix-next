@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   return {
     ...generateSEO({
-      title: `${resource.title} | Aformix Resources`,
+      title: `${resource.title} | Aformix`,
       description: resource.description,
       path: `/resources/${resource.slug}`,
       keywords: resource.keywords,

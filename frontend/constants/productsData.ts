@@ -18,7 +18,7 @@ export const productsData: Record<string, Product> = {
     featured: true,
     order: 1,
     seo: {
-      title: "NYMBO | Mobile-First Household Recurring-Commitment Management | Aformix",
+      title: "NYMBO | Household Recurring-Commitment App | Aformix",
       description:
         "NYMBO is a mobile-first application for managing household recurring commitments and shared domestic obligations.",
       keywords: [
