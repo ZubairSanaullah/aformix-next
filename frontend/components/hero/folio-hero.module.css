@@ -1,0 +1,387 @@
+/* ═════════════════════════════════════════════════════════════════
+   AFORMIX HOMEPAGE HERO — FOLIO MODULE (REVISION 06 SPECIFICATION)
+   Light editorial page + hard-edged navy Folio stage plate.
+   Palette:
+     Stage / ink:     #11134D
+     Deep shadow:     #0B0C38
+     Paper:           #F4F1EA
+     Paper shade 1:   #E3DED2
+     Paper shade 2:   #CFC9BA
+     Active teal:     #009FA8
+     Teal ink:        #008F9C
+     Orbit plate:     #2A2E8A
+     Violet hands:    #6A5CD6
+   ═════════════════════════════════════════════════════════════════ */
+
+.heroSection {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 60px);
+  background-color: #F4F1EA;
+  color: #11134D;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-x: clip;
+  overflow-y: visible;
+  /* Ensure hero section clears the 96px navbar with 24px buffer */
+  padding-top: 7rem;
+  padding-bottom: 3rem;
+  font-family: var(--font-outfit, Outfit, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 1024px) {
+  .heroSection {
+    padding-top: 7.75rem; /* 124px */
+    padding-bottom: 3.5rem;
+    min-height: 100vh;
+    justify-content: center;
+  }
+}
+
+/* For short desktop screens (e.g. 1264x705, 1280x720) to guarantee 40px nav clearance */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .heroSection {
+    padding-top: 6.75rem; /* 108px */
+    padding-bottom: 2rem;
+    justify-content: flex-start;
+    min-height: auto;
+  }
+}
+
+/* Light page subtle architectural grid */
+.pageGrid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 77, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 77, 0.035) 1px, transparent 1px);
+  z-index: 1;
+}
+
+.heroContainer {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  z-index: 2;
+}
+
+@media (min-width: 640px) {
+  .heroContainer {
+    padding: 0 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heroContainer {
+    padding: 0 3rem;
+  }
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+@media (min-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: 1.05fr 1.35fr;
+    gap: 3.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .heroGrid {
+    grid-template-columns: 1fr 1.38fr;
+    gap: 4.5rem;
+  }
+}
+
+/* ── LEFT COLUMN: EDITORIAL COPY ────────────────────────── */
+.heroLeft {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 5;
+  max-width: 580px;
+}
+
+.headline {
+  font-size: 2.125rem;
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #11134D;
+  margin: 0 0 1.25rem 0;
+}
+
+@media (min-width: 640px) {
+  .headline {
+    font-size: 2.85rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .headline {
+    font-size: 3.35rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .headline {
+    font-size: 3.75rem;
+  }
+}
+
+.description {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: rgba(17, 19, 77, 0.82);
+  margin: 0 0 2rem 0;
+  max-width: 34rem;
+  font-weight: 400;
+}
+
+@media (min-width: 640px) {
+  .description {
+    font-size: 1.125rem;
+  }
+}
+
+/* ── CTAs ────────────────────────────────────────────────── */
+.ctaGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ctaPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.875rem 1.625rem;
+  background-color: #009FA8;
+  color: #11134D;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 0;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.ctaPrimary:hover {
+  background-color: #008F9C;
+  transform: translateY(-1px);
+}
+
+.ctaPrimary:active {
+  transform: translateY(0);
+}
+
+.ctaArrow {
+  stroke-width: 2.5px;
+  transition: transform 0.2s ease;
+}
+
+.ctaPrimary:hover .ctaArrow {
+  transform: translateX(3px);
+}
+
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.625rem;
+  background-color: transparent;
+  color: #11134D;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 0;
+  border: 1.5px solid rgba(17, 19, 77, 0.35);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.ctaSecondary:hover {
+  border-color: #11134D;
+  background-color: rgba(17, 19, 77, 0.05);
+  transform: translateY(-1px);
+}
+
+.ctaSecondary:active {
+  transform: translateY(0);
+}
+
+/* ── RIGHT COLUMN: HARD-EDGED NAVY FOLIO STAGE ──────────── */
+.heroRight {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+}
+
+.stagePlate {
+  position: relative;
+  width: 100%;
+  background-color: #11134D;
+  border-radius: 0;
+  box-shadow: 8px 12px 0 #0B0C38;
+  padding: 0.75rem;
+  overflow: hidden;
+  /* Stage grid */
+  background-size: 24px 24px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+@media (min-width: 640px) {
+  .stagePlate {
+    padding: 1.25rem;
+    box-shadow: 12px 16px 0 #0B0C38;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stagePlate {
+    padding: 1.5rem;
+    margin-right: -4%;
+    box-shadow: 16px 20px 0 #0B0C38;
+  }
+}
+
+@media (min-width: 1280px) {
+  .stagePlate {
+    margin-right: -6%;
+  }
+}
+
+.svgScene {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+/* ── ACCESSIBLE ANIMATION CONTROLS ──────────────────────── */
+.controlsBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 0.75rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.6875rem;
+  color: rgba(244, 241, 234, 0.7);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.controlsLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.controlIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #009FA8;
+  font-weight: 700;
+}
+
+.indicatorDot {
+  width: 6px;
+  height: 6px;
+  background-color: #009FA8;
+  border-radius: 50%;
+}
+
+.pauseBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: transparent;
+  color: #F4F1EA;
+  border: 1px solid rgba(244, 241, 234, 0.3);
+  border-radius: 0;
+  padding: 0.35rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.pauseBtn:hover {
+  border-color: #009FA8;
+  color: #009FA8;
+  background-color: rgba(0, 159, 168, 0.1);
+}
+
+.pauseBtn:focus-visible {
+  outline: 2px solid #009FA8;
+  outline-offset: 2px;
+}
+
+/* Active / Paused state: Solid approved Active Teal with Navy ink text (No gradient, no mint) */
+.pauseBtnActive {
+  background-color: #009FA8;
+  border-color: #009FA8;
+  color: #11134D;
+}
+
+.pauseBtnActive:hover {
+  background-color: #008F9C;
+  border-color: #008F9C;
+  color: #11134D;
+}
+
+/* ── MOBILE OPTIMIZATIONS ────────────────────────────────── */
+@media (max-width: 1023px) {
+  .heroSection {
+    padding-top: 5.5rem;
+    padding-bottom: 2rem;
+  }
+
+  .headline {
+    font-size: 2.125rem;
+    margin-bottom: 1rem;
+  }
+
+  .description {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .stagePlate {
+    max-height: 380px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
