@@ -63,11 +63,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly",
       priority: 0.3,
     },
-    ...resources.map((resource) => ({
-      url: `${SITE_URL}${resource.pdf}`,
+    {
+      url: `${SITE_URL}/resources`,
       lastModified: new Date(),
-      changeFrequency: "yearly" as const,
-      priority: 0.3,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    ...resources.map((resource) => ({
+      url: `${SITE_URL}/resources/${resource.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
     })),
   ];
 

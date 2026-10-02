@@ -11,8 +11,8 @@ export const metadata: Metadata = {
     keywords: ["resources", "downloadable guides", "SEO resources", "marketing templates"],
   }),
   robots: {
-    index: false,
-    follow: false,
+    index: true,
+    follow: true,
   },
 };
 

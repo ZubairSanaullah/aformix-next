@@ -50,8 +50,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       keywords: resource.keywords,
     }),
     robots: {
-      index: false,
-      follow: false,
+      index: true,
+      follow: true,
     },
   };
 }
