@@ -7,6 +7,7 @@ import {
 import { generateSEO } from "@/lib/seo";
 import MobileAppProductTemplate from "@/components/products/MobileAppProductTemplate";
 import SoftwareProductTemplate from "@/components/products/SoftwareProductTemplate";
+import ProductStructuredData from "@/components/products/ProductStructuredData";
 import { MobileAppProduct, SoftwareProduct } from "@/types/product";
 
 interface PageProps {
@@ -48,13 +49,19 @@ export default async function ProductDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  let content: React.ReactNode = null;
   if (product.category === "mobile-apps") {
-    return <MobileAppProductTemplate product={product as MobileAppProduct} />;
+    content = <MobileAppProductTemplate product={product as MobileAppProduct} />;
+  } else if (product.category === "software") {
+    content = <SoftwareProductTemplate product={product as SoftwareProduct} />;
+  } else {
+    notFound();
   }
 
-  if (product.category === "software") {
-    return <SoftwareProductTemplate product={product as SoftwareProduct} />;
-  }
-
-  notFound();
+  return (
+    <>
+      <ProductStructuredData product={product} />
+      {content}
+    </>
+  );
 }
