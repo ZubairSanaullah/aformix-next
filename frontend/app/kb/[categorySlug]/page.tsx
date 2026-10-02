@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -26,7 +27,7 @@ export async function generateMetadata({
     const category = await getCategoryBySlug(categorySlug);
 
     if (!category || category.deletedAt) {
-        return { title: "Category not found" };
+        notFound();
     }
 
     const url = `${getSiteUrl()}/kb/${category.slug}`;
@@ -57,6 +58,12 @@ export default async function CategoryPage({
     searchParams,
 }: CategoryPageProps) {
     const { categorySlug } = await params;
+    const category = await getCategoryBySlug(categorySlug);
+
+    if (!category || category.deletedAt) {
+        notFound();
+    }
+
     const rawParams = await searchParams;
 
     const page = Math.max(
@@ -65,12 +72,6 @@ export default async function CategoryPage({
             typeof rawParams.page === "string" ? rawParams.page : "1"
         ) || 1
     );
-
-    const category = await getCategoryBySlug(categorySlug);
-
-    if (!category || category.deletedAt) {
-        notFound();
-    }
 
     const { articles, pagination } = await getArticles({
         categoryId: category.id,
@@ -83,7 +84,6 @@ export default async function CategoryPage({
         sortOrder: "desc",
     });
 
-    const Icon = resolveCategoryIcon(category.icon);
     const siteUrl = getSiteUrl();
 
     return (
@@ -107,7 +107,9 @@ export default async function CategoryPage({
 
             <div className="mt-6 flex items-start gap-4">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary)]/10 text-[var(--color-primary)]">
-                    <Icon className="h-6 w-6" />
+                    {createElement(resolveCategoryIcon(category.icon), {
+                        className: "h-6 w-6",
+                    })}
                 </span>
 
                 <div>

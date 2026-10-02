@@ -42,7 +42,8 @@ async function getPublicArticle(articleSlug: string) {
         !article ||
         article.deletedAt ||
         article.status !== "PUBLISHED" ||
-        article.visibility !== "PUBLIC"
+        article.visibility !== "PUBLIC" ||
+        article.category?.deletedAt
     ) {
         return null;
     }
@@ -57,7 +58,7 @@ export async function generateMetadata({
     const article = await getPublicArticle(articleSlug);
 
     if (!article) {
-        return { title: "Article not found" };
+        notFound();
     }
 
     const siteUrl = getSiteUrl();

@@ -1,4 +1,4 @@
-import { Prisma, KnowledgeArticle } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 
 import type { KnowledgeArticleListItem } from "@/components/workspace/knowledge/types";
 import { prisma } from "@/lib/prisma";
@@ -423,6 +423,7 @@ export async function getArticleBySlug(
                     slug: true,
                     description: true,
                     icon: true,
+                    deletedAt: true,
                 },
             },
 
@@ -437,10 +438,7 @@ export async function getArticleBySlug(
     });
 
     if (!article) {
-        throw new KnowledgeArticleServiceError(
-            "Knowledge article not found.",
-            404
-        );
+        return null;
     }
 
     return article;

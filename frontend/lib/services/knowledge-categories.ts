@@ -240,10 +240,7 @@ export async function getCategoryBySlug(
         });
 
     if (!category) {
-        throw new KnowledgeCategoryServiceError(
-            "Knowledge category not found.",
-            404
-        );
+        return null;
     }
 
     return category;
