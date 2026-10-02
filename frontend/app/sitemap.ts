@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
 import { getAllProducts } from "@/constants/productsData";
+import { getAllResources } from "@/lib/resources";
 
 const SITE_URL = "https://www.aformix.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = getAllProducts();
+  const resources = getAllResources();
 
   const staticEntries: MetadataRoute.Sitemap = [
     {
@@ -61,6 +63,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    ...resources.map((resource) => ({
+      url: `${SITE_URL}${resource.pdf}`,
+      lastModified: new Date(),
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    })),
   ];
 
   return staticEntries;
