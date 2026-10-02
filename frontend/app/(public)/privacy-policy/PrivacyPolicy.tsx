@@ -261,7 +261,7 @@ export default function PrivacyPolicyPage() {
           <div className="relative z-10 mx-auto max-w-4xl text-center">
             <PolicyBadge text="Privacy Policy" />
             <h1 className="mt-6 text-4xl font-semibold tracking-tight text-[var(--color-text)] sm:text-5xl lg:text-6xl">
-              Data protection engineered for high-growth digital brands.
+              Privacy Policy
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-[var(--color-text-muted)] sm:text-lg">
               At Aformix, we build premium web experiences backed by transparent privacy practices, secure systems, and client-first data controls.

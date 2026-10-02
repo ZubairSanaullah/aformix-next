@@ -11,7 +11,7 @@ export const metadata = generateSEO({
 export default function PricingPage() {
   return (
     <main className="pt-24">
-      <Pricing />
+      <Pricing headingLevel="h1" />
     </main>
   );
 }

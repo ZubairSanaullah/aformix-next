@@ -8,7 +8,12 @@ import { Check } from "lucide-react";
 import Divider from "./Divider";
 import { engagementPaths } from "../constants/pricingData";
 
-const Pricing: React.FC = () => {
+interface PricingProps {
+  headingLevel?: "h1" | "h2";
+}
+
+const Pricing: React.FC<PricingProps> = ({ headingLevel = "h2" }) => {
+  const HeadingTag = headingLevel;
   return (
     <section id="pricing" className="section-padding relative overflow-hidden w-full" aria-labelledby="ways-to-work-heading">
       <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-primary/10 blur-3xl opacity-70 -z-10" aria-hidden="true" />
@@ -20,9 +25,9 @@ const Pricing: React.FC = () => {
           <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block text-xs sm:text-sm">
             Engagement Paths
           </span>
-          <h2 className="heading-2 mb-6" id="ways-to-work-heading">
+          <HeadingTag className="heading-2 mb-6" id="ways-to-work-heading">
             Ways to Work With Aformix
-          </h2>
+          </HeadingTag>
           <p className="text-[var(--color-text-muted)] text-base sm:text-lg max-w-2xl leading-relaxed">
             From new products to existing systems, we build, rebuild, and extend digital products around the problem at hand.
           </p>
