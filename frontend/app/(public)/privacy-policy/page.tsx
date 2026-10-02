@@ -4,7 +4,7 @@ import PrivacyPolicyPage from "./PrivacyPolicy";
 export const metadata = generateSEO({
   title: "Privacy Policy | Aformix",
   description:
-    "Learn how Aformix collects, uses, and protects your personal information.",
+    "Understand how Aformix collects, uses, and protects your personal details, technical data, and cookies when you use our website, products, and services.",
   path: "/privacy-policy",
 });
 

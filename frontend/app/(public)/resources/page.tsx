@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   ...generateSEO({
     title: "Free Resources | Aformix",
     description:
-      "Explore premium SEO, UX, web design, and AI resources that help teams grow faster with practical guides and downloadable PDFs.",
+      "Free guides and downloadable PDFs from Aformix on SEO basics, AI automation, and AI prompts for business owners.",
     path: "/resources",
     keywords: ["resources", "downloadable guides", "SEO resources", "marketing templates"],
   }),

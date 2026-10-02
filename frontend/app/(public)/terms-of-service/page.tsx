@@ -4,7 +4,7 @@ import TermsOfServicePage from "./TermsOfService";
 export const metadata = generateSEO({
   title: "Terms of Service | Aformix",
   description:
-    "Read the terms of service for Aformix.",
+    "Review the terms and conditions governing the use of Aformix websites, software development services, project engagements, and digital products.",
   path: "/terms-of-service",
 });
 
