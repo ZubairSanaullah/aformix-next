@@ -69,12 +69,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.6,
     },
-    ...resources.map((resource) => ({
-      url: `${SITE_URL}/resources/${resource.slug}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
-    })),
+    ...resources.map((resource) => {
+      const updatedAtDate = resource.updatedAt ? new Date(resource.updatedAt) : null;
+      const isValidDate = updatedAtDate instanceof Date && !isNaN(updatedAtDate.getTime());
+
+      return {
+        url: `${SITE_URL}/resources/${resource.slug}`,
+        ...(isValidDate ? { lastModified: updatedAtDate } : {}),
+        changeFrequency: "monthly" as const,
+        priority: 0.5,
+      };
+    }),
   ];
 
   return staticEntries;

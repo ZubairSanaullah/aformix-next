@@ -530,8 +530,8 @@ function RegisterFormFields() {
                             variants={fadeSlideUp}
                         >
                             By creating an account, you agree to our{" "}
-                            <a href="#">Terms of Service</a> and{" "}
-                            <a href="#">Privacy Policy</a>.
+                            <Link href="/terms-of-service">Terms of Service</Link> and{" "}
+                            <Link href="/privacy-policy">Privacy Policy</Link>.
                         </motion.p>
 
                         {/* Submit */}

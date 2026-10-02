@@ -20,6 +20,8 @@ export const metadata: Metadata = {
     },
 };
 
+export const dynamic = "force-dynamic";
+
 export default function RegisterPage() {
     const isRegistrationOpen = process.env.ALLOW_PUBLIC_REGISTRATION === "true";
 

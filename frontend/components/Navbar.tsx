@@ -394,10 +394,9 @@ const Navbar: React.FC = () => {
                         location: "navbar",
                       })
                     }
+                    className="btn-primary hidden md:flex items-center gap-2 !py-2.5 !px-4 lg:!px-6 text-xs lg:text-sm cursor-pointer flex-shrink-0"
                   >
-                    <button className="btn-primary hidden md:flex items-center gap-2 !py-2.5 !px-4 lg:!px-6 text-xs lg:text-sm cursor-pointer flex-shrink-0">
-                      Get Started <ArrowRight size={14} className="lg:w-4 lg:h-4" />
-                    </button>
+                    Get Started <ArrowRight size={14} className="lg:w-4 lg:h-4" />
                   </Link>
                 </>
               )}
@@ -552,10 +551,12 @@ const Navbar: React.FC = () => {
               </Link>
             )} */}
 
-            <Link href="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="block">
-              <button className="btn-primary w-full cursor-pointer text-sm py-2.5 flex items-center justify-center gap-2">
-                Get Started <ArrowRight size={14} />
-              </button>
+            <Link
+              href="/#contact"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="btn-primary w-full cursor-pointer text-sm py-2.5 flex items-center justify-center gap-2"
+            >
+              Get Started <ArrowRight size={14} />
             </Link>
           </div>
         </div>
