@@ -174,7 +174,7 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
           </text>
         </g>
 
-        {/* ── PULL TAB SLIT ON LEFT LEAF ── */}
+        {/* ── PULL TAB SLIT ON LEFT FLOOR LEAF ── */}
         <polygon points="46,240 82,240 82,256 46,256" fill="#E3DED2" stroke="#11134D" strokeWidth="1.2" />
 
         {/* ── PHYSICAL PULL TAB MECHANISM ── */}
@@ -193,32 +193,21 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
           <rect x="44" y="244" width="2" height="8" fill="#009FA8" />
         </g>
 
-        {/* ── CONNECTION TRACES ── */}
-        {/* Failed trace in KF06: dashed teal stroke that begins from socket and dies */}
-        <path
-          id="failedTrace"
-          d="M102 254 H122"
-          stroke="#009FA8"
-          strokeWidth="2.5"
-          strokeDasharray="3 2"
-          strokeLinecap="square"
-          fill="none"
-          style={{ opacity: 0 }}
-        />
-        {/* Trace 1: from socket left to browser base */}
+        {/* ── CONNECTION TRACES (ORIGINATING FROM REAL SOCKET ON RIGHT AT x=362) ── */}
+        {/* Trace 1: from real socket left across floor to browser base */}
         <path
           id="trace1"
-          d="M116 254 H154 V174"
+          d="M 362 265 H 154 V 174"
           stroke="#009FA8"
           strokeWidth="2.2"
           strokeLinecap="square"
           fill="none"
           style={{ opacity: isReducedMotion ? 1 : 0 }}
         />
-        {/* Trace 2: from socket right to phone base */}
+        {/* Trace 2: from real socket left across floor to phone base */}
         <path
           id="trace2"
-          d="M182 254 H272 V182"
+          d="M 362 265 H 280 V 182"
           stroke="#009FA8"
           strokeWidth="2.2"
           strokeLinecap="square"
@@ -229,7 +218,7 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
         {/* ── BROWSER PANEL (POPS UPRIGHT OUT OF DIE-CUT VOID) ── */}
         <g
           id="browserPanel"
-          transform={isReducedMotion ? 'translate(52, 64)' : 'translate(52, 64)'}
+          transform="translate(52, 64)"
           style={{ transformOrigin: '70px 110px' }}
         >
           {/* Browser frame */}
@@ -277,7 +266,7 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
         {/* ── PHONE PANEL (TIPS UPRIGHT OUT OF DIE-CUT VOID) ── */}
         <g
           id="phonePanel"
-          transform={isReducedMotion ? 'translate(246, 50)' : 'translate(246, 50)'}
+          transform="translate(246, 50)"
           style={{ transformOrigin: '38px 132px' }}
         >
           {/* Phone body */}
@@ -304,40 +293,54 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
           </g>
         </g>
 
-        {/* ── ASYMMETRIC SOCKET ON FLOOR LEAF ── */}
-        <g id="socketGroup" transform="translate(90, 236)">
+        {/* ── INITIAL WAITING CARD STAGING BAY (LEFT FLOOR LEAF: KF01-KF04) ── */}
+        <rect
+          id="cardWaitOutline"
+          x="125"
+          y="256"
+          width="48"
+          height="22"
+          fill="none"
+          stroke="#11134D"
+          strokeWidth="1.2"
+          strokeDasharray="3 3"
+          opacity={isReducedMotion ? 0 : 0.4}
+        />
+
+        {/* ── ASYMMETRIC REAL SOCKET ON RIGHT FLOOR LEAF ── */}
+        <g id="socketGroup" transform="translate(344, 246)">
           {/* Socket outer frame */}
           <rect
             id="socketFrame"
             x="0"
             y="0"
-            width="108"
-            height="36"
+            width="96"
+            height="38"
             rx="2"
             fill="#F4F1EA"
             stroke="#009FA8"
             strokeWidth="2"
           />
-          {/* Left accent strip */}
-          <rect x="0" y="0" width="6" height="36" fill="#009FA8" />
+          {/* Left accent collar at socket entrance */}
+          <rect x="0" y="0" width="6" height="38" fill="#009FA8" />
 
-          {/* Solid obstruction stop on top-left wall (where reversed key collides in KF06 at x=104..120) */}
+          {/* Solid obstruction stop on top-left wall (collides with reversed key tab at world 348) */}
           <rect
             id="socketKeyStop"
-            x="14"
+            x="8"
             y="2"
-            width="16"
-            height="5"
+            width="18"
+            height="6"
             fill="#11134D"
-            opacity="0.35"
+            opacity="0.75"
           />
 
-          {/* Asymmetric key notch receiver on top wall (accepts corrected key tab at x=134..150) */}
+          {/* Asymmetric key notch receiver on top wall (accepts corrected key tab at world 392) */}
           <rect
             id="socketKeyNotch"
-            x="44"
+            x="48"
             y="2"
-            width="16"
+            width="18"
             height="6"
             fill="#E3DED2"
             stroke="#11134D"
@@ -348,33 +351,130 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
           <rect
             x="12"
             y="6"
-            width="88"
-            height="24"
+            width="76"
+            height="26"
             fill="#E3DED2"
             stroke="#11134D"
             strokeWidth="0.8"
             strokeDasharray="2 2"
           />
+
+          {/* Contact bus / terminal pad */}
+          <rect x="18" y="24" width="6" height="4" fill="#009FA8" />
         </g>
 
-        {/* ── INITIAL WAITING CARD OUTLINE (KF01-KF04) ── */}
-        <rect
-          id="cardWaitOutline"
-          x="320"
-          y="256"
-          width="48"
-          height="22"
-          fill="none"
-          stroke="#11134D"
-          strokeWidth="1"
-          strokeDasharray="3 3"
-          opacity={isReducedMotion ? 0 : 0.4}
-        />
+        {/* ── ARTICULATED ORBIT RIG (LOCKED 2D VECTOR, ANATOMICAL HIERARCHY) ── */}
+        <g
+          id="orbitRig"
+          transform={isReducedMotion ? 'translate(380, 186) scale(0.92)' : 'translate(42, 186) scale(0.92)'}
+        >
+          {/* Contact shadow on floor leaf: firmly grounded under feet */}
+          <ellipse id="orbitShadow" cx="50" cy="118" rx="24" ry="4" fill="#0B0C38" />
 
-        {/* ── COMPONENT CARD (PHYSICALLY CARRIED, JAMMED, FLIPPED, SEATED) ── */}
+          {/* Left leg group (hip joint at 40, 92) */}
+          <g id="orbitLegGroupL">
+            <rect x="37" y="92" width="6" height="18" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
+            <rect id="orbitFootL" x="33" y="110" width="14" height="8" rx="2" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
+          </g>
+
+          {/* Right leg group (hip joint at 60, 92) */}
+          <g id="orbitLegGroupR">
+            <rect x="57" y="92" width="6" height="18" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
+            <rect id="orbitFootR" x="53" y="110" width="14" height="8" rx="2" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
+          </g>
+
+          {/* Pelvis / hip band */}
+          <rect id="orbitHips" x="35" y="90" width="30" height="9" rx="2" fill="#2A2E8A" />
+
+          {/* Torso body & chevron plate */}
+          <g id="orbitTorsoGroup">
+            <polygon points="30,64 35,92 65,92 70,64" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
+            <polygon points="36,68 40,88 60,88 64,68" fill="#2A2E8A" />
+          </g>
+
+          {/* Neck */}
+          <rect id="orbitNeck" x="46" y="58" width="8" height="8" fill="#2A2E8A" />
+
+          {/* Head Group (pivot neck 50, 62) - Attached directly, zero detachment */}
+          <g id="orbitHeadGroup">
+            <rect x="22" y="18" width="56" height="44" rx="22" fill="#11134D" stroke="#009FA8" strokeWidth="0.8" />
+            <rect x="27" y="27" width="46" height="26" rx="12" fill="#0B0C38" />
+
+            {/* Expressions on dark visor */}
+            {/* 1. Neutral focused (KF01) */}
+            <path
+              id="visorSmileNeutral"
+              d="M 43 40 H 57"
+              stroke="#009FA8"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              style={{ opacity: isReducedMotion ? 0 : 1 }}
+            />
+            {/* 2. Blink */}
+            <path
+              id="visorBlink"
+              d="M 48 40 H 52"
+              stroke="#009FA8"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              style={{ opacity: 0 }}
+            />
+            {/* 3. Curious / Puzzled (KF06-KF07 Mismatch) */}
+            <path
+              id="visorSmilePuzzled"
+              d="M 42 41 C 47 37 53 43 58 39"
+              stroke="#009FA8"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              style={{ opacity: 0 }}
+            />
+            {/* 4. Success smile arc (KF08-KF09) */}
+            <path
+              id="visorSmileSuccess"
+              d="M 40 39 C 44 46 56 46 60 39"
+              stroke="#009FA8"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              style={{ opacity: isReducedMotion ? 1 : 0 }}
+            />
+          </g>
+
+          {/* ── LEFT ARM (SHOULDER -> ARM -> OVERSIZED MECHANICAL HAND) ── */}
+          <g id="orbitArmGroupL" transform="translate(31, 66)">
+            <circle cx="0" cy="0" r="4.5" fill="#2A2E8A" />
+            <line x1="0" y1="0" x2="-3" y2="20" stroke="#11134D" strokeWidth="6" strokeLinecap="round" />
+
+            {/* Oversized Stylized Mechanical Hand (Locked 2D Vector) */}
+            <g id="orbitHandGroupL">
+              <rect x="-13" y="19" width="18" height="10" rx="3" fill="#6A5CD6" stroke="#11134D" strokeWidth="0.8" />
+              <rect x="-13" y="28" width="4.5" height="9" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
+              <rect x="-7" y="28" width="4.5" height="11" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
+              <rect x="-1" y="28" width="4.5" height="9" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
+              <rect x="3" y="21" width="5" height="7" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
+            </g>
+          </g>
+
+          {/* ── RIGHT ARM (SHOULDER -> ARM -> OVERSIZED MECHANICAL HAND) ── */}
+          <g id="orbitArmGroupR" transform="translate(69, 66)">
+            <circle cx="0" cy="0" r="4.5" fill="#2A2E8A" />
+            <line x1="0" y1="0" x2="3" y2="20" stroke="#11134D" strokeWidth="6" strokeLinecap="round" />
+
+            {/* Oversized Stylized Mechanical Hand (Locked 2D Vector) */}
+            <g id="orbitHandGroupR">
+              <rect x="-5" y="19" width="18" height="10" rx="3" fill="#6A5CD6" stroke="#11134D" strokeWidth="0.8" />
+              <rect x="-4" y="28" width="4.5" height="9" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
+              <rect x="2" y="28" width="4.5" height="11" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
+              <rect x="8" y="28" width="4.5" height="9" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
+              <rect x="-8" y="21" width="5" height="7" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
+            </g>
+          </g>
+
+        </g>
+
+        {/* ── COMPONENT CARD (IN FRONT OF ORBIT TORSO FOR CARRY VISIBILITY) ── */}
         <g
           id="componentCard"
-          transform={isReducedMotion ? 'translate(104, 242)' : 'translate(320, 256)'}
+          transform={isReducedMotion ? 'translate(362, 255)' : 'translate(125, 256)'}
         >
           {/* Card main body */}
           <rect
@@ -388,13 +488,13 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
             strokeWidth="1.6"
           />
 
-          {/* Asymmetric Key Notch tab on the card (moves from wrong left to right on flip) */}
+          {/* Asymmetric Key Notch tab on the card (moves from wrong left x=4 to right x=30 on flip) */}
           <rect
             id="cardKeyTab"
             x="4"
-            y="-4"
-            width="12"
-            height="5"
+            y="-5"
+            width="14"
+            height="6"
             fill="#009FA8"
             stroke="#11134D"
             strokeWidth="1"
@@ -405,138 +505,45 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
           <line x1="12" y1="11" x2="24" y2="11" stroke="#009FA8" strokeWidth="2" />
           <line x1="32" y1="7" x2="42" y2="7" stroke="#11134D" strokeWidth="1" />
           <line x1="32" y1="12" x2="38" y2="12" stroke="#11134D" strokeWidth="1" opacity="0.5" />
+          {/* Edge-on spine indicator */}
+          <line id="cardEdgeSpine" x1="24" y1="0" x2="24" y2="22" stroke="#11134D" strokeWidth="1.2" opacity="0" />
         </g>
 
-        {/* ── ARTICULATED ORBIT RIG (LOCKED 2D VECTOR, ANATOMICAL HIERARCHY) ── */}
-        <g
-          id="orbitRig"
-          transform={isReducedMotion ? 'translate(366, 186) scale(0.92)' : 'translate(75, 186) scale(0.92)'}
-        >
-          {/* Contact shadow on floor leaf: firmly grounded under feet */}
-          <ellipse id="orbitShadow" cx="50" cy="120" rx="22" ry="3.5" fill="#0B0C38" />
-
-          {/* Left leg group (hip joint at 42, 94) */}
-          <g id="orbitLegGroupL" transform="translate(42, 94)">
-            <rect x="-3" y="8" width="6" height="10" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
-            <rect id="orbitFootL" x="-6" y="18" width="12" height="8" rx="2" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
-          </g>
-
-          {/* Right leg group (hip joint at 58, 94) */}
-          <g id="orbitLegGroupR" transform="translate(58, 94)">
-            <rect x="-3" y="8" width="6" height="10" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
-            <rect id="orbitFootR" x="-6" y="18" width="12" height="8" rx="2" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
-          </g>
-
-          {/* Pelvis / hip band */}
-          <rect id="orbitHips" x="37" y="94" width="26" height="9" rx="2" fill="#2A2E8A" />
-
-          {/* Torso body & chevron plate */}
-          <g id="orbitTorsoGroup">
-            <path d="M32 68L36 94H64L68 68H32Z" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
-            <path d="M38 72H62L58 90H42L38 72Z" fill="#2A2E8A" />
-          </g>
-
-          {/* Neck */}
-          <rect x="46" y="60" width="8" height="8" fill="#2A2E8A" />
-
-          {/* Head Group (pivot neck 50, 60) */}
-          <g id="orbitHeadGroup" transform="translate(50, 60)">
-            <rect x="-28" y="-44" width="56" height="46" rx="23" fill="#11134D" stroke="#009FA8" strokeWidth="0.8" />
-            <rect x="-23" y="-33" width="46" height="25" rx="12" fill="#0B0C38" />
-
-            {/* Expressions on dark visor */}
-            {/* 1. Neutral focused (KF01) */}
-            <path
-              id="visorSmileNeutral"
-              d="M-7 -20 H 7"
-              stroke="#009FA8"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              style={{ opacity: isReducedMotion ? 0 : 1 }}
-            />
-            {/* 2. Blink */}
-            <path
-              id="visorBlink"
-              d="M-2 -20 H 2"
-              stroke="#009FA8"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              style={{ opacity: 0 }}
-            />
-            {/* 3. Curious / Puzzled (KF06-KF07 Mismatch) */}
-            <path
-              id="visorSmilePuzzled"
-              d="M-8 -19 C -3 -23 3 -17 8 -21"
-              stroke="#009FA8"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              style={{ opacity: 0 }}
-            />
-            {/* 4. Success smile arc (KF08-KF09) */}
-            <path
-              id="visorSmileSuccess"
-              d="M-10 -21 C -6 -14 6 -14 10 -21"
-              stroke="#009FA8"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              style={{ opacity: isReducedMotion ? 1 : 0 }}
-            />
-          </g>
-
-          {/* ── LEFT ARM HIERARCHY (SHOULDER -> UPPER ARM -> FOREARM -> WRIST -> HAND) ── */}
-          <g id="orbitArmGroupL" transform="translate(31, 70)">
-            {/* Shoulder cap */}
-            <circle cx="0" cy="0" r="3.5" fill="#2A2E8A" />
-            {/* Upper arm segment */}
-            <line x1="0" y1="0" x2="-7" y2="11" stroke="#11134D" strokeWidth="6" strokeLinecap="round" />
-
-            {/* Forearm & Hand at elbow (-7, 11) */}
-            <g id="orbitForearmGroupL" transform="translate(-7, 11)">
-              {/* Forearm segment */}
-              <line x1="0" y1="0" x2="-3" y2="7" stroke="#11134D" strokeWidth="5.5" strokeLinecap="round" />
-
-              {/* Hand at wrist (-3, 7) */}
-              <g id="orbitHandGroupL" transform="translate(-3, 7)">
-                {/* Violet wrist */}
-                <circle cx="0" cy="0" r="4.5" fill="#6A5CD6" />
-                {/* Active teal segmented fingers */}
-                <rect x="-3.5" y="1" width="7" height="5.5" rx="1.5" fill="#009FA8" />
-              </g>
-            </g>
-          </g>
-
-          {/* ── RIGHT ARM HIERARCHY (SHOULDER -> UPPER ARM -> FOREARM -> WRIST -> HAND) ── */}
-          <g id="orbitArmGroupR" transform="translate(69, 70)">
-            {/* Shoulder cap */}
-            <circle cx="0" cy="0" r="3.5" fill="#2A2E8A" />
-            {/* Upper arm segment */}
-            <line x1="0" y1="0" x2="7" y2="11" stroke="#11134D" strokeWidth="6" strokeLinecap="round" />
-
-            {/* Forearm & Hand at elbow (7, 11) */}
-            <g id="orbitForearmGroupR" transform="translate(7, 11)">
-              {/* Forearm segment */}
-              <line x1="0" y1="0" x2="3" y2="7" stroke="#11134D" strokeWidth="5.5" strokeLinecap="round" />
-
-              {/* Hand at wrist (3, 7) */}
-              <g id="orbitHandGroupR" transform="translate(3, 7)">
-                {/* Violet wrist */}
-                <circle cx="0" cy="0" r="4.5" fill="#6A5CD6" />
-                {/* Active teal segmented fingers */}
-                <rect x="-3.5" y="1" width="7" height="5.5" rx="1.5" fill="#009FA8" />
-              </g>
-            </g>
-          </g>
-
+        {/* ── TOP-LAYER FAILURE INDICATORS (KF06: NEVER OBSCURED BY SCENE) ── */}
+        {/* Failed trace pulse: starts from socket connection area toward phone destination and stops abruptly */}
+        <g id="failedTraceGroup" style={{ opacity: 0 }}>
+          <path
+            id="failedTrace"
+            d="M 344 246 V 214 H 300"
+            stroke="#009FA8"
+            strokeWidth="2.4"
+            strokeLinecap="square"
+            fill="none"
+          />
+          {/* Aborted dead terminal crossbar */}
+          <line x1="300" y1="208" x2="300" y2="220" stroke="#009FA8" strokeWidth="2.2" strokeLinecap="square" />
+          {/* Contact bus pulse in gap */}
+          <path
+            d="M 344 265 H 322"
+            stroke="#009FA8"
+            strokeWidth="2.4"
+            strokeLinecap="square"
+            fill="none"
+          />
+          <line x1="322" y1="260" x2="322" y2="270" stroke="#009FA8" strokeWidth="2.2" strokeLinecap="square" />
         </g>
 
-        {/* ── GAP MEASUREMENT BRACKET & TICK ROW (KF06 FAILURE STATE AT SOCKET) ── */}
-        <g id="gapBracketGroup" transform="translate(104, 218)" style={{ opacity: 0 }}>
-          {/* Dimension bracket line showing physical gap */}
-          <path d="M0 6 V0 H18 V6" stroke="#009FA8" strokeWidth="1.5" fill="none" />
-          {/* Measurement tick marks */}
-          <line x1="4.5" y1="0" x2="4.5" y2="4" stroke="#11134D" strokeWidth="1" />
-          <line x1="9" y1="0" x2="9" y2="6" stroke="#009FA8" strokeWidth="1.5" />
-          <line x1="13.5" y1="0" x2="13.5" y2="4" stroke="#11134D" strokeWidth="1" />
+        {/* Gap measurement bracket & tick row: Spans the 26px gap between card edge (318) and socket (344) */}
+        <g id="gapBracketGroup" transform="translate(318, 238)" style={{ opacity: 0 }}>
+          {/* Dimension bracket line spanning the 26px gap */}
+          <path d="M 0 8 V 0 H 26 V 8" stroke="#009FA8" strokeWidth="1.8" fill="none" />
+          {/* Measurement tick marks spanning the gap */}
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#009FA8" strokeWidth="1.5" />
+          <line x1="5.2" y1="0" x2="5.2" y2="4" stroke="#11134D" strokeWidth="1" />
+          <line x1="10.4" y1="0" x2="10.4" y2="4" stroke="#11134D" strokeWidth="1" />
+          <line x1="15.6" y1="0" x2="15.6" y2="5.5" stroke="#009FA8" strokeWidth="1.5" />
+          <line x1="20.8" y1="0" x2="20.8" y2="4" stroke="#11134D" strokeWidth="1" />
+          <line x1="26" y1="0" x2="26" y2="7" stroke="#009FA8" strokeWidth="1.5" />
         </g>
 
       </g>

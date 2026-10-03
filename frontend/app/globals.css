@@ -6,3 +6,20 @@
 @import "../styles/error.css";
 @import "../styles/login.css";
 @import "../styles/register.css";
+
+/* ── HOMEPAGE HERO NAVIGATION READABILITY OVER LIGHT FOLIO ──
+   Ensure unscrolled transparent navbar is high-contrast navy (#11134D)
+   when sitting over the light cream Folio hero (#hero).
+   Scoped to body:has(#hero) and .bg-transparent so it never touches
+   other routes (blog, services, products, etc.) or scrolled states.
+   ────────────────────────────────────────────────────────── */
+body:has(#hero) header nav .bg-transparent .nav-link,
+body:has(#hero) header nav .bg-transparent p,
+body:has(#hero) header nav .bg-transparent svg {
+  color: #11134D !important;
+}
+
+body:has(#hero) header nav .bg-transparent button {
+  color: #11134D !important;
+  border-color: rgba(17, 19, 77, 0.25) !important;
+}
