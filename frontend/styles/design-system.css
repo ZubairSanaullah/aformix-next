@@ -209,14 +209,14 @@
   }
 
   html.light {
-    --color-bg: #f0f4f8;
+    --color-bg: #F4F1EA;
     --color-surface: #ffffff;
-    --color-surface-elevated: #e8eef5;
-    --color-text: #0f172a;
-    --color-text-muted: #475569;
-    --color-glass: rgba(255, 255, 255, 0.88);
-    --color-glass-border: rgba(15, 23, 42, 0.12);
-    --color-border: rgba(15, 23, 42, 0.12);
+    --color-surface-elevated: #EDE8DF;
+    --color-text: #11134D;
+    --color-text-muted: #535978;
+    --color-glass: rgba(255, 255, 255, 0.90);
+    --color-glass-border: rgba(17, 19, 77, 0.08);
+    --color-border: rgba(17, 19, 77, 0.08);
 
     /* ── Restored from previous project: shadcn/ui semantic tokens (light) ── */
     --background: var(--color-bg);
@@ -467,7 +467,9 @@ html.light .heading-1 {
 }
 
 html.light .card-premium {
-  box-shadow: 0 4px 20px 0 rgba(15, 23, 42, 0.10);
+  background-color: #ffffff;
+  border-color: rgba(17, 19, 77, 0.08);
+  box-shadow: 0 4px 20px 0 rgba(17, 19, 77, 0.06);
 }
 
 .card-premium:hover {
@@ -476,7 +478,8 @@ html.light .card-premium {
 }
 
 html.light .card-premium:hover {
-  box-shadow: 0 12px 40px 0 rgba(15, 23, 42, 0.16);
+  border-color: rgba(0, 159, 168, 0.35);
+  box-shadow: 0 12px 36px 0 rgba(17, 19, 77, 0.12);
 }
 
 .card-premium::before {
@@ -513,12 +516,13 @@ html.light .card-premium:hover {
 
 html.light .portfolio-card {
   background-color: #ffffff;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-  border: none;
+  border: 1px solid rgba(17, 19, 77, 0.08);
+  box-shadow: 0 8px 28px rgba(17, 19, 77, 0.06);
 }
 
 html.light .portfolio-card:hover {
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+  border-color: rgba(0, 159, 168, 0.35);
+  box-shadow: 0 18px 40px rgba(17, 19, 77, 0.12);
 }
 
 .portfolio-gradient {
@@ -1061,16 +1065,16 @@ html.light .link-page-theme-btn:hover {
 
 /* Link page — page background */
 html.light .links-page-root {
-  background-color: #f0f4f8;
+  background-color: #F4F1EA;
 }
 
 /* Link page hero text */
 html.light .links-page-root h1 {
-  color: #0f172a;
+  color: #11134D;
 }
 
 html.light .links-page-root p {
-  color: #475569;
+  color: #535978;
 }
 
 /* Link cards — non-primary */

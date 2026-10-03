@@ -35,13 +35,13 @@ const iconComponentMap: Record<string, React.ComponentType<{ className?: string 
 
 const TechMarquee: React.FC = () => {
   return (
-    <section className="reveal py-20 border-y border-[var(--color-border)] overflow-hidden relative" style={{ backgroundColor: "var(--color-surface)" }}>
+    <section className="reveal py-20 border-y border-[var(--color-border)] overflow-hidden relative" style={{ backgroundColor: "var(--color-bg)" }}>
       <h2 className="heading-2 mb-10 text-center">
         Our Tech Stack
       </h2>
       {/* Edge fade gradients */}
-      <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[var(--color-surface)] to-transparent z-10 pointer-events-none"></div>
-      <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[var(--color-surface)] to-transparent z-10 pointer-events-none"></div>
+      <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[var(--color-bg)] to-transparent z-10 pointer-events-none"></div>
+      <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[var(--color-bg)] to-transparent z-10 pointer-events-none"></div>
       <div className="flex animate-marquee whitespace-nowrap gap-16 md:gap-24 items-center">
         {[...techStack, ...techStack, ...techStack].map((tech, index) => {
           const IconComp = iconComponentMap[tech];
