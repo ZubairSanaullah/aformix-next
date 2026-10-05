@@ -29,3 +29,257 @@ html.light header nav .bg-\[var\(--color-bg\)\] {
   border-color: rgba(17, 19, 77, 0.10) !important;
   box-shadow: 0 10px 30px -5px rgba(17, 19, 77, 0.08) !important;
 }
+
+/* ── NAVBAR FOLIO CTA: GET STARTED ─────────────────────── */
+.nav-cta-ways-to-work {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background-color: #009FA8 !important;
+  color: #11134D !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  border-radius: 10px !important;
+  border: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 159, 168, 0.25);
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-cta-ways-to-work:hover {
+  background-color: #008F9C !important;
+  color: #11134D !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 159, 168, 0.35);
+}
+
+.nav-cta-ways-to-work:active {
+  transform: translateY(0);
+}
+
+.nav-cta-ways-to-work span {
+  color: #11134D !important;
+}
+
+.nav-cta-ways-to-work svg {
+  color: #11134D !important;
+  stroke: #11134D !important;
+  stroke-width: 2.5px !important;
+  transition: transform 0.2s ease;
+}
+
+.nav-cta-ways-to-work:hover svg {
+  transform: translateX(3px);
+}
+
+/* ── PORTFOLIO CTA: VIEW ALL PROJECTS ───────────────────────── */
+.btn-portfolio-view-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 2rem;
+  background-color: #009FA8 !important;
+  color: #11134D !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  border-radius: 10px !important;
+  border: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 159, 168, 0.25);
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-portfolio-view-all:hover {
+  background-color: #008F9C !important;
+  color: #11134D !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 159, 168, 0.35);
+}
+
+.btn-portfolio-view-all:active {
+  transform: translateY(0);
+}
+
+/* ── ABOUT CTA: MORE ABOUT US ───────────────────────────────── */
+.btn-about-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.875rem 2rem;
+  background-color: #009FA8 !important;
+  color: #11134D !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  border-radius: 10px !important;
+  border: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 159, 168, 0.25);
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-about-more:hover {
+  background-color: #008F9C !important;
+  color: #11134D !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 159, 168, 0.35);
+}
+
+.btn-about-more:active {
+  transform: translateY(0);
+}
+
+.btn-about-more span {
+  color: #11134D !important;
+}
+
+.btn-about-more svg {
+  color: #11134D !important;
+  stroke: #11134D !important;
+  stroke-width: 2.5px !important;
+  transition: transform 0.2s ease;
+}
+
+.btn-about-more:hover svg {
+  transform: translateX(3px);
+}
+
+/* ── CONTACT CTA: SEND MESSAGE ─────────────────────────────── */
+.btn-contact-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1rem 2rem;
+  background-color: #009FA8 !important;
+  color: #11134D !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  border-radius: 10px !important;
+  border: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 159, 168, 0.25);
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-contact-submit:hover:not(:disabled) {
+  background-color: #008F9C !important;
+  color: #11134D !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 159, 168, 0.35);
+}
+
+.btn-contact-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-contact-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-contact-submit span {
+  color: #11134D !important;
+}
+
+.btn-contact-submit svg {
+  color: #11134D !important;
+  stroke: #11134D !important;
+  stroke-width: 2.2px !important;
+  transition: transform 0.2s ease;
+}
+
+.btn-contact-submit:hover:not(:disabled) svg {
+  transform: translate(2px, -2px);
+}
+
+/* ── PRICING CTA: DISCUSS A REBUILD ─────────────────────────── */
+.btn-pricing-rebuild {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  background-color: #009FA8 !important;
+  color: #11134D !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  border-radius: 10px !important;
+  border: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 159, 168, 0.25) !important;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-pricing-rebuild:hover {
+  background-color: #008F9C !important;
+  color: #11134D !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 159, 168, 0.35) !important;
+}
+
+.btn-pricing-rebuild:active {
+  transform: translateY(0);
+}
+
+.btn-pricing-rebuild span {
+  color: #11134D !important;
+}
+
+/* ── SERVICES CTA: ENGAGEMENT PATHS ─────────────────────────── */
+.btn-services-path {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.875rem 2rem;
+  background-color: #009FA8 !important;
+  color: #11134D !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  border-radius: 10px !important;
+  border: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 159, 168, 0.25);
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-services-path:hover {
+  background-color: #008F9C !important;
+  color: #11134D !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 159, 168, 0.35);
+}
+
+.btn-services-path:active {
+  transform: translateY(0);
+}
+
+.btn-services-path span {
+  color: #11134D !important;
+}

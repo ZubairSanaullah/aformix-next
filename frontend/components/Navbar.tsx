@@ -390,13 +390,14 @@ const Navbar: React.FC = () => {
                   <Link
                     href="/#contact"
                     onClick={() =>
-                      trackEvent("navbar_get_started", {
+                      trackEvent("navbar_contact", {
                         location: "navbar",
                       })
                     }
-                    className="btn-primary hidden md:flex items-center gap-2 !py-2.5 !px-4 lg:!px-6 text-xs lg:text-sm cursor-pointer flex-shrink-0"
+                    className="nav-cta-ways-to-work hidden md:inline-flex !py-2.5 !px-4 lg:!px-6 flex-shrink-0"
                   >
-                    Get Started <ArrowRight size={14} className="lg:w-4 lg:h-4" />
+                    <span>Get Started</span>
+                    <ArrowRight size={14} className="lg:w-4 lg:h-4" />
                   </Link>
                 </>
               )}
@@ -490,9 +491,8 @@ const Navbar: React.FC = () => {
                       >
                         <ChevronDown
                           size={16}
-                          className={`transition-transform duration-300 ${
-                            isMobileProductsOpen ? "rotate-180 text-[var(--color-primary)]" : ""
-                          }`}
+                          className={`transition-transform duration-300 ${isMobileProductsOpen ? "rotate-180 text-[var(--color-primary)]" : ""
+                            }`}
                         />
                       </button>
                     </div>
@@ -552,11 +552,17 @@ const Navbar: React.FC = () => {
             )} */}
 
             <Link
-              href="/#contact"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="btn-primary w-full cursor-pointer text-sm py-2.5 flex items-center justify-center gap-2"
+              href="/contact"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                trackEvent("navbar_contact", {
+                  location: "navbar_mobile",
+                });
+              }}
+              className="nav-cta-ways-to-work w-full !py-3 !px-4 flex items-center justify-center mt-1"
             >
-              Get Started <ArrowRight size={14} />
+              <span>Get Started</span>
+              <ArrowRight size={14} />
             </Link>
           </div>
         </div>

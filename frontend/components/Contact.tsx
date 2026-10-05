@@ -205,7 +205,7 @@ const Contact: React.FC<ContactProps> = ({ initialPlan, headingLevel = "h2" }) =
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 80%",
-          toggleActions: "play none none reverse",
+          once: true,
         },
       });
 
@@ -438,10 +438,10 @@ const Contact: React.FC<ContactProps> = ({ initialPlan, headingLevel = "h2" }) =
       className="reveal section-padding relative overflow-hidden w-full"
     >
       {/* Background glow effects */}
-      <div
+      {/* <div
         className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-primary/8 rounded-full blur-[150px] -z-10 pointer-events-none"
         aria-hidden="true"
-      />
+      /> */}
       <div
         className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-secondary/6 rounded-full blur-[150px] -z-10 pointer-events-none"
         aria-hidden="true"
@@ -530,11 +530,10 @@ const Contact: React.FC<ContactProps> = ({ initialPlan, headingLevel = "h2" }) =
                             type="button"
                             key={opt.id}
                             onClick={() => handleSelectPath(opt.id)}
-                            className={`text-left p-3 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between ${
-                              isSelected
+                            className={`text-left p-3 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between ${isSelected
                                 ? "border-primary bg-primary/10 shadow-[0_0_20px_rgba(39,184,144,0.15)] ring-1 ring-primary/40"
                                 : "border-[var(--color-border)] hover:border-[var(--color-border-hover)] bg-transparent opacity-80 hover:opacity-100"
-                            }`}
+                              }`}
                           >
                             <div className="flex items-center justify-between gap-1 mb-1">
                               <span className="text-xs sm:text-sm font-black tracking-wide text-[var(--color-text)]">
@@ -610,11 +609,10 @@ const Contact: React.FC<ContactProps> = ({ initialPlan, headingLevel = "h2" }) =
                           value={formState.name}
                           onChange={handleChange}
                           placeholder="e.g. Alex Mercer"
-                          className={`input-field w-full text-sm ${
-                            errors.name
+                          className={`input-field w-full text-sm ${errors.name
                               ? "!border-red-500 !shadow-[0_0_0_2px_rgba(239,68,68,0.15)]"
                               : ""
-                          }`}
+                            }`}
                         />
                         {errors.name && (
                           <p
@@ -644,11 +642,10 @@ const Contact: React.FC<ContactProps> = ({ initialPlan, headingLevel = "h2" }) =
                           value={formState.email}
                           onChange={handleChange}
                           placeholder="alex@company.com"
-                          className={`input-field w-full text-sm ${
-                            errors.email
+                          className={`input-field w-full text-sm ${errors.email
                               ? "!border-red-500 !shadow-[0_0_0_2px_rgba(239,68,68,0.15)]"
                               : ""
-                          }`}
+                            }`}
                         />
                         {errors.email && (
                           <p
@@ -679,11 +676,10 @@ const Contact: React.FC<ContactProps> = ({ initialPlan, headingLevel = "h2" }) =
                         value={formState.link}
                         onChange={handleChange}
                         placeholder="https://"
-                        className={`input-field w-full text-sm ${
-                          errors.link
+                        className={`input-field w-full text-sm ${errors.link
                             ? "!border-red-500 !shadow-[0_0_0_2px_rgba(239,68,68,0.15)]"
                             : ""
-                        }`}
+                          }`}
                       />
                       <p
                         id="contact-link-helper"
@@ -721,11 +717,10 @@ const Contact: React.FC<ContactProps> = ({ initialPlan, headingLevel = "h2" }) =
                                     timeline: prev.timeline === t ? "" : t,
                                   }))
                                 }
-                                className={`py-2 px-2.5 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer ${
-                                  isSelected
+                                className={`py-2 px-2.5 rounded-xl text-xs font-semibold border transition-all text-center cursor-pointer ${isSelected
                                     ? "border-primary bg-primary/10 text-primary ring-1 ring-primary/30"
                                     : "border-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:border-[var(--color-border-hover)]"
-                                }`}
+                                  }`}
                               >
                                 {t}
                               </button>
@@ -777,11 +772,10 @@ const Contact: React.FC<ContactProps> = ({ initialPlan, headingLevel = "h2" }) =
                         value={formState.message}
                         onChange={handleChange}
                         placeholder={currentConfig.projectPlaceholder}
-                        className={`input-field w-full resize-none text-sm ${
-                          errors.message
+                        className={`input-field w-full resize-none text-sm ${errors.message
                             ? "!border-red-500 !shadow-[0_0_0_2px_rgba(239,68,68,0.15)]"
                             : ""
-                        }`}
+                          }`}
                       />
                       {errors.message && (
                         <p
@@ -798,12 +792,12 @@ const Contact: React.FC<ContactProps> = ({ initialPlan, headingLevel = "h2" }) =
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="btn-primary w-full flex items-center justify-center gap-3 py-4 text-sm sm:text-base font-bold group disabled:opacity-60 disabled:cursor-not-allowed mt-2"
+                      className="btn-contact-submit w-full mt-2"
                     >
                       {submitting ? (
                         <>
                           <div
-                            className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"
+                            className="w-5 h-5 border-2 border-[#11134D] border-t-transparent rounded-full animate-spin"
                             aria-hidden="true"
                           />
                           <span>Sending Inquiry…</span>
@@ -812,8 +806,7 @@ const Contact: React.FC<ContactProps> = ({ initialPlan, headingLevel = "h2" }) =
                         <>
                           <span>Send Message</span>
                           <Send
-                            size={17}
-                            className="group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform"
+                            size={16}
                             aria-hidden="true"
                           />
                         </>

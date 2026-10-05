@@ -15,7 +15,7 @@ const Portfolio: React.FC = () => {
     <section id="portfolio" className="reveal section-padding relative w-full overflow-hidden" aria-labelledby="portfolio-heading">
       <div className="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[var(--color-bg)]/80 to-transparent pointer-events-none" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 relative">
-        <div className="flex flex-col items-center mb-20 text-center">
+        <div className="section-header-reveal flex flex-col items-center mb-20 text-center">
           <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block">Selected Builds</span>
           <h2 className="heading-2 mb-6" id="portfolio-heading">Selected builds</h2>
           <p className="text-[var(--color-text-muted)] text-lg max-w-2xl leading-relaxed">
@@ -110,11 +110,11 @@ const Portfolio: React.FC = () => {
           })}
         </div>
 
-        <div className="mt-12 flex flex-col items-center gap-4">
+        <div className="portfolio-footer-reveal mt-12 flex flex-col items-center gap-4">
           <p className="text-[var(--color-text-muted)] text-center">Showing {visibleProjects.length} of {projects.length} projects.</p>
           <button
             type="button"
-            className="btn-primary"
+            className="btn-portfolio-view-all"
             onClick={() => {
               trackEvent(showAllProjects ? "portfolio_show_less" : "portfolio_show_all", {
                 location: "homepage",

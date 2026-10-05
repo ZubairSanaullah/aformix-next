@@ -35,7 +35,7 @@ const iconComponentMap: Record<string, React.ComponentType<{ className?: string 
 
 const TechMarquee: React.FC = () => {
   return (
-    <section className="reveal py-20 border-y border-[var(--color-border)] overflow-hidden relative" style={{ backgroundColor: "var(--color-bg)" }}>
+    <section id="tech-stack" className="reveal py-20 border-y border-[var(--color-border)] overflow-hidden relative" style={{ backgroundColor: "var(--color-bg)" }}>
       <h2 className="heading-2 mb-10 text-center">
         Our Tech Stack
       </h2>

@@ -25,7 +25,7 @@ const About: React.FC<AboutProps> = ({
         className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[var(--color-bg)] to-transparent pointer-events-none"
       />
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 relative">
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="about-content-reveal max-w-3xl mx-auto text-center">
           <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block text-xs sm:text-sm">
             About Aformix
           </span>
@@ -39,10 +39,10 @@ const About: React.FC<AboutProps> = ({
             <div>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] glass-effect px-6 py-3 text-sm font-semibold text-[var(--color-text)] transition-all duration-300 hover:bg-[var(--color-primary)] hover:text-white hover:border-[var(--color-primary)]"
+                className="btn-about-more"
               >
                 <span>More about us</span>
-                <ArrowRight size={16} />
+                <ArrowRight size={14} />
               </Link>
             </div>
           )}

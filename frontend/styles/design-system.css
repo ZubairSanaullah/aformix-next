@@ -406,6 +406,13 @@ html.light button:hover {
   transform: translateY(0);
 }
 
+/* When GSAP handles reveal on the home page, prevent CSS transition conflicts */
+.gsap-reveal-active .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
 /* ─── Typography ────────────────────────────────────── */
 .heading-1 {
   font-size: 2.5rem;
@@ -436,13 +443,18 @@ html.light .heading-1 {
   font-weight: 900;
   margin-bottom: 2rem;
   text-align: center;
-  background: linear-gradient(135deg,
+  /* background: linear-gradient(135deg,
       #0ea5a0,
       var(--color-primary),
       var(--color-secondary));
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+  color: transparent; */
+  color: #11134D;
+}
+
+html.dark .heading-2 {
+  color: white;
 }
 
 /* heading-2 stays vibrant on both themes — the gradient already reads well on light */
@@ -546,6 +558,7 @@ html.light .portfolio-title {
 /* ─── Service Cards ─────────────────────────────────── */
 .service-card {
   position: relative;
+  cursor: pointer;
   padding: 0;
   background: var(--color-surface);
   border: 1px solid var(--color-glass-border);
@@ -727,7 +740,7 @@ html.light .input-field option {
 }
 
 .services-slider-container.dragging .service-card {
-  pointer-events: none;
+  user-select: none;
 }
 
 .services-slider-container::-webkit-scrollbar {
@@ -802,8 +815,7 @@ html.light #faq {
 }
 
 /* Fix hardcoded dark text colors in component inline styles — exempting elements on dark surfaces/badges/buttons */
-html.light .text-white:not(
-  [data-theme-preserve-white],
+html.light .text-white:not([data-theme-preserve-white],
   [data-theme-preserve-white] *,
   .resource-hero-content,
   .resource-hero-content *,
@@ -816,21 +828,16 @@ html.light .text-white:not(
   .btn-primary,
   .btn-primary *,
   .bg-primary,
-  .bg-primary *
-) {
+  .bg-primary *) {
   color: var(--color-text) !important;
 }
 
-html.light .text-slate-400:not(
-  [data-theme-preserve-white] *,
+html.light .text-slate-400:not([data-theme-preserve-white] *,
   .resource-hero-content *,
-  .resource-preview-dark-box *
-),
-html.light .text-slate-300:not(
-  [data-theme-preserve-white] *,
+  .resource-preview-dark-box *),
+html.light .text-slate-300:not([data-theme-preserve-white] *,
   .resource-hero-content *,
-  .resource-preview-dark-box *
-) {
+  .resource-preview-dark-box *) {
   color: var(--color-text-muted) !important;
 }
 

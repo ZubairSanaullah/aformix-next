@@ -11,7 +11,7 @@ const ProductsSection: React.FC = () => {
   return (
     <section id="products" className="reveal section-padding relative w-full overflow-hidden" aria-labelledby="products-heading">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 relative">
-        <div className="flex flex-col items-center mb-16 text-center">
+        <div className="section-header-reveal flex flex-col items-center mb-16 text-center">
           <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block text-xs sm:text-sm">
             Products
           </span>

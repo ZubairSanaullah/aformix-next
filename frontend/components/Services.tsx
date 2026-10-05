@@ -33,33 +33,70 @@ const Services: React.FC<ServicesProps> = ({
   const HeadingTag = headingLevel;
   const sliderRef = useRef<HTMLDivElement | null>(null);
   const [isDragging, setIsDragging] = useState(false);
-  const [isDragged, setIsDragged] = useState(false);
-  const [startX, setStartX] = useState(0);
-  const [scrollLeft, setScrollLeft] = useState(0);
+  const isPointerDownRef = useRef(false);
+  const isDraggingRef = useRef(false);
+  const draggedRef = useRef(false);
+  const startXRef = useRef(0);
+  const startYRef = useRef(0);
+  const scrollLeftRef = useRef(0);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     // Only apply JS drag for mouse; let touch devices use native scrolling
     if (event.pointerType !== "mouse" || !sliderRef.current) return;
-    setIsDragging(true);
-    setIsDragged(false);
-    setStartX(event.pageX - sliderRef.current.offsetLeft);
-    setScrollLeft(sliderRef.current.scrollLeft);
+    isPointerDownRef.current = true;
+    isDraggingRef.current = false;
+    draggedRef.current = false;
+    startXRef.current = event.clientX;
+    startYRef.current = event.clientY;
+    scrollLeftRef.current = sliderRef.current.scrollLeft;
   };
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse" || !isDragging || !sliderRef.current) return;
-    event.preventDefault();
-    const x = event.pageX - sliderRef.current.offsetLeft;
-    const walk = (x - startX) * 1.5;
-    if (Math.abs(walk) > 5) {
-      setIsDragged(true);
+    if (event.pointerType !== "mouse" || !isPointerDownRef.current || !sliderRef.current) return;
+    const deltaX = event.clientX - startXRef.current;
+    const deltaY = event.clientY - startYRef.current;
+
+    // Require an 8px movement threshold before engaging drag mode
+    if (!isDraggingRef.current) {
+      if (Math.hypot(deltaX, deltaY) > 8) {
+        isDraggingRef.current = true;
+        draggedRef.current = true;
+        setIsDragging(true);
+        try {
+          event.currentTarget.setPointerCapture(event.pointerId);
+        } catch {
+          // Ignore if pointer capture is not supported
+        }
+      }
     }
-    sliderRef.current.scrollLeft = scrollLeft - walk;
+
+    if (isDraggingRef.current) {
+      event.preventDefault();
+      sliderRef.current.scrollLeft = scrollLeftRef.current - deltaX;
+    }
   };
 
   const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse") return;
+    if (isDraggingRef.current) {
+      try {
+        if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+          event.currentTarget.releasePointerCapture(event.pointerId);
+        }
+      } catch {
+        // Ignore
+      }
+    }
+    isPointerDownRef.current = false;
+    isDraggingRef.current = false;
     setIsDragging(false);
+
+    // Keep draggedRef true briefly to suppress the trailing click event on drag release
+    if (draggedRef.current) {
+      setTimeout(() => {
+        draggedRef.current = false;
+      }, 80);
+    }
   };
 
   const serviceImages: Record<number, string> = {
@@ -159,19 +196,20 @@ const Services: React.FC<ServicesProps> = ({
               return (
                 <Link
                   key={service.id}
-                  href={slug ? getServicePath(slug) : "/#services"}
+                  href={slug ? getServicePath(slug) : "/services"}
                   onClick={(e) => {
-                    if (isDragged) {
+                    if (draggedRef.current) {
                       e.preventDefault();
+                      e.stopPropagation();
                       return;
                     }
                     trackEvent("service_cta_click", {
                       service: service.title,
                       service_slug: slug,
-                      location: "homepage",
+                      location: "services",
                     });
                   }}
-                  className="service-card min-w-[260px] w-[85vw] sm:min-w-[380px] max-w-[380px] h-[440px] sm:h-[520px] flex-shrink-0 group block"
+                  className="service-card min-w-[260px] w-[85vw] sm:min-w-[380px] max-w-[380px] h-[440px] sm:h-[520px] flex-shrink-0 group block cursor-pointer"
                   draggable={false}
                   onDragStart={(event) => event.preventDefault()}
                 >
@@ -214,9 +252,9 @@ const Services: React.FC<ServicesProps> = ({
                 trackCta
                 ctaName={path.cta}
                 ctaLocation="services_page"
-                className="inline-flex items-center justify-center rounded-full border border-[var(--color-border)] glass-effect px-6 py-3 text-sm font-semibold text-[var(--color-text)] transition-all duration-300 hover:bg-[var(--color-primary)] hover:text-white hover:border-[var(--color-primary)]"
+                className="btn-services-path"
               >
-                {path.cta}
+                <span>{path.cta}</span>
               </AnalyticsLink>
             ))}
           </div>
