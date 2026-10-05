@@ -19,7 +19,7 @@ const ServiceHeroIllustration: React.FC<ServiceHeroIllustrationProps> = () => {
       <div className="mascot-outer-container">
         <div className="mascot-wrapper">
           <video
-            src="/vid/orbit2.mp4"
+            src="/vid/orbit-2.mp4"
             className="mascot-video-element overflow-hidden object-cover"
             style={{ borderRadius: "30px" }}
             autoPlay

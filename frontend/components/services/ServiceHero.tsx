@@ -7,6 +7,7 @@ import Link from "next/link";
 import type { HeroVariant } from "@/constants/serviceNav";
 import { heroStagger, heroItem } from "@/utils/animations";
 import dynamic from "next/dynamic";
+import Divider from "@/components/Divider";
 
 const ServiceHeroIllustration = dynamic(
   () => import("@/components/services/ServiceHeroIllustration"),
@@ -105,24 +106,24 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
         }}
       />
 
-      {/* Animated glow blobs */}
+      {/* Animated glow blobs matching homepage palette */}
       <motion.div
         className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(49,185,143,0.16) 0%, transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, rgba(0, 159, 168, 0.14) 0%, transparent 70%)" }}
         animate={{ scale: [1, 1.15, 1], opacity: [0.6, 1, 0.6] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden="true"
       />
       <motion.div
         className="absolute bottom-[-10%] right-[-10%] w-[700px] h-[700px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(104,75,158,0.16) 0%, transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, rgba(17, 19, 77, 0.10) 0%, transparent 70%)" }}
         animate={{ scale: [1.1, 1, 1.1], opacity: [0.5, 0.9, 0.5] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
         aria-hidden="true"
       />
       <motion.div
         className="absolute top-[40%] left-[40%] w-[400px] h-[400px] rounded-full pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(0,191,222,0.09) 0%, transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, rgba(0, 159, 168, 0.08) 0%, transparent 70%)" }}
         animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 4 }}
         aria-hidden="true"
@@ -130,7 +131,7 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
 
       <ParticleField />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
           {/* LEFT — copy */}
@@ -143,10 +144,10 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
             {/* Premium badge — mirrors home page hero badge */}
             <motion.div variants={heroItem} className="inline-flex items-center gap-2 mb-6">
               <div
-                className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold"
+                className="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black tracking-[0.25em] uppercase"
                 style={{
-                  background: "rgba(49,185,143,0.10)",
-                  border: "1px solid rgba(49,185,143,0.3)",
+                  background: "rgba(0, 159, 168, 0.10)",
+                  border: "1px solid rgba(0, 159, 168, 0.3)",
                   color: "var(--color-primary)",
                 }}
               >
@@ -158,8 +159,11 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
               </div>
             </motion.div>
 
-            {/* Headline — home-page heading-1 style */}
-            <motion.h1 variants={heroItem} className="heading-1 mb-4 text-center lg:text-left">
+            {/* Headline — balanced editorial scale matching 2-column hero layout */}
+            <motion.h1
+              variants={heroItem}
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-[2.65rem] xl:text-[3.25rem] font-black tracking-tight leading-[1.12] mb-6 text-[var(--color-text)] text-center lg:text-left"
+            >
               {headline}
             </motion.h1>
 
@@ -174,8 +178,7 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
 
             <motion.p
               variants={heroItem}
-              className="text-lg md:text-xl leading-relaxed mb-10 max-w-xl mx-auto lg:mx-0 text-center lg:text-left"
-              style={{ color: "var(--color-text-muted)" }}
+              className="text-lg md:text-xl leading-relaxed mb-10 max-w-xl mx-auto lg:mx-0 text-center lg:text-left text-[var(--color-text-muted)]"
             >
               {description}
             </motion.p>
@@ -187,29 +190,29 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
             >
               <Link
                 href={contactHref}
-                className="btn-primary flex items-center gap-2 group text-base px-8 py-4"
+                className="btn-service-proposal group"
               >
-                Get a Free Proposal
+                <span>Get a Free Proposal</span>
                 <ArrowRight
-                  size={20}
-                  className="group-hover:translate-x-1 transition-transform"
+                  size={16}
+                  className="transition-transform"
                 />
               </Link>
 
               <button
-                className="btn-outline text-base px-8 py-4"
+                className="btn-service-secondary"
                 onClick={() =>
                   document.getElementById("features")?.scrollIntoView({ behavior: "smooth" })
                 }
               >
-                Explore Features
+                <span>Explore Features</span>
               </button>
             </motion.div>
 
             {/* Trust badges — mirrors home page trust pills */}
             <motion.div
               variants={heroItem}
-              className="flex flex-wrap gap-2 justify-center lg:justify-start"
+              className="flex flex-wrap gap-2.5 justify-center lg:justify-start"
             >
               {[
                 { icon: <Zap size={13} />, label: "Fast Delivery" },
@@ -218,15 +221,9 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
               ].map((item, i) => (
                 <div
                   key={i}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold"
-                  style={{
-                    background: "var(--color-glass)",
-                    border: "1px solid var(--color-glass-border)",
-                    color: "var(--color-text-muted)",
-                    backdropFilter: "blur(12px)",
-                  }}
+                  className="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)] shadow-sm"
                 >
-                  <span style={{ color: "var(--color-primary)" }}>{item.icon}</span>
+                  <span className="text-primary">{item.icon}</span>
                   <span>{item.label}</span>
                 </div>
               ))}
@@ -235,8 +232,7 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
             {/* Scroll hint */}
             <motion.div
               variants={heroItem}
-              className="hidden lg:flex flex-col items-start gap-2 mt-12"
-              style={{ color: "var(--color-text-muted)" }}
+              className="hidden lg:flex flex-col items-start gap-2 mt-12 text-[var(--color-text-muted)]"
             >
               <span className="text-xs font-medium tracking-widest uppercase">Scroll to explore</span>
               <motion.div
@@ -266,8 +262,7 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.7, delay: 0.8 }}
-          className="flex lg:hidden flex-col items-center gap-2 mt-8"
-          style={{ color: "var(--color-text-muted)" }}
+          className="flex lg:hidden flex-col items-center gap-2 mt-8 text-[var(--color-text-muted)]"
         >
           <span className="text-xs font-medium tracking-widest uppercase">Scroll to explore</span>
           <motion.div
@@ -278,6 +273,7 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
           </motion.div>
         </motion.div>
       </div>
+      <Divider />
     </section>
   );
 };

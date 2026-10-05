@@ -3,10 +3,9 @@
 import React from "react";
 import { motion } from "framer-motion";
 import type { ServiceProblem } from "@/types/service";
-import SectionBadge from "@/components/services/SectionBadge";
-import { fadeUp, scrollViewport } from "@/utils/animations";
 import { iconMap } from "@/lib/iconMap";
 import { AlertTriangle } from "lucide-react";
+import Divider from "@/components/Divider";
 
 interface ProblemSectionProps {
   problems: ServiceProblem[];
@@ -17,52 +16,24 @@ const ProblemSection: React.FC<ProblemSectionProps> = ({ problems }) => {
 
   return (
     <section
-      className="section-padding relative overflow-hidden"
-      style={{ background: "var(--color-surface)" }}
+      id="challenges"
+      className="reveal section-padding relative overflow-hidden w-full"
+      aria-labelledby="problems-heading"
     >
-      {/* Background accent glows */}
-      <div
-        className="absolute top-0 left-0 w-96 h-96 rounded-full pointer-events-none opacity-20"
-        style={{ background: "radial-gradient(circle, rgba(239,68,68,0.2), transparent 70%)", filter: "blur(80px)" }}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute bottom-0 right-0 w-72 h-72 rounded-full pointer-events-none opacity-15"
-        style={{ background: "radial-gradient(circle, rgba(104,75,158,0.2), transparent 70%)", filter: "blur(70px)" }}
-        aria-hidden="true"
-      />
-      {/* Left accent bar */}
-      <div
-        className="absolute left-0 top-0 bottom-0 w-1 pointer-events-none"
-        style={{ background: "linear-gradient(to bottom, transparent, rgba(239,68,68,0.5), transparent)" }}
-        aria-hidden="true"
-      />
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <SectionBadge variant="danger">Common Challenges</SectionBadge>
-          <motion.h2
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={scrollViewport}
-            className="heading-2"
-          >
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 relative z-10">
+        <div className="section-header-reveal flex flex-col items-center mb-16 text-center">
+          <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block text-xs sm:text-sm">
+            Common Challenges
+          </span>
+          <h2 className="heading-2 mb-6" id="problems-heading">
             Sound Familiar?
-          </motion.h2>
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={scrollViewport}
-            style={{ color: "var(--color-text-muted)" }}
-            className="text-lg mt-4"
-          >
+          </h2>
+          <p className="text-[var(--color-text-muted)] text-base sm:text-lg max-w-2xl leading-relaxed">
             These are the most common obstacles we see businesses struggling with.{" "}
-            <span style={{ color: "var(--color-primary)" }} className="font-semibold">
+            <span className="text-primary font-semibold">
               We know exactly how to solve them.
             </span>
-          </motion.p>
+          </p>
         </div>
 
         <div
@@ -76,58 +47,36 @@ const ProblemSection: React.FC<ProblemSectionProps> = ({ problems }) => {
             const Icon = iconMap[problem.icon as keyof typeof iconMap] ?? AlertTriangle;
 
             return (
-              <motion.div
+              <div
                 key={problem.id}
-                initial={{ opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.55, delay: index * 0.12 }}
-                whileHover={{ y: -8 }}
-                className="card-premium group cursor-default relative"
+                className="relative flex flex-col justify-between rounded-2xl border border-[var(--color-border)] hover:border-red-500/40 bg-[var(--color-surface)] p-6 md:p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 group"
               >
                 {/* Step number */}
                 <div
-                  className="absolute top-6 right-6 text-6xl font-black opacity-[0.06] select-none pointer-events-none"
-                  style={{ color: "#ef4444", lineHeight: 1 }}
+                  className="absolute top-6 right-6 text-4xl sm:text-5xl font-black opacity-10 select-none pointer-events-none text-[var(--color-text)]"
                   aria-hidden="true"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </div>
 
-                {/* Hover glow */}
-                <div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-[2.5rem]"
-                  style={{ background: "linear-gradient(135deg, rgba(239,68,68,0.06), transparent)" }}
-                />
+                <div>
+                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 bg-red-500/10 text-red-500 border border-red-500/20 group-hover:scale-105 transition-transform shrink-0">
+                    {Icon && <Icon size={24} />}
+                  </div>
 
-                <div
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110 shrink-0"
-                  style={{ background: "rgba(239,68,68,0.12)" }}
-                >
-                  {Icon && <Icon style={{ color: "#ef4444" }} size={26} />}
+                  <h3 className="text-xl font-bold mb-3 text-[var(--color-text)] group-hover:text-red-500 transition-colors">
+                    {problem.title}
+                  </h3>
+                  <p className="text-sm sm:text-base leading-relaxed text-[var(--color-text-muted)]">
+                    {problem.description}
+                  </p>
                 </div>
-
-                {/* Top accent line */}
-                <div
-                  className="absolute top-0 left-8 right-8 h-0.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                  style={{ background: "linear-gradient(90deg, #ef4444, transparent)" }}
-                  aria-hidden="true"
-                />
-
-                <h3 className="text-xl font-bold mb-3" style={{ color: "var(--color-text)" }}>
-                  {problem.title}
-                </h3>
-                <p
-                  className="leading-relaxed text-[0.95rem]"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  {problem.description}
-                </p>
-              </motion.div>
+              </div>
             );
           })}
         </div>
       </div>
+      <Divider />
     </section>
   );
 };

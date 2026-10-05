@@ -16,24 +16,24 @@ interface SectionBadgeProps {
 
 const variantStyles: Record<BadgeVariant, React.CSSProperties> = {
   primary: {
-    background: "rgba(49,185,143,0.12)",
+    background: "rgba(0, 159, 168, 0.12)",
     color: "var(--color-primary)",
-    border: "1px solid rgba(49,185,143,0.25)",
+    border: "1px solid rgba(0, 159, 168, 0.25)",
   },
   secondary: {
-    background: "rgba(104,75,158,0.12)",
-    color: "var(--color-secondary)",
-    border: "1px solid rgba(104,75,158,0.3)",
+    background: "rgba(17, 19, 77, 0.08)",
+    color: "var(--color-text)",
+    border: "1px solid var(--color-border)",
   },
   accent: {
-    background: "rgba(0,191,222,0.1)",
-    color: "var(--color-accent)",
-    border: "1px solid rgba(0,191,222,0.25)",
+    background: "rgba(0, 159, 168, 0.10)",
+    color: "var(--color-primary)",
+    border: "1px solid rgba(0, 159, 168, 0.25)",
   },
   danger: {
-    background: "rgba(239,68,68,0.12)",
+    background: "rgba(239, 68, 68, 0.10)",
     color: "#ef4444",
-    border: "1px solid rgba(239,68,68,0.25)",
+    border: "1px solid rgba(239, 68, 68, 0.22)",
   },
 };
 
@@ -49,10 +49,10 @@ const SectionBadge: React.FC<SectionBadgeProps> = ({
       initial="hidden"
       whileInView="visible"
       viewport={scrollViewport}
-      className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold mb-4 ${className}`}
+      className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-black tracking-[0.25em] uppercase mb-4 ${className}`}
       style={variantStyles[variant]}
     >
-      {Icon && <Icon size={16} />}
+      {Icon && <Icon size={14} />}
       {children}
     </motion.div>
   );

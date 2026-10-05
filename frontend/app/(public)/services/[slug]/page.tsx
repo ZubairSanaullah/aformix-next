@@ -80,7 +80,7 @@ export default async function ServicePage({
   const contactHref = servicePlanMap[slug] || "/contact";
 
   return (
-    <>
+    <div className="service-detail-wrapper w-full overflow-hidden">
       <ServiceHero
         badge={service.badge}
         headline={service.heroHeadline}
@@ -105,7 +105,7 @@ export default async function ServicePage({
       <ServiceFAQ faqs={service.faqs} />
 
       <ServiceCTA description={service.ctaDescription} contactHref={contactHref} />
-    </>
+    </div>
   );
 }
 

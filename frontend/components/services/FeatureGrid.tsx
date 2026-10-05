@@ -1,9 +1,8 @@
 'use client';
 
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import type { ServiceFeature } from "@/types/service";
-import SectionBadge from "@/components/services/SectionBadge";
 import {
   staggerContainer,
   staggerItem,
@@ -11,14 +10,13 @@ import {
 } from "@/utils/animations";
 import { iconMap } from "@/lib/iconMap";
 import { Zap } from "lucide-react";
+import Divider from "@/components/Divider";
 
 interface FeatureGridProps {
   features: ServiceFeature[];
 }
 
 const FeatureGrid: React.FC<FeatureGridProps> = ({ features }) => {
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
-
   if (!features || features.length === 0) return null;
 
   const gridCols =
@@ -31,85 +29,45 @@ const FeatureGrid: React.FC<FeatureGridProps> = ({ features }) => {
       : "md:grid-cols-2 lg:grid-cols-4";
 
   return (
-    <section id="features" className="section-padding relative" style={{ background: "var(--color-surface)" }}>
-      <div className="container mx-auto px-6">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <SectionBadge>Core Capabilities</SectionBadge>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="heading-2"
-          >
+    <section id="features" className="reveal section-padding relative overflow-hidden w-full" aria-labelledby="features-heading">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 relative z-10">
+        <div className="section-header-reveal flex flex-col items-center mb-16 text-center">
+          <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block text-xs sm:text-sm">
+            Core Capabilities
+          </span>
+          <h2 className="heading-2 mb-6" id="features-heading">
             Everything You Need
-          </motion.h2>
+          </h2>
+          <p className="text-[var(--color-text-muted)] text-base sm:text-lg max-w-2xl leading-relaxed">
+            Engineered for performance, scalability, and seamless integration with your existing stack.
+          </p>
         </div>
 
-        <motion.div
-          variants={staggerContainer()}
-          initial="hidden"
-          whileInView="visible"
-          viewport={scrollViewport}
-          className={`grid gap-6 ${gridCols}`}
-        >
+        <div className={`grid gap-6 ${gridCols}`}>
           {features.map((feature) => {
-
             const Icon = iconMap[feature.icon as keyof typeof iconMap] ?? Zap;
 
-            const isHovered = hoveredId === feature.id;
             return (
-              <motion.div
+              <div
                 key={feature.id}
-                variants={staggerItem}
-                onMouseEnter={() => setHoveredId(feature.id)}
-                onMouseLeave={() => setHoveredId(null)}
-                className="relative group rounded-3xl p-8 cursor-default overflow-hidden transition-all duration-500"
-                style={{
-                  background: isHovered
-                    ? "linear-gradient(135deg, rgba(49,185,143,0.08), rgba(104,75,158,0.06))"
-                    : "var(--color-glass)",
-                  backdropFilter: "blur(24px)",
-                  border: isHovered
-                    ? "1px solid rgba(49,185,143,0.35)"
-                    : "1px solid var(--color-glass-border)",
-                  transform: isHovered ? "translateY(-8px)" : "translateY(0)",
-                  boxShadow: isHovered
-                    ? "0 20px 60px rgba(49,185,143,0.12)"
-                    : "none",
-                }}
+                className="relative group rounded-2xl border border-[var(--color-border)] hover:border-primary/50 bg-[var(--color-surface)] p-6 md:p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5"
               >
-                {/* Icon */}
-                <div
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-all duration-300"
-                  style={{
-                    background: isHovered
-                      ? "linear-gradient(135deg, var(--color-primary), var(--color-secondary))"
-                      : "rgba(49,185,143,0.12)",
-                  }}
-                >
-                  {Icon && (
-                    <Icon
-                      size={26}
-                      style={{ color: isHovered ? "white" : "var(--color-primary)" }}
-                    />
-                  )}
+                <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-6 bg-primary/10 text-primary border border-primary/20 group-hover:bg-primary group-hover:text-[#11134D] transition-all duration-300">
+                  {Icon && <Icon size={24} />}
                 </div>
 
-                <h3
-                  className="text-xl font-bold mb-3 transition-colors duration-300"
-                  style={{ color: isHovered ? "var(--color-primary)" : "var(--color-text)" }}
-                >
+                <h3 className="text-xl font-bold mb-3 text-[var(--color-text)] group-hover:text-primary transition-colors">
                   {feature.title}
                 </h3>
-                <p className="leading-relaxed text-[0.95rem]" style={{ color: "var(--color-text-muted)" }}>
+                <p className="text-sm sm:text-base leading-relaxed text-[var(--color-text-muted)]">
                   {feature.description}
                 </p>
-              </motion.div>
+              </div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
+      <Divider />
     </section>
   );
 };
