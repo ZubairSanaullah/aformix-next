@@ -366,7 +366,7 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
         {/* ── ARTICULATED ORBIT RIG (LOCKED 2D VECTOR, ANATOMICAL HIERARCHY) ── */}
         <g
           id="orbitRig"
-          transform={isReducedMotion ? 'translate(380, 186) scale(0.92)' : 'translate(42, 186) scale(0.92)'}
+          transform={isReducedMotion ? 'translate(355, 186) scale(0.92)' : 'translate(42, 186) scale(0.92)'}
         >
           {/* Contact shadow on floor leaf: firmly grounded under feet */}
           <ellipse id="orbitShadow" cx="50" cy="118" rx="24" ry="4" fill="#0B0C38" />
@@ -510,27 +510,37 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
         </g>
 
         {/* ── TOP-LAYER FAILURE INDICATORS (KF06: NEVER OBSCURED BY SCENE) ── */}
-        {/* Failed trace pulse: starts from socket connection area toward phone destination and stops abruptly */}
+        {/* Failed trace: departs socket connection area heading toward phone, aborts mid-path */}
         <g id="failedTraceGroup" style={{ opacity: 0 }}>
+          {/* Partial trace from socket toward phone — stops short, aborted */}
           <path
             id="failedTrace"
             d="M 344 246 V 214 H 300"
             stroke="#009FA8"
-            strokeWidth="2.4"
+            strokeWidth="3"
             strokeLinecap="square"
+            strokeDasharray="6 3"
             fill="none"
           />
-          {/* Aborted dead terminal crossbar */}
-          <line x1="300" y1="208" x2="300" y2="220" stroke="#009FA8" strokeWidth="2.2" strokeLinecap="square" />
-          {/* Contact bus pulse in gap */}
+          {/* Dead-end crossbar: teal signal stopped cold */}
+          <line x1="300" y1="208" x2="300" y2="220" stroke="#009FA8" strokeWidth="2.8" strokeLinecap="square" />
+          {/* X mark: explicit failure indicator at the dead end */}
+          <line x1="296" y1="210" x2="304" y2="218" stroke="#E05252" strokeWidth="2" strokeLinecap="round" />
+          <line x1="304" y1="210" x2="296" y2="218" stroke="#E05252" strokeWidth="2" strokeLinecap="round" />
+          {/* Contact bus gap pulse: signal departs socket mouth (344,265), travels left, stops at gap edge (318) */}
           <path
-            d="M 344 265 H 322"
+            d="M 344 265 H 318"
             stroke="#009FA8"
-            strokeWidth="2.4"
+            strokeWidth="3"
             strokeLinecap="square"
+            strokeDasharray="5 3"
             fill="none"
           />
-          <line x1="322" y1="260" x2="322" y2="270" stroke="#009FA8" strokeWidth="2.2" strokeLinecap="square" />
+          {/* Dead-end terminal at gap edge */}
+          <line x1="318" y1="259" x2="318" y2="271" stroke="#009FA8" strokeWidth="2.8" strokeLinecap="square" />
+          {/* X mark at gap edge */}
+          <line x1="314" y1="261" x2="322" y2="269" stroke="#E05252" strokeWidth="2" strokeLinecap="round" />
+          <line x1="322" y1="261" x2="314" y2="269" stroke="#E05252" strokeWidth="2" strokeLinecap="round" />
         </g>
 
         {/* Gap measurement bracket & tick row: Spans the 26px gap between card edge (318) and socket (344) */}

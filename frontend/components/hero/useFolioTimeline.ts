@@ -53,8 +53,8 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
         gsap.set('#statusTextPass', { opacity: 1 });
         gsap.set('#revText03', { opacity: 0 });
         gsap.set('#revText04', { opacity: 1 });
-        // Orbit grounded at resting position (x=380) observing from the side fully on paper
-        gsap.set('#orbitRig', { x: 380, y: 186, scale: 0.92 });
+        // Orbit grounded at resting position (x=355) observing from the side fully on paper
+        gsap.set('#orbitRig', { x: 355, y: 186, scale: 0.92 });
         gsap.set('#orbitHeadGroup', { transformOrigin: '50px 62px', rotation: -10, x: 0, y: 0 });
         gsap.set('#orbitArmGroupL', { transformOrigin: '0 0', rotation: 0 });
         gsap.set('#orbitArmGroupR', { transformOrigin: '0 0', rotation: 0 });
@@ -461,10 +461,10 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     tl.to({}, { duration: 0.25 }, 9.25);
 
     // ──────────────────────────────────────────────────────────
-    // KF09: 9.5 – 12.0s — FINISHED PRODUCT & ORBIT ON PAPER (x: 380)
+    // KF09: 9.5 – 12.0s — FINISHED PRODUCT & ORBIT ON PAPER (x: 355)
     // ──────────────────────────────────────────────────────────
-    // Orbit steps aside toward right position (x: 380) remaining 100% on the paper floor leaf
-    tl.to('#orbitRig', { x: 380, duration: 0.85, ease: 'power2.out' }, 9.5);
+    // Orbit steps aside toward right position (x: 355) remaining 100% on the paper floor leaf
+    tl.to('#orbitRig', { x: 355, duration: 0.85, ease: 'power2.out' }, 9.5);
     tl.to('#orbitLegGroupL', { rotation: 10, duration: 0.16, yoyo: true, repeat: 4 }, 9.5);
     tl.to('#orbitLegGroupR', { rotation: -10, duration: 0.16, yoyo: true, repeat: 4 }, 9.5);
 
