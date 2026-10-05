@@ -304,7 +304,7 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
           stroke="#11134D"
           strokeWidth="1.2"
           strokeDasharray="3 3"
-          opacity={isReducedMotion ? 0 : 0.4}
+          opacity={isReducedMotion ? 0 : 0.75}
         />
 
         {/* ── ASYMMETRIC REAL SOCKET ON RIGHT FLOOR LEAF ── */}
@@ -475,6 +475,7 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
         <g
           id="componentCard"
           transform={isReducedMotion ? 'translate(362, 255)' : 'translate(125, 256)'}
+          opacity={isReducedMotion ? 1 : 0}
         >
           {/* Card main body */}
           <rect

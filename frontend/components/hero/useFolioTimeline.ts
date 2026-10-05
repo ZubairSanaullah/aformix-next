@@ -166,6 +166,8 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     // ──────────────────────────────────────────────────────────
     tl.addLabel('kf01', 0);
     tl.call(() => setCurrentKeyframe('KF01'), [], 0.05);
+    tl.set('#componentCard', { opacity: 0 }, 0);
+    tl.set('#cardWaitOutline', { opacity: 0.75 }, 0);
 
     // Subtle blink
     tl.set('#visorSmileNeutral', { opacity: 0 }, 0.55);
