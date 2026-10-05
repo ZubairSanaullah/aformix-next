@@ -430,8 +430,8 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     tl.to('#socketFrame', { strokeWidth: 3, duration: 0.12, yoyo: true, repeat: 1 }, 8.8);
 
     // Orbit's hands VISIBLY RELEASE and move away from the component:
-    // Orbit eases back to x=280 and hands return to neutral rest stance
-    tl.to('#orbitRig', { x: 280, duration: 0.35, ease: 'power2.out' }, 8.85);
+    // Orbit eases back to x=255 — right hand world x ≈ 336, clearly clear of socket entrance at x=344
+    tl.to('#orbitRig', { x: 255, duration: 0.35, ease: 'power2.out' }, 8.85);
     tl.to('#orbitArmGroupL', { rotation: 0, duration: 0.3, ease: 'power2.out' }, 8.85);
     tl.to('#orbitArmGroupR', { rotation: 0, duration: 0.3, ease: 'power2.out' }, 8.85);
 
