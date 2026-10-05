@@ -53,9 +53,9 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
         gsap.set('#statusTextPass', { opacity: 1 });
         gsap.set('#revText03', { opacity: 0 });
         gsap.set('#revText04', { opacity: 1 });
-        // Orbit grounded at resting position (x=355) observing from the side fully on paper
-        gsap.set('#orbitRig', { x: 355, y: 186, scale: 0.92 });
-        gsap.set('#orbitHeadGroup', { transformOrigin: '50px 62px', rotation: -10, x: 0, y: 0 });
+        // Orbit grounded at resting position (x=195) observing from clear floor fully on paper
+        gsap.set('#orbitRig', { x: 195, y: 186, scale: 0.92 });
+        gsap.set('#orbitHeadGroup', { transformOrigin: '50px 62px', rotation: 8, x: 0, y: 0 });
         gsap.set('#orbitArmGroupL', { transformOrigin: '0 0', rotation: 0 });
         gsap.set('#orbitArmGroupR', { transformOrigin: '0 0', rotation: 0 });
         gsap.set('#orbitLegGroupL', { transformOrigin: '40px 92px', rotation: 0 });
@@ -127,8 +127,8 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     gsap.set('#failedTraceGroup', { opacity: 0 });
     gsap.set('#gapBracketGroup', { opacity: 0 });
 
-    // Orbit Rig initial position and posture (ONE coherent character around 20% position, clear of card outline)
-    gsap.set('#orbitRig', { x: 42, y: 186, scale: 0.92 });
+    // Orbit Rig initial position and posture (ONE coherent character around 20% position, clear of card outline and pull tab)
+    gsap.set('#orbitRig', { x: 62, y: 186, scale: 0.92 });
     gsap.set('#orbitHeadGroup', { transformOrigin: '50px 62px', rotation: 0, x: 0, y: 0 });
     gsap.set('#orbitArmGroupL', { transformOrigin: '0 0', rotation: 0 });
     gsap.set('#orbitArmGroupR', { transformOrigin: '0 0', rotation: 0 });
@@ -387,9 +387,9 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     tl.to('#cardEdgeSpine', { opacity: 1, duration: 0.15 }, 7.82);
 
     // Hands visibly pinch the top and bottom of the vertical card
-    tl.to('#orbitArmGroupL', { rotation: -14, duration: 0.2 }, 7.78);
-    tl.to('#orbitArmGroupR', { rotation: 16, duration: 0.2 }, 7.78);
-    tl.to('#orbitHeadGroup', { rotation: 10, duration: 0.2 }, 7.78);
+    tl.to('#orbitArmGroupL', { rotation: -72, duration: 0.2 }, 7.78);
+    tl.to('#orbitArmGroupR', { rotation: -35, duration: 0.2 }, 7.78);
+    tl.to('#orbitHeadGroup', { rotation: 6, duration: 0.2 }, 7.78);
 
     // Hold edge-on moment: Card is extremely narrow (~8px), Orbit's fingers visibly connect,
     // socket visible behind/near the action.
@@ -432,8 +432,8 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     tl.to('#socketFrame', { strokeWidth: 3, duration: 0.12, yoyo: true, repeat: 1 }, 8.8);
 
     // Orbit's hands VISIBLY RELEASE and move away from the component:
-    // Orbit eases back to x=255 — right hand world x ≈ 336, clearly clear of socket entrance at x=344
-    tl.to('#orbitRig', { x: 255, duration: 0.35, ease: 'power2.out' }, 8.85);
+    // Orbit eases back to clear floor at x=195 — leaving traces, socket and card completely uncovered
+    tl.to('#orbitRig', { x: 195, duration: 0.4, ease: 'power2.out' }, 8.85);
     tl.to('#orbitArmGroupL', { rotation: 0, duration: 0.3, ease: 'power2.out' }, 8.85);
     tl.to('#orbitArmGroupR', { rotation: 0, duration: 0.3, ease: 'power2.out' }, 8.85);
 
@@ -463,10 +463,11 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     tl.to({}, { duration: 0.25 }, 9.25);
 
     // ──────────────────────────────────────────────────────────
-    // KF09: 9.5 – 12.0s — FINISHED PRODUCT & ORBIT ON PAPER (x: 355)
+    // KF09: 9.5 – 12.0s — FINISHED PRODUCT & ORBIT ON PAPER (x: 195)
     // ──────────────────────────────────────────────────────────
-    // Orbit steps aside toward right position (x: 355) remaining 100% on the paper floor leaf
-    tl.to('#orbitRig', { x: 355, duration: 0.85, ease: 'power2.out' }, 9.5);
+    // Orbit steps aside toward clear floor position (x: 195) remaining 100% on the paper floor leaf,
+    // leaving socket, seated card, and PASS chip 100% visible and unobstructed
+    tl.to('#orbitRig', { x: 195, duration: 0.85, ease: 'power2.out' }, 9.5);
     tl.to('#orbitLegGroupL', { rotation: 10, duration: 0.16, yoyo: true, repeat: 4 }, 9.5);
     tl.to('#orbitLegGroupR', { rotation: -10, duration: 0.16, yoyo: true, repeat: 4 }, 9.5);
 
@@ -474,8 +475,8 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     tl.set(['#orbitLegGroupL', '#orbitLegGroupR'], { rotation: 0 }, 10.3);
     tl.set(['#orbitArmGroupL', '#orbitArmGroupR'], { rotation: 0 }, 10.3);
 
-    // Orbit head tilts slightly leftward, proudly observing the completed system from the side
-    tl.to('#orbitHeadGroup', { rotation: -10, duration: 0.4 }, 9.65);
+    // Orbit head tilts slightly rightward, proudly observing the completed system from the clear floor
+    tl.to('#orbitHeadGroup', { rotation: 8, duration: 0.4 }, 9.65);
     tl.to('#orbitHeadGroup', { y: -2, duration: 0.2, yoyo: true, repeat: 1 }, 10.35);
 
     // Camera ease 100% -> 96%
@@ -550,9 +551,9 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     tl.set('#visorSmileSuccess', { opacity: 0 }, 11.4);
     tl.set('#visorSmileNeutral', { opacity: 1 }, 11.4);
 
-    // Orbit glides back to initial position (42, 186)
+    // Orbit glides back to initial position (62, 186)
     tl.to('#orbitRig', {
-      x: 42,
+      x: 62,
       y: 186,
       duration: 0.7,
       ease: 'power2.inOut',

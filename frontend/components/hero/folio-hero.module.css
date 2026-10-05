@@ -160,7 +160,7 @@
   line-height: 1.6;
   color: rgba(17, 19, 77, 0.82);
   margin: 0 0 2rem 0;
-  max-width: 34rem;
+  max-width: 36.5rem;
   font-weight: 400;
 }
 
@@ -428,8 +428,4 @@
     object-fit: contain;
   }
 }
-
-
-
-
 
