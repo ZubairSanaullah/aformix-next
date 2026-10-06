@@ -376,4 +376,32 @@ html.dark .btn-service-secondary:hover {
 
 .btn-service-secondary:active {
   transform: translateY(0);
-}
+}
+
+/* ── AFORMIX TEXT SELECTION HIGHLIGHT (::selection) ───────────
+   Custom mouse drag-and-select font highlight:
+   - Light mode: Aformix active teal (#009FA8) background with deep navy (#11134D) text
+   - Dark mode: Aformix active teal (#009FA8) background with midnight navy (#0A0A1A) text
+   ──────────────────────────────────────────────────────────── */
+::selection {
+  background-color: #009FA8 !important;
+  color: #11134D !important;
+}
+
+::-moz-selection {
+  background-color: #009FA8 !important;
+  color: #11134D !important;
+}
+
+html.dark ::selection,
+.dark ::selection {
+  background-color: #009FA8 !important;
+  color: #0A0A1A !important;
+}
+
+html.dark ::-moz-selection,
+.dark ::-moz-selection {
+  background-color: #009FA8 !important;
+  color: #0A0A1A !important;
+}
+

@@ -9,12 +9,17 @@ const CookieConsent = dynamic(() => import("@/components/CookieConsent"), {
 const WhatsAppBtn = dynamic(() => import("@/components/WhatsAppBtn"), {
   ssr: false,
 });
+const CustomCursor = dynamic(() => import("@/components/CustomCursor"), {
+  ssr: false,
+});
 
 export default function FloatingWidgets() {
   return (
     <>
+      <CustomCursor />
       <CookieConsent />
       <WhatsAppBtn />
     </>
   );
 }
+
