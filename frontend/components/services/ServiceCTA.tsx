@@ -15,111 +15,78 @@ const ServiceCTA: React.FC<ServiceCTAProps> = ({
   contactHref = "/contact",
 }) => {
   return (
-    <section
-      className="py-24 relative overflow-hidden"
-      style={{ background: "var(--color-surface)" }}
-    >
-      {/* Background ambient glow */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] opacity-15 blur-[120px] rounded-full pointer-events-none"
-        style={{ background: "var(--color-primary)" }}
-      />
-
-      <div className="container mx-auto px-6 relative z-10">
+    <section className="py-20 md:py-28 relative overflow-hidden w-full" aria-labelledby="cta-heading">
+      <div className="container mx-auto px-6 max-w-7xl relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative rounded-[2.5rem] overflow-hidden p-10 md:p-20 border border-white shadow-2xl bg-white/70"
-          style={{
-            backdropFilter: "blur(24px)",
-          }}
+          className="relative rounded-3xl overflow-hidden p-8 sm:p-14 md:p-16 bg-[#11134D] text-[#F4F1EA] shadow-2xl border border-[rgba(17,19,77,0.18)] max-w-5xl mx-auto"
         >
-          {/* Animated gradient mesh background */}
-          <div className="absolute inset-0 opacity-30 pointer-events-none">
-            <div
-              className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] blur-[80px] rounded-full"
-              style={{ background: "var(--color-primary)" }}
-            />
-            <div
-              className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] blur-[80px] rounded-full"
-              style={{ background: "var(--color-secondary)" }}
-            />
-          </div>
-
-          {/* Grid pattern overlay */}
+          {/* Folio Grid Overlay */}
           <div
-            className="absolute inset-0 pointer-events-none opacity-20"
+            className="absolute inset-0 pointer-events-none opacity-[0.06]"
             style={{
-              backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%230f172a\' fill-opacity=\'0.15\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")'
+              backgroundSize: "32px 32px",
+              backgroundImage:
+                "linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px)",
             }}
+            aria-hidden="true"
           />
 
-          <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center text-center">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold mb-8 border border-[var(--color-primary)]/20 bg-white/80 text-slate-800 shadow-lg backdrop-blur-md"
-            >
-              <span>Let&apos;s Build the Future Together</span>
-            </motion.div>
+          <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center text-center">
+            <span className="text-[#009FA8] font-black tracking-[0.35em] uppercase mb-4 inline-block text-xs sm:text-sm">
+              Let&apos;s Build Together
+            </span>
 
-            <h2 className="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight leading-[1.1]">
-              Ready to Transform <br className="hidden md:block" />
-              <span
-                className="text-transparent bg-clip-text"
-                style={{ backgroundImage: "linear-gradient(90deg, var(--color-primary), var(--color-secondary))" }}
-              >
-                Your Business?
-              </span>
+            <h2
+              id="cta-heading"
+              className="text-3xl sm:text-5xl font-black text-[#F4F1EA] mb-6 tracking-tight leading-[1.15]"
+            >
+              Ready to Transform Your Business?
             </h2>
 
-            <p className="text-lg md:text-xl mb-12 text-slate-600 max-w-2xl font-light">
+            <p className="text-base sm:text-lg text-[rgba(244,241,234,0.8)] max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
               {description}
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-5 justify-center w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto">
               <Link href={contactHref} className="w-full sm:w-auto">
                 <button
-                  className="group relative flex items-center justify-center gap-3 px-8 py-4 w-full rounded-2xl font-bold text-base transition-all duration-300 overflow-hidden hover:scale-105 shadow-xl"
-                  style={{
-                    background: "linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 100%)",
-                    color: "white",
-                  }}
+                  type="button"
+                  className="w-full sm:w-auto bg-[#009FA8] text-[#11134D] hover:bg-[#008F9C] font-bold text-sm uppercase tracking-wider px-8 py-4 rounded-xl inline-flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer"
                 >
-                  <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
-                  <Calendar size={20} className="relative z-10" />
-                  <span className="relative z-10">Book a Free Consultation</span>
-                  <ArrowRight size={20} className="relative z-10 group-hover:translate-x-1 transition-transform" />
+                  <Calendar size={18} />
+                  <span>Book a Consultation</span>
+                  <ArrowRight size={18} />
                 </button>
               </Link>
 
               <Link href={contactHref} className="w-full sm:w-auto">
                 <button
-                  className="group relative flex items-center justify-center gap-3 px-8 py-4 w-full rounded-2xl font-bold text-base transition-all duration-300 border border-slate-300 hover:border-slate-400 bg-white/80 hover:bg-white text-slate-800 backdrop-blur-md hover:scale-105 shadow-sm"
+                  type="button"
+                  className="w-full sm:w-auto border border-white/20 text-[#F4F1EA] hover:bg-white/10 font-semibold text-sm px-8 py-4 rounded-xl inline-flex items-center justify-center gap-2 transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer"
                 >
-                  <MessageSquare size={20} className="text-slate-400 group-hover:text-slate-800 transition-colors" />
+                  <MessageSquare size={18} className="text-white/70" />
                   <span>Request a Proposal</span>
                 </button>
               </Link>
             </div>
 
             {/* Trust signals */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 w-full border-t border-[var(--color-border)] pt-10">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 w-full border-t border-white/10 pt-8">
               {[
                 { label: "Structured Scoping", icon: "🤝" },
                 { label: "Transparent Process", icon: "🛡️" },
                 { label: "Prompt Communication", icon: "⚡" },
-                { label: "High Code Standards", icon: "⭐" }
+                { label: "High Code Standards", icon: "⭐" },
               ].map((trust) => (
-                <div key={trust.label} className="flex flex-col items-center gap-3 text-[var(--color-text-muted)]">
-                  <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-2xl border border-[var(--color-border)]shadow-sm">
+                <div key={trust.label} className="flex flex-col items-center gap-2 text-white/70">
+                  <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-xl shadow-sm">
                     {trust.icon}
                   </div>
-                  <span className="text-sm font-medium text-center">{trust.label}</span>
+                  <span className="text-xs font-semibold text-[#F4F1EA] text-center">{trust.label}</span>
                 </div>
               ))}
             </div>

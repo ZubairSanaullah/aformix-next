@@ -14,35 +14,26 @@ const TechnologyStack: React.FC<TechnologyStackProps> = ({ techStack }) => {
   if (!techStack || techStack.length === 0) return null;
 
   return (
-    <section className="section-padding relative overflow-hidden">
-      {/* Background accent */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-30"
-        style={{ background: "radial-gradient(ellipse at 80% 50%, rgba(104,75,158,0.08), transparent 60%)" }}
-      />
-
-      <div className="container mx-auto px-6 relative z-10">
+    <section className="section-padding relative overflow-hidden w-full" aria-labelledby="tech-heading">
+      <div className="container mx-auto px-6 max-w-7xl relative z-10">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="inline-block px-4 py-1.5 rounded-full text-sm font-semibold mb-4"
-            style={{ background: "rgba(0,191,222,0.1)", color: "var(--color-accent)", border: "1px solid rgba(0,191,222,0.25)" }}
-          >
+        <div className="section-header-reveal flex flex-col items-center mb-16 text-center">
+          <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block text-xs sm:text-sm">
             Technology Stack
-          </motion.div>
+          </span>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="heading-2"
+            className="heading-2 mb-6"
+            id="tech-heading"
           >
             Tools We Master
           </motion.h2>
+          <p className="text-[var(--color-text-muted)] text-base sm:text-lg max-w-2xl leading-relaxed">
+            Modern, proven technologies chosen for performance, longevity, and ecosystem strength.
+          </p>
         </div>
 
         <div className="space-y-12 max-w-5xl mx-auto">
@@ -54,10 +45,7 @@ const TechnologyStack: React.FC<TechnologyStackProps> = ({ techStack }) => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: catIdx * 0.1 }}
             >
-              <h3
-                className="text-center text-sm font-bold tracking-widest uppercase mb-6"
-                style={{ color: "var(--color-text-muted)" }}
-              >
+              <h3 className="text-center text-xs font-black tracking-[0.25em] uppercase mb-6 text-[var(--color-text-muted)]">
                 {category.category}
               </h3>
 
@@ -67,25 +55,12 @@ const TechnologyStack: React.FC<TechnologyStackProps> = ({ techStack }) => {
                   return (
                     <motion.div
                       key={tIdx}
-                      whileHover={{ y: -4, scale: 1.05 }}
+                      whileHover={{ y: -3 }}
                       transition={{ duration: 0.2 }}
-                      className="flex items-center gap-3 px-5 py-3.5 rounded-2xl cursor-default transition-all duration-300"
-                      style={{
-                        background: "var(--color-glass)",
-                        backdropFilter: "blur(16px)",
-                        border: "1px solid var(--color-glass-border)",
-                      }}
-                      onMouseEnter={(e) => {
-                        (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(49,185,143,0.45)";
-                        (e.currentTarget as HTMLDivElement).style.boxShadow = "0 8px 30px rgba(49,185,143,0.12)";
-                      }}
-                      onMouseLeave={(e) => {
-                        (e.currentTarget as HTMLDivElement).style.borderColor = "var(--color-glass-border)";
-                        (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
-                      }}
+                      className="bg-white dark:bg-slate-900 border border-[var(--color-border)] hover:border-[#009FA8]/50 shadow-sm hover:shadow-md rounded-xl px-5 py-3 flex items-center gap-3 cursor-default transition-all duration-200"
                     >
-                      {Icon && <Icon style={{ color: "var(--color-primary)" }} size={20} />}
-                      <span className="font-semibold text-sm" style={{ color: "var(--color-text)" }}>
+                      {Icon && <Icon className="text-[#009FA8] dark:text-primary shrink-0" size={18} />}
+                      <span className="font-semibold text-sm text-[var(--color-text)]">
                         {tech.name}
                       </span>
                     </motion.div>

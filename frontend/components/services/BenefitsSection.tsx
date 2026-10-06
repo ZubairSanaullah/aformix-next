@@ -13,87 +13,55 @@ const BenefitsSection: React.FC<BenefitsSectionProps> = ({ benefits }) => {
   if (!benefits || benefits.length === 0) return null;
 
   return (
-    <section className="section-padding relative overflow-hidden">
-      {/* Background decorative gradient */}
-      <div
-        className="absolute inset-0 opacity-30 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(49,185,143,0.08), transparent 70%)" }}
-      />
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold mb-4"
-            style={{ background: "rgba(49,185,143,0.12)", color: "var(--color-primary)", border: "1px solid rgba(49,185,143,0.25)" }}
-          >
-            <TrendingUp size={16} />
-            Core Capabilities
-          </motion.div>
+    <section className="section-padding relative overflow-hidden w-full" aria-labelledby="outcomes-heading">
+      <div className="container mx-auto px-6 max-w-7xl relative z-10">
+        <div className="section-header-reveal flex flex-col items-center mb-16 text-center">
+          <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block text-xs sm:text-sm">
+            Measurable Impact
+          </span>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="heading-2"
+            className="heading-2 mb-6"
+            id="outcomes-heading"
           >
-            Core Capabilities
+            Key Outcomes & Value
           </motion.h2>
+          <p className="text-[var(--color-text-muted)] text-base sm:text-lg max-w-2xl leading-relaxed">
+            Real-world business advantages delivered through engineered precision and reliability.
+          </p>
         </div>
 
-        <div className={`grid gap-8 ${benefits.length <= 2 ? "md:grid-cols-2 max-w-3xl mx-auto" : "md:grid-cols-3"}`}>
+        <div className={`grid gap-6 sm:gap-8 ${benefits.length <= 2 ? "md:grid-cols-2 max-w-3xl mx-auto" : "md:grid-cols-3"}`}>
           {benefits.map((benefit, index) => (
             <motion.div
               key={benefit.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.12 }}
-              className="relative rounded-3xl p-8 text-center overflow-hidden group"
-              style={{
-                background: "var(--color-glass)",
-                backdropFilter: "blur(24px)",
-                border: "1px solid var(--color-glass-border)",
-              }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              className="bg-white dark:bg-slate-900 border border-[var(--color-border)] rounded-2xl p-7 sm:p-8 text-center shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative group overflow-hidden"
             >
-              {/* Top accent bar */}
-              <div
-                className="absolute top-0 left-6 right-6 h-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                style={{ background: "linear-gradient(90deg, var(--color-primary), var(--color-accent))" }}
-              />
-
               {/* Metric */}
               {benefit.metric && (
                 <div className="mb-4">
-                  <span
-                    className="text-5xl md:text-6xl font-black tracking-tight"
-                    style={{
-                      background: "linear-gradient(135deg, var(--color-primary), var(--color-accent))",
-                      WebkitBackgroundClip: "text",
-                      backgroundClip: "text",
-                      color: "transparent",
-                    }}
-                  >
+                  <span className="text-5xl sm:text-6xl font-black tracking-tight text-[#009FA8] dark:text-primary">
                     {benefit.metric}
                   </span>
                   {benefit.metricLabel && (
-                    <div
-                      className="text-xs font-bold tracking-widest uppercase mt-2"
-                      style={{ color: "var(--color-text-muted)" }}
-                    >
+                    <div className="text-xs font-bold tracking-widest uppercase mt-2 text-[var(--color-text-muted)]">
                       {benefit.metricLabel}
                     </div>
                   )}
                 </div>
               )}
 
-              <h3 className="text-lg font-bold mb-3" style={{ color: "var(--color-text)" }}>
+              <h3 className="text-lg font-bold mb-3 text-[var(--color-text)]">
                 {benefit.title}
               </h3>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
+              <p className="text-sm sm:text-base leading-relaxed text-[var(--color-text-muted)]">
                 {benefit.description}
               </p>
             </motion.div>

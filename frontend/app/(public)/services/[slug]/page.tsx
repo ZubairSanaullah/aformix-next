@@ -14,6 +14,7 @@ import TechnologyStack from "@/components/services/TechnologyStack";
 import ProcessTimeline from "@/components/services/ProcessTimeline";
 import ServiceFAQ from "@/components/services/ServiceFAQ";
 import ServiceCTA from "@/components/services/ServiceCTA";
+import Divider from "@/components/Divider";
 
 interface PageProps {
   params: Promise<{
@@ -80,7 +81,7 @@ export default async function ServicePage({
   const contactHref = servicePlanMap[slug] || "/contact";
 
   return (
-    <>
+    <div className="services-detail-page bg-[var(--color-bg)] min-h-screen">
       <ServiceHero
         badge={service.badge}
         headline={service.heroHeadline}
@@ -90,22 +91,38 @@ export default async function ServicePage({
         contactHref={contactHref}
       />
 
+      <Divider />
+
       <ProblemSection problems={service.problems} />
+
+      <Divider />
 
       <SolutionSection solution={service.solution} />
 
+      <Divider />
+
       <FeatureGrid features={service.features} />
+
+      <Divider />
 
       <BenefitsSection benefits={service.benefits} />
 
+      <Divider />
+
       <ProcessTimeline process={service.process} />
+
+      <Divider />
 
       <TechnologyStack techStack={service.techStack} />
 
+      <Divider />
+
       <ServiceFAQ faqs={service.faqs} />
 
+      <Divider />
+
       <ServiceCTA description={service.ctaDescription} contactHref={contactHref} />
-    </>
+    </div>
   );
 }
 
