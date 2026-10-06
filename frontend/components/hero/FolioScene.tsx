@@ -210,10 +210,11 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
           style={{ opacity: isReducedMotion ? 1 : 0 }}
         />
 
-        {/* ── BROWSER PANEL (POPS UPRIGHT OUT OF DIE-CUT VOID) ── */}
+        {/* ── BROWSER PANEL (POPS UPRIGHT OUT OF DIE-CUT VOID) ──
+            Reduced motion renders the SAME risen position (y=0) the animation ends on. */}
         <g
           id="browserPanel"
-          transform="translate(52, 64)"
+          transform={isReducedMotion ? 'translate(52, 0)' : 'translate(52, 64)'}
           style={{ transformOrigin: '70px 110px' }}
         >
           <rect x="0" y="0" width="138" height="110" fill="#FFFFFF" stroke="#11134D" strokeWidth="1.8" />
@@ -258,7 +259,7 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
         {/* ── PHONE PANEL (TIPS UPRIGHT OUT OF DIE-CUT VOID) ── */}
         <g
           id="phonePanel"
-          transform="translate(246, 50)"
+          transform={isReducedMotion ? 'translate(246, 0)' : 'translate(246, 50)'}
           style={{ transformOrigin: '38px 132px' }}
         >
           <rect x="0" y="0" width="76" height="132" rx="4" fill="#FFFFFF" stroke="#11134D" strokeWidth="1.8" />
@@ -283,10 +284,11 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
           </g>
         </g>
 
-        {/* ── INITIAL WAITING CARD STAGING BAY (LEFT FLOOR LEAF: KF01-KF04) ── */}
+        {/* ── INITIAL WAITING CARD STAGING BAY (LEFT FLOOR LEAF: KF01-KF04) ──
+            x=140 keeps Orbit's resting hand clear of the outline at KF01. */}
         <rect
           id="cardWaitOutline"
-          x="125"
+          x="140"
           y="256"
           width="48"
           height="22"
@@ -350,7 +352,7 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
         {/* ── ARTICULATED ORBIT RIG (LOCKED 2D VECTOR, ANATOMICAL HIERARCHY) ── */}
         <g
           id="orbitRig"
-          transform={isReducedMotion ? 'translate(195, 186) scale(0.92)' : 'translate(62, 186) scale(0.92)'}
+          transform={isReducedMotion ? 'translate(195, 186) scale(0.92)' : 'translate(72, 186) scale(0.92)'}
         >
           <ellipse id="orbitShadow" cx="50" cy="118" rx="24" ry="4" fill="#0B0C38" />
 
@@ -411,12 +413,16 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
             />
           </g>
 
-          {/* ── LEFT ARM ── */}
+          {/* ── LEFT ARM ──
+              Teal under-stroke gives the navy arm the same thin rim as the head, so it
+              stays readable where it crosses the head or torso (KF03, KF07).
+              Hand is scaled to 0.68 about the wrist (-3,19) so it stays attached to the arm end. */}
           <g id="orbitArmGroupL" transform="translate(31, 66)">
-            <circle cx="0" cy="0" r="4.5" fill="#2A2E8A" />
+            <circle cx="0" cy="0" r="4.5" fill="#2A2E8A" stroke="#009FA8" strokeWidth="0.5" />
+            <line x1="0" y1="0" x2="-3" y2="20" stroke="#009FA8" strokeWidth="7.4" strokeLinecap="round" />
             <line x1="0" y1="0" x2="-3" y2="20" stroke="#11134D" strokeWidth="6" strokeLinecap="round" />
 
-            <g id="orbitHandGroupL">
+            <g id="orbitHandGroupL" transform="translate(-3 19) scale(0.68) translate(3 -19)">
               <rect x="-13" y="19" width="18" height="10" rx="3" fill="#6A5CD6" stroke="#11134D" strokeWidth="0.8" />
               <rect x="-13" y="28" width="4.5" height="9" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
               <rect x="-7" y="28" width="4.5" height="11" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
@@ -427,10 +433,11 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
 
           {/* ── RIGHT ARM ── */}
           <g id="orbitArmGroupR" transform="translate(69, 66)">
-            <circle cx="0" cy="0" r="4.5" fill="#2A2E8A" />
+            <circle cx="0" cy="0" r="4.5" fill="#2A2E8A" stroke="#009FA8" strokeWidth="0.5" />
+            <line x1="0" y1="0" x2="3" y2="20" stroke="#009FA8" strokeWidth="7.4" strokeLinecap="round" />
             <line x1="0" y1="0" x2="3" y2="20" stroke="#11134D" strokeWidth="6" strokeLinecap="round" />
 
-            <g id="orbitHandGroupR">
+            <g id="orbitHandGroupR" transform="translate(3 19) scale(0.68) translate(-3 -19)">
               <rect x="-5" y="19" width="18" height="10" rx="3" fill="#6A5CD6" stroke="#11134D" strokeWidth="0.8" />
               <rect x="-4" y="28" width="4.5" height="9" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
               <rect x="2" y="28" width="4.5" height="11" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
@@ -444,7 +451,7 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
         {/* ── COMPONENT CARD (IN FRONT OF ORBIT TORSO FOR CARRY VISIBILITY) ── */}
         <g
           id="componentCard"
-          transform={isReducedMotion ? 'translate(370, 255)' : 'translate(125, 256)'}
+          transform={isReducedMotion ? 'translate(370, 255)' : 'translate(140, 256)'}
           opacity={isReducedMotion ? 1 : 0}
         >
           <rect

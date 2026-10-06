@@ -1,10 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Share2, Heart, BookmarkPlus } from 'lucide-react';
-import type { BlogArticle } from "@/constants/blogData";
-import Image from "next/image";
+import Image from 'next/image';
+import { Share2, Heart, BookmarkPlus, Clock, ArrowUpRight } from 'lucide-react';
+import type { BlogArticle } from '@/constants/blogData';
 
 interface BlogCardProps {
   article: BlogArticle;
@@ -15,11 +14,11 @@ interface BlogCardProps {
 export default function BlogCard({
   article,
   onArticleClick,
-  variant = "grid",
+  variant = 'grid',
 }: BlogCardProps) {
-
   const [isLiked, setIsLiked] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
+
   const handleLike = (e: React.MouseEvent) => {
     e.stopPropagation();
     setIsLiked(!isLiked);
@@ -32,232 +31,184 @@ export default function BlogCard({
 
   const handleShare = (e: React.MouseEvent) => {
     e.stopPropagation();
-    // Share functionality
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(window.location.origin + '/blog/' + article.slug);
+    }
   };
 
   if (variant === 'list') {
     return (
-      <motion.div
+      <article
         onClick={() => onArticleClick(article)}
-        className="group cursor-pointer flex gap-6 p-5 portfolio-card !rounded-[2rem]"
-        whileHover={{ y: -4 }}
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
+        className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6 shadow-sm hover:shadow-xl hover:border-[#009FA8]/40 transition-all duration-300 hover:-translate-y-1 group cursor-pointer flex flex-col sm:flex-row gap-5"
       >
-        {/* Image */}
-        <div className="relative w-40 h-40 flex-shrink-0 rounded-xl overflow-hidden bg-gradient-to-br from-emerald-400 to-purple-600">
+        {/* Thumbnail Image */}
+        <div className="relative w-full sm:w-48 h-44 sm:h-auto flex-shrink-0 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800">
           <Image
             src={article.image}
             alt={article.title}
-            width={800}
-            height={500}
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+            fill
+            sizes="(max-width: 640px) 100vw, 200px"
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+          <div className="absolute top-2.5 left-2.5">
+            <span className="px-2.5 py-1 bg-[#009FA8] text-[#11134D] text-[10px] font-extrabold uppercase tracking-wider rounded-md shadow-sm">
+              {article.category}
+            </span>
+          </div>
         </div>
 
         {/* Content */}
         <div className="flex-1 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between mb-3">
-              <span
-                className="text-xs font-semibold px-3 py-1 rounded-full bg-primary/10 text-primary"
-              >
-                {article.category}
+            <div className="flex items-center justify-between text-xs text-[var(--color-text-muted)] mb-2">
+              <span className="inline-flex items-center gap-1 font-medium">
+                <Clock size={11} /> {article.readingTime} read
               </span>
-              <span
-                className="text-xs font-medium text-[var(--color-text-muted)]"
-              >
-                {article.readingTime}
-              </span>
+              <span>{article.publishDate}</span>
             </div>
 
-            <h3
-              className="text-xl font-bold mb-2 line-clamp-2 text-[var(--color-text)]"
-            >
+            <h3 className="text-lg sm:text-xl font-bold text-[var(--color-text)] group-hover:text-primary transition-colors line-clamp-2 leading-snug mb-2">
               {article.title}
             </h3>
 
-            <p
-              className="line-clamp-2 mb-4 text-[var(--color-text-muted)]"
-            >
+            <p className="text-xs sm:text-sm text-[var(--color-text-muted)] line-clamp-2 leading-relaxed mb-4">
               {article.description}
             </p>
           </div>
 
-          {/* Footer */}
-          <div className="flex items-center justify-between pt-4 border-t border-[var(--color-border)]">
-            <div className="flex items-center gap-3">
-              {article.author.avatar && (
-                <Image
-                  src={article.author.avatar}
-                  alt={article.author.name}
-                  width={32}
-                  height={32}
-                  loading="lazy"
-                  className="w-8 h-8 rounded-full object-cover border border-emerald-500"
-                />
-              )}
-              <div>
-                <div className="text-sm font-semibold text-[var(--color-text)]">
-                  {article.author.name}
-                </div>
-                <div className="text-xs text-[var(--color-text-muted)] opacity-80">
-                  {article.publishDate}
-                </div>
+          <div className="flex items-center justify-between pt-3 border-t border-[var(--color-border)]">
+            <div className="flex items-center gap-2">
+              <div className="w-6 h-6 rounded-full bg-[#009FA8]/20 text-[#009FA8] border border-[#009FA8]/40 flex items-center justify-center text-[10px] font-bold">
+                {article.author.name.charAt(0)}
               </div>
+              <span className="text-xs font-semibold text-[var(--color-text)]">
+                {article.author.name}
+              </span>
             </div>
+
+            <span className="inline-flex items-center gap-1 text-xs font-bold text-[#009FA8] uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+              Read <ArrowUpRight size={13} />
+            </span>
           </div>
         </div>
-      </motion.div>
+      </article>
     );
   }
 
-  // Grid variant
+  // Grid variant (Default)
   return (
-    <motion.div
+    <article
       onClick={() => onArticleClick(article)}
-      className="group cursor-pointer portfolio-card flex flex-col h-full !rounded-[2rem]"
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
+      className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-sm hover:shadow-xl hover:border-[#009FA8]/40 transition-all duration-300 hover:-translate-y-1 overflow-hidden flex flex-col group cursor-pointer h-full justify-between"
     >
-      {/* Image Container */}
-      <div className="relative h-56 overflow-hidden bg-gradient-to-br from-emerald-400 to-purple-600">
-        <Image
-          src={article.image}
-          alt={article.title}
-          width={800}
-          height={500}
-          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+      <div>
+        {/* Cover Image */}
+        <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+          <Image
+            src={article.image}
+            alt={article.title}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" />
 
-        {/* Category Badge */}
-        <motion.div
-          className="absolute top-4 left-4 right-4 flex items-center justify-between"
-          initial={{ opacity: 0, y: -10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <span
-            className="text-xs font-semibold px-3 py-1 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 text-white"
-          >
-            {article.category}
-          </span>
-          <span
-            className="text-xs font-medium px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white"
-          >
-            {article.readingTime}
-          </span>
-        </motion.div>
-
-        {/* Actions Overlay on Hover */}
-        <motion.div
-          className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-end justify-end p-4"
-          initial={false}
-        >
-          <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <motion.button
-              onClick={handleLike}
-              className={`p-2 rounded-full backdrop-blur-md transition-all cursor-pointer ${
-                isLiked
-                  ? 'bg-red-500/80 text-white'
-                  : 'bg-white/20 text-white hover:bg-white/30'
-              }`}
-              whileTap={{ scale: 0.8 }}
-            >
-              <Heart size={18} fill={isLiked ? 'currentColor' : 'none'} />
-            </motion.button>
-            <motion.button
-              onClick={handleBookmark}
-              className={`p-2 rounded-full backdrop-blur-md transition-all cursor-pointer ${
-                isBookmarked
-                  ? 'bg-emerald-500/80 text-white'
-                  : 'bg-white/20 text-white hover:bg-white/30'
-              }`}
-              whileTap={{ scale: 0.8 }}
-            >
-              <BookmarkPlus size={18} fill={isBookmarked ? 'currentColor' : 'none'} />
-            </motion.button>
-            <motion.button
-              onClick={handleShare}
-              className="p-2 rounded-full backdrop-blur-md bg-white/20 text-white hover:bg-white/30 transition-all cursor-pointer"
-              whileTap={{ scale: 0.8 }}
-            >
-              <Share2 size={18} />
-            </motion.button>
+          {/* Badges on Cover */}
+          <div className="absolute top-3 left-3">
+            <span className="px-2.5 py-1 bg-[#009FA8] text-[#11134D] text-[10px] font-extrabold uppercase tracking-wider rounded-md shadow-sm">
+              {article.category}
+            </span>
           </div>
-        </motion.div>
-      </div>
-
-      {/* Content */}
-      <div className="p-6">
-        {/* Title */}
-        <h3
-          className="font-bold text-lg mb-3 line-clamp-2 text-[var(--color-text)]"
-        >
-          {article.title}
-        </h3>
-
-        {/* Description */}
-        <p
-          className="text-sm line-clamp-2 mb-4 text-[var(--color-text-muted)]"
-        >
-          {article.description}
-        </p>
-
-        {/* Tags */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {article.tags.slice(0, 2).map((tag) => (
-            <span
-              key={tag}
-              className="text-xs px-2 py-1 rounded-full bg-[var(--color-surface-elevated)] text-[var(--color-text-muted)]"
-            >
-              #{tag}
+          <div className="absolute top-3 right-3">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-black/60 backdrop-blur-md text-white text-[10px] font-medium rounded-md">
+              <Clock size={10} />
+              {article.readingTime}
             </span>
-          ))}
-          {article.tags.length > 2 && (
-            <span
-              className="text-xs px-2 py-1 rounded-full bg-[var(--color-surface-elevated)] text-[var(--color-text-muted)]"
+          </div>
+
+          {/* Action Overlay */}
+          <div className="absolute bottom-2.5 right-2.5 flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+            <button
+              type="button"
+              aria-label="Like article"
+              onClick={handleLike}
+              className={`p-1.5 rounded-md backdrop-blur-md transition-all cursor-pointer ${
+                isLiked
+                  ? 'bg-red-500 text-white'
+                  : 'bg-black/60 text-white hover:bg-black/80'
+              }`}
             >
-              +{article.tags.length - 2}
-            </span>
-          )}
+              <Heart size={14} fill={isLiked ? 'currentColor' : 'none'} />
+            </button>
+            <button
+              type="button"
+              aria-label="Bookmark article"
+              onClick={handleBookmark}
+              className={`p-1.5 rounded-md backdrop-blur-md transition-all cursor-pointer ${
+                isBookmarked
+                  ? 'bg-[#009FA8] text-[#11134D]'
+                  : 'bg-black/60 text-white hover:bg-black/80'
+              }`}
+            >
+              <BookmarkPlus size={14} fill={isBookmarked ? 'currentColor' : 'none'} />
+            </button>
+            <button
+              type="button"
+              aria-label="Share article"
+              onClick={handleShare}
+              className="p-1.5 rounded-md backdrop-blur-md bg-black/60 text-white hover:bg-black/80 transition-all cursor-pointer"
+            >
+              <Share2 size={14} />
+            </button>
+          </div>
         </div>
 
-        {/* Footer */}
-        <div
-          className="pt-4 border-t border-[var(--color-border)]"
-        >
-          <div className="flex items-center justify-between">
-            {/* Author */}
-            <div className="flex items-center gap-2">
-              {article.author.avatar && (
-                <Image
-                  src={article.author.avatar}
-                  alt={article.author.name}
-                  width={32}
-                  height={32}
-                  loading="lazy"
-                  className="w-8 h-8 rounded-full object-cover border-2 border-emerald-500"
-                />
-              )}
-              <div>
-                <div className="text-xs font-semibold text-[var(--color-text)]">
-                  {article.author.name.split(' ')[0]}
-                </div>
-                <div className="text-xs text-[var(--color-text-muted)]">
-                  {article.publishDate}
-                </div>
-              </div>
+        {/* Card Body */}
+        <div className="p-5 sm:p-6">
+          <h3 className="font-bold text-lg sm:text-xl text-[var(--color-text)] group-hover:text-primary transition-colors line-clamp-2 leading-snug mb-2.5">
+            {article.title}
+          </h3>
+
+          <p className="text-xs sm:text-sm text-[var(--color-text-muted)] line-clamp-2 leading-relaxed mb-4">
+            {article.description}
+          </p>
+
+          {/* Tags */}
+          <div className="flex flex-wrap gap-1.5 mb-2">
+            {article.tags.slice(0, 3).map((tag) => (
+              <span
+                key={tag}
+                className="text-[11px] font-mono px-2 py-0.5 rounded bg-[var(--color-surface-elevated)] text-[var(--color-text-muted)]"
+              >
+                #{tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Card Footer */}
+      <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[var(--color-border)] flex items-center justify-between text-xs text-[var(--color-text-muted)]">
+        <div className="flex items-center gap-2">
+          <div className="w-6 h-6 rounded-full bg-[#009FA8]/20 text-[#009FA8] border border-[#009FA8]/40 flex items-center justify-center text-[10px] font-bold">
+            {article.author.name.charAt(0)}
+          </div>
+          <div>
+            <div className="font-semibold text-[var(--color-text)] leading-tight">
+              {article.author.name}
+            </div>
+            <div className="text-[10px] text-[var(--color-text-muted)]">
+              {article.publishDate}
             </div>
           </div>
         </div>
+
+        <span className="inline-flex items-center gap-1 font-bold text-[#009FA8] group-hover:translate-x-0.5 transition-transform text-xs">
+          Read <ArrowUpRight size={13} />
+        </span>
       </div>
-    </motion.div>
+    </article>
   );
-};
+}

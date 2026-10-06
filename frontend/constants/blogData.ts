@@ -78,7 +78,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     content:
       "React performance optimization is crucial for modern web applications. Learn advanced memoization and lazy loading...",
     category: "Web Development",
-    image: "https://images.unsplash.com/photo-1633356713697-98c78e16bab4?w=800&h=500&fit=crop",
+    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=500&fit=crop",
     author: {
       name: "Aformix",
     },
@@ -102,7 +102,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     content:
       "SEO for SaaS requires a different approach than traditional e-commerce. Discover strategies that drive qualified leads...",
     category: "SEO",
-    image: "https://images.unsplash.com/photo-1460925895917-aae19e938282?w=800&h=500&fit=crop",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=500&fit=crop",
     author: {
       name: "Aformix",
     },
@@ -126,7 +126,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     content:
       "React Native enables developers to build truly cross-platform mobile applications. Learn best practices and patterns...",
     category: "Mobile Apps",
-    image: "https://images.unsplash.com/photo-1512941691920-25beb77ce643?w=800&h=500&fit=crop",
+    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&h=500&fit=crop",
     author: {
       name: "Aformix",
     },
@@ -198,7 +198,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     content:
       "API design is crucial for modern application architecture. Learn RESTful principles and GraphQL best practices...",
     category: "Web Development",
-    image: "https://images.unsplash.com/photo-1633356713697-98c78e16bab4?w=800&h=500&fit=crop",
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=500&fit=crop",
     author: {
       name: "Aformix",
     },
@@ -246,7 +246,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     content:
       "Security is paramount for SaaS applications. Implement these essential practices to protect user data and comply...",
     category: "SaaS",
-    image: "https://images.unsplash.com/photo-1633356713697-98c78e16bab4?w=800&h=500&fit=crop",
+    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=500&fit=crop",
     author: {
       name: "Aformix",
     },

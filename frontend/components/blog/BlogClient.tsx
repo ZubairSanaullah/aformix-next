@@ -2,15 +2,15 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X } from 'lucide-react';
-import HeroSection from "./HeroSection";
-import FeaturedArticles from "./FeaturedArticles";
-import SearchFiltering from "./SearchFiltering";
-import LatestArticles from "./LatestArticles";
-import TrendingTopics from "./TrendingTopics";
-import NewsletterSection from "./NewsletterSection";
-import useReveal from "@/hooks/useReveal";
-import type { BlogArticle } from "@/constants/blogData";
+import { X, Clock, Calendar, Share2 } from 'lucide-react';
+import HeroSection from './HeroSection';
+import FeaturedArticles from './FeaturedArticles';
+import SearchFiltering from './SearchFiltering';
+import LatestArticles from './LatestArticles';
+import TrendingTopics from './TrendingTopics';
+import NewsletterSection from './NewsletterSection';
+import useReveal from '@/hooks/useReveal';
+import type { BlogArticle } from '@/constants/blogData';
 import Image from 'next/image';
 
 export default function BlogClient() {
@@ -21,7 +21,7 @@ export default function BlogClient() {
 
   useReveal();
 
-  // Handle article modal
+  // Prevent background scrolling when modal is open
   useEffect(() => {
     if (selectedArticle) {
       document.body.style.overflow = 'hidden';
@@ -52,17 +52,45 @@ export default function BlogClient() {
 
   return (
     <>
+      {/* Scoped navigation readability override for blog page */}
+      <style>{`
+        body:has(#blog-hero) header nav .nav-link {
+          color: #11134D !important;
+        }
+        body:has(#blog-hero) header nav a > p,
+        body:has(#blog-hero) header nav p {
+          color: #11134D !important;
+        }
+        body:has(#blog-hero) header nav .nav-link svg {
+          color: #11134D !important;
+          stroke: #11134D !important;
+        }
+        body:has(#blog-hero) header nav button:not(.nav-cta-ways-to-work) {
+          color: #11134D !important;
+          border-color: rgba(17, 19, 77, 0.20) !important;
+        }
+        body:has(#blog-hero) header nav button:not(.nav-cta-ways-to-work) svg {
+          color: #11134D !important;
+          stroke: #11134D !important;
+        }
+        body:has(#blog-hero) header nav .shadow-2xl {
+          background-color: rgba(244, 241, 234, 0.92) !important;
+          backdrop-filter: blur(20px) !important;
+          border-color: rgba(17, 19, 77, 0.10) !important;
+          box-shadow: 0 10px 30px -5px rgba(17, 19, 77, 0.08) !important;
+        }
+      `}</style>
+
       <main className="bg-[var(--color-bg)] text-[var(--color-text)] min-h-screen">
         {/* Hero Section */}
         <HeroSection
           onExplore={handleExplore}
           onSubscribe={handleSubscribe}
+          onArticleClick={setSelectedArticle}
         />
 
         {/* Featured Articles */}
-        <FeaturedArticles
-          onArticleClick={setSelectedArticle}
-        />
+        <FeaturedArticles onArticleClick={setSelectedArticle} />
 
         {/* Search & Filtering */}
         <div id="search-section">
@@ -92,11 +120,11 @@ export default function BlogClient() {
           <NewsletterSection />
         </div>
 
-        {/* Article Modal */}
+        {/* Article Reader Modal */}
         <AnimatePresence>
           {selectedArticle && (
             <motion.div
-              className="fixed inset-0 z-50 flex items-center justify-center p-4"
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -104,117 +132,108 @@ export default function BlogClient() {
             >
               {/* Backdrop */}
               <motion.div
-                className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+                className="absolute inset-0 bg-[#0B0C38]/70 backdrop-blur-md"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
               />
 
-              {/* Modal Content */}
+              {/* Modal Container */}
               <motion.div
-                className="relative max-w-4xl w-full max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl bg-[var(--color-surface)] border border-[var(--color-border)]"
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                className="relative max-w-4xl w-full max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl bg-[var(--color-surface)] border border-[var(--color-border)] z-10"
+                initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                transition={{ duration: 0.3 }}
+                exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                transition={{ duration: 0.25 }}
                 onClick={(e) => e.stopPropagation()}
               >
-                {/* Close Button */}
-                <motion.button
+                {/* Floating Close Button */}
+                <button
+                  type="button"
+                  aria-label="Close article modal"
                   onClick={() => setSelectedArticle(null)}
-                  className="sticky top-6 right-6 z-10 p-2 rounded-full transition-all bg-[var(--color-surface-elevated)] hover:bg-[var(--color-border)] text-[var(--color-text)]"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.9 }}
+                  className="sticky top-6 right-6 z-20 float-right p-2.5 rounded-full transition-all bg-[var(--color-surface-elevated)] hover:bg-[var(--color-border)] text-[var(--color-text)] border border-[var(--color-border)] shadow-md cursor-pointer ml-auto mb-2"
                 >
-                  <X size={24} />
-                </motion.button>
+                  <X size={20} />
+                </button>
 
                 {/* Article Content */}
-                <article className="p-8 md:p-12">
-                  {/* Featured Image */}
-                  <div className="mb-8 rounded-2xl overflow-hidden h-96">
+                <article className="p-6 sm:p-10 md:p-12 clear-both">
+                  {/* Featured Cover Image */}
+                  <div className="mb-8 rounded-2xl overflow-hidden h-64 sm:h-80 md:h-96 relative bg-slate-200">
                     <Image
-                        src={selectedArticle.image}
-                        alt={selectedArticle.title}
-                        width={1200}
-                        height={600}
-                        className="w-full h-full object-cover"
+                      src={selectedArticle.image}
+                      alt={selectedArticle.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 850px"
+                      className="w-full h-full object-cover"
+                      priority
                     />
                   </div>
 
                   {/* Metadata */}
-                  <div className="flex flex-wrap items-center gap-4 mb-6">
-                    <span
-                      className="px-4 py-2 rounded-full font-semibold text-sm bg-gradient-to-r from-emerald-500 to-cyan-500 text-white"
-                    >
+                  <div className="flex flex-wrap items-center gap-3 mb-6">
+                    <span className="px-3.5 py-1.5 rounded-md font-bold text-xs uppercase tracking-wider bg-[#009FA8] text-[#11134D] shadow-sm">
                       {selectedArticle.category}
                     </span>
-                    <span className="text-[var(--color-text-muted)]">
+                    <span className="inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] font-medium">
+                      <Clock size={13} />
                       {selectedArticle.readingTime} read
                     </span>
-                    <span className="text-[var(--color-text-muted)]">
+                    <span className="inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] font-medium">
+                      <Calendar size={13} />
                       {selectedArticle.publishDate}
                     </span>
                   </div>
 
-                  {/* Title */}
-                  <h1
-                    className="text-4xl md:text-5xl font-bold mb-6 leading-tight text-[var(--color-text)]"
-                  >
+                  {/* Article Title */}
+                  <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 leading-tight text-[var(--color-text)] font-outfit">
                     {selectedArticle.title}
                   </h1>
 
-                  {/* Author Info */}
-                  <div className="flex items-center gap-4 py-6 border-b border-[var(--color-border)]">
-                    {selectedArticle.author.avatar && (
-                      <Image
-                        src={selectedArticle.author.avatar}
-                        alt={selectedArticle.author.name}
-                        width={48}
-                        height={48}
-                        className="w-12 h-12 rounded-full object-cover border-2 border-emerald-500"
-                      />
-                    )}
+                  {/* Author Card */}
+                  <div className="flex items-center gap-4 py-5 border-y border-[var(--color-border)] my-6">
+                    <div className="w-12 h-12 rounded-full bg-[#009FA8]/20 border-2 border-[#009FA8] flex items-center justify-center font-bold text-sm text-[var(--color-text)]">
+                      {selectedArticle.author.name.charAt(0)}
+                    </div>
                     <div>
-                      <div className="font-bold text-[var(--color-text)]">
+                      <div className="font-bold text-sm sm:text-base text-[var(--color-text)]">
                         {selectedArticle.author.name}
                       </div>
-                      {selectedArticle.author.bio && (
-                        <div className="text-[var(--color-text-muted)]">
-                          {selectedArticle.author.bio}
-                        </div>
-                      )}
+                      <div className="text-xs text-[var(--color-text-muted)]">
+                        Product Studio Engineering &amp; Architecture
+                      </div>
                     </div>
                   </div>
 
-                  {/* Description */}
-                  <p className="text-lg my-8 leading-relaxed text-[var(--color-text-muted)]">
+                  {/* Lead Summary */}
+                  <p className="text-base sm:text-lg my-6 leading-relaxed text-[var(--color-text)] font-medium">
                     {selectedArticle.description}
                   </p>
 
-                  {/* Full Content */}
-                  <div className="prose prose-lg max-w-none mb-8 dark:prose-invert">
-                    <p className="leading-relaxed text-[var(--color-text-muted)]">
-                      {selectedArticle.content}
+                  {/* Article Body */}
+                  <div className="space-y-4 text-sm sm:text-base leading-relaxed text-[var(--color-text-muted)]">
+                    <p>{selectedArticle.content}</p>
+
+                    <p>
+                      This article explores key insights, architectural blueprints, and practical techniques to help you design, rebuild, and scale systems in {selectedArticle.category.toLowerCase()}. Whether you are starting with a greenfield product or optimizing existing enterprise systems, focusing on resilient foundations guarantees long-term maintainability.
                     </p>
 
-                    {/* Placeholder for more detailed content */}
-                    <p className="leading-relaxed mt-6 text-[var(--color-text-muted)]">
-                      This comprehensive article explores key insights and practical strategies to help you succeed in {selectedArticle.category.toLowerCase()}. Whether you're just starting out or looking to optimize your existing approach, you'll find valuable takeaways that you can implement immediately.
-                    </p>
-
-                    <p className="leading-relaxed mt-6 text-[var(--color-text-muted)]">
-                      Throughout this guide, we'll examine real-world examples, industry trends, and expert recommendations that have proven effective. By the end, you'll have a clear understanding of best practices and actionable steps to take your strategy to the next level.
+                    <p>
+                      Throughout our work at Aformix, we build software products and handle selected engineering engagements. By sharing our patterns openly, we aim to contribute tangible blueprints to the product engineering community.
                     </p>
                   </div>
 
                   {/* Tags */}
-                  <div className="mb-8 pt-8 border-t border-[var(--color-border)]">
-                    <div className="flex flex-wrap gap-3">
+                  <div className="mt-8 pt-6 border-t border-[var(--color-border)]">
+                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--color-text-muted)] mb-3">
+                      Tags
+                    </div>
+                    <div className="flex flex-wrap gap-2">
                       {selectedArticle.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-4 py-2 rounded-full text-sm font-medium bg-[var(--color-surface-elevated)] text-[var(--color-text-muted)] hover:bg-[var(--color-border)]"
+                          className="px-3 py-1.5 rounded-md text-xs font-mono font-medium bg-[var(--color-surface-elevated)] text-[var(--color-text-muted)] border border-[var(--color-border)]"
                         >
                           #{tag}
                         </span>
@@ -222,16 +241,20 @@ export default function BlogClient() {
                     </div>
                   </div>
 
-                  {/* Actions */}
-                  <div className="flex items-center gap-4 py-8 border-t border-[var(--color-border)]">
-                    <span className="text-[var(--color-text-muted)]">Share this article:</span>
-                    <button className="px-4 py-2 rounded-lg font-medium bg-[var(--color-surface-elevated)] text-[var(--color-text-muted)] hover:bg-[var(--color-border)]">
-                      Twitter
-                    </button>
-                    <button className="px-4 py-2 rounded-lg font-medium bg-[var(--color-surface-elevated)] text-[var(--color-text-muted)] hover:bg-[var(--color-border)]">
-                      LinkedIn
-                    </button>
-                    <button className="px-4 py-2 rounded-lg font-medium bg-[var(--color-surface-elevated)] text-[var(--color-text-muted)] hover:bg-[var(--color-border)]">
+                  {/* Social Sharing */}
+                  <div className="flex flex-wrap items-center gap-3 pt-6 mt-6 border-t border-[var(--color-border)] text-xs">
+                    <span className="font-mono font-bold uppercase text-[var(--color-text-muted)] flex items-center gap-1.5">
+                      <Share2 size={13} /> Share article:
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (typeof navigator !== 'undefined' && navigator.clipboard) {
+                          navigator.clipboard.writeText(window.location.href);
+                        }
+                      }}
+                      className="px-3.5 py-1.5 rounded-lg font-semibold bg-[var(--color-surface-elevated)] hover:bg-[var(--color-border)] text-[var(--color-text)] border border-[var(--color-border)] transition-colors cursor-pointer"
+                    >
                       Copy Link
                     </button>
                   </div>
@@ -243,4 +266,4 @@ export default function BlogClient() {
       </main>
     </>
   );
-};
+}

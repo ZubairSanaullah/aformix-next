@@ -1,185 +1,136 @@
 'use client';
 
-import { useState, type FormEvent } from "react";
-import { motion } from 'framer-motion';
+import React, { useState, type FormEvent } from 'react';
 import { Mail, CheckCircle, ArrowRight } from 'lucide-react';
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 },
-    },
-  };
-
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubscribe = async (
-    e: FormEvent<HTMLFormElement>
-  ) => {
-
+  const handleSubscribe = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
 
     // Simulate subscription
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
     setIsSubmitted(true);
     setEmail('');
     setIsLoading(false);
 
-    // Reset after 3 seconds
-    setTimeout(() => setIsSubmitted(false), 3000);
+    // Reset after 4 seconds
+    setTimeout(() => setIsSubmitted(false), 4000);
   };
 
   return (
-    <section className="reveal section-padding relative w-full">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] -z-10"></div>
-      
-      <div className="max-w-4xl mx-auto px-6 relative z-10">
-        <motion.div
-          className="relative"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-        >
-          {/* Main Container */}
-          <div className="card-premium relative rounded-3xl p-12 md:p-16">
-            {/* Content */}
-            <motion.div className="text-center mb-12" variants={containerVariants}>
-              {/* Icon */}
-              <motion.div
-                className="w-16 h-16 rounded-full mx-auto mb-6 flex items-center justify-center bg-gradient-to-br from-emerald-500 to-cyan-500 shadow-[0_0_20px_rgba(49,185,143,0.4)]"
-                variants={itemVariants}
-                whileHover={{ scale: 1.1, rotate: 360 }}
-                transition={{ rotate: { duration: 0.6 } }}
-              >
-                <Mail size={32} className="text-white" />
-              </motion.div>
+    <section className="reveal section-padding relative w-full overflow-hidden" aria-labelledby="newsletter-heading">
+      <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
+        {/* Signature Folio Navy Plate Card */}
+        <div className="relative rounded-3xl p-8 sm:p-14 lg:p-16 overflow-hidden shadow-2xl bg-[#11134D] border border-[#11134D]/30 text-[#F4F1EA]">
+          {/* Architectural Grid Overlay */}
+          <div
+            className="absolute inset-0 pointer-events-none bg-[size:28px_28px] bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)]"
+            aria-hidden="true"
+          />
 
-              {/* Heading */}
-              <motion.h2
-                className="heading-2 !mb-4"
-                variants={itemVariants}
-              >
-                Get Industry Insights
-              </motion.h2>
-            </motion.div>
+          {/* Ambient Subtle Teal Glow */}
+          <div
+            className="absolute top-0 right-0 w-80 h-80 rounded-full bg-[#009FA8]/15 blur-3xl pointer-events-none"
+            aria-hidden="true"
+          />
 
-            {/* Subscription Form */}
-            <motion.form
-              onSubmit={handleSubscribe}
-              className="max-w-md mx-auto mb-8 relative z-20"
-              variants={itemVariants}
+          <div className="relative z-10 text-center max-w-2xl mx-auto">
+            {/* Mail Icon Badge */}
+            <div className="w-14 h-14 rounded-2xl bg-[#009FA8]/15 border border-[#009FA8]/30 flex items-center justify-center text-[#009FA8] mx-auto mb-6 shadow-sm">
+              <Mail size={26} />
+            </div>
+
+            {/* Eyebrow */}
+            <span className="font-mono text-xs font-bold tracking-widest uppercase text-[#009FA8] mb-3 inline-block">
+              EDITORIAL DISPATCH
+            </span>
+
+            {/* Heading */}
+            <h2
+              id="newsletter-heading"
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#F4F1EA] mb-4 font-outfit"
             >
-              <div className="relative flex flex-col sm:flex-row gap-4">
-                {/* Email Input */}
-                <div className="flex-1">
-                  <input
-                    type="email"
-                    autoComplete="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="your@email.com"
-                    required
-                    className="input-field w-full py-4 px-5 text-lg"
-                  />
-                </div>
+              Get Engineering &amp; Product Insights
+            </h2>
 
-                {/* Submit Button */}
-                <motion.button
+            {/* Subline */}
+            <p className="text-[#A5A8C7] text-base sm:text-lg leading-relaxed mb-8">
+              Straightforward perspectives on architecture, software systems, and product engineering.
+              Delivered periodically, zero noise.
+            </p>
+
+            {/* Form */}
+            <form onSubmit={handleSubscribe} className="max-w-lg mx-auto mb-6">
+              <div className="flex flex-col sm:flex-row gap-3">
+                <input
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email address..."
+                  required
+                  className="flex-1 bg-[#0B0C38] border border-white/20 text-[#F4F1EA] placeholder-[#A5A8C7]/60 rounded-xl px-5 py-4 text-sm sm:text-base focus:border-[#009FA8] focus:ring-1 focus:ring-[#009FA8] outline-none transition-all shadow-inner"
+                />
+                <button
                   type="submit"
                   disabled={isLoading || isSubmitted}
                   aria-live="polite"
-                  className={`btn-primary flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer ${
-                    isSubmitted ? '!bg-emerald-500 !text-white' : ''
+                  className={`inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl font-bold text-xs sm:text-sm tracking-widest uppercase transition-all whitespace-nowrap cursor-pointer shadow-md ${
+                    isSubmitted
+                      ? 'bg-emerald-500 text-white'
+                      : 'bg-[#009FA8] text-[#11134D] hover:bg-[#008F9C]'
                   }`}
-                  whileHover={{ scale: isSubmitted ? 1 : 1.05 }}
-                  whileTap={{ scale: 0.95 }}
                 >
                   {isSubmitted ? (
                     <>
-                      <CheckCircle size={20} />
+                      <CheckCircle size={18} />
                       <span>Subscribed!</span>
                     </>
                   ) : isLoading ? (
                     <>
-                      <motion.div
-                        className="w-5 h-5 border-2 border-white border-t-transparent rounded-full"
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 1, repeat: Infinity }}
-                      />
-                      <span>Subscribing...</span>
+                      <div className="w-4 h-4 border-2 border-[#11134D] border-t-transparent rounded-full animate-spin" />
+                      <span>Sending...</span>
                     </>
                   ) : (
                     <>
                       <span>Subscribe</span>
-                      <ArrowRight size={20} />
+                      <ArrowRight size={16} />
                     </>
                   )}
-                </motion.button>
+                </button>
+              </div>
+              <p className="text-xs text-[#A5A8C7]/75 mt-3">
+                We value your time and attention. Unsubscribe with a single click anytime.
+              </p>
+            </form>
+
+            {/* Benefits */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-10 text-left">
+              <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10">
+                <div className="text-2xl mb-2" aria-hidden="true">📐</div>
+                <div className="font-bold text-sm text-[#F4F1EA] mb-1">Architectural Blueprints</div>
+                <div className="text-xs text-[#A5A8C7] leading-relaxed">
+                  Real patterns and codebase designs from active systems and production builds.
+                </div>
               </div>
 
-              {/* Privacy Message */}
-              <motion.p
-                className="text-sm mt-5 text-center text-[var(--color-text-muted)]"
-                variants={itemVariants}
-              >
-                We respect your privacy. Unsubscribe anytime.
-              </motion.p>
-            </motion.form>
-
-            {/* Benefits List */}
-            <motion.div
-              className="mt-12 grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto"
-              variants={containerVariants}
-            >
-              {[
-                {
-                  icon: '📧',
-                  title: 'Curated Content',
-                  description: 'Hand-picked articles and insights delivered to your inbox',
-                },
-                {
-                  icon: '⚡',
-                  title: 'Weekly Digest',
-                  description: 'Stay updated with the latest trends without information overload',
-                },
-              ].map((benefit) => (
-                <motion.div
-                  key={benefit.title}
-                  className="p-6 rounded-2xl border bg-[var(--color-surface)] border-[var(--color-border)] shadow-md hover:border-primary transition-colors duration-300"
-                  variants={itemVariants}
-                >
-                  <div className="text-3xl mb-4">{benefit.icon}</div>
-                  <h4 className="font-bold text-lg mb-2 text-[var(--color-text)]">
-                    {benefit.title}
-                  </h4>
-                  <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">
-                    {benefit.description}
-                  </p>
-                </motion.div>
-              ))}
-            </motion.div>
+              <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10">
+                <div className="text-2xl mb-2" aria-hidden="true">⚡</div>
+                <div className="font-bold text-sm text-[#F4F1EA] mb-1">No Fluff or Spam</div>
+                <div className="text-xs text-[#A5A8C7] leading-relaxed">
+                  High-signal writeups on SaaS, engineering tradeoffs, and lessons learned.
+                </div>
+              </div>
+            </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
-};
+}

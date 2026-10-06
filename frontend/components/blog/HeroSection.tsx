@@ -1,246 +1,212 @@
 'use client';
 
-import { useRef } from "react";
-import gsap from "gsap";
-import Image from "next/image";
-import { BLOG_ARTICLES } from "@/constants/blogData";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { ArrowRight, BookOpen } from 'lucide-react';
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-/* ───────────────────── Background Particles ───────────────────── */
-const ParticleField = () => {
-  const particles = Array.from({ length: 40 }, (_, i) => ({
-    id: i,
-    x: (i * 17) % 100,
-    y: (i * 29) % 100,
-    size: 1 + (i % 4),
-    duration: 20 + (i % 15),
-    delay: (i % 10) * 0.5,
-    opacity: 0.15 + (i % 4) * 0.05,
-  }));
-
-  return (
-    <div className="hero-particles" aria-hidden="true">
-      {particles.map((p) => (
-        <div
-          key={p.id}
-          className="hero-particle"
-          style={{
-            left: `${p.x}%`,
-            top: `${p.y}%`,
-            width: `${p.size}px`,
-            height: `${p.size}px`,
-            opacity: p.opacity,
-            animationDuration: `${p.duration}s`,
-            animationDelay: `${p.delay}s`,
-          }}
-        />
-      ))}
-    </div>
-  );
-};
+import React, { useRef } from 'react';
+import Image from 'next/image';
+import { ArrowRight, BookOpen, Clock, ArrowUpRight } from 'lucide-react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { BLOG_ARTICLES } from '@/constants/blogData';
+import type { BlogArticle } from '@/constants/blogData';
+import styles from './blog-hero.module.css';
 
 interface HeroSectionProps {
   onExplore: () => void;
   onSubscribe: () => void;
+  onArticleClick?: (article: BlogArticle) => void;
 }
 
-const HeroSection: React.FC<HeroSectionProps> = ({ onExplore, onSubscribe }) => {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const featuredArticles = BLOG_ARTICLES.filter(
-    article => article.featured
-  ).slice(0, 3);
+const HeroSection: React.FC<HeroSectionProps> = ({
+  onExplore,
+  onSubscribe,
+  onArticleClick,
+}) => {
+  const heroRef = useRef<HTMLElement>(null);
+  const featuredArticles = BLOG_ARTICLES.filter((article) => article.featured);
+  const leadArticle = featuredArticles[0] || BLOG_ARTICLES[0];
+  const sideArticles = featuredArticles.slice(1, 3);
 
-  // Mouse move handler for premium 3D parallax layers
-  const handleMouseMove = (e: React.MouseEvent) => {
-    const hero = heroRef.current;
-    if (!hero) return;
-    const rect = hero.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 to 0.5
-    const y = (e.clientY - rect.top) / rect.height - 0.5; // -0.5 to 0.5
+  useGSAP(
+    () => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-    // Apply values to CSS custom variables for performant CSS transition transforms
-    hero.style.setProperty("--mouse-x", x.toFixed(4));
-    hero.style.setProperty("--mouse-y", y.toFixed(4));
-  };
-
-  const handleMouseLeave = () => {
-    const hero = heroRef.current;
-    if (!hero) return;
-    // Reset values smoothly
-    gsap.to(hero, {
-      "--mouse-x": 0,
-      "--mouse-y": 0,
-      duration: 0.8,
-      ease: "power2.out",
-    });
-  };
-
-  useGSAP(() => {
-    // Entrance Timeline
-    const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-
-    tl.fromTo(".hero-badge", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 })
-      .fromTo(".hero-title-chunk", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.1 }, "-=0.5")
-      .fromTo(".hero-description", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, "-=0.5")
-      .fromTo(".hero-cta-btn", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.12 }, "-=0.4")
-      .fromTo(".floating-card-ui", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, stagger: 0.12, ease: "back.out(1.6)" }, "-=0.7");
-
-    // Scroll ScrollTrigger Animations
-    // 1. Floating cards fly upward at staggered speeds
-    gsap.to(".floating-card-ui--1", {
-      y: -150,
-      x: -20,
-      scrollTrigger: {
-        trigger: heroRef.current!,
-        start: "top top",
-        end: "bottom top",
-        scrub: 0.8,
-      }
-    });
-
-    gsap.to(".floating-card-ui--2", {
-      y: -180,
-      x: 10,
-      scrollTrigger: {
-        trigger: heroRef.current!,
-        start: "top top",
-        end: "bottom top",
-        scrub: 1,
-      }
-    });
-
-    gsap.to(".floating-card-ui--3", {
-      y: -130,
-      x: -15,
-      scrollTrigger: {
-        trigger: heroRef.current!,
-        start: "top top",
-        end: "bottom top",
-        scrub: 0.9,
-      }
-    });
-
-  }, { scope: heroRef });
+      tl.fromTo(
+        '.blog-hero-eyebrow',
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6 }
+      )
+        .fromTo(
+          '.blog-hero-title',
+          { y: 30, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.8 },
+          '-=0.4'
+        )
+        .fromTo(
+          '.blog-hero-desc',
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.7 },
+          '-=0.5'
+        )
+        .fromTo(
+          '.blog-hero-cta',
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, stagger: 0.1 },
+          '-=0.4'
+        )
+        .fromTo(
+          '.blog-hero-plate',
+          { y: 35, opacity: 0, scale: 0.98 },
+          { y: 0, opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' },
+          '-=0.6'
+        );
+    },
+    { scope: heroRef }
+  );
 
   return (
     <section
       ref={heroRef}
       id="blog-hero"
-      className="hero-section"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      className={styles.heroSection}
       aria-label="Blog Hero section"
     >
-      {/* ── Background Design Layers ── */}
-      <div className="hero-bg-grid" aria-hidden="true" />
-      <div className="hero-bg-glow hero-bg-glow--1" aria-hidden="true" />
-      <div className="hero-bg-glow hero-bg-glow--2" aria-hidden="true" />
-      <div className="hero-bg-glow hero-bg-glow--3" aria-hidden="true" />
-      <div className="hero-bg-streak hero-bg-streak--1" aria-hidden="true" />
-      <div className="hero-bg-streak hero-bg-streak--2" aria-hidden="true" />
-      <ParticleField />
+      {/* Subtle light architectural grid overlay matching homepage */}
+      <div className={styles.pageGrid} aria-hidden="true" />
 
-      {/* ── Main Content Container ── */}
-      <div className="hero-container">
-        <div className="hero-grid">
-
-          {/* LEFT SIDE: Brand & Value Prop */}
-          <div className="hero-left">
-            {/* Premium Badge */}
-            <div className="hero-badge">
-              <span className="hero-badge-pulse" />
-              <span className="hero-badge-text">INSIGHTS & INNOVATION</span>
+      {/* Main Content Container */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* LEFT COLUMN: EDITORIAL COPY & CTAS */}
+          <div className="lg:col-span-7 flex flex-col justify-center">
+            {/* Eyebrow Badge */}
+            <div className="blog-hero-eyebrow mb-5">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold tracking-widest uppercase bg-[#009FA8]/10 text-[#009FA8] border border-[#009FA8]/25">
+                <span className="w-2 h-2 rounded-full bg-[#009FA8] animate-pulse" />
+                INSIGHTS &amp; PERSPECTIVES
+              </span>
             </div>
 
-            {/* Headline */}
-            <h1 className="hero-headline">
-              <span className="hero-title-chunk">Insights,</span>
-              <br />
-              <span className="hero-headline-gradient">
-                <span className="hero-title-chunk">Innovation</span>
-              </span>
-              <br />
-              <span className="hero-title-chunk">& Digital Growth</span>
+            {/* Editorial Headline */}
+            <h1 className="blog-hero-title text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[var(--color-text)] leading-[1.08] mb-6 font-outfit">
+              Insights, innovation, and digital product{' '}
+              <span className="text-[#009FA8]">engineering</span>.
             </h1>
 
-            {/* Subheadline */}
-            <p className="hero-description">
-              Expert insights on web development, SaaS, SEO, business growth, and emerging technologies
-              that shape the future of digital innovation.
+            {/* Supporting Copy */}
+            <p className="blog-hero-desc text-[var(--color-text-muted)] text-base sm:text-lg lg:text-xl max-w-xl leading-relaxed mb-8">
+              Engineering patterns, architectural blueprints, SaaS strategies,
+              and firsthand lessons from building software products in the open.
             </p>
 
-            {/* CTA Buttons */}
-            <div className="hero-cta-group">
-              <button type="button" onClick={onExplore} className="hero-cta-btn hero-cta-primary">
+            {/* CTAs */}
+            <div className="blog-hero-cta flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={onExplore}
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm tracking-widest uppercase bg-[#009FA8] text-[#11134D] hover:bg-[#008F9C] transition-all shadow-sm hover:shadow-md cursor-pointer"
+              >
                 <span>Explore Articles</span>
-                <ArrowRight size={18} className="hero-cta-arrow" />
+                <ArrowRight size={16} />
               </button>
-              <button type="button" onClick={onSubscribe} className="hero-cta-btn hero-cta-secondary">
-                <span>Subscribe</span>
+              <button
+                type="button"
+                onClick={onSubscribe}
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm tracking-widest uppercase border-2 border-[var(--color-border)] hover:border-[#11134D] dark:hover:border-white text-[var(--color-text)] hover:text-[#009FA8] transition-all cursor-pointer bg-transparent"
+              >
+                <span>Newsletter</span>
                 <BookOpen size={16} />
               </button>
             </div>
-
-            </div>
-
-          {/* RIGHT SIDE: Visual Centerpiece */}
-          <div className="hero-right">
-            {/* Floating UI Elements / Glassmorphism Cards */}
-            {featuredArticles.map((article, index) => (
-              <div 
-                key={article.id} 
-                className={`floating-card-ui floating-card-ui--${index + 1} cursor-pointer group`}
-                style={{
-                  width: '240px',
-                  padding: '12px',
-                  top: index === 0 ? '10%' : index === 1 ? '40%' : 'auto',
-                  bottom: index === 2 ? '10%' : 'auto',
-                  left: index === 1 ? '-20px' : 'auto',
-                  right: index !== 1 ? (index === 0 ? '-10px' : '10px') : 'auto',
-                  zIndex: 20 - index,
-                }}
-              >
-                {/* Card Image */}
-                <div className="relative h-32 mb-3 rounded-xl overflow-hidden bg-gradient-to-br from-emerald-400 to-purple-600">
-                  <Image
-                    src={article.image}
-                    alt={article.title}
-                    fill
-                    sizes="(max-width:768px) 220px, 240px"
-                    className="object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  
-                  {/* Category Badge */}
-                  <div className="absolute top-2 left-2">
-                    <span className="px-2 py-1 bg-emerald-500 text-white text-[10px] font-bold rounded-full">
-                      {article.category}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Card Content */}
-                <div className="px-1 pb-1">
-                  <h3 className="font-bold text-sm line-clamp-2 mb-2 text-white">
-                    {article.title}
-                  </h3>
-                  
-                  {/* Meta Info */}
-                  <div className="flex items-center justify-between text-[10px] text-slate-400">
-                    <span>{article.author.name}</span>
-                    <span>{article.readingTime}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
           </div>
 
+          {/* RIGHT COLUMN: SIGNATURE EDITORIAL FOLIO PLATE */}
+          <div className="lg:col-span-5 blog-hero-plate">
+            <div className={styles.stagePlate}>
+              {/* Architectural Grid Overlay on Stage Plate */}
+              <div className={styles.stageGrid} aria-hidden="true" />
+
+              {/* Stage Header Tab */}
+              <div className={styles.stageHeader}>
+                <span className="font-semibold text-[11px] tracking-wider text-[#A5A8C7]">
+                  FIG.01 // EDITORIAL DISPATCH
+                </span>
+                <span className={styles.stageBadge}>CURATED</span>
+              </div>
+
+              {/* Plate Body */}
+              <div className="p-5 sm:p-6 relative z-10 flex flex-col gap-4">
+                {/* Lead Story Paper Card */}
+                {leadArticle && (
+                  <div
+                    onClick={() => onArticleClick && onArticleClick(leadArticle)}
+                    className={`${styles.leadArticlePaper} p-4 sm:p-5 cursor-pointer block group`}
+                  >
+                    <div className="relative h-36 sm:h-40 w-full rounded-xl overflow-hidden mb-3.5 bg-slate-200">
+                      <Image
+                        src={leadArticle.image}
+                        alt={leadArticle.title}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 420px"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        priority
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                      <div className="absolute top-2.5 left-2.5">
+                        <span className="px-2.5 py-1 bg-[#009FA8] text-[#11134D] text-[10px] font-extrabold uppercase tracking-wider rounded-md shadow-sm">
+                          {leadArticle.category}
+                        </span>
+                      </div>
+                      <div className="absolute bottom-2.5 right-2.5">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-black/60 backdrop-blur-md text-white text-[10px] font-medium rounded-md">
+                          <Clock size={10} />
+                          {leadArticle.readingTime}
+                        </span>
+                      </div>
+                    </div>
+
+                    <h2 className="font-bold text-base sm:text-lg line-clamp-2 text-[#11134D] group-hover:text-[#009FA8] transition-colors leading-snug mb-2">
+                      {leadArticle.title}
+                    </h2>
+
+                    <div className="flex items-center justify-between text-xs text-[#535978] pt-2 border-t border-[rgba(17,19,77,0.08)]">
+                      <span>By {leadArticle.author.name}</span>
+                      <span className="inline-flex items-center gap-1 font-bold text-[#009FA8] group-hover:translate-x-0.5 transition-transform">
+                        Read story <ArrowUpRight size={12} />
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Secondary Mini Dispatches */}
+                <div className="flex flex-col gap-2">
+                  {sideArticles.map((article) => (
+                    <div
+                      key={article.id}
+                      onClick={() => onArticleClick && onArticleClick(article)}
+                      className={`${styles.miniCard} p-3 cursor-pointer flex items-center justify-between gap-3 group`}
+                    >
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="text-[10px] font-bold text-[#009FA8] uppercase tracking-wider">
+                            {article.category}
+                          </span>
+                          <span className="text-[10px] text-[#A5A8C7]">
+                            • {article.readingTime}
+                          </span>
+                        </div>
+                        <h3 className="text-xs sm:text-sm font-semibold text-[#F4F1EA] group-hover:text-[#009FA8] transition-colors truncate">
+                          {article.title}
+                        </h3>
+                      </div>
+                      <ArrowUpRight
+                        size={15}
+                        className="text-[#A5A8C7] group-hover:text-[#009FA8] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

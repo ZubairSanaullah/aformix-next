@@ -13,6 +13,18 @@ interface UseFolioTimelineOptions {
 const CARD_SEATED_X = 370;
 const KEY_TAB_CORRECT_X = 22;
 
+// Waiting card + dashed outline start here (moved 125 -> 140 so Orbit's resting hand stays clear of it).
+const CARD_START_X = 140;
+// Orbit rig x positions (rig is scale 0.92; pull tab sits at world x 46..80).
+const ORBIT_START_X = 72; // KF01 rest / loop reset: head and hands clear of the pull tab
+const ORBIT_TAB_X = 62; // KF02-KF04 at the tab: fingertips ~14 units inside the paper edge, head clear of the tab
+const ORBIT_PICKUP_X = CARD_START_X - 30; // KF05 pick-up (same offset to the card as before)
+
+// QA hooks (?kf=KFxx, window.__folioTimeline, window.__seekKeyframe) are dev-only.
+// To enable them on a preview/production build, set NEXT_PUBLIC_FOLIO_QA=1 at build time.
+const QA_HOOKS_ENABLED =
+  process.env.NODE_ENV !== 'production' || process.env.NEXT_PUBLIC_FOLIO_QA === '1';
+
 export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptions) => {
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [currentKeyframe, setCurrentKeyframe] = useState<string>('KF01');
@@ -41,10 +53,11 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg || isReducedMotion) {
-      // Reduced motion: Ensure scene is resolved to static KF09 state immediately
+      // Reduced motion: Ensure scene is resolved to static KF09 state immediately.
+      // Panels use y: 0 so the static frame matches the risen panels at the end of the animation.
       if (svg) {
-        gsap.set('#browserPanel', { x: 52, y: 64, scaleY: 1, opacity: 1 });
-        gsap.set('#phonePanel', { x: 246, y: 50, scaleY: 1, opacity: 1 });
+        gsap.set('#browserPanel', { x: 52, y: 0, scaleY: 1, opacity: 1 });
+        gsap.set('#phonePanel', { x: 246, y: 0, scaleY: 1, opacity: 1 });
         gsap.set('#linkageStrip', { scaleX: 1, opacity: 1 });
         gsap.set('#componentCard', { x: CARD_SEATED_X, y: 255, scaleX: 1, rotation: 0, opacity: 1 });
         gsap.set('#cardKeyTab', { x: KEY_TAB_CORRECT_X });
@@ -104,7 +117,7 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     gsap.set('#pullTabGroup', { x: 0 });
     gsap.set('#componentCard', {
       transformOrigin: '24px 11px',
-      x: 125,
+      x: CARD_START_X,
       y: 256,
       scaleX: 1,
       rotation: 0,
@@ -134,7 +147,7 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     gsap.set('#gapBracketGroup', { opacity: 0 });
 
     // Orbit Rig initial position and posture
-    gsap.set('#orbitRig', { x: 62, y: 186, scale: 0.92 });
+    gsap.set('#orbitRig', { x: ORBIT_START_X, y: 186, scale: 0.92 });
     gsap.set('#orbitHeadGroup', { transformOrigin: '50px 62px', rotation: 0, x: 0, y: 0 });
     gsap.set('#orbitArmGroupL', { transformOrigin: '0 0', rotation: 0 });
     gsap.set('#orbitArmGroupR', { transformOrigin: '0 0', rotation: 0 });
@@ -167,6 +180,10 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     masterTimelineRef.current = tl;
     tl.timeScale(timeScale);
 
+    // NOTE: state changes that must survive tl.seek() (QA hook, scrubbing) use tl.set(),
+    // never tl.call(): seek() suppresses callbacks, so a callback-driven state is skipped
+    // and a seeked frame (e.g. ?kf=KF09) shows the wrong state (key tab beside the notch).
+
     // ──────────────────────────────────────────────────────────
     // KF01: 0 – 1.0s — QUIET INITIAL STATE
     // ──────────────────────────────────────────────────────────
@@ -185,8 +202,9 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     // KF02: 1.0 – 2.0s — ORBIT APPROACHES PULL TAB AT LEFT
     // ──────────────────────────────────────────────────────────
     tl.to('#orbitHeadGroup', { rotation: -14, duration: 0.35 }, 1.0);
-    // Body glides toward tab (x = 48 keeps the reaching hand on the paper)
-    tl.to('#orbitRig', { x: 48, duration: 0.85, ease: 'power2.out' }, 1.05);
+    // Body glides toward the tab. x = 62 keeps the reaching fingertips well inside the paper
+    // edge (was 48: fingertips crossed it) while the head stays clear of the tab.
+    tl.to('#orbitRig', { x: ORBIT_TAB_X, duration: 0.85, ease: 'power2.out' }, 1.05);
     tl.to('#orbitLegGroupL', { rotation: 10, duration: 0.2, yoyo: true, repeat: 3 }, 1.05);
     tl.to('#orbitLegGroupR', { rotation: -10, duration: 0.2, yoyo: true, repeat: 3 }, 1.05);
     tl.set(['#orbitLegGroupL', '#orbitLegGroupR'], { rotation: 0 }, 1.9);
@@ -257,7 +275,7 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     // ──────────────────────────────────────────────────────────
     // KF05: 4.3 – 5.5s — MOVE TO CARD & TWO-HAND CARRY
     // ──────────────────────────────────────────────────────────
-    tl.to('#orbitRig', { x: 95, duration: 0.45, ease: 'power2.inOut' }, 4.3);
+    tl.to('#orbitRig', { x: ORBIT_PICKUP_X, duration: 0.45, ease: 'power2.inOut' }, 4.3);
     tl.to('#orbitHeadGroup', { rotation: 12, duration: 0.25 }, 4.3);
     tl.to('#orbitLegGroupL', { rotation: 12, duration: 0.15, yoyo: true, repeat: 2 }, 4.3);
     tl.to('#orbitLegGroupR', { rotation: -12, duration: 0.15, yoyo: true, repeat: 2 }, 4.3);
@@ -354,8 +372,11 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     }, 7.78);
     tl.to('#cardEdgeSpine', { opacity: 1, duration: 0.15 }, 7.82);
 
-    tl.to('#orbitArmGroupL', { rotation: -72, duration: 0.2 }, 7.78);
-    tl.to('#orbitArmGroupR', { rotation: -35, duration: 0.2 }, 7.78);
+    // KF07-B: card is edge-on at world x ~245..253. Orbit steps in so his left fingertips
+    // touch the card's left face (arm -80) and his right hand supports it from below (arm -3).
+    tl.to('#orbitRig', { x: 188, duration: 0.2, ease: 'power2.out' }, 7.78);
+    tl.to('#orbitArmGroupL', { rotation: -80, duration: 0.2 }, 7.78);
+    tl.to('#orbitArmGroupR', { rotation: -3, duration: 0.2 }, 7.78);
     tl.to('#orbitHeadGroup', { rotation: 6, duration: 0.2 }, 7.78);
 
     tl.addLabel('kf07-b', 8.02);
@@ -363,10 +384,8 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     tl.call(() => setCurrentKeyframe('KF07-B'), [], 8.02);
     tl.to({}, { duration: 0.18 }, 8.02);
 
-    // During edge-on flip, the key tab relocates to the correct side
-    tl.call(() => {
-      gsap.set('#cardKeyTab', { x: KEY_TAB_CORRECT_X });
-    }, [], 8.16);
+    // During edge-on flip, the key tab relocates to the correct side (tl.set: seek-safe)
+    tl.set('#cardKeyTab', { x: KEY_TAB_CORRECT_X }, 8.16);
 
     tl.to('#componentCard', {
       scaleX: 1,
@@ -375,6 +394,8 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     }, 8.22);
     tl.to('#cardEdgeSpine', { opacity: 0, duration: 0.12 }, 8.25);
 
+    // Step back out as the card widens again, then settle both arms
+    tl.to('#orbitRig', { x: 175, duration: 0.2, ease: 'power2.out' }, 8.22);
     tl.to('#orbitArmGroupR', { rotation: -26, duration: 0.2 }, 8.28);
     tl.to('#orbitArmGroupL', { rotation: -36, duration: 0.2 }, 8.28);
 
@@ -467,7 +488,7 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     tl.to('#pullTabGroup', { x: 0, duration: 0.35 }, 11.1);
 
     tl.to('#componentCard', {
-      x: 125,
+      x: CARD_START_X,
       y: 256,
       scaleX: 1,
       rotation: 0,
@@ -475,9 +496,7 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
       duration: 0.6,
       ease: 'power2.inOut',
     }, 11.2);
-    tl.call(() => {
-      gsap.set('#cardKeyTab', { x: 4 });
-    }, [], 11.5);
+    tl.set('#cardKeyTab', { x: 4 }, 11.5);
     tl.to('#cardWaitOutline', { opacity: 0.75, duration: 0.25 }, 11.5);
 
     tl.to('#statusChipBg', { fill: 'none', duration: 0.2 }, 11.2);
@@ -490,7 +509,7 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     tl.set('#visorSmileNeutral', { opacity: 1 }, 11.4);
 
     tl.to('#orbitRig', {
-      x: 62,
+      x: ORBIT_START_X,
       y: 186,
       duration: 0.7,
       ease: 'power2.inOut',
@@ -506,12 +525,11 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
       ease: 'power1.inOut',
     }, 11.5);
 
-    tl.call(() => {
-      gsap.set('#trace1', { strokeDashoffset: len1 });
-      gsap.set('#trace2', { strokeDashoffset: len2 });
-      gsap.set('#browserActiveHighlight', { opacity: 0 });
-      gsap.set('#phoneActiveHighlight', { opacity: 0 });
-    }, [], 11.95);
+    // Loop-end clean-up as seek-safe sets (was a tl.call)
+    tl.set('#trace1', { strokeDashoffset: len1 }, 11.95);
+    tl.set('#trace2', { strokeDashoffset: len2 }, 11.95);
+    tl.set('#browserActiveHighlight', { opacity: 0 }, 11.95);
+    tl.set('#phoneActiveHighlight', { opacity: 0 }, 11.95);
 
     // ──────────────────────────────────────────────────────────
     // OBSERVERS: Pause when offscreen or tab hidden.
@@ -556,7 +574,7 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
 
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
-    // Internal state/inspection hook for QA
+    // QA/inspection hooks: dev builds, or builds with NEXT_PUBLIC_FOLIO_QA=1. Never in plain production.
     const applySeekParam = () => {
       if (typeof window === 'undefined') return;
       const params = new URLSearchParams(window.location.search);
@@ -570,13 +588,15 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
       }
     };
 
-    applySeekParam();
+    type QaWindow = Window & {
+      __folioTimeline?: gsap.core.Timeline;
+      __seekKeyframe?: (kf: string) => void;
+    };
 
-    if (typeof window !== 'undefined') {
-      const win = window as Window & {
-        __folioTimeline?: gsap.core.Timeline;
-        __seekKeyframe?: (kf: string) => void;
-      };
+    if (QA_HOOKS_ENABLED && typeof window !== 'undefined') {
+      applySeekParam();
+
+      const win = window as QaWindow;
       win.__folioTimeline = tl;
       win.__seekKeyframe = (kf: string) => {
         isPausedManuallyRef.current = true;
@@ -595,8 +615,11 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     return () => {
       observer?.disconnect();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
-      if (typeof window !== 'undefined') {
+      if (QA_HOOKS_ENABLED && typeof window !== 'undefined') {
         window.removeEventListener('popstate', applySeekParam);
+        const win = window as QaWindow;
+        delete win.__folioTimeline;
+        delete win.__seekKeyframe;
       }
       tl.kill();
       masterTimelineRef.current = null;
