@@ -57,7 +57,7 @@ const ProcessTimeline: React.FC<ProcessTimelineProps> = ({ process }) => {
                 className="bg-white dark:bg-slate-900 border border-[var(--color-border)] rounded-2xl p-7 text-center relative group flex flex-col items-center justify-between shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
               >
                 {/* Step number badge */}
-                <div className="absolute -top-3.5 right-6 px-3 py-0.5 rounded-full text-xs font-black bg-[#11134D] text-white border border-white/20 dark:bg-primary dark:text-[#11134D] shadow-sm">
+                <div className="absolute -top-3.5 right-6 px-3 py-0.5 rounded-full text-xs font-bold bg-[#11134D] text-white border border-white/20 dark:bg-primary dark:text-[#11134D] shadow-sm">
                   {String(index + 1).padStart(2, "0")}
                 </div>
 

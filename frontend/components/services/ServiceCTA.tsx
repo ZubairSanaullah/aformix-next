@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Calendar, MessageSquare } from "lucide-react";
+import { ArrowRight, Calendar, Check, Handshake, MessageSquare, Shield, Zap } from "lucide-react";
 import Link from "next/link";
 
 interface ServiceCTAProps {
@@ -77,18 +77,21 @@ const ServiceCTA: React.FC<ServiceCTAProps> = ({
             {/* Trust signals */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 w-full border-t border-white/10 pt-8">
               {[
-                { label: "Structured Scoping", icon: "🤝" },
-                { label: "Transparent Process", icon: "🛡️" },
-                { label: "Prompt Communication", icon: "⚡" },
-                { label: "High Code Standards", icon: "⭐" },
-              ].map((trust) => (
-                <div key={trust.label} className="flex flex-col items-center gap-2 text-white/70">
-                  <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-xl shadow-sm">
-                    {trust.icon}
+                { label: "Structured Scoping", icon: Handshake },
+                { label: "Transparent Process", icon: Shield },
+                { label: "Prompt Communication", icon: Check },
+                { label: "High Code Standards", icon: Zap },
+              ].map((trust) => {
+                const IconComponent = trust.icon;
+                return (
+                  <div key={trust.label} className="flex flex-col items-center gap-2 text-white/70">
+                    <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shadow-sm text-[#009FA8]">
+                      <IconComponent size={18} />
+                    </div>
+                    <span className="text-xs font-semibold text-[#F4F1EA] text-center">{trust.label}</span>
                   </div>
-                  <span className="text-xs font-semibold text-[#F4F1EA] text-center">{trust.label}</span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </motion.div>
