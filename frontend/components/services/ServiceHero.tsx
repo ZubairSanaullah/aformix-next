@@ -7,6 +7,7 @@ import Link from "next/link";
 import type { HeroVariant } from "@/constants/serviceNav";
 import { heroStagger, heroItem } from "@/utils/animations";
 import dynamic from "next/dynamic";
+import Divider from "@/components/Divider";
 
 const ServiceHeroIllustration = dynamic(
   () => import("@/components/services/ServiceHeroIllustration"),
@@ -105,7 +106,32 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
         }}
       />
 
-      <div className="container mx-auto px-6 max-w-7xl relative z-10">
+      {/* Animated glow blobs matching homepage palette */}
+      <motion.div
+        className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(0, 159, 168, 0.14) 0%, transparent 70%)" }}
+        animate={{ scale: [1, 1.15, 1], opacity: [0.6, 1, 0.6] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        aria-hidden="true"
+      />
+      <motion.div
+        className="absolute bottom-[-10%] right-[-10%] w-[700px] h-[700px] rounded-full pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(17, 19, 77, 0.10) 0%, transparent 70%)" }}
+        animate={{ scale: [1.1, 1, 1.1], opacity: [0.5, 0.9, 0.5] }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+        aria-hidden="true"
+      />
+      <motion.div
+        className="absolute top-[40%] left-[40%] w-[400px] h-[400px] rounded-full pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(0, 159, 168, 0.08) 0%, transparent 70%)" }}
+        animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 4 }}
+        aria-hidden="true"
+      />
+
+      <ParticleField />
+
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
           {/* LEFT — editorial copy */}
@@ -115,17 +141,28 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
             animate="visible"
             className="text-center lg:text-left"
           >
-            {/* Eyebrow badge — mirrors homepage editorial style */}
-            <motion.div variants={heroItem} className="mb-4">
-              <span className="text-[#009FA8] dark:text-primary font-black tracking-[0.35em] uppercase inline-block text-xs sm:text-sm">
-                {badge}
-              </span>
+            {/* Premium badge — mirrors home page hero badge */}
+            <motion.div variants={heroItem} className="inline-flex items-center gap-2 mb-6">
+              <div
+                className="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black tracking-[0.25em] uppercase"
+                style={{
+                  background: "rgba(0, 159, 168, 0.10)",
+                  border: "1px solid rgba(0, 159, 168, 0.3)",
+                  color: "var(--color-primary)",
+                }}
+              >
+                <span
+                  className="w-2 h-2 rounded-full bg-primary"
+                  style={{ animation: "pulse 2s cubic-bezier(0.4,0,0.6,1) infinite" }}
+                />
+                <span>{badge}</span>
+              </div>
             </motion.div>
 
-            {/* Headline — Outfit font heading-1 */}
+            {/* Headline — balanced editorial scale matching 2-column hero layout */}
             <motion.h1
               variants={heroItem}
-              className="heading-1 mb-5 text-center lg:text-left text-[var(--color-text)]"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-[2.65rem] xl:text-[3.25rem] font-black tracking-tight leading-[1.12] mb-6 text-[var(--color-text)] text-center lg:text-left"
             >
               {headline}
             </motion.h1>
@@ -141,7 +178,7 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
 
             <motion.p
               variants={heroItem}
-              className="text-base sm:text-lg leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0 text-center lg:text-left text-[var(--color-text-muted)]"
+              className="text-lg md:text-xl leading-relaxed mb-10 max-w-xl mx-auto lg:mx-0 text-center lg:text-left text-[var(--color-text-muted)]"
             >
               {description}
             </motion.p>
@@ -153,20 +190,22 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
             >
               <Link
                 href={contactHref}
-                className="w-full sm:w-auto text-center bg-[#009FA8] text-[#11134D] hover:bg-[#008F9C] font-bold text-sm uppercase tracking-wider px-7 py-3.5 rounded-xl inline-flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer"
+                className="btn-service-proposal group"
               >
                 <span>Get a Free Proposal</span>
-                <ArrowRight size={16} />
+                <ArrowRight
+                  size={16}
+                  className="transition-transform"
+                />
               </Link>
 
               <button
-                type="button"
-                className="w-full sm:w-auto text-center border border-[var(--color-border)] text-[var(--color-text)] hover:bg-[var(--color-border)]/20 font-semibold text-sm px-7 py-3.5 rounded-xl transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer"
+                className="btn-service-secondary"
                 onClick={() =>
                   document.getElementById("features")?.scrollIntoView({ behavior: "smooth" })
                 }
               >
-                Explore Features
+                <span>Explore Features</span>
               </button>
             </motion.div>
 
@@ -182,9 +221,9 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
               ].map((item, i) => (
                 <div
                   key={i}
-                  className="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/70 dark:bg-slate-800/70 border border-[var(--color-border)] text-[var(--color-text-muted)] shadow-sm backdrop-blur-sm"
+                  className="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)] shadow-sm"
                 >
-                  <span className="text-[#009FA8] dark:text-primary">{item.icon}</span>
+                  <span className="text-primary">{item.icon}</span>
                   <span>{item.label}</span>
                 </div>
               ))}
@@ -193,7 +232,7 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
             {/* Scroll hint */}
             <motion.div
               variants={heroItem}
-              className="hidden lg:flex flex-col items-start gap-1.5 mt-10 text-[var(--color-text-muted)] opacity-70"
+              className="hidden lg:flex flex-col items-start gap-2 mt-12 text-[var(--color-text-muted)]"
             >
               <span className="text-[11px] font-bold tracking-widest uppercase">Scroll to explore</span>
               <motion.div
@@ -216,7 +255,24 @@ const ServiceHero: React.FC<ServiceHeroProps> = ({
           </motion.div>
 
         </div>
+
+        {/* Mobile scroll hint */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.7, delay: 0.8 }}
+          className="flex lg:hidden flex-col items-center gap-2 mt-8 text-[var(--color-text-muted)]"
+        >
+          <span className="text-xs font-medium tracking-widest uppercase">Scroll to explore</span>
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ChevronDown size={20} />
+          </motion.div>
+        </motion.div>
       </div>
+      <Divider />
     </section>
   );
 };

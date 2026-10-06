@@ -24,6 +24,35 @@ const Hero: React.FC = () => {
       className={styles.heroSection}
       aria-label="Hero section"
     >
+      {/* Scoped navigation readability override: only active on pages containing #hero */}
+      <style>{`
+        body:has(#hero) header nav .nav-link {
+          color: #11134D !important;
+        }
+        body:has(#hero) header nav a > p,
+        body:has(#hero) header nav p {
+          color: #11134D !important;
+        }
+        body:has(#hero) header nav .nav-link svg {
+          color: #11134D !important;
+          stroke: #11134D !important;
+        }
+        body:has(#hero) header nav button:not(.nav-cta-ways-to-work) {
+          color: #11134D !important;
+          border-color: rgba(17, 19, 77, 0.20) !important;
+        }
+        body:has(#hero) header nav button:not(.nav-cta-ways-to-work) svg {
+          color: #11134D !important;
+          stroke: #11134D !important;
+        }
+        body:has(#hero) header nav .shadow-2xl {
+          background-color: rgba(244, 241, 234, 0.92) !important;
+          backdrop-filter: blur(20px) !important;
+          border-color: rgba(17, 19, 77, 0.10) !important;
+          box-shadow: 0 10px 30px -5px rgba(17, 19, 77, 0.08) !important;
+        }
+      `}</style>
+
       {/* Light page architectural grid */}
       <div className={styles.pageGrid} aria-hidden="true" />
 

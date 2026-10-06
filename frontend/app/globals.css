@@ -283,3 +283,97 @@ html.light header nav .bg-\[var\(--color-bg\)\] {
 .btn-services-path span {
   color: #11134D !important;
 }
+
+/* ── SERVICE HERO CTA: GET A FREE PROPOSAL (MATCHES SEE WAYS TO WORK) ── */
+.btn-service-proposal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.875rem 1.625rem;
+  background-color: #009FA8 !important;
+  color: #11134D !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  border-radius: 0 !important;
+  border: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 159, 168, 0.25);
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-service-proposal:hover {
+  background-color: #008F9C !important;
+  color: #11134D !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 159, 168, 0.35);
+}
+
+.btn-service-proposal:active {
+  transform: translateY(0);
+}
+
+.btn-service-proposal span {
+  color: #11134D !important;
+}
+
+.btn-service-proposal svg {
+  color: #11134D !important;
+  stroke: #11134D !important;
+  stroke-width: 2.5px !important;
+  transition: transform 0.2s ease;
+}
+
+.btn-service-proposal:hover svg {
+  transform: translateX(3px);
+}
+
+/* ── SERVICE HERO SECONDARY CTA: EXPLORE FEATURES ───────────── */
+.btn-service-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.875rem 1.625rem;
+  background-color: transparent !important;
+  color: #11134D !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  border-radius: 0 !important;
+  border: 1.5px solid rgba(17, 19, 77, 0.35) !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-service-secondary svg {
+  stroke: currentColor;
+  transition: transform 0.2s ease;
+}
+
+html.dark .btn-service-secondary {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.btn-service-secondary:hover {
+  border-color: #11134D !important;
+  background-color: rgba(17, 19, 77, 0.05) !important;
+  transform: translateY(-1px);
+}
+
+html.dark .btn-service-secondary:hover {
+  border-color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.btn-service-secondary:active {
+  transform: translateY(0);
+}

@@ -1,0 +1,144 @@
+/* ═════════════════════════════════════════════════════════════════
+   AFORMIX BLOG HERO — FOLIO MODULE
+   Light editorial paper aesthetic (#F4F1EA) + Navy Folio plate (#11134D).
+   Matches Aformix homepage design system.
+   ═════════════════════════════════════════════════════════════════ */
+
+.heroSection {
+  position: relative;
+  width: 100%;
+  min-height: calc(85vh - 60px);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 7rem;
+  padding-bottom: 3.5rem;
+  overflow: hidden;
+  font-family: var(--font-outfit, Outfit, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 1024px) {
+  .heroSection {
+    padding-top: 8rem;
+    padding-bottom: 4.5rem;
+    min-height: 86vh;
+  }
+}
+
+/* Light page subtle architectural grid */
+.pageGrid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 77, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 77, 0.035) 1px, transparent 1px);
+  z-index: 1;
+}
+
+:global(html.dark) .pageGrid,
+:global(.dark) .pageGrid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+.heroContainer {
+  position: relative;
+  width: 100%;
+  max-w: 1440px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  z-index: 2;
+}
+
+@media (min-width: 640px) {
+  .heroContainer {
+    padding: 0 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heroContainer {
+    padding: 0 3rem;
+  }
+}
+
+/* Editorial Folio Showcase Plate */
+.stagePlate {
+  position: relative;
+  background-color: #11134D;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(17, 19, 77, 0.20);
+  box-shadow:
+    0 20px 45px -10px rgba(17, 19, 77, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  color: #F4F1EA;
+}
+
+.stageGrid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-size: 24px 24px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+.stageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #A5A8C7;
+}
+
+.stageBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #F4F1EA;
+  font-weight: 700;
+  font-size: 0.625rem;
+}
+
+.leadArticlePaper {
+  background-color: #F4F1EA;
+  color: #11134D;
+  border-radius: 1rem;
+  border: 1px solid rgba(17, 19, 77, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.leadArticlePaper:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.25);
+}
+
+.miniCard {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.miniCard:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(0, 159, 168, 0.4);
+  transform: translateX(3px);
+}

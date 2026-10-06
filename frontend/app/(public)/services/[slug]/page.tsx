@@ -81,7 +81,7 @@ export default async function ServicePage({
   const contactHref = servicePlanMap[slug] || "/contact";
 
   return (
-    <div className="services-detail-page bg-[var(--color-bg)] min-h-screen">
+    <div className="service-detail-wrapper w-full overflow-hidden">
       <ServiceHero
         badge={service.badge}
         headline={service.heroHeadline}

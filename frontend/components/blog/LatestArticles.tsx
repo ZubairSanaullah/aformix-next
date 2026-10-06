@@ -1,11 +1,10 @@
 'use client';
 
-import { useMemo } from "react";
-import { motion } from "framer-motion";
-
-import BlogCard from "@/components/blog/BlogCard";
-import { BLOG_ARTICLES } from "@/constants/blogData";
-import type { BlogArticle } from "@/constants/blogData";
+import React, { useMemo } from 'react';
+import BlogCard from '@/components/blog/BlogCard';
+import { BLOG_ARTICLES } from '@/constants/blogData';
+import type { BlogArticle } from '@/constants/blogData';
+import Divider from '@/components/Divider';
 
 interface LatestArticlesProps {
   onArticleClick: (article: BlogArticle) => void;
@@ -16,15 +15,14 @@ interface LatestArticlesProps {
 
 export default function LatestArticles({
   onArticleClick,
-  searchQuery = "",
+  searchQuery = '',
   selectedCategory = null,
   selectedTag = null,
 }: LatestArticlesProps) {
-  
   const filteredArticles = useMemo(() => {
     return BLOG_ARTICLES.filter((article) => {
       const matchesSearch =
-        searchQuery === "" ||
+        searchQuery === '' ||
         article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         article.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
         article.author.name.toLowerCase().includes(searchQuery.toLowerCase());
@@ -39,108 +37,67 @@ export default function LatestArticles({
     });
   }, [searchQuery, selectedCategory, selectedTag]);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.05,
-      },
-    },
-  };
-
   return (
-    <section className="reveal section-padding relative w-full overflow-hidden">
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[100px] -z-10"></div>
-      
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        {/* Section Header */}
-        <motion.div
-          className="mb-12 flex flex-col gap-4 text-center"
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <span className="text-sm font-semibold tracking-widest uppercase text-primary">
+    <section className="reveal section-padding relative w-full overflow-hidden" aria-labelledby="latest-articles-heading">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
+        {/* Section Header Matching Homepage Style */}
+        <div className="section-header-reveal flex flex-col items-center mb-16 text-center">
+          <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block text-xs sm:text-sm">
             Latest Articles
           </span>
-          <h2 className="heading-2">
+          <h2 className="heading-2 mb-6" id="latest-articles-heading">
             {selectedCategory || selectedTag || searchQuery
-              ? `Results for ${selectedCategory || selectedTag || `"${searchQuery}"`}`
+              ? `Results for ${selectedCategory || (selectedTag ? `#${selectedTag}` : `"${searchQuery}"`)}`
               : 'Discover Our Latest Insights'}
           </h2>
-          <p className="text-[var(--color-text-muted)] text-lg mx-auto max-w-2xl">
+          <p className="text-[var(--color-text-muted)] text-base sm:text-lg max-w-2xl leading-relaxed">
             {filteredArticles.length} article{filteredArticles.length !== 1 ? 's' : ''} found
           </p>
-        </motion.div>
+        </div>
 
-        {/* No Results */}
+        {/* No Results Fallback */}
         {filteredArticles.length === 0 && (
-          <motion.div
-            className="py-20 text-center rounded-3xl border-2 border-dashed card-premium bg-transparent"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            <div className="text-6xl mb-6 text-[var(--color-text-muted)] opacity-50">
-              📝
+          <div className="py-16 text-center rounded-3xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface)] max-w-2xl mx-auto p-8 shadow-sm">
+            <div className="text-4xl mb-4" aria-hidden="true">
+              🔍
             </div>
-            <h3 className="text-2xl font-bold mb-3 text-[var(--color-text)]">
-              No Articles Found
+            <h3 className="text-xl font-bold mb-2 text-[var(--color-text)]">
+              No matching articles found
             </h3>
-            <p className="text-[var(--color-text-muted)] text-lg">
-              Try adjusting your filters or search query
+            <p className="text-[var(--color-text-muted)] text-sm sm:text-base">
+              Try adjusting your category, topic, or search query to find what you are looking for.
             </p>
-          </motion.div>
+          </div>
         )}
 
-        {/* Masonry Grid */}
+        {/* Articles Grid */}
         {filteredArticles.length > 0 && (
-          <motion.div
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 auto-rows-max"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-100px' }}
-          >
-            {filteredArticles.map((article, index) => (
-              <motion.div
-                key={article.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: (index % 3) * 0.1 }}
-                className="h-full"
-              >
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+            {filteredArticles.map((article) => (
+              <div key={article.id} className="h-full">
                 <BlogCard
                   article={article}
                   onArticleClick={onArticleClick}
+                  variant="grid"
                 />
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         )}
 
         {/* Load More Button */}
         {filteredArticles.length > 0 && (
-          <motion.div
-            className="flex justify-center mt-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-          >
-            <motion.button
-              type= "button"
-              className="btn-primary"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+          <div className="flex justify-center mt-16">
+            <button
+              type="button"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-xs sm:text-sm tracking-widest uppercase bg-[#009FA8] text-[#11134D] hover:bg-[#008F9C] transition-all shadow-sm hover:shadow-md cursor-pointer"
             >
               Load More Articles
-            </motion.button>
-          </motion.div>
+            </button>
+          </div>
         )}
       </div>
+      <Divider />
     </section>
   );
-};
+}

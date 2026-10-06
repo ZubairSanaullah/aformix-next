@@ -28,8 +28,9 @@ const ServiceHeroIllustration: React.FC<ServiceHeroIllustrationProps> = () => {
         {/* Video container */}
         <div className="relative rounded-2xl overflow-hidden bg-[#0A0B2C] flex items-center justify-center aspect-[4/5] sm:aspect-square">
           <video
-            src="/vid/orbit2.mp4"
-            className="w-full h-full object-cover"
+            src="/vid/orbit-2.mp4"
+            className="mascot-video-element overflow-hidden object-cover"
+            style={{ borderRadius: "30px" }}
             autoPlay
             loop
             muted

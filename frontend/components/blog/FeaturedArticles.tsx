@@ -1,213 +1,153 @@
+'use client';
+
 import React from 'react';
-import { motion } from 'framer-motion';
-import type { BlogArticle } from "@/constants/blogData";
-import { BLOG_ARTICLES } from "@/constants/blogData";
-import Image from "next/image";
+import Image from 'next/image';
+import { Clock, ArrowUpRight } from 'lucide-react';
+import type { BlogArticle } from '@/constants/blogData';
+import { BLOG_ARTICLES } from '@/constants/blogData';
+import Divider from '@/components/Divider';
 
 interface FeaturedArticlesProps {
   onArticleClick: (article: BlogArticle) => void;
 }
 
 const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({ onArticleClick }) => {
-  const featured = BLOG_ARTICLES.filter(a => a.featured);
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 },
-    },
-  };
-
+  const featured = BLOG_ARTICLES.filter((a) => a.featured);
   const featuredMain = featured[0];
+  const sideArticles = featured.slice(1, 3);
+
   if (!featuredMain) return null;
 
   return (
-    <section className="reveal section-padding relative w-full overflow-hidden">
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px] -z-10"></div>
-      
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        {/* Section Header */}
-        <motion.div
-          className="mb-12 flex flex-col gap-4"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-        >
-          <div>
-            <motion.span
-              className="text-sm font-semibold tracking-widest uppercase text-primary mb-2 block"
-              variants={itemVariants}
-            >
-              Featured Stories
-            </motion.span>
-            <motion.h2
-              className="heading-2 !text-left !mb-4"
-              variants={itemVariants}
-            >
-              Magazine-Style Selection
-            </motion.h2>
-            <motion.p
-              className="text-[var(--color-text-muted)] max-w-2xl text-lg"
-              variants={itemVariants}
-            >
-              Our carefully curated selection of premium articles on technology, business, and innovation
-            </motion.p>
-          </div>
-        </motion.div>
+    <section className="reveal section-padding relative w-full overflow-hidden" aria-labelledby="featured-stories-heading">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
+        {/* Section Header Matching Homepage Style */}
+        <div className="section-header-reveal flex flex-col items-center mb-16 text-center">
+          <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block text-xs sm:text-sm">
+            Featured Stories
+          </span>
+          <h2 className="heading-2 mb-6" id="featured-stories-heading">
+            Magazine-Style Selection
+          </h2>
+          <p className="text-[var(--color-text-muted)] text-base sm:text-lg max-w-2xl leading-relaxed">
+            Our curated selection of in-depth articles on technology architecture, system engineering, and digital product strategy.
+          </p>
+        </div>
 
         {/* Featured Grid */}
-        <motion.div
-          className="grid lg:grid-cols-3 gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-        >
-          {/* Large Featured Article */}
-          {featuredMain && (
-            <motion.div
-              className="lg:col-span-2 h-full"
-              variants={itemVariants}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Large Lead Featured Article (Left 7 Cols) */}
+          <div className="lg:col-span-7 flex">
+            <article
+              onClick={() => onArticleClick(featuredMain)}
+              className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--color-border)] shadow-xl hover:shadow-2xl transition-all duration-300 group cursor-pointer flex flex-col justify-end min-h-[480px] sm:min-h-[560px]"
             >
-              <div
-                className="group portfolio-card h-full cursor-pointer flex flex-col justify-end"
-                onClick={() => onArticleClick(featuredMain)}
-              >
-                {/* Image Container */}
-                <div className="absolute inset-0">
-                  <Image
-                    src={featuredMain.image}
-                    alt={featuredMain.title}
-                    fill
-                    sizes="(max-width:768px) 100vw, 66vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+              {/* Background Cover Image */}
+              <div className="absolute inset-0">
+                <Image
+                  src={featuredMain.image}
+                  alt={featuredMain.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 60vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#11134D] via-[#11134D]/75 to-transparent opacity-95" />
+              </div>
+
+              {/* Content Overlay */}
+              <div className="relative z-10 p-6 sm:p-10 flex flex-col h-full justify-between mt-32">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="px-3.5 py-1.5 bg-[#009FA8] text-[#11134D] text-xs font-black uppercase tracking-wider rounded-md shadow-md">
+                    {featuredMain.category}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/15 backdrop-blur-md text-white text-xs font-semibold rounded-md border border-white/20">
+                    <Clock size={12} />
+                    {featuredMain.readingTime} read
+                  </span>
                 </div>
 
-                {/* Content Overlay */}
-                <div className="relative z-10 p-8 md:p-12 flex flex-col h-full justify-between mt-48">
-                  <div className="flex items-start justify-between">
-                    <span className="px-4 py-2 bg-primary/90 backdrop-blur text-white text-sm font-semibold rounded-full shadow-lg">
-                      {featuredMain.category}
-                    </span>
-                    <span className="px-4 py-2 bg-white/10 backdrop-blur-md text-white text-sm font-medium rounded-full border border-white/20">
-                      {featuredMain.readingTime} read
-                    </span>
-                  </div>
+                <div className="space-y-4 mt-auto pt-8">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#F4F1EA] leading-tight group-hover:text-[#009FA8] transition-colors">
+                    {featuredMain.title}
+                  </h3>
 
-                  <div className="space-y-6 mt-auto pt-8">
-                    <h3 className="text-3xl md:text-4xl font-bold text-white leading-tight">
-                      {featuredMain.title}
-                    </h3>
+                  <p className="text-[#A5A8C7] text-sm sm:text-base line-clamp-2 leading-relaxed">
+                    {featuredMain.description}
+                  </p>
 
-                    <p className="text-gray-300 text-lg line-clamp-2">
-                      {featuredMain.description}
-                    </p>
-
-                    <div className="flex flex-wrap items-center gap-4 pt-6 border-t border-white/10">
-                      <div className="flex items-center gap-3">
-                        {featuredMain.author.avatar && (
-                          <Image
-                            src={featuredMain.author.avatar}
-                            alt={featuredMain.author.name}
-                            width={40}
-                            height={40}
-                            loading="lazy"
-                            className="w-10 h-10 rounded-full object-cover border-2 border-primary"
-                          />
-                        )}
-                        <div>
-                          <div className="text-white font-semibold text-sm">
-                            {featuredMain.author.name}
-                          </div>
-                          <div className="text-gray-400 text-xs">
-                            {featuredMain.publishDate}
-                          </div>
-                        </div>
+                  <div className="flex items-center justify-between pt-5 border-t border-white/15">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-full bg-[#009FA8]/20 border border-[#009FA8] flex items-center justify-center text-xs font-bold text-white">
+                        {featuredMain.author.name.charAt(0)}
+                      </div>
+                      <div className="text-xs">
+                        <div className="text-white font-bold">{featuredMain.author.name}</div>
+                        <div className="text-[#A5A8C7]">{featuredMain.publishDate}</div>
                       </div>
                     </div>
+
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#009FA8] uppercase tracking-wider group-hover:translate-x-1 transition-transform">
+                      Read story <ArrowUpRight size={14} />
+                    </span>
                   </div>
                 </div>
               </div>
-            </motion.div>
-          )}
+            </article>
+          </div>
 
-          {/* Smaller Featured Articles Stack */}
-          <motion.div
-            className="flex flex-col gap-6"
-            variants={containerVariants}
-          >
-            {featured.slice(1, 4).map((article) => (
-              <motion.div
+          {/* Secondary Stacked Articles (Right 5 Cols) */}
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            {sideArticles.map((article) => (
+              <article
                 key={article.id}
-                className="group portfolio-card cursor-pointer p-5 flex flex-col gap-4 !rounded-[2rem]"
                 onClick={() => onArticleClick(article)}
-                variants={itemVariants}
+                className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6 shadow-sm hover:shadow-xl hover:border-[#009FA8]/40 transition-all duration-300 hover:-translate-y-1 group cursor-pointer flex flex-col justify-between flex-1"
               >
-                {/* Small Image */}
-                <div className="relative h-40 w-full rounded-2xl overflow-hidden">
-                  <Image
-                    src={article.image}
-                    alt={article.title}
-                    fill
-                    sizes="(max-width:1024px) 100vw, 33vw"
-                    className="object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </div>
-
-                {/* Content */}
-                <div className="space-y-3 flex-1 flex flex-col">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
-                      {article.category}
-                    </span>
-                    <span className="text-xs font-medium text-[var(--color-text-muted)]">
-                      {article.readingTime}
-                    </span>
-                  </div>
-
-                  <h4 className="font-bold text-lg line-clamp-2 text-[var(--color-text)] group-hover:text-primary transition-colors duration-300">
-                    {article.title}
-                  </h4>
-
-                  <div className="flex items-center justify-between pt-4 mt-auto border-t border-[var(--color-border)]">
-                    <div className="flex items-center gap-2">
-                      {article.author.avatar && (
-                        <Image
-                          src={article.author.avatar}
-                          alt={article.author.name}
-                          width={28}
-                          height={28}
-                          loading="lazy"
-                          className="w-7 h-7 rounded-full object-cover border border-[var(--color-border)]"
-                        />
-                      )}
-                      <span className="text-sm font-medium text-[var(--color-text-muted)]">
-                        {article.author.name.split(' ')[0]}
+                <div>
+                  <div className="relative h-44 sm:h-48 w-full rounded-xl overflow-hidden mb-4 bg-slate-100 dark:bg-slate-800">
+                    <Image
+                      src={article.image}
+                      alt={article.title}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                    <div className="absolute top-3 left-3">
+                      <span className="px-2.5 py-1 bg-[#009FA8] text-[#11134D] text-[10px] font-extrabold uppercase tracking-wider rounded-md shadow-sm">
+                        {article.category}
+                      </span>
+                    </div>
+                    <div className="absolute bottom-3 right-3">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-black/60 backdrop-blur-md text-white text-[10px] font-medium rounded-md">
+                        <Clock size={10} />
+                        {article.readingTime}
                       </span>
                     </div>
                   </div>
+
+                  <h3 className="font-bold text-lg sm:text-xl text-[var(--color-text)] group-hover:text-primary transition-colors line-clamp-2 leading-snug mb-2">
+                    {article.title}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-[var(--color-text-muted)] line-clamp-2 leading-relaxed mb-4">
+                    {article.description}
+                  </p>
                 </div>
-              </motion.div>
+
+                <div className="flex items-center justify-between pt-3 border-t border-[var(--color-border)] text-xs text-[var(--color-text-muted)]">
+                  <span>By {article.author.name}</span>
+                  <span className="inline-flex items-center gap-1 font-bold text-[#009FA8] group-hover:translate-x-0.5 transition-transform">
+                    Read story <ArrowUpRight size={13} />
+                  </span>
+                </div>
+              </article>
             ))}
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
+      <Divider />
     </section>
   );
 };

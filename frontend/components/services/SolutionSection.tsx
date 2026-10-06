@@ -4,6 +4,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, BarChart3, ShieldCheck } from "lucide-react";
 import type { ServiceSolution } from "@/types/service";
+import Divider from "@/components/Divider";
 
 interface SolutionSectionProps {
   solution: ServiceSolution;
@@ -11,59 +12,65 @@ interface SolutionSectionProps {
 
 const SolutionSection: React.FC<SolutionSectionProps> = ({ solution }) => {
   return (
-    <section className="section-padding relative overflow-hidden w-full">
-      <div className="container mx-auto px-6 max-w-7xl relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-14 xl:gap-20">
+    <section className="reveal section-padding relative overflow-hidden w-full" aria-labelledby="solution-heading">
+      {/* Decorative ambient background */}
+      <div
+        className="absolute -top-32 -right-32 w-80 h-80 rounded-full opacity-15 pointer-events-none"
+        style={{ background: "radial-gradient(circle, var(--color-primary), transparent 70%)", filter: "blur(70px)" }}
+        aria-hidden="true"
+      />
+      <div
+        className="absolute -bottom-32 -left-32 w-80 h-80 rounded-full opacity-10 pointer-events-none"
+        style={{ background: "radial-gradient(circle, #11134D, transparent 70%)", filter: "blur(70px)" }}
+        aria-hidden="true"
+      />
+
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 relative z-10">
+        <div className="flex flex-col lg:flex-row items-center gap-16 xl:gap-24">
           {/* Left – text */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="w-full lg:w-1/2"
-          >
+          <div className="w-full lg:w-1/2 text-center lg:text-left">
             <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block text-xs sm:text-sm">
               Our Approach
             </span>
 
-            <h2 className="heading-2 text-left mb-6 text-[var(--color-text)]">
+            <h2 className="heading-2 text-center lg:text-left mb-6" id="solution-heading">
               {solution.title}
             </h2>
 
-            <p className="text-base sm:text-lg leading-relaxed mb-8 text-[var(--color-text-muted)]">
+            <p className="text-base sm:text-lg leading-relaxed mb-10 text-[var(--color-text-muted)]">
               {solution.description}
             </p>
 
-            <ul className="space-y-4">
+            <ul className="space-y-4 text-left max-w-lg mx-auto lg:mx-0">
               {solution.benefits.map((benefit, index) => (
-                <motion.li
+                <li
                   key={index}
-                  initial={{ opacity: 0, x: -16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: 0.12 + index * 0.08 }}
                   className="flex items-center gap-3.5"
                 >
-                  <div className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-[#009FA8]/15 text-[#009FA8] dark:text-primary">
+                  <div className="w-6 h-6 rounded-full flex items-center justify-center shrink-0 bg-primary/10 text-primary border border-primary/20">
                     <CheckCircle2 size={16} />
                   </div>
-                  <span className="font-medium text-sm sm:text-base text-[var(--color-text)]">
+                  <span className="font-semibold text-sm sm:text-base text-[var(--color-text)]">
                     {benefit}
                   </span>
-                </motion.li>
+                </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
-          {/* Right – Folio isometric architecture visual */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="w-full lg:w-1/2 relative h-[420px] lg:h-[500px] flex items-center justify-center"
+          {/* Right – innovative abstract visual */}
+          <div
+            className="w-full lg:w-1/2 relative h-[450px] lg:h-[550px] flex items-center justify-center"
             style={{ perspective: 1000 }}
           >
+            {/* Background glowing orb */}
+            <motion.div
+              className="absolute w-64 h-64 rounded-full"
+              style={{ background: "radial-gradient(circle, var(--color-primary), transparent 70%)", filter: "blur(80px)", opacity: 0.18 }}
+              animate={{ scale: [1, 1.2, 1], opacity: [0.18, 0.35, 0.18] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            />
+
             {/* 3D Floating Isometric Cards Container */}
             <motion.div
               className="relative w-full max-w-[320px] aspect-[3/4]"
@@ -73,35 +80,37 @@ const SolutionSection: React.FC<SolutionSectionProps> = ({ solution }) => {
             >
               {/* Base layer */}
               <div
-                className="absolute inset-0 rounded-3xl bg-white dark:bg-slate-900 border border-[var(--color-border)] shadow-xl"
+                className="absolute inset-0 rounded-3xl bg-[var(--color-surface)] border border-[var(--color-border)] shadow-xl"
                 style={{ transform: "translateZ(0px)" }}
               >
-                <div className="p-6 h-full flex flex-col justify-between">
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-[#009FA8]/15 text-[#009FA8] dark:text-primary border border-[#009FA8]/20">
+                <div className="p-6 h-full flex flex-col justify-between opacity-80">
+                  <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 bg-primary/10 text-primary border border-primary/20">
                     <ShieldCheck size={24} />
                   </div>
-                  <div className="space-y-3 opacity-60">
-                    <div className="h-3 w-3/4 rounded bg-[var(--color-border)]" />
-                    <div className="h-3 w-1/2 rounded bg-[var(--color-border)]" />
-                    <div className="h-3 w-5/6 rounded bg-[var(--color-border)]" />
+                  <div className="space-y-3">
+                    <div className="h-3 w-3/4 rounded opacity-20 bg-[var(--color-text)]" />
+                    <div className="h-3 w-1/2 rounded opacity-20 bg-[var(--color-text)]" />
+                    <div className="h-3 w-5/6 rounded opacity-20 bg-[var(--color-text)]" />
                   </div>
                 </div>
               </div>
 
               {/* Middle layer card */}
               <motion.div
-                className="absolute top-12 -right-12 w-64 h-52 rounded-2xl bg-white dark:bg-slate-800 border border-[var(--color-border)] p-5 shadow-2xl"
-                style={{ transform: "translateZ(50px)" }}
-                animate={{ y: [-8, 8, -8] }}
+                className="absolute top-12 -right-16 w-64 h-52 rounded-2xl bg-[var(--color-surface)] border border-[var(--color-border)] p-5 shadow-2xl"
+                style={{
+                  transform: "translateZ(60px)",
+                }}
+                animate={{ y: [-10, 10, -10] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-[#009FA8]/15 text-[#009FA8]">
-                    <BarChart3 size={18} />
+                <div className="flex items-center gap-4 mb-4">
+                  <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-primary/10 text-primary border border-primary/20">
+                    <BarChart3 size={20} />
                   </div>
                   <div>
-                    <div className="h-2.5 w-20 rounded bg-[var(--color-border)] mb-1.5" />
-                    <div className="h-2 w-12 rounded bg-[var(--color-border)] opacity-60" />
+                    <div className="h-3 w-20 rounded opacity-20 mb-2 bg-[var(--color-text)]" />
+                    <div className="h-2 w-12 rounded opacity-10 bg-[var(--color-text)]" />
                   </div>
                 </div>
                 {/* Chart bars */}
@@ -109,7 +118,8 @@ const SolutionSection: React.FC<SolutionSectionProps> = ({ solution }) => {
                   {[40, 70, 45, 90, 60, 85].map((h, i) => (
                     <motion.div
                       key={i}
-                      className="w-full rounded-t-sm bg-[#009FA8]"
+                      className="w-full rounded-t-sm"
+                      style={{ background: "linear-gradient(to top, var(--color-primary), rgba(0, 159, 168, 0.2))" }}
                       initial={{ height: "0%" }}
                       whileInView={{ height: `${h}%` }}
                       transition={{ duration: 0.8, delay: 0.4 + i * 0.08 }}
@@ -120,26 +130,29 @@ const SolutionSection: React.FC<SolutionSectionProps> = ({ solution }) => {
 
               {/* Top floating pill */}
               <motion.div
-                className="absolute -bottom-6 -left-6 w-56 rounded-2xl bg-[#11134D] text-white border border-white/10 p-4 shadow-2xl"
-                style={{ transform: "translateZ(100px)" }}
-                animate={{ y: [8, -8, 8] }}
+                className="absolute -bottom-8 -left-8 w-60 h-auto rounded-2xl bg-[var(--color-surface-elevated)] border border-[var(--color-border)] p-4 shadow-2xl"
+                style={{
+                  transform: "translateZ(120px)",
+                }}
+                animate={{ y: [10, -10, 10] }}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full flex items-center justify-center bg-[#009FA8] text-[#11134D] shrink-0 font-bold">
-                    <CheckCircle2 size={18} />
+                  <div className="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-[#11134D]">
+                    <CheckCircle2 size={20} />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-white mb-0.5">System Optimal</div>
-                    <div className="text-[11px] text-white/60">All services verified</div>
+                    <div className="text-sm font-bold mb-0.5 text-[var(--color-text)]">System Optimal</div>
+                    <div className="text-xs text-[var(--color-text-muted)]">All components calibrated</div>
                   </div>
                 </div>
               </motion.div>
 
             </motion.div>
-          </motion.div>
+          </div>
         </div>
       </div>
+      <Divider />
     </section>
   );
 };

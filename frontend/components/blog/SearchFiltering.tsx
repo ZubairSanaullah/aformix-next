@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from "react";
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, X } from 'lucide-react';
-import { BLOG_CATEGORIES, TRENDING_TOPICS } from '../../constants/blogData';
+import { Search, X, SlidersHorizontal } from 'lucide-react';
+import { BLOG_CATEGORIES, TRENDING_TOPICS } from '@/constants/blogData';
+import Divider from '@/components/Divider';
 
 interface SearchFilteringProps {
   onCategoryChange: (category: string | null) => void;
@@ -13,25 +14,6 @@ interface SearchFilteringProps {
   currentTag: string | null;
   searchQuery: string;
 }
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.05,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, scale: 0.95 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 0.3 },
-    },
-  };
 
 export default function SearchFiltering({
   onCategoryChange,
@@ -45,29 +27,23 @@ export default function SearchFiltering({
   const [showFilters, setShowFilters] = useState(true);
 
   return (
-    <section className="reveal section-padding relative w-full">
-      <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          className="card-premium"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
+    <section className="reveal section-padding relative w-full" aria-label="Search and filter articles">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+        <div className="rounded-2xl sm:rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-10 shadow-sm transition-all">
           {/* Search Bar */}
-          <div className="mb-8 relative">
+          <div className="mb-6 relative">
             <div
-              className={`relative flex items-center transition-all duration-300 rounded-2xl border-2 ${
+              className={`relative flex items-center transition-all duration-200 rounded-2xl border ${
                 isSearchFocused
-                  ? 'border-primary shadow-[0_0_15px_rgba(49,185,143,0.3)] bg-[var(--color-bg)]'
-                  : 'border-[var(--color-border)] bg-[var(--color-surface-elevated)]'
+                  ? 'border-[#009FA8] ring-2 ring-[#009FA8]/20 bg-[var(--color-bg)]'
+                  : 'border-[var(--color-border)] bg-[var(--color-bg)]/50'
               }`}
             >
-              <div className="pl-6 py-4">
+              <div className="pl-5 sm:pl-6 py-4">
                 <Search
                   size={20}
                   aria-hidden="true"
-                  className={isSearchFocused ? 'text-primary' : 'text-[var(--color-text-muted)]'}
+                  className={isSearchFocused ? 'text-[#009FA8]' : 'text-[var(--color-text-muted)]'}
                 />
               </div>
               <input
@@ -80,20 +56,17 @@ export default function SearchFiltering({
                 onChange={(e) => onSearchChange(e.target.value)}
                 onFocus={() => setIsSearchFocused(true)}
                 onBlur={() => setIsSearchFocused(false)}
-                className="w-full h-full py-4 px-4 bg-transparent outline-none text-lg font-medium placeholder-gray-400 text-[var(--color-text)]"
+                className="w-full h-full py-4 px-4 bg-transparent outline-none text-base sm:text-lg font-medium placeholder-[var(--color-text-muted)]/60 text-[var(--color-text)]"
               />
               {searchQuery && (
-                <motion.button
+                <button
                   type="button"
                   aria-label="Clear search"
                   onClick={() => onSearchChange('')}
-                  initial={{ opacity: 0, scale: 0.5 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.5 }}
                   className="p-2 mr-4 rounded-lg hover:bg-[var(--color-border)] text-[var(--color-text-muted)] cursor-pointer"
                 >
-                  <X size={20} aria-hidden="true" />
-                </motion.button>
+                  <X size={18} aria-hidden="true" />
+                </button>
               )}
             </div>
 
@@ -101,189 +74,167 @@ export default function SearchFiltering({
             <AnimatePresence>
               {isSearchFocused && (
                 <motion.div
-                  className="absolute top-full left-0 right-0 mt-2 p-4 rounded-2xl shadow-2xl border bg-[var(--color-surface-elevated)] border-[var(--color-border)] z-20"
-                  initial={{ opacity: 0, y: -10 }}
+                  className="absolute top-full left-0 right-0 mt-2 p-4 rounded-2xl shadow-xl border bg-[var(--color-surface)] border-[var(--color-border)] z-30"
+                  initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.2 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.15 }}
                 >
-                  <div className="text-xs font-semibold uppercase tracking-wider mb-3 text-[var(--color-text-muted)]">
+                  <div className="text-xs font-mono font-bold uppercase tracking-wider mb-2.5 text-[var(--color-text-muted)]">
                     Popular Searches
                   </div>
-                  <motion.div className="space-y-2" variants={containerVariants} initial="hidden" animate="visible">
+                  <div className="space-y-1">
                     {TRENDING_TOPICS.slice(0, 5).map((topic) => (
-                      <motion.button
+                      <button
                         type="button"
                         key={topic}
                         onMouseDown={(e) => {
-                          e.preventDefault(); // Prevent blur
+                          e.preventDefault();
                           onSearchChange(topic);
                           setIsSearchFocused(false);
                         }}
-                        className="block w-full text-left px-3 py-2 rounded-lg transition-colors hover:bg-[var(--color-border)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] cursor-pointer"
-                        variants={itemVariants}
+                        className="block w-full text-left px-3 py-2 rounded-lg text-sm transition-colors hover:bg-[var(--color-surface-elevated)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] cursor-pointer"
                       >
                         {topic}
-                      </motion.button>
+                      </button>
                     ))}
-                  </motion.div>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          {/* Filters Toggle */}
-          <motion.button
+          {/* Filters Toggle Button */}
+          <button
             type="button"
             aria-expanded={showFilters}
             id="blog-filters"
-            aria-controls="blog-filters"
-            onClick={() => setShowFilters(prev => !prev)}
-            className="mb-6 px-5 py-2 rounded-xl font-semibold text-sm transition-all duration-300 bg-[var(--color-surface-elevated)] text-[var(--color-text)] hover:bg-[var(--color-border)] border border-[var(--color-border)] cursor-pointer flex items-center gap-2"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+            onClick={() => setShowFilters((prev) => !prev)}
+            className="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider border border-[var(--color-border)] bg-[var(--color-surface-elevated)] hover:bg-[var(--color-border)] text-[var(--color-text)] transition-all cursor-pointer"
           >
-            {showFilters ? '✕ Hide Filters' : '+ Show Filters'}
-          </motion.button>
+            <SlidersHorizontal size={14} />
+            <span>{showFilters ? 'Hide Filters' : 'Show Filters'}</span>
+          </button>
 
-          {/* Filters */}
+          {/* Filters Panel */}
           <AnimatePresence>
             {showFilters && (
               <motion.div
-                className="space-y-8"
+                className="space-y-6 pt-2"
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.2 }}
               >
-                {/* Category Filters */}
+                {/* Categories */}
                 <div>
-                  <motion.h3
-                    className="text-sm font-semibold uppercase tracking-wider mb-4 text-[var(--color-text-muted)]"
-                    variants={itemVariants}
-                  >
+                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider mb-3 text-[var(--color-text-muted)]">
                     Categories
-                  </motion.h3>
-                  <motion.div
-                    className="flex flex-wrap gap-3"
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
-                  >
-                    {BLOG_CATEGORIES.map((category) => (
-                      <motion.button
-                        type="button"
-                        key={category}
-                        onClick={() =>
-                          onCategoryChange(currentCategory === category ? null : category)
-                        }
-                        className={`px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 border-2 cursor-pointer ${
-                          currentCategory === category
-                            ? 'bg-primary text-white border-primary shadow-[0_0_15px_rgba(49,185,143,0.3)]'
-                            : 'bg-transparent text-[var(--color-text-muted)] border-[var(--color-border)] hover:border-primary hover:text-[var(--color-text)]'
-                        }`}
-                        variants={itemVariants}
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                      >
-                        {category}
-                      </motion.button>
-                    ))}
-                  </motion.div>
+                  </h3>
+                  <div className="flex flex-wrap gap-2 sm:gap-2.5">
+                    {BLOG_CATEGORIES.map((category) => {
+                      const isSelected = currentCategory === category;
+                      return (
+                        <button
+                          type="button"
+                          key={category}
+                          onClick={() =>
+                            onCategoryChange(isSelected ? null : category)
+                          }
+                          className={`px-4 py-2 rounded-full font-bold text-xs uppercase tracking-wider transition-all duration-200 border cursor-pointer ${
+                            isSelected
+                              ? 'bg-[#009FA8] text-[#11134D] border-[#009FA8] shadow-sm'
+                              : 'bg-[var(--color-surface-elevated)] text-[var(--color-text-muted)] border-[var(--color-border)] hover:border-[#009FA8] hover:text-[var(--color-text)]'
+                          }`}
+                        >
+                          {category}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                {/* Tag Filters */}
+                {/* Topics */}
                 <div>
-                  <motion.h3
-                    className="text-sm font-semibold uppercase tracking-wider mb-4 text-[var(--color-text-muted)]"
-                    variants={itemVariants}
-                  >
+                  <h3 className="text-xs font-mono font-bold uppercase tracking-wider mb-3 text-[var(--color-text-muted)]">
                     Topics
-                  </motion.h3>
-                  <motion.div
-                    className="flex flex-wrap gap-2"
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
-                  >
-                    {TRENDING_TOPICS.map((topic) => (
-                      <motion.button
-                        type="button"
-                        key={topic}
-                        onClick={() =>
-                          onTagChange(currentTag === topic ? null : topic)
-                        }
-                        className={`px-3 py-1 rounded-full font-medium text-xs transition-all duration-300 border-2 cursor-pointer ${
-                          currentTag === topic
-                            ? 'bg-accent text-white border-accent shadow-[0_0_15px_rgba(0,191,222,0.3)]'
-                            : 'bg-transparent text-[var(--color-text-muted)] border-[var(--color-border)] hover:border-accent hover:text-[var(--color-text)]'
-                        }`}
-                        variants={itemVariants}
-                        whileHover={{ scale: 1.08 }}
-                        whileTap={{ scale: 0.95 }}
-                      >
-                        {topic}
-                      </motion.button>
-                    ))}
-                  </motion.div>
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {TRENDING_TOPICS.map((topic) => {
+                      const isSelected = currentTag === topic;
+                      return (
+                        <button
+                          type="button"
+                          key={topic}
+                          onClick={() =>
+                            onTagChange(isSelected ? null : topic)
+                          }
+                          className={`px-3 py-1.5 rounded-md font-mono text-xs transition-all duration-200 border cursor-pointer ${
+                            isSelected
+                              ? 'bg-[#11134D] text-[#F4F1EA] dark:bg-[#009FA8] dark:text-[#11134D] font-bold border-[#11134D] dark:border-[#009FA8] shadow-sm'
+                              : 'bg-[var(--color-surface-elevated)] text-[var(--color-text-muted)] border-[var(--color-border)] hover:border-[#009FA8] hover:text-[var(--color-text)]'
+                          }`}
+                        >
+                          #{topic}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 {/* Active Filters Display */}
                 {(currentCategory || currentTag || searchQuery) && (
-                  <motion.div
-                    layout
-                    className="flex flex-wrap items-center gap-2 pt-6 mt-2 border-t border-[var(--color-border)]"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                  >
-                    <span
-                      className="text-xs font-semibold uppercase text-[var(--color-text-muted)]"
-                    >
-                      Active Filters:
+                  <div className="flex flex-wrap items-center gap-2 pt-4 border-t border-[var(--color-border)]">
+                    <span className="text-xs font-mono font-bold uppercase text-[var(--color-text-muted)]">
+                      Active:
                     </span>
                     {searchQuery && (
-                      <motion.div
-                        className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs bg-primary/10 text-primary border border-primary/20"
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                      >
-                        {searchQuery}
-                        <button aria-label="Remove search filter" type="button" onClick={() => onSearchChange('')} className="hover:opacity-70 cursor-pointer">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#009FA8]/15 text-[#009FA8] border border-[#009FA8]/30">
+                        Query: &quot;{searchQuery}&quot;
+                        <button
+                          aria-label="Remove search filter"
+                          type="button"
+                          onClick={() => onSearchChange('')}
+                          className="hover:opacity-75 cursor-pointer ml-1"
+                        >
                           ✕
                         </button>
-                      </motion.div>
+                      </span>
                     )}
                     {currentCategory && (
-                      <motion.div
-                        className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs bg-primary/10 text-primary border border-primary/20"
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                      >
-                        {currentCategory}
-                        <button aria-label="Remove category filter" type="button" onClick={() => onCategoryChange(null)} className="hover:opacity-70 cursor-pointer">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#009FA8]/15 text-[#009FA8] border border-[#009FA8]/30">
+                        Category: {currentCategory}
+                        <button
+                          aria-label="Remove category filter"
+                          type="button"
+                          onClick={() => onCategoryChange(null)}
+                          className="hover:opacity-75 cursor-pointer ml-1"
+                        >
                           ✕
                         </button>
-                      </motion.div>
+                      </span>
                     )}
                     {currentTag && (
-                      <motion.div
-                        className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs bg-accent/10 text-accent border border-accent/20"
-                        initial={{ scale: 0 }}
-                        animate={{ scale: 1 }}
-                      >
-                        {currentTag}
-                        <button aria-label="Remove topic filter" type="button" onClick={() => onTagChange(null)} className="hover:opacity-70 cursor-pointer">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#11134D]/10 dark:bg-white/10 text-[var(--color-text)] border border-[var(--color-border)]">
+                        Topic: #{currentTag}
+                        <button
+                          aria-label="Remove topic filter"
+                          type="button"
+                          onClick={() => onTagChange(null)}
+                          className="hover:opacity-75 cursor-pointer ml-1"
+                        >
                           ✕
                         </button>
-                      </motion.div>
+                      </span>
                     )}
-                  </motion.div>
+                  </div>
                 )}
               </motion.div>
             )}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
+      <Divider />
     </section>
   );
-};
+}
