@@ -308,7 +308,7 @@ Dispute Resolution:
 
   contactInfo: {
     email: "hello@aformix.com",
-    supportEmail: "support@aformix.com",
+    supportEmail: "hello@aformix.com",
     hours: "Monday - Friday, 9 AM - 6 PM UTC"
   }
 };

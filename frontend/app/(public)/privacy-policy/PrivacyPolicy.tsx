@@ -203,7 +203,7 @@ const sectionLinks = [
   { id: "contact", label: "Contact & Questions" },
 ];
 
-const contactEmail = "contact@aformix.com";
+const contactEmail = "hello@aformix.com";
 
 export default function PrivacyPolicyPage() {
   const [activeSection, setActiveSection] = useState("overview");

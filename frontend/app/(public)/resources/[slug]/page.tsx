@@ -316,34 +316,26 @@ export default async function ResourcePage({ params }: Params) {
 
                   <RelatedResources resources={relatedResources} />
 
-                  {/* Bottom Consultation CTA */}
+                  {/* Bottom Navigation CTA */}
                   <section className="mt-12 rounded-2xl border border-[var(--color-glass-border)] bg-[var(--color-surface)]/70 p-6 sm:mt-16 sm:rounded-[2.5rem] sm:p-10 text-center shadow-lg">
                     <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--color-primary)] sm:text-sm sm:tracking-[0.36em]">
-                      Need help implementing this?
+                      Questions about this guide?
                     </p>
                     <h2 className="mt-3 text-2xl font-bold text-[var(--color-text)] sm:mt-4 sm:text-3xl">
-                      Let’s turn this resource into a real growth plan.
+                      Get in touch with Aformix
                     </h2>
                     <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3 sm:mt-8 sm:gap-4">
-                      <AnalyticsLink
-                        href="https://calendly.com/aformixtech/30min"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-[var(--color-primary)] px-6 py-3 text-sm sm:text-base font-semibold text-white transition-all duration-300 hover:scale-[1.02] shadow-md"
-                        eventName="consultation_click"
-                        eventParams={{
-                          location: "resource_page",
-                          resource_title: resource.title,
-                          resource_slug: resource.slug,
-                        }}
-                      >
-                        Book Consultation
-                      </AnalyticsLink>
                       <Link
-                        href="/services"
+                        href="/contact"
+                        className="inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-[var(--color-primary)] px-6 py-3 text-sm sm:text-base font-semibold text-white transition-all duration-300 hover:scale-[1.02] shadow-md"
+                      >
+                        Questions about this guide?
+                      </Link>
+                      <Link
+                        href="/products"
                         className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-[var(--color-glass-border)] px-6 py-3 text-sm sm:text-base font-semibold text-[var(--color-text)] transition-all duration-300 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
                       >
-                        Explore Services
+                        See our products
                       </Link>
                     </div>
                   </section>
