@@ -2,12 +2,16 @@ import About from "@/components/About";
 import { generateSEO } from "@/lib/seo";
 
 export const metadata = generateSEO({
-  title: "About Aformix | Product Studio",
+  title: "About Aformix | Software Products, Systems, and IP",
   description:
-    "Aformix is a product studio building software, systems, and digital products, and sharing the real process along the way.",
+    "Aformix builds software products, systems, and IP, and takes selected engineering engagements. Learn how we work and what we are building.",
   path: "/about",
   keywords: [
     "About Aformix",
+    "software products",
+    "systems",
+    "IP",
+    "engineering engagements",
   ],
 });
 

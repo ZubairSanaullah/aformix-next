@@ -26,18 +26,18 @@ export const metadata: Metadata = {
   applicationName: "Aformix",
 
   title: {
-    default: "Aformix | Product Studio",
+    default: "Aformix | Software Products, Systems, and IP",
     template: "%s | Aformix",
   },
 
   description:
-    "Aformix is a product studio building software, systems, and digital products, including Aforden and NYMBO.",
+    "Aformix builds software products, systems, and IP, and takes selected engineering engagements. Products: Aforden and NYMBO.",
 
   keywords: [
     "Aformix",
-    "product studio",
     "software products",
-    "digital products",
+    "systems",
+    "IP",
     "Aforden",
     "NYMBO",
   ],
@@ -56,10 +56,6 @@ export const metadata: Metadata = {
   category: "Technology",
 
   referrer: "origin-when-cross-origin",
-
-  alternates: {
-    canonical: "/",
-  },
 
   robots: {
     index: true,
@@ -131,25 +127,16 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://www.aformix.com",
     siteName: "Aformix",
-    title: "Aformix | Product Studio",
+    title: "Aformix | Software Products, Systems, and IP",
     description:
-      "Aformix is a product studio building software, systems, and digital products, including Aforden and NYMBO.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Aformix",
-      },
-    ],
+      "Aformix builds software products, systems, and IP, and takes selected engineering engagements. Products: Aforden and NYMBO.",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Aformix | Product Studio",
+    title: "Aformix | Software Products, Systems, and IP",
     description:
-      "Aformix is a product studio building software, systems, and digital products, including Aforden and NYMBO.",
-    images: ["/og-image.png"],
+      "Aformix builds software products, systems, and IP, and takes selected engineering engagements. Products: Aforden and NYMBO.",
     creator: "@Afromixtech",
     site: "@Afromixtech",
   },

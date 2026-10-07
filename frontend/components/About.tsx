@@ -9,12 +9,14 @@ interface AboutProps {
   showLink?: boolean;
   headingLevel?: "h1" | "h2";
   showDetails?: boolean;
+  headingText?: string;
 }
 
 const About: React.FC<AboutProps> = ({
   showLink = true,
   headingLevel = "h2",
   showDetails = false,
+  headingText,
 }) => {
   const HeadingTag = headingLevel;
 
@@ -30,7 +32,10 @@ const About: React.FC<AboutProps> = ({
             About Aformix
           </span>
           <HeadingTag className="heading-2 mb-6" id="about-heading">
-            A product studio that builds in the open.
+            {headingText ||
+              (headingLevel === "h1"
+                ? "Aformix builds software products, systems, and IP."
+                : "A product studio that builds in the open.")}
           </HeadingTag>
           <p className="text-[var(--color-text-muted)] text-lg leading-relaxed mb-8">
             Aformix builds software, systems, and digital products, and shares the real process instead of polished claims.
