@@ -10,7 +10,7 @@ export default function StructuredData() {
         logo: "https://www.aformix.com/android-chrome-512.png",
         image: "https://www.aformix.com/android-chrome-512.png",
         description:
-          "Aformix is a digital product studio building software systems, digital products, and technology IP.",
+          "Aformix builds software products, systems, and IP, and takes selected engineering engagements.",
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "customer support",
@@ -25,25 +25,23 @@ export default function StructuredData() {
           "Product Engineering",
           "Cloud Systems",
         ],
-
         sameAs: [
           "https://www.linkedin.com/company/aformix/",
           "https://www.instagram.com/aformixtech/",
-          "https://x.com/Afromixtech"
-        ]
+          "https://x.com/Afromixtech",
+        ],
       },
-
       {
         "@type": "WebSite",
         "@id": "https://www.aformix.com/#website",
-        "url": "https://www.aformix.com",
-        "name": "Aformix",
-        "publisher": {
-          "@id": "https://www.aformix.com/#organization"
+        url: "https://www.aformix.com",
+        name: "Aformix",
+        publisher: {
+          "@id": "https://www.aformix.com/#organization",
         },
-        "inLanguage": "en"
-      }
-    ]
+        inLanguage: "en",
+      },
+    ],
   };
 
   return (

@@ -8,32 +8,69 @@ interface ProductStructuredDataProps {
 export default function ProductStructuredData({
   product,
 }: ProductStructuredDataProps) {
-  const operatingSystem =
-    "platforms" in product &&
-    Array.isArray(product.platforms) &&
-    product.platforms.length > 0
-      ? product.platforms.join(", ")
-      : undefined;
+  const isAforden = product.id === "aforden";
+
+  const appSchema = isAforden
+    ? {
+        "@type": "WebApplication",
+        name: product.name,
+        description: product.description,
+        url: "https://aforden.aformix.com",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        creator: {
+          "@type": "Organization",
+          "@id": `${SITE_URL}/#organization`,
+        },
+        publisher: {
+          "@type": "Organization",
+          "@id": `${SITE_URL}/#organization`,
+        },
+      }
+    : {
+        "@type": "SoftwareApplication",
+        name: product.name,
+        description: product.description,
+        url: `${SITE_URL}${product.route}`,
+        applicationCategory: "LifestyleApplication",
+        operatingSystem: "Android",
+        creator: {
+          "@type": "Organization",
+          "@id": `${SITE_URL}/#organization`,
+        },
+        publisher: {
+          "@type": "Organization",
+          "@id": `${SITE_URL}/#organization`,
+        },
+      };
+
+  const breadcrumbsSchema = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Products",
+        item: `${SITE_URL}/products`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: product.name,
+        item: `${SITE_URL}${product.route}`,
+      },
+    ],
+  };
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: product.name,
-    description: product.description,
-    url: `${SITE_URL}${product.route}`,
-    applicationCategory:
-      product.category === "mobile-apps"
-        ? "MobileApplication"
-        : "BusinessApplication",
-    ...(operatingSystem ? { operatingSystem } : {}),
-    publisher: {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-    },
-    author: {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-    },
+    "@graph": [appSchema, breadcrumbsSchema],
   };
 
   return (
