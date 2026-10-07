@@ -7,7 +7,12 @@ import Divider from "./Divider";
 import Image from "next/image";
 import { trackEvent } from "@/lib/analytics";
 
-const Portfolio: React.FC = () => {
+interface PortfolioProps {
+  headingLevel?: "h1" | "h2";
+}
+
+const Portfolio: React.FC<PortfolioProps> = ({ headingLevel = "h1" }) => {
+  const HeadingTag = headingLevel;
   const [showAllProjects, setShowAllProjects] = useState(false);
   const visibleProjects = showAllProjects ? projects : projects.slice(0, 3);
 
@@ -17,7 +22,7 @@ const Portfolio: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 relative">
         <div className="section-header-reveal flex flex-col items-center mb-20 text-center">
           <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block">Selected Builds</span>
-          <h2 className="heading-2 mb-6" id="portfolio-heading">Selected builds</h2>
+          <HeadingTag className="heading-2 mb-6" id="portfolio-heading">Selected builds</HeadingTag>
           <p className="text-[var(--color-text-muted)] text-lg max-w-2xl leading-relaxed">
             Things Aformix has built. These are our own builds and demos, not client engagements.
           </p>
