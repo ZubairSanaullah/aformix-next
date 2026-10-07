@@ -75,7 +75,7 @@ const Hero: React.FC = () => {
             {/* Restored Approved CTAs with Exact Analytics Tracking */}
             <div className={styles.ctaGroup}>
               <AnalyticsLink
-                href="/#pricing"
+                href="/services"
                 className={styles.ctaPrimary}
                 eventName="cta_click"
                 eventParams={{

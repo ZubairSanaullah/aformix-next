@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { navLinks } from "../constants";
 import { getAllProducts, getProductsByCategory } from "@/constants/productsData";
-import { Menu, X, ArrowRight, Sun, Moon, Monitor, Layout, Users, ChevronDown, Smartphone, BriefcaseBusiness, Calendar1, FileText, Layers, ChevronRight } from "lucide-react";
+import { Menu, X, ArrowRight, Sun, Moon, Monitor, Layout, Users, ChevronDown, Smartphone, BriefcaseBusiness, Calendar1, FileText, Layers, ChevronRight, BookOpen } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import Image from "next/image";
 import { trackEvent } from "@/lib/analytics";
@@ -221,56 +221,55 @@ const Navbar: React.FC = () => {
                         <div className="flex flex-col gap-1">
                           {link.name === 'Products' && (
                             <div className="flex flex-col gap-1.5 p-1" role="menu" aria-label="Products menu">
-                              {([
-                                { category: "mobile-apps" as const, label: "Mobile Apps" },
-                                { category: "software" as const, label: "Software" },
-                              ] as const).map(({ category, label }) => {
-                                const products = getProductsByCategory(category);
-                                if (products.length === 0) return null;
+                              {[
+                                {
+                                  name: "Aforden",
+                                  route: "/products/aforden",
+                                  statusLabel: "Private Beta",
+                                  tagline: "Field service management software",
+                                  icon: Layers,
+                                },
+                                {
+                                  name: "NYMBO",
+                                  route: "/products/nymbo",
+                                  statusLabel: "In Development",
+                                  tagline: "Family organizer app for Android",
+                                  icon: Smartphone,
+                                },
+                              ].map((product) => {
+                                const IconComponent = product.icon;
                                 return (
-                                  <div key={category}>
-                                    <div className="px-3 pt-1 pb-1.5 text-[10px] font-bold tracking-wider uppercase text-[var(--color-text-muted)]">
-                                      {label}
+                                  <Link
+                                    key={product.name}
+                                    href={product.route}
+                                    onClick={() => {
+                                      trackEvent("navbar_product_click", {
+                                        product: product.name,
+                                      });
+                                      setHoveredMenu(null);
+                                    }}
+                                    className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-3.5 items-start"
+                                    role="menuitem"
+                                  >
+                                    <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
+                                      <IconComponent size={20} />
                                     </div>
-                                    {products.map((product) => {
-                                      const IconComponent =
-                                        product.category === "mobile-apps" ? Smartphone : Layers;
-                                      return (
-                                        <Link
-                                          key={product.id}
-                                          href={product.route}
-                                          onClick={() => {
-                                            trackEvent("navbar_product_click", {
-                                              product: product.name,
-                                              category: product.category,
-                                            });
-                                            setHoveredMenu(null);
-                                          }}
-                                          className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-3.5 items-start"
-                                          role="menuitem"
-                                        >
-                                          <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
-                                            <IconComponent size={20} />
-                                          </div>
-                                          <div className="min-w-0 flex-1">
-                                            <div className="flex items-center gap-2">
-                                              <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">
-                                                {product.name}
-                                              </h4>
-                                              {product.statusLabel && (
-                                                <span className="text-[10px] px-1.5 py-0.5 rounded-full font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                                                  {product.statusLabel}
-                                                </span>
-                                              )}
-                                            </div>
-                                            <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">
-                                              {product.tagline}
-                                            </p>
-                                          </div>
-                                        </Link>
-                                      );
-                                    })}
-                                  </div>
+                                    <div className="min-w-0 flex-1">
+                                      <div className="flex items-center gap-2">
+                                        <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">
+                                          {product.name}
+                                        </h4>
+                                        {product.statusLabel && (
+                                          <span className="text-[10px] px-1.5 py-0.5 rounded-full font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                                            {product.statusLabel}
+                                          </span>
+                                        )}
+                                      </div>
+                                      <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">
+                                        {product.tagline}
+                                      </p>
+                                    </div>
+                                  </Link>
                                 );
                               })}
 
@@ -306,7 +305,17 @@ const Navbar: React.FC = () => {
                                 </div>
                               </Link>
 
-                              <Link href="/#portfolio" onClick={() => setHoveredMenu(null)} className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
+                              <Link href="/blog" onClick={() => setHoveredMenu(null)} className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
+                                <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
+                                  <BookOpen size={20} />
+                                </div>
+                                <div>
+                                  <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">Blog</h4>
+                                  <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Notes and articles</p>
+                                </div>
+                              </Link>
+
+                              <Link href="/portfolio" onClick={() => setHoveredMenu(null)} className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
                                 <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
                                   <BriefcaseBusiness size={20} />
                                 </div>
@@ -322,11 +331,11 @@ const Navbar: React.FC = () => {
                                 </div>
                                 <div>
                                   <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">Book a Call</h4>
-                                  <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Get a free consultation</p>
+                                  <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Schedule a conversation</p>
                                 </div>
                               </Link>
 
-                              <Link href="/terms-of-service" target="_blank" className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
+                              <Link href="/terms-of-service" className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
                                 <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
                                   <FileText size={20} />
                                 </div>
@@ -388,7 +397,7 @@ const Navbar: React.FC = () => {
                     </button>
                   </Link> */}
                   <Link
-                    href="/#contact"
+                    href="/contact"
                     onClick={() =>
                       trackEvent("navbar_contact", {
                         location: "navbar",

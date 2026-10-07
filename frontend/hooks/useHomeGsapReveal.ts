@@ -74,71 +74,7 @@ export function useHomeGsapReveal(containerRef: RefObject<HTMLElement | null>) {
         );
       }
 
-      // ── 2. PORTFOLIO SECTION ─────────────────────────────────
-      const portfolioHeader = container.querySelector("#portfolio .section-header-reveal");
-      if (portfolioHeader) {
-        gsap.fromTo(
-          portfolioHeader.children,
-          { y: 32, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.75,
-            stagger: 0.12,
-            ease: easeOut,
-            scrollTrigger: {
-              trigger: "#portfolio",
-              start: "top 80%",
-              once: true,
-            },
-          }
-        );
-      }
-
-      const portfolioCards = gsap.utils.toArray<HTMLElement>(
-        container.querySelectorAll("#portfolio-grid > article")
-      );
-      if (portfolioCards.length > 0) {
-        gsap.fromTo(
-          portfolioCards,
-          { y: 52, opacity: 0, scale: 0.98 },
-          {
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.85,
-            stagger: 0.14,
-            ease: easeOut,
-            scrollTrigger: {
-              trigger: "#portfolio-grid",
-              start: "top 80%",
-              once: true,
-            },
-          }
-        );
-      }
-
-      const portfolioFooter = container.querySelector("#portfolio .portfolio-footer-reveal");
-      if (portfolioFooter) {
-        gsap.fromTo(
-          portfolioFooter.children,
-          { y: 24, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.65,
-            stagger: 0.1,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: portfolioFooter,
-              start: "top 90%",
-              once: true,
-            },
-          }
-        );
-      }
-
-      // ── 3. PRICING / WAYS TO WORK SECTION ────────────────────
+      // ── 2. PRICING / WAYS TO WORK SECTION ────────────────────
       const pricingHeader = container.querySelector("#pricing .section-header-reveal");
       if (pricingHeader) {
         gsap.fromTo(

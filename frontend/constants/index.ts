@@ -1,14 +1,13 @@
 export const navLinks = [
   { name: "Products", href: "/products" },
   { name: "Services", href: "/services" },
+  { name: "Resources", href: "/resources" },
   { name: "Company", href: "/about" },
-  { name: "Pricing", href: "/#pricing" },
-  { name: "Contact", href: "/#contact" },
-  { name: "Privacy", href: "/privacy-policy" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export const techStack = [
-  "React JS", "TypeScript", "GSAP", "TailwindCSS", "Node.js", "Express", "MongoDB", "WordPress", "Next.js", "Framer Motion", "Redux", "PostgreSQL",
+  "React JS", "TypeScript", "GSAP", "TailwindCSS", "Node.js", "Express", "MongoDB", "Next.js", "Framer Motion", "Redux", "PostgreSQL",
 ];
 
 export const services = [

@@ -93,10 +93,10 @@ const About: React.FC<AboutProps> = ({
                 <p className="text-[var(--color-text-muted)] text-lg leading-relaxed">
                   Alongside our own products, we take on engagements that fall into three paths: Build a new product from an idea, Rebuild a system that needs a better version, or Scale an existing team with added engineering capacity. See how we work together on the{" "}
                   <Link
-                    href="/pricing"
+                    href="/services"
                     className="text-primary hover:underline font-medium"
                   >
-                    pricing page
+                    services page
                   </Link>
                   , or get in touch through the{" "}
                   <Link

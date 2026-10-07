@@ -33,10 +33,8 @@ const Footer: React.FC = () => {
             <ul className="space-y-3 sm:space-y-5 text-left">
               {[
                 { label: "All Products", href: "/products" },
-                { label: "NYMBO", href: "/products/nymbo" },
                 { label: "Aforden", href: "/products/aforden" },
-                { label: "Mobile Apps", href: "/products#mobile-apps" },
-                { label: "Software & Platforms", href: "/products#software" },
+                { label: "NYMBO", href: "/products/nymbo" },
               ].map((item) => (
                 <li key={item.label}>
                   <Link href={item.href} className="footer-link text-[var(--color-text-muted)] hover:text-primary font-bold transition-all block text-sm sm:text-base">
@@ -54,7 +52,6 @@ const Footer: React.FC = () => {
                 { label: "Build", href: "/contact?plan=build" },
                 { label: "Rebuild", href: "/contact?plan=rebuild" },
                 { label: "Scale", href: "/contact?plan=scale" },
-                { label: "Pricing", href: "/pricing" },
                 { label: "All services", href: "/services" },
               ].map((item) => (
                 <li key={item.label}>
@@ -71,6 +68,8 @@ const Footer: React.FC = () => {
             <ul className="space-y-3 sm:space-y-5">
               {[
                 { label: "About Us", href: "/about" },
+                { label: "Blog", href: "/blog" },
+                { label: "Portfolio", href: "/portfolio" },
                 { label: "Resources", href: "/resources" },
                 { label: "Contact", href: "/contact" },
                 { label: "Book a Meeting", href: "https://calendly.com/aformixtech/30min", target: "_blank", rel: "noopener noreferrer", isCalendly: true },
