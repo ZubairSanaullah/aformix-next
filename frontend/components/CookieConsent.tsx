@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from "react";
-import { X } from "lucide-react";
+import { X, Cookie } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import Link from "next/link";
 
@@ -13,6 +13,7 @@ const CookieConsent: React.FC = () => {
 
     if (!cookieConsent) {
       trackEvent("cookie_banner_shown");
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setShowBanner(true);
     }
   }, []);
@@ -38,48 +39,71 @@ const CookieConsent: React.FC = () => {
   if (!showBanner) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-[99] p-4 md:p-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="glass-effect rounded-2xl border border-[var(--color-glass-border)] p-6 md:p-8 shadow-2xl backdrop-blur-xl">
-          {/* Close button */}
-          <button
-            onClick={handleDecline}
-            className="absolute top-4 right-4 text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
-            aria-label="Close cookie consent"
-          >
-            <X size={20} />
-          </button>
+    <aside
+      aria-label="Cookie consent banner"
+      className="cookie-consent-wrapper"
+    >
+      <div className="cookie-consent-card">
+        {/* Architectural top highlight matching homepage contact/folio plate */}
+        <div
+          className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#009FA8] to-transparent opacity-90"
+          aria-hidden="true"
+        />
 
-          {/* Content */}
-          <div className="pr-8 md:pr-0">
-            <h3 className="text-lg md:text-xl font-bold text-[var(--color-text)] mb-3">
-              🍪 We Value Your Privacy
-            </h3>
-            <p className="text-[var(--color-text-muted)] text-sm md:text-base leading-relaxed mb-6">
-              We use cookies to enhance your browsing experience, analyze site traffic, and personalize content.
-              By clicking "Accept", you consent to our use of cookies. You can learn more about our cookie usage in our
-              <Link href="/privacy-policy" className="text-[var(--color-primary)] hover:underline ml-1">Privacy Policy</Link>.
-            </p>
+        {/* Close button */}
+        <button
+          onClick={handleDecline}
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 p-1.5 rounded-lg text-[#11134D]/60 hover:text-[#11134D] hover:bg-[#11134D]/5 dark:text-[#F4F1EA]/60 dark:hover:text-[#F4F1EA] dark:hover:bg-white/10 transition-colors cursor-pointer"
+          aria-label="Close cookie consent"
+        >
+          <X size={18} />
+        </button>
 
-            {/* Buttons */}
-            <div className="flex flex-col md:flex-row gap-3 md:gap-4">
-              <button
-                onClick={handleAccept}
-                className="btn-primary flex-1 md:flex-none text-center"
-              >
-                Accept Cookies
-              </button>
-              <button
-                onClick={handleDecline}
-                className="btn-outline flex-1 md:flex-none text-center"
-              >
-                Decline
-              </button>
+        {/* Content layout */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 pr-6 lg:pr-8">
+          <div className="space-y-1.5 max-w-2xl">
+            {/* Folio Kicker / Eyebrow */}
+            <div className="inline-flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-[#009FA8]">
+              <Cookie size={14} className="text-[#009FA8] shrink-0" aria-hidden="true" />
+              <span>Cookie Consent</span>
             </div>
+
+            {/* Headline */}
+            <h3 className="text-base sm:text-lg font-bold text-[#11134D] dark:text-[#F4F1EA] tracking-tight leading-snug">
+              We value your privacy
+            </h3>
+
+            {/* Description */}
+            <p className="text-xs sm:text-sm text-[#11134D]/80 dark:text-[#F4F1EA]/75 leading-relaxed">
+              We use cookies to enhance your browsing experience, analyze site traffic, and personalize content.
+              By clicking &ldquo;Accept Cookies&rdquo;, you consent to our use of cookies. Learn more in our{" "}
+              <Link
+                href="/privacy-policy"
+                className="text-[#009FA8] hover:text-[#008F9C] font-semibold underline underline-offset-4 decoration-[#009FA8]/40 hover:decoration-[#009FA8] transition-colors"
+              >
+                Privacy Policy
+              </Link>.
+            </p>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex flex-row items-center gap-3 shrink-0 pt-1 lg:pt-0">
+            <button
+              onClick={handleAccept}
+              className="btn-cookie-accept flex-1 sm:flex-none"
+            >
+              <span>Accept Cookies</span>
+            </button>
+            <button
+              onClick={handleDecline}
+              className="btn-cookie-decline flex-1 sm:flex-none"
+            >
+              <span>Decline</span>
+            </button>
           </div>
         </div>
       </div>
-    </div>
+    </aside>
   );
 };
 

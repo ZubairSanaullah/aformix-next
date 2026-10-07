@@ -46,7 +46,7 @@
   .heroSection {
     padding-top: 8.25rem;
     /* 132px - guarantees 28px buffer below 104px navbar */
-    padding-bottom: 1.5rem;
+    padding-bottom: 2.5rem;
     justify-content: flex-start;
     min-height: auto;
   }
