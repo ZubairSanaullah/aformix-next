@@ -378,11 +378,6 @@ html.dark .btn-service-secondary:hover {
   transform: translateY(0);
 }
 
-/* ── AFORMIX TEXT SELECTION HIGHLIGHT (::selection) ───────────
-   Custom mouse drag-and-select font highlight:
-   - Light mode: Aformix active teal (#009FA8) background with deep navy (#11134D) text
-   - Dark mode: Aformix active teal (#009FA8) background with midnight navy (#0A0A1A) text
-   ──────────────────────────────────────────────────────────── */
 ::selection {
   background-color: #009FA8 !important;
   color: #11134D !important;
@@ -405,7 +400,6 @@ html.dark ::-moz-selection,
   color: #0A0A1A !important;
 }
 
-/* ── COOKIE CONSENT: AFORMIX FOLIO HOMEPAGE DESIGN SYSTEM ───── */
 .cookie-consent-wrapper {
   position: fixed;
   bottom: 0;
@@ -529,4 +523,148 @@ html.dark .btn-cookie-decline:hover,
   color: #009FA8 !important;
   background-color: rgba(0, 159, 168, 0.1) !important;
 }
-
+
+/* ── PRODUCTS PAGE: FOLIO HOMEPAGE DESIGN SYSTEM ALIGNMENT ─── */
+.btn-product-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.35rem;
+  background-color: #009FA8 !important;
+  color: #11134D !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  border-radius: 10px !important;
+  border: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 159, 168, 0.25);
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-product-primary:hover {
+  background-color: #008F9C !important;
+  color: #11134D !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 159, 168, 0.35);
+}
+
+.btn-product-primary:active {
+  transform: translateY(0);
+}
+
+.btn-product-primary span {
+  color: #11134D !important;
+}
+
+.btn-product-primary svg {
+  color: #11134D !important;
+  stroke: #11134D !important;
+  stroke-width: 2.4px !important;
+  transition: transform 0.2s ease;
+}
+
+.btn-product-primary:hover svg {
+  transform: translateX(3px);
+}
+
+.btn-product-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.35rem;
+  background-color: transparent !important;
+  color: #11134D !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  border-radius: 10px !important;
+  border: 1.5px solid rgba(17, 19, 77, 0.30) !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-product-secondary:hover {
+  border-color: #11134D !important;
+  background-color: rgba(17, 19, 77, 0.05) !important;
+  color: #11134D !important;
+  transform: translateY(-1px);
+}
+
+.btn-product-secondary:active {
+  transform: translateY(0);
+}
+
+html.dark .btn-product-secondary,
+:root:not(.light) .btn-product-secondary {
+  color: #F4F1EA !important;
+  border-color: rgba(244, 241, 234, 0.28) !important;
+}
+
+html.dark .btn-product-secondary:hover,
+:root:not(.light) .btn-product-secondary:hover {
+  border-color: #009FA8 !important;
+  color: #009FA8 !important;
+  background-color: rgba(0, 159, 168, 0.1) !important;
+}
+
+.product-category-anchor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.product-category-anchor:hover {
+  color: #009FA8;
+  border-color: rgba(0, 159, 168, 0.45);
+  transform: translateY(-1px);
+}
+
+html.light .product-category-anchor {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(17, 19, 77, 0.12);
+  color: #11134D;
+}
+
+html.light .product-category-anchor:hover {
+  background: #ffffff;
+  border-color: #009FA8;
+  color: #009FA8;
+  box-shadow: 0 4px 14px rgba(17, 19, 77, 0.08);
+}
+
+.product-studio-plate {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 2.25rem 2.5rem;
+  background-color: #11134D;
+  color: #F4F1EA;
+  border: 1px solid rgba(0, 159, 168, 0.28);
+  box-shadow: 0 20px 45px -10px rgba(17, 19, 77, 0.25);
+  overflow: hidden;
+}
+
+html.dark .product-studio-plate {
+  background-color: #0C0E28;
+  border-color: rgba(0, 159, 168, 0.32);
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.65);
+}
