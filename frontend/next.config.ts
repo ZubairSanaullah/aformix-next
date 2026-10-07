@@ -1,5 +1,24 @@
 import type { NextConfig } from "next";
 
+const REDIRECT_301_SLUGS = [
+  "custom-development",
+  "full-stack-solutions",
+  "saas-development",
+  "mobile-app-development",
+  "ui-ux-design",
+  "mern-stack-development",
+  "web-application-development",
+] as const;
+const GONE_410_SLUGS = [
+  "crm-development",
+  "erp-solutions",
+  "e-commerce-development",
+  "wordpress-development",
+  "seo",
+  "portfolio-websites",
+  "hospital-management-systems",
+] as const;
+
 const nextConfig: NextConfig = {
   compress: true,
   experimental: {
@@ -40,7 +59,24 @@ const nextConfig: NextConfig = {
         destination: "/workspace/crm/notes/:id/edit",
         permanent: true,
       },
+      ...REDIRECT_301_SLUGS.map((slug) => ({
+        source: `/services/${slug}`,
+        destination: "/services",
+        statusCode: 301 as const,
+      })),
+      { source: "/pricing", destination: "/services", statusCode: 301 as const },
+      { source: "/downloads", destination: "/resources", statusCode: 301 as const },
     ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: GONE_410_SLUGS.map((slug) => ({
+        source: `/services/${slug}`,
+        destination: "/gone",
+      })),
+      afterFiles: [],
+      fallback: [],
+    };
   },
   async headers() {
     return [
