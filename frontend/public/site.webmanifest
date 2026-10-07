@@ -1,7 +1,7 @@
 {
   "name": "Aformix",
   "short_name": "Aformix",
-  "description": "Modern Web & App Development Agency",
+  "description": "Aformix builds software products, systems, and IP.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

@@ -223,7 +223,7 @@ export default function SEOPageForm({
                         error={errors.ogImage?.message}
                     >
                         <WorkspaceInput
-                            placeholder="https://example.com/og-image.png or /og-image.png"
+                            placeholder="https://example.com/image.png or /image.png"
                             {...register("ogImage")}
                         />
                     </WorkspaceFormField>

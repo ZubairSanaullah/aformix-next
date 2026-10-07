@@ -216,7 +216,7 @@ const ogDescriptionSchema = z
  *
  * Supports:
  * - absolute HTTP/HTTPS URLs
- * - application-relative paths such as /og-image.png
+ * - application-relative paths such as /image.png
  */
 const ogImageSchema = z
     .string()

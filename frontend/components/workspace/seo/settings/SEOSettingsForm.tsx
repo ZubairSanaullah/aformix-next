@@ -163,7 +163,7 @@ export default function SEOSettingsForm({
                         error={errors.defaultOgImage?.message}
                     >
                         <WorkspaceInput
-                            placeholder="https://example.com/og-image.png or /og-image.png"
+                            placeholder="https://example.com/image.png or /image.png"
                             {...register("defaultOgImage")}
                         />
                     </WorkspaceFormField>
