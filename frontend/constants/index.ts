@@ -10,56 +10,6 @@ export const techStack = [
   "React JS", "TypeScript", "GSAP", "TailwindCSS", "Node.js", "Express", "MongoDB", "Next.js", "Framer Motion", "Redux", "PostgreSQL",
 ];
 
-export const services = [
-  {
-    id: 1,
-    title: "Custom Development",
-    description: "Tailored web applications built to your unique specifications and business needs.",
-    icon: "Code2"
-  },
-  {
-    id: 2,
-    title: "MERN Stack",
-    description: "High-performance applications built with MongoDB, Express, React, and Node.",
-    icon: "Layers"
-  },
-  {
-    id: 3,
-    title: "Full Stack Solutions",
-    description: "End-to-end development covering both frontend and backend architectures.",
-    icon: "Database"
-  },
-  {
-    id: 4,
-    title: "Portfolio Websites",
-    description: "Stunning personal and professional portfolios to showcase your work.",
-    icon: "User"
-  },
-  {
-    id: 5,
-    title: "Mobile Applications",
-    description: "Native and cross-platform mobile apps for iOS and Android.",
-    icon: "Smartphone"
-  },
-  {
-    id: 6,
-    title: "Hospital Management",
-    description: "Comprehensive systems for healthcare facilities and patient care.",
-    icon: "Activity"
-  },
-  {
-    id: 7,
-    title: "WordPress Websites",
-    description: "Professional CMS solutions with custom themes and plugins.",
-    icon: "Layout"
-  },
-  {
-    id: 8,
-    title: "SaaS Applications",
-    description: "Scalable Software as a Service products built for growth.",
-    icon: "Cloud"
-  }
-];
 
 export const projects = [
   {
