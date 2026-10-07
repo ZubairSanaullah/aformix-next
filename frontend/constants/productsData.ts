@@ -1,6 +1,94 @@
 import { Product, ProductCategory } from "@/types/product";
 
 export const productsData: Record<string, Product> = {
+  aforden: {
+    id: "aforden",
+    name: "Aforden",
+    slug: "aforden",
+    category: "software",
+    status: "beta",
+    statusLabel: "Private Beta",
+    tagline: "Field-service operations software for dispatch, scheduling, work orders, and invoicing.",
+    summary:
+      "Web-based field service management software engineered for dispatchers, technicians, and operations teams to coordinate field workflows.",
+    description:
+      "Aforden is Aformix's web-based field service management software, currently in private beta and under active development. Access is through a web browser.",
+    iconName: "Layers",
+    route: "/products/aforden",
+    externalUrl: "https://aforden.aformix.com",
+    featured: true,
+    order: 1,
+    seo: {
+      title: "Aforden | Field Service Management Software | Aformix",
+      description:
+        "Aforden is Aformix's web-based field service management software, currently in private beta and under active development. Access is through a web browser.",
+      keywords: [
+        "Aforden",
+        "Field Service Management Software",
+        "Aformix",
+      ],
+    },
+    highlights: [
+      "Web-based scheduling and dispatch workflows",
+      "Work order tracking from intake to completion",
+      "Inventory tracking for parts and stock",
+      "Invoicing for completed work",
+    ],
+    subdomain: "aforden.aformix.com",
+    platform: "Web (browser-based, responsive)",
+    capabilities: [
+      {
+        name: "Scheduling",
+        title: "Scheduling",
+        description: "Plan and organize field service appointments.",
+        availability: "planned",
+        iconName: "Calendar",
+      },
+      {
+        name: "Dispatch",
+        title: "Dispatch",
+        description: "Assign work to technicians.",
+        availability: "planned",
+        iconName: "Send",
+      },
+      {
+        name: "Work orders",
+        title: "Work orders",
+        description: "Create and track work orders.",
+        availability: "planned",
+        iconName: "FileCheck",
+      },
+      {
+        name: "Invoicing",
+        title: "Invoicing",
+        description: "Invoice completed work.",
+        availability: "planned",
+        iconName: "CreditCard",
+      },
+      {
+        name: "Inventory",
+        title: "Inventory",
+        description: "Track parts and stock.",
+        availability: "planned",
+        iconName: "Package",
+      },
+      {
+        name: "Technician workflows",
+        title: "Technician workflows",
+        description: "Technician-facing workflows in a responsive web interface.",
+        availability: "planned",
+        iconName: "Wrench",
+      },
+    ],
+    routingLinks: [
+      {
+        label: "Visit aforden.aformix.com (private beta)",
+        url: "https://aforden.aformix.com",
+        isExternal: true,
+        primary: true,
+      },
+    ],
+  },
   nymbo: {
     id: "nymbo",
     name: "NYMBO",
@@ -8,181 +96,63 @@ export const productsData: Record<string, Product> = {
     category: "mobile-apps",
     status: "in-development",
     statusLabel: "In Development",
-    tagline: "Mobile-first household recurring-commitment management.",
+    tagline: "Your household, in sync.",
     summary:
-      "Mobile-first household recurring-commitment management designed for families and shared domestic spaces.",
+      "Family organizer app designed for households and shared domestic spaces to coordinate routines and commitments.",
     description:
-      "NYMBO coordinates household obligations, recurring tasks, and shared commitments through a focused mobile-first interface designed to eliminate domestic friction.",
+      "NYMBO is a family organizer app for Android, currently in development. Your household, in sync.",
     iconName: "Smartphone",
     route: "/products/nymbo",
     featured: true,
-    order: 1,
+    order: 2,
     seo: {
-      title: "NYMBO | Household Recurring-Commitment App | Aformix",
+      title: "NYMBO | Family Organizer App | Aformix",
       description:
-        "NYMBO is a mobile-first application for managing household recurring commitments and shared domestic obligations.",
+        "NYMBO is a family organizer app for Android, currently in development. Your household, in sync.",
       keywords: [
-        "NYMBO",
-        "Household Management",
-        "Recurring Commitments",
-        "Mobile App",
-        "Family Organizer",
-        "Aformix",
+        "Family Organizer App",
+        "Household Organizer App",
+        "Household Management App",
       ],
     },
     highlights: [
-      "Household recurring obligation and commitment coordination",
-      "Deterministic reminder and scheduling state machine",
-      "Low-friction mobile-first interaction architecture",
+      "Household routine and commitment coordination",
+      "Focused reminder and scheduling interface",
+      "Low-friction mobile interaction designed for families",
     ],
-    // TODO: populate with real, verified roadmap copy when available — do not fabricate
-    // roadmapNote: undefined,
-    // TODO: populate with real, verified security/architecture copy when available — do not fabricate
-    // securityNote: undefined,
-    platforms: ["iOS", "Android"],
+    platforms: ["Android"],
     capabilities: [
       {
+        name: "Recurring Commitment Tracking",
         title: "Recurring Commitment Tracking",
         description:
-          "Track domestic bills, routine maintenance, and household agreements in one focused place.",
+          "Track routines, chores, and household agreements in one focused place.",
+        availability: "planned",
         iconName: "CheckCircle2",
       },
       {
+        name: "Family & Co-Living Coordination",
         title: "Family & Co-Living Coordination",
         description:
           "Shared visibility across household members without clutter or redundant notifications.",
+        availability: "planned",
         iconName: "Users",
       },
       {
-        title: "Deterministic Scheduling",
+        name: "Household Scheduling",
+        title: "Household Scheduling",
         description:
-          "Structured state tracking for domestic commitments from pending to resolved.",
+          "Structured tracking for domestic commitments from pending to resolved.",
+        availability: "planned",
         iconName: "Calendar",
       },
     ],
     appInfo: {
-      platformTarget: "iOS & Android",
-      accessType: "Early Access / Development",
+      platformTarget: "Android",
+      accessType: "Development only",
+      status: "In development",
+      availability: "Not yet available",
     },
-  },
-  aforden: {
-    id: "aforden",
-    name: "Aforden",
-    slug: "aforden",
-    category: "software",
-    status: "in-development",
-    statusLabel: "In Development",
-    tagline: "Field-service operations software for dispatch, scheduling, work orders, and invoicing.",
-    summary:
-      "Enterprise platform engineered for dispatchers, technicians, and operations leaders to coordinate field workflows.",
-    description:
-      "Aforden modernizes commercial and residential field operations by integrating scheduling, technician dispatch, real-time inventory management, and automated invoicing into a single operational architecture.",
-    iconName: "Layers",
-    route: "/products/aforden",
-    externalUrl: "https://aforden.aformix.com",
-    featured: true,
-    order: 1,
-    seo: {
-      title: "Aforden | Field Service Operations Software | Aformix",
-      description:
-        "Aforden is an enterprise field-service management platform for dispatch, scheduling, work orders, and invoicing, built by Aformix.",
-      keywords: [
-        "Aforden",
-        "Field Service Management",
-        "Dispatch Software",
-        "Work Orders",
-        "Technician Scheduling",
-        "Invoicing",
-        "Aformix",
-      ],
-    },
-    highlights: [
-      "Intelligent technician scheduling and conflict-free dispatch",
-      "End-to-end work order lifecycle from intake to completion",
-      "Multi-location mobile van and central stockroom inventory tracking",
-      "Automated work order invoicing and payment reconciliation",
-    ],
-    // TODO: populate with real, verified roadmap copy when available — do not fabricate
-    // roadmapNote: undefined,
-    // TODO: populate with real, verified security/architecture copy when available — do not fabricate
-    // securityNote: undefined,
-    subdomain: "aforden.aformix.com",
-    deploymentType: "Multi-tenant cloud platform",
-    lifecycleStages: [
-      {
-        step: "01",
-        title: "Intake & Triage",
-        description:
-          "Service request intake, equipment asset linkage, and priority classification.",
-      },
-      {
-        step: "02",
-        title: "Fleet Dispatch",
-        description:
-          "Conflict-free technician scheduling with live availability and territory routing.",
-      },
-      {
-        step: "03",
-        title: "Field Execution",
-        description:
-          "Mobile technician execution, active labor tracking, and van parts consumption.",
-      },
-      {
-        step: "04",
-        title: "Ledger Reconciliation",
-        description:
-          "Automated work order conversion to invoices and multi-method payment capture.",
-      },
-    ],
-    capabilities: [
-      {
-        title: "Intelligent Scheduling & Dispatch",
-        description:
-          "Match job requirements to technician certifications, availability, and geographic service zones.",
-        iconName: "Calendar",
-      },
-      {
-        title: "End-to-End Work Order Engine",
-        description:
-          "Track interactions from customer estimate approval to on-site execution and payment.",
-        iconName: "FileCheck",
-      },
-      {
-        title: "Multi-Location Inventory Tracking",
-        description:
-          "Maintain continuous visibility into parts stock across vans and central warehouses.",
-        iconName: "Package",
-      },
-      {
-        title: "Invoicing & Payment Capture",
-        description:
-          "Automatic invoice calculation with tax engines and payment recording.",
-        iconName: "CreditCard",
-      },
-    ],
-    routingLinks: [
-      {
-        label: "Explore Live Demo",
-        url: "https://aforden.aformix.com/demo",
-        isExternal: true,
-        primary: true,
-      },
-      {
-        label: "View Features",
-        url: "https://aforden.aformix.com/features",
-        isExternal: true,
-      },
-      {
-        label: "Pricing & Plans",
-        url: "https://aforden.aformix.com/pricing",
-        isExternal: true,
-      },
-      {
-        label: "Visit aforden.aformix.com",
-        url: "https://aforden.aformix.com",
-        isExternal: true,
-      },
-    ],
   },
 };
 

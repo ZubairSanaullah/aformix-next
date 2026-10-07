@@ -33,17 +33,24 @@ export interface BaseProduct {
   securityNote?: string;
 }
 
+export interface ProductCapability {
+  name?: string;
+  title?: string;
+  description: string;
+  availability?: "available" | "in-development" | "planned";
+  iconName?: string;
+}
+
 export interface MobileAppProduct extends BaseProduct {
   category: "mobile-apps";
   platforms: ("iOS" | "Android")[];
-  capabilities: {
-    title: string;
-    description: string;
-    iconName?: string;
-  }[];
+  capabilities: ProductCapability[];
   appInfo?: {
     platformTarget?: string;
     accessType?: string;
+    status?: string;
+    availability?: string;
+    pricing?: string;
   };
 }
 
@@ -51,11 +58,8 @@ export interface SoftwareProduct extends BaseProduct {
   category: "software";
   subdomain?: string;
   deploymentType?: string;
-  capabilities: {
-    title: string;
-    description: string;
-    iconName?: string;
-  }[];
+  platform?: string;
+  capabilities: ProductCapability[];
   lifecycleStages?: {
     step: string;
     title: string;

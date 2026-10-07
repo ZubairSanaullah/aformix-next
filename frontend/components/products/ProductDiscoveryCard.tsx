@@ -23,6 +23,13 @@ export default function ProductDiscoveryCard({
     product.status === "in-development" ||
     product.statusLabel?.toLowerCase().includes("dev");
 
+  const categoryLabel =
+    product.id === "aforden"
+      ? "Field Service Management"
+      : product.id === "nymbo"
+      ? "Family Organizer"
+      : "Software";
+
   return (
     <article className="card-premium group relative flex flex-col justify-between border border-[var(--color-glass-border)] shadow-xl hover:shadow-2xl p-6 sm:p-8 rounded-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
       {/* Signature Folio top subtle teal highlight */}
@@ -40,11 +47,7 @@ export default function ProductDiscoveryCard({
             </div>
             <div>
               <span className="text-[11px] font-mono tracking-wider uppercase text-[#009FA8] font-bold">
-                {product.category === "mobile-apps"
-                  ? "Mobile Application"
-                  : product.category === "software"
-                  ? "Software Platform"
-                  : "Game"}
+                {categoryLabel}
               </span>
               <h3 className="text-xl sm:text-2xl font-bold text-[var(--color-text)] group-hover:text-[#009FA8] transition-colors tracking-tight">
                 {product.name}
@@ -57,7 +60,7 @@ export default function ProductDiscoveryCard({
             className={`text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider border ${
               isStatusInDev
                 ? "bg-cyan-500/10 text-[#009FA8] dark:text-cyan-400 border-[#009FA8]/25"
-                : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/25"
+                : "bg-amber-500/10 text-amber-500 dark:text-amber-400 border-amber-500/25"
             }`}
           >
             {product.statusLabel || product.status}
@@ -115,9 +118,9 @@ export default function ProductDiscoveryCard({
           >
             <span>
               Visit{" "}
-              {product.category === "software" && product.subdomain
+              {"subdomain" in product && product.subdomain
                 ? product.subdomain
-                : "Live Site"}
+                : product.name}
             </span>
             <ExternalLink size={13} />
           </a>

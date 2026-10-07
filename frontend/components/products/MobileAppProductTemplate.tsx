@@ -3,15 +3,26 @@ import Link from "next/link";
 import { MobileAppProduct } from "@/types/product";
 import {
   CheckCircle2,
-  Shield,
   ArrowLeft,
   Bell,
-  Clock,
   Home,
+  Users,
+  Calendar,
 } from "lucide-react";
 
 interface MobileAppProductTemplateProps {
   product: MobileAppProduct;
+}
+
+const ICON_MAP: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
+  CheckCircle2,
+  Users,
+  Calendar,
+};
+
+function renderCapabilityIcon(iconName?: string) {
+  const IconComp = (iconName && ICON_MAP[iconName]) || CheckCircle2;
+  return <IconComp size={18} />;
 }
 
 export default function MobileAppProductTemplate({
@@ -41,15 +52,16 @@ export default function MobileAppProductTemplate({
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-3 mb-6">
                 <span className="text-xs font-mono uppercase tracking-wider text-[var(--color-primary)] bg-[var(--color-primary)]/10 px-3 py-1 rounded-full border border-[var(--color-primary)]/20">
-                  Mobile Application
+                  Family Organizer
                 </span>
                 <span className="text-xs font-medium px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                  {product.statusLabel || product.status}
+                  {product.statusLabel || "In Development"}
                 </span>
               </div>
 
+              {/* Single H1 in the form {name}: {category} */}
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[var(--color-text)] tracking-tight mb-6">
-                {product.name}
+                {product.name}: Family Organizer App
               </h1>
 
               <p className="text-lg sm:text-xl font-medium text-[var(--color-text)] mb-4 leading-relaxed">
@@ -63,7 +75,7 @@ export default function MobileAppProductTemplate({
               {/* Target Platforms */}
               <div className="flex items-center gap-4 py-4 border-y border-[var(--color-glass-border)] mb-8">
                 <span className="text-xs font-mono uppercase tracking-wider text-[var(--color-text-muted)]">
-                  Target Platforms:
+                  Target Platform:
                 </span>
                 <div className="flex items-center gap-2">
                   {product.platforms.map((platform) => (
@@ -77,22 +89,11 @@ export default function MobileAppProductTemplate({
                 </div>
               </div>
 
-              {/* Roadmap Note (Only rendered if roadmapNote is explicitly set; otherwise only the status badge above is shown) */}
-              {product.roadmapNote && (
-                <div className="p-5 rounded-2xl glass-effect border border-[var(--color-glass-border)] bg-[var(--color-surface)]/40 max-w-xl">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
-                      <Clock size={16} />
-                    </div>
-                    <h3 className="text-sm font-bold text-[var(--color-text)]">
-                      Roadmap Note
-                    </h3>
-                  </div>
-                  <p className="text-xs text-[var(--color-text-muted)] leading-relaxed">
-                    {product.roadmapNote}
-                  </p>
-                </div>
-              )}
+              {/* Development status note */}
+              <div className="p-4 rounded-xl glass-effect border border-[var(--color-glass-border)] bg-[var(--color-surface)]/30 text-xs text-[var(--color-text-muted)] leading-relaxed max-w-xl">
+                <strong className="text-[var(--color-text)] font-semibold">Development Status: </strong>
+                NYMBO is currently in development for Android. Features listed below represent planned capabilities for household organization.
+              </div>
             </div>
 
             {/* Right Column: Device Frame Mockup Placeholder */}
@@ -113,42 +114,42 @@ export default function MobileAppProductTemplate({
                         </span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                        <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
                           Illustrative concept
                         </span>
                         <Bell size={14} className="text-[var(--color-text-muted)]" />
                       </div>
                     </div>
 
-                    {/* Commitments Card List */}
+                    {/* Domestic Commitments Mockup List (Neutral domestic items, no dollar amounts, no finance/insurance/utility) */}
                     <div className="space-y-2.5">
                       <div className="p-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-glass-border)]">
                         <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--color-text)] mb-1">
-                          <span>Utility &amp; Internet Billing</span>
-                          <span className="text-emerald-400 text-[10px]">Monthly</span>
+                          <span>Take out recycling</span>
+                          <span className="text-emerald-400 text-[10px]">Weekly</span>
                         </div>
                         <p className="text-[10px] text-[var(--color-text-muted)]">
-                          Due in 3 days • Split with Household
+                          Scheduled for tomorrow • Shared with Household
+                        </p>
+                      </div>
+
+                      <div className="p-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-glass-border)]">
+                        <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--color-text)] mb-1">
+                          <span>Weekly grocery list</span>
+                          <span className="text-cyan-400 text-[10px]">Weekly</span>
+                        </div>
+                        <p className="text-[10px] text-[var(--color-text-muted)]">
+                          Items updated by household members
                         </p>
                       </div>
 
                       <div className="p-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-glass-border)]">
                         <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--color-text)] mb-1">
                           <span>HVAC Filter Replacement</span>
-                          <span className="text-cyan-400 text-[10px]">Quarterly</span>
+                          <span className="text-purple-400 text-[10px]">Quarterly</span>
                         </div>
                         <p className="text-[10px] text-[var(--color-text-muted)]">
                           Scheduled for weekend maintenance
-                        </p>
-                      </div>
-
-                      <div className="p-3 rounded-xl bg-[var(--color-surface)] border border-[var(--color-glass-border)]">
-                        <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--color-text)] mb-1">
-                          <span>Home Insurance Renewal</span>
-                          <span className="text-purple-400 text-[10px]">Annual</span>
-                        </div>
-                        <p className="text-[10px] text-[var(--color-text-muted)]">
-                          Policy review pending
                         </p>
                       </div>
                     </div>
@@ -157,7 +158,7 @@ export default function MobileAppProductTemplate({
                   {/* App Status indicator inside phone */}
                   <div className="p-2 rounded-lg bg-[var(--color-primary)]/10 text-center">
                     <span className="text-[10px] font-mono text-[var(--color-primary)]">
-                      {product.name} • {product.statusLabel || product.status}
+                      {product.name} • In development
                     </span>
                   </div>
                 </div>
@@ -176,10 +177,10 @@ export default function MobileAppProductTemplate({
           <div className="max-w-7xl mx-auto px-6">
             <div className="max-w-3xl mb-12">
               <span className="text-xs font-mono uppercase tracking-wider text-[var(--color-primary)]">
-                Product Architecture
+                Product Overview
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-[var(--color-text)] mt-2 mb-4">
-                Key Product Highlights
+                Key Highlights
               </h2>
               <p className="text-sm sm:text-base text-[var(--color-text-muted)] leading-relaxed">
                 {product.summary}
@@ -207,15 +208,15 @@ export default function MobileAppProductTemplate({
         </section>
       )}
 
-      {/* Core Capabilities */}
+      {/* Planned Capabilities */}
       <section className="py-16 border-t border-[var(--color-glass-border)]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-3xl mb-12">
             <h2 className="text-2xl sm:text-3xl font-bold text-[var(--color-text)] mb-4">
-              Core Capabilities
+              Planned Capabilities
             </h2>
             <p className="text-sm sm:text-base text-[var(--color-text-muted)] leading-relaxed">
-              Designed from first principles to handle domestic commitments with zero unnecessary complexity.
+              Planned capabilities for household coordination and commitment management.
             </p>
           </div>
 
@@ -223,47 +224,29 @@ export default function MobileAppProductTemplate({
             {product.capabilities.map((cap, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-2xl glass-effect border border-[var(--color-glass-border)] bg-[var(--color-surface)]/40"
+                className="p-6 rounded-2xl glass-effect border border-[var(--color-glass-border)] bg-[var(--color-surface)]/40 flex flex-col justify-between"
               >
-                <div className="flex items-center gap-2 mb-3 text-[var(--color-primary)]">
-                  <CheckCircle2 size={18} />
-                  <h3 className="text-base font-bold text-[var(--color-text)]">
-                    {cap.title}
+                <div>
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2 text-[var(--color-primary)]">
+                      {renderCapabilityIcon(cap.iconName)}
+                    </div>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-semibold uppercase tracking-wider">
+                      Planned
+                    </span>
+                  </div>
+                  <h3 className="text-base font-bold text-[var(--color-text)] mb-2">
+                    {cap.name || cap.title}
                   </h3>
+                  <p className="text-xs text-[var(--color-text-muted)] leading-relaxed">
+                    {cap.description}
+                  </p>
                 </div>
-                <p className="text-xs text-[var(--color-text-muted)] leading-relaxed">
-                  {cap.description}
-                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
-
-      {/* Platform & Architecture Note (Guarded on securityNote presence; left unset by default to prevent unverified claims) */}
-      {product.securityNote && (
-        <section className="py-16 border-t border-[var(--color-glass-border)] bg-[var(--color-surface)]/20">
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="max-w-3xl mx-auto text-center">
-              <div className="w-12 h-12 rounded-xl bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center mx-auto mb-4">
-                <Shield size={24} />
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[var(--color-text)] mb-3">
-                Platform Architecture &amp; Integrity
-              </h2>
-              <p className="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed mb-6">
-                {product.securityNote.includes(product.name)
-                  ? product.securityNote
-                  : `${product.name}: ${product.securityNote}`}
-              </p>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-effect border border-[var(--color-glass-border)] text-xs font-mono text-[var(--color-text-muted)]">
-                <span>Status:</span>
-                <span className="text-cyan-400 font-semibold">{product.statusLabel || product.status}</span>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
     </div>
   );
 }
