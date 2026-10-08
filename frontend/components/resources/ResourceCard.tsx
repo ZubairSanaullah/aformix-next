@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight, Clock, FileText, CheckCircle2 } from "lucide-react";
 import type { Resource } from "@/types/resource";
-import Badge from "@/components/ui/Badge";
 
 interface ResourceCardProps {
   resource: Resource;
@@ -9,82 +9,96 @@ interface ResourceCardProps {
 
 export default function ResourceCard({ resource }: ResourceCardProps) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-glass-border)] bg-[var(--color-surface)]/80 shadow-[0_20px_60px_rgba(0,0,0,0.14)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_30px_80px_rgba(39,185,144,0.18)] sm:rounded-[2rem]">
-      <div className="relative aspect-[16/10] sm:aspect-[4/3] overflow-hidden">
+    <article className="resource-paper-card group flex h-full flex-col font-outfit">
+      {/* Cover Image Container */}
+      <Link
+        href={`/resources/${resource.slug}`}
+        className="relative aspect-[16/10] sm:aspect-[16/9] overflow-hidden block bg-slate-900"
+      >
         <Image
           src={resource.coverImage}
           alt={resource.title}
           fill
           sizes="(max-width:768px) 100vw, (max-width:1200px) 50vw, 33vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-105"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+        {/* Gradient Overlay for Contrast */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
-        {/* Top Left */}
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5 sm:left-4 sm:top-4 sm:gap-2" data-theme-preserve-white>
-          <span className="resource-card-dark-badge rounded-full bg-[var(--color-primary)] px-2.5 py-0.5 text-[11px] font-semibold !text-white shadow-md sm:px-3 sm:py-1 sm:text-xs">
-            {resource.type}
+        {/* Top Left Badges */}
+        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5 sm:left-4 sm:top-4 sm:gap-2 z-10">
+          <span className="resource-badge-teal">
+            {resource.category}
           </span>
 
-          <span className="resource-card-dark-badge rounded-full border border-white/30 bg-slate-950/80 px-2.5 py-0.5 text-[11px] font-medium !text-white backdrop-blur-md shadow-md sm:px-3 sm:py-1 sm:text-xs">
-            {resource.level}
+          <span className="px-2.5 py-0.5 rounded-md text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-slate-950/80 text-white backdrop-blur-md border border-white/20">
+            {resource.type}
           </span>
         </div>
 
-        {/* Top Right */}
-        <div className="absolute right-3 top-3 flex flex-col items-end gap-1.5 sm:right-4 sm:top-4 sm:gap-2" data-theme-preserve-white>
+        {/* Top Right Badges */}
+        <div className="absolute right-3 top-3 flex flex-col items-end gap-1.5 sm:right-4 sm:top-4 z-10">
           {resource.featured && (
-            <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-bold text-slate-950 shadow-md sm:px-3 sm:py-1 sm:text-xs">
+            <span className="px-2.5 py-0.5 rounded-md text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider bg-amber-400 text-[#11134D] shadow-sm">
               ★ Featured
             </span>
           )}
 
-          <span className="resource-card-dark-badge rounded-full bg-[var(--color-primary)]/90 px-2.5 py-0.5 text-[11px] font-semibold !text-white backdrop-blur shadow-md sm:px-3 sm:py-1 sm:text-xs">
+          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-white/20 text-white backdrop-blur-md">
             PDF
           </span>
         </div>
-      </div>
+      </Link>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-6">
-        {/* Metadata */}
-        <div className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--color-text-muted)] sm:gap-2 sm:text-sm">
-          <Badge>
-            {resource.category}
-          </Badge>
+      {/* Content Container */}
+      <div className="flex flex-1 flex-col p-5 sm:p-6 justify-between">
+        <div>
+          {/* Metadata Row */}
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-text-muted)] mb-3 font-medium">
+            <span className="inline-flex items-center gap-1">
+              <FileText size={13} className="text-[#009FA8]" />
+              {resource.pages} Pages
+            </span>
 
-          <span>•</span>
+            <span>•</span>
 
-          <span>{resource.pages} Pages</span>
+            <span className="inline-flex items-center gap-1">
+              <Clock size={13} className="text-[#009FA8]" />
+              {resource.readingTime} min read
+            </span>
 
-          <span>•</span>
+            <span>•</span>
 
-          <span>{resource.readingTime} min read</span>
+            <span className="capitalize">{resource.level}</span>
+          </div>
+
+          {/* Title */}
+          <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--color-text)] group-hover:text-[#009FA8] transition-colors line-clamp-2 leading-snug mb-3">
+            <Link href={`/resources/${resource.slug}`}>
+              {resource.title}
+            </Link>
+          </h3>
+
+          {/* Description */}
+          <p className="text-xs sm:text-sm text-[var(--color-text-muted)] line-clamp-3 leading-relaxed mb-6">
+            {resource.description}
+          </p>
         </div>
 
-        {/* Title */}
-        <h3 className="mt-3 text-lg font-bold text-[var(--color-text)] sm:mt-4 sm:text-xl">
-          {resource.title}
-        </h3>
-
-        {/* Description */}
-        <p className="mt-2 flex-1 text-xs leading-relaxed text-[var(--color-text-muted)] sm:mt-3 sm:text-sm sm:leading-7">
-          {resource.description}
-        </p>
-
-        {/* Footer */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--color-glass-border)]/50 pt-4 sm:mt-8 sm:pt-0 sm:border-0">
-          <span className="text-xs font-semibold text-[var(--color-primary)] sm:text-sm">
-            Free Download
-          </span>
+        {/* Card Action Footer */}
+        <div className="flex items-center justify-between pt-4 border-t border-[var(--color-border)] mt-auto">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#009FA8] uppercase tracking-wider">
+            <CheckCircle2 size={14} />
+            <span>Free Guide</span>
+          </div>
 
           <Link
             href={`/resources/${resource.slug}`}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-glass-border)] px-4 py-2 text-xs font-semibold text-[var(--color-text)] transition-all duration-300 hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white sm:px-5 sm:py-2.5 sm:text-sm"
+            className="btn-resource-compact"
           >
-            <span className="transition-all duration-300 group-hover:translate-x-0.5">
-              View Resource →
-            </span>
+            <span>View Resource</span>
+            <ArrowRight size={13} />
           </Link>
         </div>
       </div>

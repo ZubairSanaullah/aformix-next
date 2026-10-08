@@ -3,44 +3,43 @@
 import { useEffect, useState } from "react";
 
 export default function ReadingProgress() {
-    const [progress, setProgress] = useState(0);
-    const [visible, setVisible] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [visible, setVisible] = useState(false);
 
-    useEffect(() => {
-        const updateProgress = () => {
-            const scrollTop = window.scrollY;
-            const scrollHeight =
-                document.documentElement.scrollHeight - window.innerHeight;
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const scrollHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
 
-            if (scrollHeight <= 0) {
-                setProgress(0);
-                return;
-            }
+      if (scrollHeight <= 0) {
+        setProgress(0);
+        return;
+      }
 
-            const percentage = (scrollTop / scrollHeight) * 100;
+      const percentage = (scrollTop / scrollHeight) * 100;
+      setProgress(Math.min(100, Math.max(0, percentage)));
+      setVisible(scrollTop > 50);
+    };
 
-            setProgress(Math.min(100, Math.max(0, percentage)));
-            setVisible(scrollTop > 50);
-        };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress);
 
-        updateProgress();
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+    };
+  }, []);
 
-        window.addEventListener("scroll", updateProgress);
-
-        return () => {
-            window.removeEventListener("scroll", updateProgress);
-        };
-    }, []);
-
-    return (
-        <div
-            className={`fixed left-0 top-0 z-[100] h-[3px] w-full bg-transparent transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-0"
-                }`}
-        >
-            <div
-                className="h-full rounded-full bg-[var(--color-primary)] shadow-[0_0_12px_var(--color-primary)] transition-[width] duration-150"
-                style={{ width: `${progress}%` }}
-            />
-        </div>
-    );
+  return (
+    <div
+      className={`fixed left-0 top-0 z-[100] h-[3px] w-full bg-transparent transition-opacity duration-300 pointer-events-none ${
+        visible ? "opacity-100" : "opacity-0"
+      }`}
+    >
+      <div
+        className="h-full bg-[#009FA8] shadow-[0_0_12px_rgba(0,159,168,0.8)] transition-[width] duration-150"
+        style={{ width: `${progress}%` }}
+      />
+    </div>
+  );
 }

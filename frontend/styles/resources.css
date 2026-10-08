@@ -1,0 +1,410 @@
+/* ═════════════════════════════════════════════════════════════════
+   AFORMIX RESOURCES DESIGN SYSTEM — FOLIO ALIGNMENT
+   Matches the Aformix Homepage Folio Aesthetic:
+     Paper Background:     #F4F1EA (Light) / #0A0A1A (Dark)
+     Stage / Navy Ink:     #11134D
+     Deep Shadow:          #0B0C38
+     Active Teal:          #009FA8
+     Teal Ink / Hover:     #008F9C
+     Paper Shades:         #E3DED2, #EDE8DF
+     Typography:           var(--font-outfit, Outfit, sans-serif)
+   ═════════════════════════════════════════════════════════════════ */
+
+/* ── SCOPED NAVIGATION READABILITY OVER LIGHT FOLIO ── */
+body:has(#resources-page) header nav .nav-link,
+body:has(#resource-detail-page) header nav .nav-link {
+  color: #11134D !important;
+}
+
+body:has(#resources-page) header nav a > p,
+body:has(#resources-page) header nav p,
+body:has(#resource-detail-page) header nav a > p,
+body:has(#resource-detail-page) header nav p {
+  color: #11134D !important;
+}
+
+body:has(#resources-page) header nav .nav-link svg,
+body:has(#resource-detail-page) header nav .nav-link svg {
+  color: #11134D !important;
+  stroke: #11134D !important;
+}
+
+body:has(#resources-page) header nav button:not(.nav-cta-ways-to-work),
+body:has(#resource-detail-page) header nav button:not(.nav-cta-ways-to-work) {
+  color: #11134D !important;
+  border-color: rgba(17, 19, 77, 0.20) !important;
+}
+
+body:has(#resources-page) header nav button:not(.nav-cta-ways-to-work) svg,
+body:has(#resource-detail-page) header nav button:not(.nav-cta-ways-to-work) svg {
+  color: #11134D !important;
+  stroke: #11134D !important;
+}
+
+body:has(#resources-page) header nav .shadow-2xl,
+body:has(#resource-detail-page) header nav .shadow-2xl {
+  background-color: rgba(244, 241, 234, 0.92) !important;
+  backdrop-filter: blur(20px) !important;
+  border-color: rgba(17, 19, 77, 0.10) !important;
+  box-shadow: 0 10px 30px -5px rgba(17, 19, 77, 0.08) !important;
+}
+
+/* ── ARCHITECTURAL GRID BACKGROUND ───────────────────────────── */
+.resources-page-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-size: 32px 32px;
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 77, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 77, 0.035) 1px, transparent 1px);
+  z-index: 1;
+}
+
+html.dark .resources-page-grid,
+.dark .resources-page-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+}
+
+/* ── PRIMARY FOLIO RESOURCE BUTTON (MATCHES GET STARTED / WAYS TO WORK) ── */
+.btn-resource-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.875rem 1.625rem;
+  background-color: #009FA8 !important;
+  color: #11134D !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  border-radius: 10px !important;
+  border: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 159, 168, 0.25);
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  font-family: var(--font-outfit, Outfit, sans-serif);
+}
+
+.btn-resource-primary:hover {
+  background-color: #008F9C !important;
+  color: #11134D !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 159, 168, 0.35);
+}
+
+.btn-resource-primary:active {
+  transform: translateY(0);
+}
+
+.btn-resource-primary span {
+  color: #11134D !important;
+}
+
+.btn-resource-primary svg {
+  color: #11134D !important;
+  stroke: #11134D !important;
+  stroke-width: 2.5px !important;
+  transition: transform 0.2s ease;
+}
+
+.btn-resource-primary:hover svg {
+  transform: translateX(3px);
+}
+
+/* ── SECONDARY FOLIO RESOURCE BUTTON (MATCHES EXPLORE FEATURES) ── */
+.btn-resource-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.875rem 1.625rem;
+  background-color: transparent !important;
+  color: #11134D !important;
+  font-weight: 700 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  border-radius: 10px !important;
+  border: 1.5px solid rgba(17, 19, 77, 0.35) !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+  font-family: var(--font-outfit, Outfit, sans-serif);
+}
+
+.btn-resource-secondary svg {
+  stroke: currentColor;
+  transition: transform 0.2s ease;
+}
+
+.btn-resource-secondary:hover {
+  border-color: #11134D !important;
+  background-color: rgba(17, 19, 77, 0.05) !important;
+  transform: translateY(-1px);
+}
+
+.btn-resource-secondary:active {
+  transform: translateY(0);
+}
+
+html.dark .btn-resource-secondary,
+.dark .btn-resource-secondary {
+  color: #F4F1EA !important;
+  border-color: rgba(244, 241, 234, 0.28) !important;
+}
+
+html.dark .btn-resource-secondary:hover,
+.dark .btn-resource-secondary:hover {
+  border-color: #009FA8 !important;
+  color: #009FA8 !important;
+  background-color: rgba(0, 159, 168, 0.1) !important;
+}
+
+/* ── COMPACT RESOURCE ACTION BUTTON ─────────────────────────── */
+.btn-resource-compact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.15rem;
+  background-color: #009FA8 !important;
+  color: #11134D !important;
+  font-weight: 700 !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  border-radius: 8px !important;
+  border: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 159, 168, 0.2);
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-resource-compact:hover {
+  background-color: #008F9C !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 159, 168, 0.3);
+}
+
+.btn-resource-compact span,
+.btn-resource-compact svg {
+  color: #11134D !important;
+  stroke: #11134D !important;
+}
+
+/* ── CATEGORY FILTER PILL ───────────────────────────────────── */
+.resource-category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: 9999px;
+  font-size: 0.725rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: var(--font-outfit, Outfit, sans-serif);
+}
+
+.resource-category-pill:hover {
+  color: #009FA8;
+  border-color: rgba(0, 159, 168, 0.45);
+  transform: translateY(-1px);
+}
+
+.resource-category-pill.active {
+  background-color: #009FA8 !important;
+  color: #11134D !important;
+  border-color: #009FA8 !important;
+  box-shadow: 0 2px 10px rgba(0, 159, 168, 0.25);
+}
+
+html.light .resource-category-pill {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(17, 19, 77, 0.12);
+  color: #11134D;
+}
+
+html.light .resource-category-pill:hover {
+  background: #ffffff;
+  border-color: #009FA8;
+  color: #009FA8;
+  box-shadow: 0 4px 14px rgba(17, 19, 77, 0.08);
+}
+
+html.light .resource-category-pill.active {
+  background-color: #009FA8 !important;
+  color: #11134D !important;
+  border-color: #009FA8 !important;
+}
+
+/* ── SIGNATURE FOLIO STAGE PLATE (NAVY ARCHITECTURAL PLATE) ──── */
+.resource-stage-plate {
+  position: relative;
+  border-radius: 1.5rem;
+  background-color: #11134D;
+  color: #F4F1EA;
+  border: 1px solid rgba(0, 159, 168, 0.28);
+  box-shadow:
+    0 20px 45px -10px rgba(17, 19, 77, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+html.dark .resource-stage-plate {
+  background-color: #0B0C38;
+  border-color: rgba(0, 159, 168, 0.32);
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7);
+}
+
+.resource-stage-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-size: 24px 24px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+.resource-stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #A5A8C7;
+}
+
+.resource-stage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 159, 168, 0.35);
+  background: rgba(0, 159, 168, 0.12);
+  color: #009FA8;
+  font-weight: 700;
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+}
+
+/* ── FOLIO PAPER CARD (CATALOG CARDS) ───────────────────────── */
+.resource-paper-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(17, 19, 77, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  font-family: var(--font-outfit, Outfit, sans-serif);
+}
+
+.resource-paper-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 159, 168, 0.45);
+  box-shadow:
+    0 20px 40px -10px rgba(17, 19, 77, 0.12),
+    0 0 0 1px rgba(0, 159, 168, 0.25);
+}
+
+html.light .resource-paper-card {
+  background-color: #ffffff;
+  border-color: rgba(17, 19, 77, 0.10);
+  box-shadow: 0 4px 18px rgba(17, 19, 77, 0.05);
+}
+
+html.light .resource-paper-card:hover {
+  border-color: #009FA8;
+  box-shadow:
+    0 20px 45px -10px rgba(17, 19, 77, 0.14),
+    0 0 0 1px rgba(0, 159, 168, 0.3);
+}
+
+/* ── TEAL CATEGORY BADGE ────────────────────────────────────── */
+.resource-badge-teal {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  background-color: #009FA8 !important;
+  color: #11134D !important;
+  font-weight: 800 !important;
+  font-size: 0.65rem !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  line-height: 1 !important;
+  box-shadow: 0 2px 6px rgba(0, 159, 168, 0.25);
+}
+
+/* ── FOLIO STUDIO CALLOUT / BOTTOM CTA ──────────────────────── */
+.resource-cta-plate {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 2.75rem 2rem;
+  background-color: #11134D;
+  color: #F4F1EA;
+  border: 1px solid rgba(0, 159, 168, 0.28);
+  box-shadow:
+    0 25px 55px -12px rgba(17, 19, 77, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .resource-cta-plate {
+    padding: 3.5rem 3rem;
+  }
+}
+
+html.dark .resource-cta-plate {
+  background-color: #0B0C38;
+  border-color: rgba(0, 159, 168, 0.32);
+}
+
+/* ── DETAIL PAGE SECTION CONTAINERS ─────────────────────────── */
+.resource-detail-section {
+  position: relative;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .resource-detail-section {
+    padding: 2rem;
+    border-radius: 1.5rem;
+  }
+}
+
+html.light .resource-detail-section {
+  background-color: #ffffff;
+  border-color: rgba(17, 19, 77, 0.10);
+  box-shadow: 0 4px 20px rgba(17, 19, 77, 0.04);
+}

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowDownToLine } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface DownloadButtonProps {
@@ -14,7 +13,7 @@ interface DownloadButtonProps {
 
 export default function DownloadButton({
   href,
-  label = "Download PDF",
+  label = "Download Free PDF",
   compact = false,
   children,
   className = "",
@@ -29,22 +28,21 @@ export default function DownloadButton({
       className={cn("w-full block", className)}
       onClick={onClick}
     >
-      <Button
-        size={compact ? "sm" : "lg"}
+      <div
         className={cn(
-          "resource-download-btn w-full h-12 text-sm sm:text-base font-semibold bg-[var(--color-primary)] !text-white hover:bg-[var(--color-primary)]/90 shadow-md transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] cursor-pointer rounded-xl flex items-center justify-center gap-2",
+          "btn-resource-primary w-full text-center flex items-center justify-center gap-2 cursor-pointer shadow-md",
+          compact ? "py-2.5 px-4 text-[11px]" : "py-3.5 px-6 text-xs sm:text-sm"
         )}
-        data-theme-preserve-white
       >
         {children ? (
           children
         ) : (
           <>
-            <ArrowDownToLine size={18} className="!text-white shrink-0" />
-            <span className="!text-white font-semibold">{label}</span>
+            <ArrowDownToLine size={16} className="shrink-0" />
+            <span>{label}</span>
           </>
         )}
-      </Button>
+      </div>
     </Link>
   );
 }

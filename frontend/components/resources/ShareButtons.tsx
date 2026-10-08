@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, type SVGProps, type ComponentType } from "react";
-import { Send, Copy, MessageCircle } from "lucide-react";
+import { Send, Copy, MessageCircle, Check } from "lucide-react";
 import { FaFacebookF, FaLinkedin } from "react-icons/fa6";
-
 
 interface ShareButtonsProps {
   title: string;
@@ -32,14 +31,14 @@ export default function ShareButtons({ title, url }: ShareButtonsProps) {
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
     }
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2 sm:gap-2.5" aria-label="Share this resource">
+    <div className="flex flex-wrap items-center gap-2 font-outfit" aria-label="Share this resource">
       {shareLinks.map((link) => {
         const Icon = link.icon;
         return (
@@ -48,7 +47,7 @@ export default function ShareButtons({ title, url }: ShareButtonsProps) {
             href={link.href(url, title)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-glass-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] transition-all duration-300 active:scale-95 hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white shadow-xs sm:px-3.5 sm:py-2"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-bold text-[var(--color-text)] transition-all duration-200 active:scale-95 hover:border-[#009FA8] hover:bg-[#009FA8] hover:text-[#11134D] shadow-xs cursor-pointer"
           >
             <Icon className="h-3.5 w-3.5 shrink-0" />
             <span>{link.label}</span>
@@ -58,10 +57,19 @@ export default function ShareButtons({ title, url }: ShareButtonsProps) {
       <button
         type="button"
         onClick={copyLink}
-        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-glass-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text)] transition-all duration-300 active:scale-95 hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white cursor-pointer shadow-xs sm:px-3.5 sm:py-2"
+        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-bold text-[var(--color-text)] transition-all duration-200 active:scale-95 hover:border-[#009FA8] hover:bg-[#009FA8] hover:text-[#11134D] cursor-pointer shadow-xs"
       >
-        <Copy className="h-3.5 w-3.5 shrink-0" />
-        <span>{copied ? "Copied!" : "Copy Link"}</span>
+        {copied ? (
+          <>
+            <Check className="h-3.5 w-3.5 shrink-0 text-[#009FA8]" />
+            <span className="text-[#009FA8]">Copied!</span>
+          </>
+        ) : (
+          <>
+            <Copy className="h-3.5 w-3.5 shrink-0" />
+            <span>Copy Link</span>
+          </>
+        )}
       </button>
     </div>
   );
