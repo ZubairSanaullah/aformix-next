@@ -69,7 +69,7 @@ const Footer: React.FC = () => {
               {[
                 { label: "About Us", href: "/about" },
                 { label: "Blog", href: "/blog" },
-                { label: "Portfolio", href: "/portfolio" },
+                { label: "Practice builds", href: "/portfolio" },
                 { label: "Resources", href: "/resources" },
                 { label: "Contact", href: "/contact" },
                 { label: "Book a Meeting", href: "https://calendly.com/aformixtech/30min", target: "_blank", rel: "noopener noreferrer", isCalendly: true },

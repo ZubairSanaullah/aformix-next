@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Download, Share2, Sparkles } from "lucide-react";
+import { ArrowDownToLine, Share2 } from "lucide-react";
 import type { Resource } from "@/types/resource";
 import { trackEvent } from "@/lib/analytics";
 import ShareButtons from "./ShareButtons";
@@ -27,15 +27,15 @@ export default function MobileResourceBottomBar({
   };
 
   return (
-    <div className="fixed bottom-4 left-3 right-3 z-40 mx-auto max-w-md lg:hidden transition-all duration-300">
-      <div className="flex items-center gap-2 rounded-2xl border border-[var(--color-glass-border)] bg-[var(--color-surface)]/95 p-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.28)] backdrop-blur-2xl">
+    <div className="fixed bottom-4 left-3 right-3 z-40 mx-auto max-w-md lg:hidden transition-all duration-300 font-outfit">
+      <div className="flex items-center gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]/95 p-2.5 shadow-[0_12px_40px_rgba(17,19,77,0.2)] backdrop-blur-2xl">
         <button
           type="button"
           onClick={() => setShowShare(!showShare)}
           aria-label="Share resource"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--color-glass-border)] bg-[var(--color-surface-elevated)] text-[var(--color-text)] transition-all active:scale-95 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] cursor-pointer"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] text-[var(--color-text)] transition-all active:scale-95 hover:border-[#009FA8] hover:text-[#009FA8] cursor-pointer"
         >
-          <Share2 className="h-4 w-4" />
+          <Share2 size={16} />
         </button>
 
         <a
@@ -43,17 +43,16 @@ export default function MobileResourceBottomBar({
           target="_blank"
           rel="noopener noreferrer"
           onClick={handleDownload}
-          data-theme-preserve-white
-          className="resource-download-btn flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-4 text-xs sm:text-sm font-semibold !text-white shadow-md transition-all active:scale-[0.98] hover:bg-[var(--color-primary)]/90"
+          className="btn-resource-primary flex-1 !h-11 !py-0 !px-4 !text-xs !shadow-none flex items-center justify-center gap-2"
         >
-          <Download className="h-4 w-4 !text-white" />
-          <span className="!text-white font-semibold">Download Free PDF</span>
+          <ArrowDownToLine size={15} />
+          <span>Download Free PDF</span>
         </a>
       </div>
 
       {showShare && (
-        <div className="mt-2 rounded-2xl border border-[var(--color-glass-border)] bg-[var(--color-surface)]/98 p-3 shadow-2xl backdrop-blur-2xl">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+        <div className="mt-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]/98 p-4 shadow-2xl backdrop-blur-2xl">
+          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--color-text)]">
             Share this guide
           </p>
           <ShareButtons title={resource.title} url={url} />

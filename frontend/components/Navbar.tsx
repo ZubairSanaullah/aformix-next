@@ -320,8 +320,8 @@ const Navbar: React.FC = () => {
                                   <BriefcaseBusiness size={20} />
                                 </div>
                                 <div>
-                                  <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">Portfolio</h4>
-                                  <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Selected builds</p>
+                                  <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">Practice builds</h4>
+                                  <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Practice projects</p>
                                 </div>
                               </Link>
 

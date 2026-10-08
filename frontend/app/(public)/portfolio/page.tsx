@@ -3,13 +3,13 @@ import { generateSEO } from "@/lib/seo";
 import Portfolio from "@/components/Portfolio";
 
 export const metadata: Metadata = generateSEO({
-  title: "Selected Builds | Aformix",
+  title: "Practice builds | Aformix",
   description:
-    "Things Aformix has built. These are our own builds and demos, not client engagements.",
+    "Practice projects built while learning and sharpening skills.",
   path: "/portfolio",
   noIndex: true,
   follow: true,
-  keywords: ["Aformix", "selected builds"],
+  keywords: ["Aformix", "practice builds"],
 });
 
 export default function PortfolioPage() {

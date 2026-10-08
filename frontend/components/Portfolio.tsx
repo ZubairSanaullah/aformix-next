@@ -13,7 +13,7 @@ interface PortfolioProps {
 
 const Portfolio: React.FC<PortfolioProps> = ({ headingLevel = "h1" }) => {
   const HeadingTag = headingLevel;
-  const [showAllProjects, setShowAllProjects] = useState(false);
+  const [showAllProjects, setShowAllProjects] = useState(headingLevel === "h1");
   const visibleProjects = showAllProjects ? projects : projects.slice(0, 3);
 
   return (
@@ -21,10 +21,10 @@ const Portfolio: React.FC<PortfolioProps> = ({ headingLevel = "h1" }) => {
       <div className="absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-[var(--color-bg)]/80 to-transparent pointer-events-none" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 relative">
         <div className="section-header-reveal flex flex-col items-center mb-20 text-center">
-          <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block">Selected Builds</span>
-          <HeadingTag className="heading-2 mb-6" id="portfolio-heading">Selected builds</HeadingTag>
+          <span className="text-primary font-black tracking-[0.35em] uppercase mb-4 inline-block">Practice Builds</span>
+          <HeadingTag className="heading-2 mb-6" id="portfolio-heading">Practice builds</HeadingTag>
           <p className="text-[var(--color-text-muted)] text-lg max-w-2xl leading-relaxed">
-            Things Aformix has built. These are our own builds and demos, not client engagements.
+            Practice projects built while learning and sharpening skills.
           </p>
         </div>
 

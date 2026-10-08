@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { ArrowRight, Clock, FileText, CalendarDays, CheckCircle2 } from "lucide-react";
 
 import ResourceAnalytics from "@/components/resources/ResourceAnalytics";
 import { getResourceBySlug, getRelatedResources, getAllResources } from "@/lib/resources";
@@ -16,8 +17,6 @@ import PDFPreview from "@/components/resources/PDFPreview";
 import DownloadCard from "@/components/resources/DownloadCard";
 import ReadingProgress from "@/components/resources/ReadingProgress";
 import SectionReveal from "@/components/resources/SectionReveal";
-import GlassCard from "@/components/ui/GlassCard";
-import AnalyticsLink from "@/components/analytics/AnalyticsLink";
 import MobileResourceBottomBar from "@/components/resources/MobileResourceBottomBar";
 
 interface Params {
@@ -99,7 +98,15 @@ export default async function ResourcePage({ params }: Params) {
       />
 
       <ReadingProgress />
-      <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] pb-16 lg:pb-0">
+
+      <div
+        id="resource-detail-page"
+        className="relative min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] pb-20 lg:pb-16 font-outfit overflow-hidden"
+      >
+        {/* Light page architectural grid */}
+        <div className="resources-page-grid" aria-hidden="true" />
+
+        {/* Structured Data Scripts */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -158,14 +165,18 @@ export default async function ResourcePage({ params }: Params) {
           />
         ) : null}
 
-        <div className="mx-auto max-w-7xl px-4 pb-20 pt-28 sm:px-6 sm:pb-24 sm:pt-36 lg:px-8">
-          <Breadcrumbs items={breadcrumbItems} />
+        {/* Main Content Area */}
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-28 sm:px-6 sm:pb-24 sm:pt-36 lg:px-8">
+          <div className="mb-6">
+            <Breadcrumbs items={breadcrumbItems} />
+          </div>
 
-          <div className="mt-6 sm:mt-8 grid gap-8 lg:grid-cols-[1.8fr_0.75fr]">
+          <div className="grid gap-8 lg:grid-cols-[1.8fr_0.75fr] items-start">
             <div className="min-w-0">
-              <section className="overflow-hidden rounded-2xl border border-[var(--color-glass-border)] bg-[linear-gradient(135deg,var(--color-surface),var(--color-surface-elevated))] shadow-[0_20px_80px_rgba(0,0,0,0.16)] sm:rounded-[2.5rem]">
-                {/* Hero Cover Banner with Adaptive Height */}
-                <div className="relative min-h-[340px] sm:min-h-[400px] md:min-h-[440px] lg:aspect-[16/9] overflow-hidden flex flex-col justify-end">
+              {/* PRIMARY COVER HERO & CONTENT CARD */}
+              <section className="overflow-hidden rounded-2xl sm:rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-xl">
+                {/* Hero Cover Banner with High-Contrast Overlay */}
+                <div className="relative min-h-[340px] sm:min-h-[400px] md:min-h-[440px] lg:aspect-[16/9] overflow-hidden flex flex-col justify-end bg-slate-950">
                   <Image
                     src={resource.coverImage}
                     alt={resource.title}
@@ -174,175 +185,246 @@ export default async function ResourcePage({ params }: Params) {
                     sizes="(max-width: 1024px) 100vw, 70vw"
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/65 to-slate-950/20" />
-                  <div className="resource-hero-content relative z-10 p-5 sm:p-8 lg:p-10" data-theme-preserve-white>
-                    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                      <span className="resource-hero-badge rounded-full border border-white/25 !bg-slate-950/85 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] !text-white backdrop-blur shadow-md sm:px-3 sm:text-xs sm:tracking-[0.3em]">
+
+                  {/* Deep Gradient Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/65 to-slate-950/25" />
+
+                  {/* Top Glowing Beam */}
+                  <div
+                    className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#009FA8] to-transparent opacity-90"
+                    aria-hidden="true"
+                  />
+
+                  {/* Banner Content */}
+                  <div className="relative z-10 p-5 sm:p-8 lg:p-10 text-white">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
+                      <span className="resource-badge-teal">
                         {resource.category}
                       </span>
-                      <span className="rounded-full bg-[var(--color-primary)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] !text-white shadow-md sm:px-3 sm:text-xs sm:tracking-[0.3em]">
-                        Free PDF
+                      <span className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider bg-white/15 text-white backdrop-blur rounded-md border border-white/20">
+                        Free PDF Guide
                       </span>
                     </div>
-                    <h1 className="mt-3 max-w-3xl text-2xl font-bold leading-tight !text-white drop-shadow-sm sm:mt-4 sm:text-4xl lg:text-5xl">
+
+                    <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-white tracking-tight drop-shadow-sm max-w-3xl">
                       {resource.title}
                     </h1>
-                    <p className="mt-2 max-w-2xl text-xs sm:text-base lg:text-lg leading-relaxed text-slate-200 sm:mt-3 sm:leading-relaxed">
+
+                    <p className="mt-3 max-w-2xl text-xs sm:text-base lg:text-lg leading-relaxed text-slate-200">
                       {resource.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="p-4 sm:p-8 lg:p-12">
+                {/* Body Content */}
+                <div className="p-5 sm:p-8 lg:p-10">
                   {/* Quick Mobile Download Bar */}
-                  <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-[var(--color-glass-border)] bg-[var(--color-surface-elevated)]/80 p-4 lg:hidden shadow-sm">
+                  <div className="mb-6 flex flex-col gap-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-4 lg:hidden shadow-sm">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Quick Download</span>
-                      <span className="font-bold text-[var(--color-primary)]">Free {resource.fileSize} PDF</span>
+                      <span className="font-bold uppercase tracking-wider text-[var(--color-text)]">
+                        Quick Download
+                      </span>
+                      <span className="font-extrabold text-[#009FA8]">
+                        Free {resource.fileSize} PDF
+                      </span>
                     </div>
                     <DownloadButton href={resource.pdf} label="Download Free PDF" />
                   </div>
 
                   {/* Metadata Row */}
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-text-muted)] sm:gap-4 sm:text-sm">
-                    <span>{resource.readingTime} min read</span>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-text-muted)] sm:gap-4 sm:text-sm font-medium pb-6 border-b border-[var(--color-border)]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock size={15} className="text-[#009FA8]" />
+                      {resource.readingTime} min read
+                    </span>
                     <span>•</span>
-                    <span>{resource.pages} pages</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <FileText size={15} className="text-[#009FA8]" />
+                      {resource.pages} pages
+                    </span>
                     <span>•</span>
-                    <span>Updated {resource.updatedAt}</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <CalendarDays size={15} className="text-[#009FA8]" />
+                      Updated {resource.updatedAt}
+                    </span>
                   </div>
 
-                  {/* Share Buttons */}
-                  <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
+                  {/* Share Buttons Strip */}
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 sm:mt-8">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-text)]">
+                      Share This Resource:
+                    </span>
                     <ShareButtons title={resource.title} url={canonicalUrl} />
                   </div>
 
-                  {/* Content Sections */}
-                  <div className="mt-8 sm:mt-12 grid gap-0">
+                  {/* Editorial Sections */}
+                  <div className="mt-8 sm:mt-10 space-y-6 sm:space-y-8">
+                    {/* Overview */}
                     <SectionReveal delay={0}>
-                      <GlassCard className="mb-6 sm:mb-8 p-5 sm:p-8 rounded-2xl sm:rounded-[2rem]">
-                        <h2 className="text-xl font-bold text-[var(--color-text)] sm:text-2xl">
+                      <div className="resource-detail-section">
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#009FA8]">
+                          EXECUTIVE SUMMARY
+                        </span>
+                        <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--color-text)] tracking-tight mt-1 mb-3">
                           Overview
                         </h2>
-
-                        <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)] sm:mt-4 sm:text-lg sm:leading-8">
+                        <p className="text-sm sm:text-base leading-relaxed text-[var(--color-text-muted)]">
                           {resource.overview}
                         </p>
-                      </GlassCard>
+                      </div>
                     </SectionReveal>
 
+                    {/* Technical Specifications */}
                     <SectionReveal delay={100}>
                       <ResourceInfoCard resource={resource} />
                     </SectionReveal>
 
+                    {/* Who this is for */}
                     <SectionReveal delay={200}>
-                      <GlassCard className="mt-6 sm:mt-8 p-5 sm:p-8 rounded-2xl sm:rounded-[2rem]">
-                        <h3 className="text-base font-bold text-[var(--color-text)] sm:text-lg">
+                      <div className="resource-detail-section">
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#009FA8]">
+                          TARGET RECIPIENTS
+                        </span>
+                        <h3 className="text-lg sm:text-xl font-extrabold text-[var(--color-text)] tracking-tight mt-1 mb-4">
                           Who this is for
                         </h3>
-
-                        <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-[var(--color-text-muted)] sm:mt-4 sm:space-y-3 sm:text-sm sm:leading-6">
+                        <ul className="grid gap-2.5 sm:grid-cols-2 text-xs sm:text-sm text-[var(--color-text)] font-semibold">
                           {resource.audience.map((item) => (
-                            <li key={item} className="flex items-center gap-2">
-                              <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--color-primary)]" />
+                            <li
+                              key={item}
+                              className="flex items-center gap-2.5 p-3 rounded-xl bg-[var(--color-surface-elevated)]/60 border border-[var(--color-border)]"
+                            >
+                              <span className="h-2 w-2 shrink-0 rounded-full bg-[#009FA8]" />
                               <span>{item}</span>
                             </li>
                           ))}
                         </ul>
-                      </GlassCard>
+                      </div>
                     </SectionReveal>
-                  </div>
 
-                  <SectionReveal delay={300}>
-                    <PDFPreview resource={resource} />
-                  </SectionReveal>
+                    {/* Visual Preview */}
+                    <SectionReveal delay={300}>
+                      <PDFPreview resource={resource} />
+                    </SectionReveal>
 
-                  {/* What you'll learn */}
-                  <section className="mt-8 sm:mt-12 rounded-2xl border border-[var(--color-glass-border)] bg-[var(--color-surface)]/70 p-5 sm:rounded-[2rem] sm:p-8">
-                    <h2 className="text-xl font-bold text-[var(--color-text)] sm:text-2xl">
-                      What you’ll learn
-                    </h2>
-                    <ul className="mt-4 grid gap-3 sm:mt-6 sm:gap-4 sm:grid-cols-2">
-                      {resource.learnings.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2.5 rounded-xl border border-[var(--color-glass-border)] bg-[var(--color-surface-elevated)]/70 p-3 text-xs leading-relaxed text-[var(--color-text-muted)] sm:rounded-2xl sm:p-4 sm:text-sm"
-                        >
-                          <span className="mt-0.5 text-[var(--color-primary)] font-bold">✔</span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-
-                  {/* Why this resource exists + Download Card */}
-                  <section className="mt-8 sm:mt-12 grid gap-6 sm:gap-8 lg:grid-cols-2">
-                    <GlassCard className="p-5 sm:p-8 rounded-2xl sm:rounded-[2rem]">
-                      <h2 className="text-xl font-bold text-[var(--color-text)] sm:text-2xl">
-                        Why this resource exists
+                    {/* What you'll learn */}
+                    <section className="resource-detail-section">
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#009FA8]">
+                        CORE CURRICULUM
+                      </span>
+                      <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--color-text)] tracking-tight mt-1 mb-4">
+                        What you’ll learn
                       </h2>
-
-                      <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)] sm:mt-4 sm:text-lg sm:leading-8">
-                        {resource.whyItExists}
-                      </p>
-                    </GlassCard>
-
-                    <DownloadCard resource={resource} />
-                  </section>
-
-                  {/* FAQs */}
-                  {resource.faqs?.length ? (
-                    <section className="mt-8 sm:mt-12 rounded-2xl border border-[var(--color-glass-border)] bg-[var(--color-surface)]/70 p-5 sm:rounded-[2rem] sm:p-8">
-                      <h2 className="text-xl font-bold text-[var(--color-text)] sm:text-2xl">
-                        Frequently asked questions
-                      </h2>
-                      <div className="mt-4 space-y-3 sm:mt-6 sm:space-y-4">
-                        {resource.faqs.map((item) => (
-                          <div
-                            key={item.question}
-                            className="rounded-xl border border-[var(--color-glass-border)] bg-[var(--color-surface-elevated)]/70 p-3.5 sm:rounded-2xl sm:p-4"
+                      <ul className="grid gap-3 sm:grid-cols-2">
+                        {resource.learnings.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)]/60 p-3.5 text-xs sm:text-sm leading-relaxed text-[var(--color-text)] transition-colors hover:border-[#009FA8]/40"
                           >
-                            <h3 className="text-sm font-semibold text-[var(--color-text)] sm:text-base">
-                              {item.question}
-                            </h3>
-                            <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-text-muted)] sm:mt-2 sm:text-sm">
-                              {item.answer}
-                            </p>
-                          </div>
+                            <CheckCircle2
+                              size={16}
+                              className="text-[#009FA8] shrink-0 mt-0.5"
+                            />
+                            <span>{item}</span>
+                          </li>
                         ))}
+                      </ul>
+                    </section>
+
+                    {/* Why this resource exists + Download Card */}
+                    <section className="grid gap-6 sm:gap-8 lg:grid-cols-2 items-stretch">
+                      <div className="resource-detail-section flex flex-col justify-between">
+                        <div>
+                          <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-[#009FA8]">
+                            CONTEXT &amp; RATIONALE
+                          </span>
+                          <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--color-text)] tracking-tight mt-1 mb-3">
+                            Why this resource exists
+                          </h2>
+                          <p className="text-xs sm:text-sm leading-relaxed text-[var(--color-text-muted)]">
+                            {resource.whyItExists}
+                          </p>
+                        </div>
+
+                        <div className="pt-6 mt-6 border-t border-[var(--color-border)] flex items-center gap-2 text-xs font-bold text-[#009FA8]">
+                          <span className="w-2 h-2 rounded-full bg-[#009FA8] animate-pulse" />
+                          <span>Built for real engineering &amp; operational teams</span>
+                        </div>
+                      </div>
+
+                      <DownloadCard resource={resource} />
+                    </section>
+
+                    {/* Frequently Asked Questions */}
+                    {resource.faqs?.length ? (
+                      <section className="resource-detail-section">
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#009FA8]">
+                          CLARIFICATIONS
+                        </span>
+                        <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--color-text)] tracking-tight mt-1 mb-4">
+                          Frequently asked questions
+                        </h2>
+                        <div className="space-y-3 sm:space-y-4">
+                          {resource.faqs.map((item) => (
+                            <div
+                              key={item.question}
+                              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)]/60 p-4 sm:p-5"
+                            >
+                              <h3 className="text-sm sm:text-base font-extrabold text-[var(--color-text)]">
+                                {item.question}
+                              </h3>
+                              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--color-text-muted)]">
+                                {item.answer}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+                    ) : null}
+
+                    {/* Related Resources */}
+                    <RelatedResources resources={relatedResources} />
+
+                    {/* BOTTOM FOLIO STUDIO PLATE CTA */}
+                    <section className="resource-cta-plate mt-12 sm:mt-16 text-center">
+                      <div className="resource-stage-grid" aria-hidden="true" />
+                      <div
+                        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#009FA8] to-transparent opacity-90"
+                        aria-hidden="true"
+                      />
+                      <div className="relative z-10 max-w-2xl mx-auto">
+                        <span className="font-mono text-xs font-bold tracking-widest uppercase text-[#009FA8] mb-3 inline-block">
+                          ENGINEERING ENGAGEMENTS
+                        </span>
+                        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#F4F1EA] tracking-tight mb-4 font-outfit">
+                          Need help implementing these systems?
+                        </h2>
+                        <p className="text-xs sm:text-sm text-[#A5A8C7] leading-relaxed mb-8">
+                          Aformix builds software products and systems, and takes selected engineering engagements: Build, Rebuild, and Scale.
+                        </p>
+                        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                          <Link
+                            href="/contact"
+                            className="btn-resource-primary"
+                          >
+                            <span>Discuss an Engagement</span>
+                            <ArrowRight size={15} />
+                          </Link>
+                          <Link
+                            href="/products"
+                            className="btn-resource-secondary"
+                          >
+                            <span>See Our Products</span>
+                          </Link>
+                        </div>
                       </div>
                     </section>
-                  ) : null}
-
-                  <RelatedResources resources={relatedResources} />
-
-                  {/* Bottom Navigation CTA */}
-                  <section className="mt-12 rounded-2xl border border-[var(--color-glass-border)] bg-[var(--color-surface)]/70 p-6 sm:mt-16 sm:rounded-[2.5rem] sm:p-10 text-center shadow-lg">
-                    <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--color-primary)] sm:text-sm sm:tracking-[0.36em]">
-                      Questions about this guide?
-                    </p>
-                    <h2 className="mt-3 text-2xl font-bold text-[var(--color-text)] sm:mt-4 sm:text-3xl">
-                      Get in touch with Aformix
-                    </h2>
-                    <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3 sm:mt-8 sm:gap-4">
-                      <Link
-                        href="/contact"
-                        className="inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-[var(--color-primary)] px-6 py-3 text-sm sm:text-base font-semibold text-white transition-all duration-300 hover:scale-[1.02] shadow-md"
-                      >
-                        Questions about this guide?
-                      </Link>
-                      <Link
-                        href="/products"
-                        className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-[var(--color-glass-border)] px-6 py-3 text-sm sm:text-base font-semibold text-[var(--color-text)] transition-all duration-300 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
-                      >
-                        See our products
-                      </Link>
-                    </div>
-                  </section>
+                  </div>
                 </div>
               </section>
             </div>
 
+            {/* Desktop Sticky Sidebar */}
             <div className="hidden lg:block">
               <StickySidebar resource={resource} url={canonicalUrl} />
             </div>
