@@ -13,7 +13,7 @@ interface PortfolioProps {
 
 const Portfolio: React.FC<PortfolioProps> = ({ headingLevel = "h1" }) => {
   const HeadingTag = headingLevel;
-  const [showAllProjects, setShowAllProjects] = useState(false);
+  const [showAllProjects, setShowAllProjects] = useState(headingLevel === "h1");
   const visibleProjects = showAllProjects ? projects : projects.slice(0, 3);
 
   return (
