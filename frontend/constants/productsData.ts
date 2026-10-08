@@ -8,9 +8,9 @@ export const productsData: Record<string, Product> = {
     category: "software",
     status: "beta",
     statusLabel: "Private Beta",
-    tagline: "Field-service operations software for dispatch, scheduling, work orders, and invoicing.",
+    tagline: "Field service management software, in private beta.",
     summary:
-      "Web-based field service management software engineered for dispatchers, technicians, and operations teams to coordinate field workflows.",
+      "Web-based field service management software in private beta. Most functionality is still under development.",
     description:
       "Aforden is Aformix's web-based field service management software, currently in private beta and under active development. Access is through a web browser.",
     iconName: "Layers",
@@ -29,10 +29,9 @@ export const productsData: Record<string, Product> = {
       ],
     },
     highlights: [
-      "Web-based scheduling and dispatch workflows",
-      "Work order tracking from intake to completion",
-      "Inventory tracking for parts and stock",
-      "Invoicing for completed work",
+      "Web-based and accessible in a browser",
+      "Currently in private beta",
+      "Planned: scheduling, dispatch, work orders, invoicing, inventory, and technician workflows",
     ],
     subdomain: "aforden.aformix.com",
     platform: "Web (browser-based, responsive)",
@@ -98,7 +97,7 @@ export const productsData: Record<string, Product> = {
     statusLabel: "In Development",
     tagline: "Your household, in sync.",
     summary:
-      "Family organizer app designed for households and shared domestic spaces to coordinate routines and commitments.",
+      "Family organizer app for Android, currently in development. Planned to help households coordinate routines and commitments.",
     description:
       "NYMBO is a family organizer app for Android, currently in development. Your household, in sync.",
     iconName: "Smartphone",
@@ -116,9 +115,9 @@ export const productsData: Record<string, Product> = {
       ],
     },
     highlights: [
-      "Household routine and commitment coordination",
-      "Focused reminder and scheduling interface",
-      "Low-friction mobile interaction designed for families",
+      "Android app, currently in development",
+      "Planned: shared household routines and commitments",
+      "Planned: reminders and scheduling",
     ],
     platforms: ["Android"],
     capabilities: [

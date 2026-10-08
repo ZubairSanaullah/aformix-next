@@ -53,6 +53,7 @@ coverage/
 .cache/
 .temp/
 tmp/
+*.tsbuildinfo
 
 # =========================
 # Package Managers

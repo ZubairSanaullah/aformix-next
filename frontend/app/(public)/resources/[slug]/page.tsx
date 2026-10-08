@@ -407,7 +407,7 @@ export default async function ResourcePage({ params }: Params) {
                             href="/contact"
                             className="btn-resource-primary"
                           >
-                            <span>Discuss an Engagement</span>
+                            <span>Questions about this guide?</span>
                             <ArrowRight size={15} />
                           </Link>
                           <Link
