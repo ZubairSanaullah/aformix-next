@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { SoftwareProduct } from "@/types/product";
+import Divider from "@/components/Divider";
 import {
   ArrowLeft,
   Calendar,
@@ -37,44 +38,54 @@ export default function SoftwareProductTemplate({
   product,
 }: SoftwareProductTemplateProps) {
   return (
-    <div className="min-h-screen pt-28 pb-20 md:pt-36 md:pb-28">
+    <div
+      id="product-detail-page"
+      className="min-h-screen pt-28 sm:pt-32 md:pt-36 pb-20 relative bg-[var(--color-bg)] text-[var(--color-text)] transition-colors duration-300 overflow-hidden"
+    >
+      {/* Light page architectural grid */}
+      <div className="product-page-grid" aria-hidden="true" />
+
+      {/* Ambient Folio background glows */}
+      <div
+        className="product-ambient-glow -top-24 right-1/4 w-[520px] h-[360px] bg-[#009FA8]"
+        aria-hidden="true"
+      />
+      <div
+        className="product-ambient-glow bottom-1/3 -left-12 w-[440px] h-[340px] bg-[#684b9e]"
+        aria-hidden="true"
+      />
+
       {/* Back Navigation */}
-      <div className="max-w-7xl mx-auto px-6 mb-8">
-        <Link
-          href="/products"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-primary)] transition-colors"
-        >
-          <ArrowLeft size={14} />
+      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 mb-8 sm:mb-10 relative z-10">
+        <Link href="/products" className="product-back-link group">
+          <ArrowLeft size={14} className="group-hover:-translate-x-0.5 transition-transform" />
           <span>Back to Products</span>
         </Link>
       </div>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden mb-16 md:mb-24">
-        {/* Background glow */}
-        <div className="absolute top-1/4 right-1/4 w-[500px] h-[350px] bg-emerald-500/10 rounded-full blur-[130px] pointer-events-none -z-10" />
-
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="relative overflow-hidden mb-12 sm:mb-16 md:mb-20 z-10" aria-label="Product overview">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
           <div className="max-w-4xl">
             {/* Category, Status & Platform */}
-            <div className="flex flex-wrap items-center gap-3 mb-6">
-              <span className="text-xs font-mono uppercase tracking-wider text-[var(--color-primary)] bg-[var(--color-primary)]/10 px-3 py-1 rounded-full border border-[var(--color-primary)]/20">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#009FA8] bg-[#009FA8]/10 px-3 py-1 rounded-full border border-[#009FA8]/25 font-bold">
                 Field Service Management
               </span>
-              <span className="text-xs font-medium px-3 py-1 rounded-full border bg-amber-500/10 text-amber-400 border-amber-500/20">
+              <span className="text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider border bg-amber-500/10 text-amber-500 dark:text-amber-400 border-amber-500/25">
                 {product.statusLabel || "Private Beta"}
               </span>
-              <span className="text-xs font-mono text-[var(--color-text-muted)]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--color-text-muted)] bg-[var(--color-surface)]/60 px-3 py-1 rounded-full border border-[var(--color-glass-border)]">
                 Platform: {product.platform || "Web (browser-based, responsive)"}
               </span>
             </div>
 
             {/* Exactly one H1 in the form {name}: {category} */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[var(--color-text)] tracking-tight mb-6">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-[var(--color-text)] tracking-tight mb-6 leading-[1.1]">
               {product.name}: Field Service Management Software
             </h1>
 
-            <p className="text-lg sm:text-2xl font-semibold text-[var(--color-text)] mb-4 leading-snug">
+            <p className="text-lg sm:text-2xl font-bold text-[var(--color-text)] mb-4 leading-snug">
               {product.tagline}
             </p>
 
@@ -94,17 +105,13 @@ export default function SoftwareProductTemplate({
                       href={link.url}
                       target={isExternal ? "_blank" : undefined}
                       rel={isExternal ? "noopener noreferrer" : undefined}
-                      className={
-                        isPrimary
-                          ? "btn-primary flex items-center gap-2 text-sm !py-3 !px-6"
-                          : "btn-outline flex items-center gap-2 text-sm !py-3 !px-6"
-                      }
+                      className={isPrimary ? "btn-product-primary" : "btn-product-secondary"}
                     >
                       <span>{link.label}</span>
                       {isPrimary ? (
-                        <ArrowUpRight size={16} />
+                        <ArrowUpRight size={14} />
                       ) : (
-                        <ExternalLink size={14} />
+                        <ExternalLink size={13} />
                       )}
                     </a>
                   );
@@ -113,56 +120,67 @@ export default function SoftwareProductTemplate({
             )}
 
             {/* Product Overview Notice */}
-            <div className="p-4 rounded-xl glass-effect border border-[var(--color-glass-border)] bg-[var(--color-surface)]/30 text-xs text-[var(--color-text-muted)] leading-relaxed">
-              <strong className="text-[var(--color-text)] font-semibold">Product Overview: </strong>
+            <div className="product-callout-notice relative overflow-hidden text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed max-w-3xl">
+              <div
+                className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#009FA8] to-transparent opacity-85"
+                aria-hidden="true"
+              />
+              <strong className="text-[var(--color-text)] font-bold">Product Overview: </strong>
               This page provides an architectural overview of {product.name} within the Aformix product portfolio. {product.name} is currently in private beta and under active development. Access is through a web browser at{" "}
               <a
                 href={product.externalUrl || (product.subdomain ? `https://${product.subdomain}` : "#")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--color-primary)] underline hover:text-[var(--color-primary)]/80 inline-flex items-center gap-0.5"
+                className="text-[#009FA8] font-bold underline hover:text-[#009FA8]/80 inline-flex items-center gap-0.5"
               >
-                {product.subdomain || product.name} <ArrowUpRight size={11} />
+                {product.subdomain || product.name} <ArrowUpRight size={12} />
               </a>.
             </div>
           </div>
         </div>
       </section>
 
+      {/* Divider */}
+      <Divider />
+
       {/* Planned Capabilities Section */}
-      <section className="py-16 border-t border-[var(--color-glass-border)]">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-3xl mb-12">
-            <span className="text-xs font-mono uppercase tracking-wider text-[var(--color-primary)]">
+      <section className="py-8 sm:py-12 md:py-16 relative z-10" aria-labelledby="capabilities-heading">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
+          <div className="section-header-reveal max-w-3xl mb-10 sm:mb-12">
+            <span className="text-[#009FA8] font-black tracking-[0.35em] uppercase mb-3 inline-block text-xs sm:text-sm">
               Product Capabilities
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--color-text)] mt-2 mb-3">
+            <h2 id="capabilities-heading" className="heading-2 mb-4 text-2xl sm:text-3xl lg:text-4xl font-black text-[var(--color-text)] tracking-tight">
               Planned Capabilities
             </h2>
-            <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">
+            <p className="text-sm sm:text-base text-[var(--color-text-muted)] leading-relaxed">
               Most functionality is still under development. Listed capabilities are planned.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
             {product.capabilities.map((cap, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-2xl glass-effect border border-[var(--color-glass-border)] bg-[var(--color-surface)]/40 flex flex-col justify-between"
+                className="card-premium group relative flex flex-col justify-between border border-[var(--color-glass-border)] shadow-xl hover:shadow-2xl p-6 sm:p-7 rounded-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden bg-[var(--color-surface)]/60"
               >
+                <div
+                  className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#009FA8] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                  aria-hidden="true"
+                />
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0">
+                  <div className="flex items-center justify-between gap-3 mb-5">
+                    <div className="w-11 h-11 rounded-xl bg-[#009FA8]/10 text-[#009FA8] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                       {renderCapabilityIcon(cap.iconName)}
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-semibold uppercase tracking-wider">
+                    <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-[#009FA8] dark:text-cyan-400 border border-[#009FA8]/25 font-bold uppercase tracking-wider">
                       Planned
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-[var(--color-text)] mb-2">
+                  <h3 className="text-base sm:text-lg font-bold text-[var(--color-text)] group-hover:text-[#009FA8] transition-colors mb-2 tracking-tight">
                     {cap.name || cap.title}
                   </h3>
-                  <p className="text-xs text-[var(--color-text-muted)] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
                     {cap.description}
                   </p>
                 </div>
@@ -172,23 +190,31 @@ export default function SoftwareProductTemplate({
         </div>
       </section>
 
+      {/* Divider */}
+      <Divider />
+
       {/* Outbound Routing Gateway Card */}
-      <section className="py-16 border-t border-[var(--color-glass-border)] bg-[var(--color-surface)]/30">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-4xl mx-auto p-8 sm:p-12 rounded-3xl glass-effect border border-[var(--color-primary)]/30 relative overflow-hidden text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-8">
-            <div className="max-w-xl">
-              <span className="text-xs font-mono uppercase tracking-wider text-[var(--color-primary)]">
-                Dedicated Domain
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--color-text)] mt-2 mb-3">
+      <section className="py-8 sm:py-12 md:py-16 relative z-10" aria-labelledby="gateway-heading">
+        <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
+          <div className="product-studio-plate relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div
+              className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#009FA8] to-transparent opacity-90"
+              aria-hidden="true"
+            />
+            <div className="max-w-2xl space-y-3">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#009FA8]">
+                <span className="w-2 h-2 rounded-full bg-[#009FA8] animate-pulse" />
+                <span>Dedicated Domain</span>
+              </div>
+              <h2 id="gateway-heading" className="text-2xl sm:text-3xl font-black text-[#F4F1EA] tracking-tight">
                 {product.name} Private Beta
               </h2>
-              <p className="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#F4F1EA]/80 leading-relaxed">
                 {product.name} is currently in private beta and under active development. Access is through a web browser on the dedicated domain.
               </p>
             </div>
 
-            <div className="flex flex-wrap sm:flex-row items-center gap-3 shrink-0">
+            <div className="flex flex-wrap items-center gap-3 shrink-0 pt-2 md:pt-0">
               {product.routingLinks &&
                 product.routingLinks.map((link) => {
                   const isPrimary = Boolean(link.primary);
@@ -199,12 +225,14 @@ export default function SoftwareProductTemplate({
                       href={link.url}
                       target={isExternal ? "_blank" : undefined}
                       rel={isExternal ? "noopener noreferrer" : undefined}
-                      className={`${
-                        isPrimary ? "btn-primary" : "btn-outline"
-                      } flex items-center gap-2 text-xs !py-3 !px-6`}
+                      className={
+                        isPrimary
+                          ? "btn-product-primary"
+                          : "btn-product-secondary !border-white/25 !text-[#F4F1EA] hover:!border-white hover:!bg-white/10"
+                      }
                     >
                       <span>{link.label}</span>
-                      {isPrimary ? <ArrowUpRight size={14} /> : <ExternalLink size={14} />}
+                      {isPrimary ? <ArrowUpRight size={14} /> : <ExternalLink size={13} />}
                     </a>
                   );
                 })}
