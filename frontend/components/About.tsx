@@ -39,7 +39,7 @@ const About: React.FC<AboutProps> = ({
           </HeadingTag>
           <p className="text-[var(--color-text-muted)] text-lg leading-relaxed mb-8">
             Aformix builds software, systems, and digital products, and shares the real process instead of polished claims.
-            {showDetails && " Aformix is a product studio, not a web design, SEO, or WordPress agency."}
+            {showDetails && " Aformix builds its own software products and also takes on client work: custom web development, WordPress development, SEO, and software and SaaS engineering."}
           </p>
           {showLink && (
             <div>

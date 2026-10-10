@@ -47,7 +47,7 @@ export default function ServicesPage() {
             Engineering engagements
           </h1>
           <p className="text-base sm:text-lg text-[var(--color-text-muted)] leading-relaxed">
-            Selected engineering engagements from Aformix: Build, Rebuild, and Scale. Aformix&apos;s own products come first; engagements are taken selectively. Aformix is a product studio, not a web design, SEO, or WordPress agency.
+            Selected engineering engagements from Aformix: Build, Rebuild, and Scale. Aformix&apos;s own products come first; engagements are taken selectively. Aformix builds its own software products and also takes on client work: custom web development, WordPress development, SEO, and software and SaaS engineering.
           </p>
         </div>
 
