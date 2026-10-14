@@ -910,7 +910,7 @@ const Contact: React.FC<ContactProps> = ({ initialPlan, headingLevel = "h2" }) =
               <div className="pt-1">
                 <Link
                   href="/products"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline group"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-text)] hover:underline group"
                 >
                   <span>See our products</span>
                   <span className="group-hover:translate-x-0.5 transition-transform">→</span>
