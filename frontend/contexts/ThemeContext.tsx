@@ -2,6 +2,7 @@
 
 import React, {
     createContext,
+    useCallback,
     useContext,
     useEffect,
     useLayoutEffect,
@@ -63,42 +64,6 @@ export const ThemeProvider: React.FC<{
             ) {
                 setThemeState(savedTheme);
             }
-
-            try {
-                const response = await fetch("/api/settings", {
-                    cache: "no-store",
-                });
-
-                if (response.ok) {
-                    const data = await response.json();
-
-                    const databaseTheme = data?.settings?.theme;
-
-                    if (
-                        databaseTheme === "LIGHT" ||
-                        databaseTheme === "DARK" ||
-                        databaseTheme === "SYSTEM"
-                    ) {
-                        const normalizedTheme =
-                            databaseTheme.toLowerCase() as Theme;
-
-                        if (active) {
-                            setThemeState(normalizedTheme);
-                            localStorage.setItem(
-                                THEME_STORAGE_KEY,
-                                normalizedTheme
-                            );
-                        }
-
-                        return;
-                    }
-                }
-            } catch (error) {
-                console.error(
-                    "Failed to load theme preference:",
-                    error
-                );
-            }
         };
 
         loadTheme().finally(() => {
@@ -151,9 +116,9 @@ export const ThemeProvider: React.FC<{
         };
     }, [theme, isMounted]);
 
-    const setTheme = (nextTheme: Theme) => {
+    const setTheme = useCallback((nextTheme: Theme) => {
         setThemeState(nextTheme);
-    };
+    }, []);
 
     return (
         <ThemeContext.Provider

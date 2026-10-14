@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 
 import Header from "@/components/workspace/Header";
 import Sidebar from "@/components/workspace/Sidebar";
+import { useTheme } from "@/contexts/ThemeContext";
 import PostHogIdentify from "@/lib/analytics/PostHogIdentify";
 import { setUserDateTimePreferences } from "@/utils/format-date";
 
@@ -27,6 +28,7 @@ export default function WorkspaceLayoutClient({
     children,
     user: initialUser,
 }: WorkspaceLayoutClientProps) {
+    const { setTheme } = useTheme();
     const { data: session } = useSession();
     const user: WorkspaceUser = {
         ...initialUser,
@@ -39,16 +41,19 @@ export default function WorkspaceLayoutClient({
 
     // 1) Instant paint from localStorage (avoids a layout flash before
     //    the DB round trip resolves). 2) Reconcile against UserSettings,
-    //    which is authoritative for logged-in users — same pattern as
-    //    ThemeContext (13.7).
+    //    which is authoritative for logged-in users (sidebar, datetime, theme).
     useEffect(() => {
+        let active = true;
+
         const savedState = localStorage.getItem(SIDEBAR_STORAGE_KEY);
 
         if (savedState !== null) {
-            setIsSidebarCollapsed(savedState === "true");
+            queueMicrotask(() => {
+                if (active) {
+                    setIsSidebarCollapsed(savedState === "true");
+                }
+            });
         }
-
-        let active = true;
 
         fetch("/api/settings", { cache: "no-store" })
             .then((response) => (response.ok ? response.json() : null))
@@ -61,6 +66,17 @@ export default function WorkspaceLayoutClient({
                         timeFormat: data.settings.timeFormat,
                         timezone: data.settings.timezone,
                     });
+
+                    const dbTheme = data.settings.theme;
+                    if (
+                        dbTheme === "LIGHT" ||
+                        dbTheme === "DARK" ||
+                        dbTheme === "SYSTEM"
+                    ) {
+                        setTheme(
+                            dbTheme.toLowerCase() as "light" | "dark" | "system"
+                        );
+                    }
                 }
 
                 const dbValue = data?.settings?.sidebarCollapsed;
@@ -77,7 +93,7 @@ export default function WorkspaceLayoutClient({
         return () => {
             active = false;
         };
-    }, []);
+    }, [setTheme]);
 
     useEffect(() => {
         localStorage.setItem(
