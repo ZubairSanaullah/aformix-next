@@ -29,7 +29,7 @@ const Footer: React.FC = () => {
             </div>
           </div>
           <div className="flex flex-col items-start text-left">
-            <h4 className="text-[var(--color-text)] font-black uppercase tracking-widest text-xs mb-6 sm:mb-10">Products</h4>
+            <h3 className="text-[var(--color-text)] font-black uppercase tracking-widest text-xs mb-6 sm:mb-10">Products</h3>
             <ul className="space-y-3 sm:space-y-5 text-left">
               {[
                 { label: "All Products", href: "/products" },
@@ -46,7 +46,7 @@ const Footer: React.FC = () => {
           </div>
 
           <div className="flex flex-col items-start text-left">
-            <h4 className="text-[var(--color-text)] font-black uppercase tracking-widest text-xs mb-6 sm:mb-10">Work with us</h4>
+            <h3 className="text-[var(--color-text)] font-black uppercase tracking-widest text-xs mb-6 sm:mb-10">Work with us</h3>
             <ul className="space-y-3 sm:space-y-5 text-left">
               {[
                 { label: "Build", href: "/contact?plan=build" },
@@ -64,7 +64,7 @@ const Footer: React.FC = () => {
           </div>
 
           <div className="flex flex-col items-start text-left">
-            <h4 className="text-[var(--color-text)] font-black uppercase tracking-widest text-xs mb-6 sm:mb-10">Company</h4>
+            <h3 className="text-[var(--color-text)] font-black uppercase tracking-widest text-xs mb-6 sm:mb-10">Company</h3>
             <ul className="space-y-3 sm:space-y-5">
               {[
                 { label: "About Us", href: "/about" },
