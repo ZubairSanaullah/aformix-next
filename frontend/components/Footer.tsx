@@ -68,7 +68,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-3 sm:space-y-5">
               {[
                 { label: "About Us", href: "/about" },
-                { label: "Blog", href: "/blog" },
+                { label: "Blog", href: "/blog", prefetch: false },
                 { label: "Practice builds", href: "/portfolio" },
                 { label: "Resources", href: "/resources" },
                 { label: "Contact", href: "/contact" },
@@ -95,6 +95,7 @@ const Footer: React.FC = () => {
                   ) : (
                     <Link
                       href={item.href}
+                      prefetch={item.prefetch}
                       className="footer-link text-[var(--color-text-muted)] hover:text-primary font-bold transition-all text-sm sm:text-base"
                     >
                       {item.label}
@@ -111,8 +112,8 @@ const Footer: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 lg:gap-8">
             <p className="text-xs sm:text-sm">&copy; {new Date().getFullYear()} AFORMIX ALL RIGHTS RESERVED.</p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-              <Link href="/privacy-policy" className="hover:text-[var(--color-text)] transition-colors text-xs sm:text-sm">PRIVACY POLICY</Link>
-              <Link href="/terms-of-service" className="hover:text-[var(--color-text)] transition-colors text-xs sm:text-sm">TERMS OF SERVICE</Link>
+              <Link href="/privacy-policy" prefetch={false} className="hover:text-[var(--color-text)] transition-colors text-xs sm:text-sm">PRIVACY POLICY</Link>
+              <Link href="/terms-of-service" prefetch={false} className="hover:text-[var(--color-text)] transition-colors text-xs sm:text-sm">TERMS OF SERVICE</Link>
             </div>
           </div>
 

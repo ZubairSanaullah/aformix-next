@@ -79,6 +79,7 @@ const CookieConsent: React.FC = () => {
               By clicking &ldquo;Accept Cookies&rdquo;, you consent to our use of cookies. Learn more in our{" "}
               <Link
                 href="/privacy-policy"
+                prefetch={false}
                 className="text-[#009FA8] hover:text-[#008F9C] font-semibold underline underline-offset-4 decoration-[#009FA8]/40 hover:decoration-[#009FA8] transition-colors"
               >
                 Privacy Policy
