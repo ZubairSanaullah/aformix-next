@@ -305,7 +305,7 @@ const Navbar: React.FC = () => {
                                 </div>
                               </Link>
 
-                              <Link href="/blog" onClick={() => setHoveredMenu(null)} className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
+                              <Link href="/blog" prefetch={false} onClick={() => setHoveredMenu(null)} className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
                                 <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
                                   <BookOpen size={20} />
                                 </div>
@@ -335,7 +335,7 @@ const Navbar: React.FC = () => {
                                 </div>
                               </Link>
 
-                              <Link href="/terms-of-service" className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
+                              <Link href="/terms-of-service" prefetch={false} className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-4 items-start">
                                 <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
                                   <FileText size={20} />
                                 </div>
