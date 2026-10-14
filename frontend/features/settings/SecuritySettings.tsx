@@ -164,19 +164,19 @@ export default function SecuritySettings() {
     ];
 
     return (
-        <section className="rounded-[28px] border border-slate-200 bg-white shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
-            <div className="border-b border-slate-200 px-6 py-6 sm:px-7">
+        <section className="rounded-[28px] border border-[var(--workspace-border)] bg-[var(--workspace-surface)] shadow-[var(--workspace-shadow-sm)]">
+            <div className="border-b border-[var(--workspace-border)] px-6 py-6 sm:px-7">
                 <div className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#31B98F]/10 text-[#31B98F]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--workspace-primary-soft)] text-[var(--workspace-primary)]">
                         <ShieldCheck size={20} />
                     </div>
 
                     <div>
-                        <h2 className="text-base font-semibold text-slate-900">
+                        <h2 className="text-base font-semibold text-[var(--workspace-text)]">
                             Security
                         </h2>
 
-                        <p className="mt-1 text-sm leading-6 text-slate-500">
+                        <p className="mt-1 text-sm leading-6 text-[var(--workspace-text-muted)]">
                             Protect your account and manage your
                             authentication credentials.
                         </p>
@@ -184,16 +184,16 @@ export default function SecuritySettings() {
                 </div>
             </div>
 
-            <div className="border-b border-slate-100 bg-slate-50/50 px-6 py-5 sm:px-7">
+            <div className="border-b border-[var(--workspace-border)] bg-[var(--workspace-surface-elevated)]/50 px-6 py-5 sm:px-7">
                 <div className="flex items-start gap-3">
-                    <KeyRound size={17} className="mt-0.5 shrink-0 text-[#31B98F]" />
+                    <KeyRound size={17} className="mt-0.5 shrink-0 text-[var(--workspace-primary)]" />
 
                     <div>
-                        <p className="text-sm font-semibold text-slate-900">
+                        <p className="text-sm font-semibold text-[var(--workspace-text)]">
                             Change password
                         </p>
 
-                        <p className="mt-1 text-xs leading-5 text-slate-500">
+                        <p className="mt-1 text-xs leading-5 text-[var(--workspace-text-muted)]">
                             Use at least 8 characters and avoid reusing your
                             current password.
                         </p>
@@ -209,7 +209,7 @@ export default function SecuritySettings() {
                 )}
 
                 {saved && (
-                    <div className="mb-5 flex items-center gap-2 rounded-xl border border-[#31B98F]/20 bg-[#31B98F]/5 px-4 py-3 text-sm text-[#238968]">
+                    <div className="mb-5 flex items-center gap-2 rounded-xl border border-[var(--workspace-primary-subtle)] bg-[var(--workspace-primary-softer)] px-4 py-3 text-sm text-[var(--workspace-primary)]">
                         <Check size={16} />
                         Password updated successfully.
                     </div>
@@ -220,7 +220,7 @@ export default function SecuritySettings() {
                         <div key={field.id}>
                             <label
                                 htmlFor={field.id}
-                                className="mb-2 block text-sm font-medium text-slate-700"
+                                className="mb-2 block text-sm font-medium text-[var(--workspace-text-secondary)]"
                             >
                                 {field.label}
                             </label>
@@ -239,7 +239,7 @@ export default function SecuritySettings() {
                                     onChange={(event) =>
                                         handleChange(field.field, event.target.value)
                                     }
-                                    className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 pr-11 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#31B98F] focus:ring-2 focus:ring-[#31B98F]/10"
+                                    className="h-11 w-full rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3.5 pr-11 text-sm text-[var(--workspace-text)] outline-none transition placeholder:text-[var(--workspace-text-subtle)] focus:border-[var(--workspace-primary)] focus:ring-2 focus:ring-[var(--workspace-primary-soft)]"
                                 />
 
                                 <button
@@ -248,7 +248,7 @@ export default function SecuritySettings() {
                                     aria-label={
                                         field.visible ? "Hide password" : "Show password"
                                     }
-                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-[#31B98F]"
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--workspace-text-subtle)] transition hover:text-[var(--workspace-primary)]"
                                 >
                                     {field.visible ? <EyeOff size={17} /> : <Eye size={17} />}
                                 </button>
@@ -266,16 +266,16 @@ export default function SecuritySettings() {
                                                             ? "bg-red-400"
                                                             : strength === 2
                                                               ? "bg-amber-400"
-                                                              : "bg-[#31B98F]"
-                                                        : "bg-slate-150 bg-slate-200"
+                                                              : "bg-[var(--workspace-primary)]"
+                                                        : "bg-[var(--workspace-border)]"
                                                 }`}
                                             />
                                         ))}
                                     </div>
 
-                                    <p className="mt-1.5 text-xs text-slate-400">
+                                    <p className="mt-1.5 text-xs text-[var(--workspace-text-subtle)]">
                                         Password strength:{" "}
-                                        <span className="font-medium text-slate-600">
+                                        <span className="font-medium text-[var(--workspace-text)]">
                                             {STRENGTH_LABELS[Math.max(strength - 1, 0)]}
                                         </span>
                                     </p>
@@ -285,11 +285,11 @@ export default function SecuritySettings() {
                     ))}
                 </div>
 
-                <div className="mt-7 flex justify-end border-t border-slate-100 pt-5">
+                <div className="mt-7 flex justify-end border-t border-[var(--workspace-border)] pt-5">
                     <button
                         type="submit"
                         disabled={isSaving}
-                        className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#31B98F] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#289f7a] focus:outline-none focus:ring-2 focus:ring-[#31B98F]/30 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[var(--workspace-primary)] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--workspace-primary-hover)] focus:outline-none focus:ring-2 focus:ring-[var(--workspace-primary-subtle)] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         {isSaving ? (
                             <>

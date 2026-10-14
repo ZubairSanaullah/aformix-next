@@ -187,10 +187,10 @@ export default function AppearanceSettings() {
 
     return (
         <div className="space-y-6">
-            <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-[0_8px_30px_rgba(15,23,42,0.04)] sm:p-7">
+            <section className="rounded-[28px] border border-[var(--workspace-border)] bg-[var(--workspace-surface)] p-6 shadow-[var(--workspace-shadow-sm)] sm:p-7">
                 <div>
-                    <h2 className="text-base font-semibold text-slate-900">Appearance</h2>
-                    <p className="mt-1 text-sm leading-6 text-slate-500">
+                    <h2 className="text-base font-semibold text-[var(--workspace-text)]">Appearance</h2>
+                    <p className="mt-1 text-sm leading-6 text-[var(--workspace-text-muted)]">
                         Choose how Aformix looks.
                     </p>
                 </div>
@@ -212,32 +212,32 @@ export default function AppearanceSettings() {
                                 aria-checked={selected}
                                 onClick={() => handleThemeChange(option.value)}
                                 className={`relative rounded-2xl border p-5 text-left transition-all ${selected
-                                    ? "border-[#31B98F] bg-[#31B98F]/5 shadow-sm"
-                                    : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
+                                    ? "border-[var(--workspace-primary)] bg-[var(--workspace-primary-soft)] shadow-sm"
+                                    : "border-[var(--workspace-border)] bg-[var(--workspace-surface)] hover:border-[var(--workspace-border-strong)] hover:bg-[var(--workspace-surface-elevated)]"
                                     }`}
                             >
                                 <div className="flex items-start justify-between gap-4">
                                     <div
                                         className={`flex h-10 w-10 items-center justify-center rounded-xl ${selected
-                                            ? "bg-[#31B98F]/10 text-[#31B98F]"
-                                            : "bg-slate-100 text-slate-600"
+                                            ? "bg-[var(--workspace-primary-soft)] text-[var(--workspace-primary)]"
+                                            : "bg-[var(--workspace-surface-elevated)] text-[var(--workspace-text-muted)]"
                                             }`}
                                     >
                                         <Icon size={20} />
                                     </div>
 
                                     {selected && (
-                                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#31B98F] text-white">
+                                        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--workspace-primary)] text-white">
                                             <Check size={14} />
                                         </div>
                                     )}
                                 </div>
 
                                 <div className="mt-4">
-                                    <p className="text-sm font-semibold text-slate-900">
+                                    <p className="text-sm font-semibold text-[var(--workspace-text)]">
                                         {option.title}
                                     </p>
-                                    <p className="mt-1 text-sm leading-6 text-slate-500">
+                                    <p className="mt-1 text-sm leading-6 text-[var(--workspace-text-muted)]">
                                         {option.description}
                                     </p>
                                 </div>
@@ -247,19 +247,19 @@ export default function AppearanceSettings() {
                 </div>
             </section>
 
-            <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-[0_8px_30px_rgba(15,23,42,0.04)] sm:p-7">
+            <section className="rounded-[28px] border border-[var(--workspace-border)] bg-[var(--workspace-surface)] p-6 shadow-[var(--workspace-shadow-sm)] sm:p-7">
                 <div className="flex items-center justify-between gap-4">
                     <div>
-                        <h2 className="text-base font-semibold text-slate-900">
+                        <h2 className="text-base font-semibold text-[var(--workspace-text)]">
                             Preferences
                         </h2>
-                        <p className="mt-1 text-sm leading-6 text-slate-500">
+                        <p className="mt-1 text-sm leading-6 text-[var(--workspace-text-muted)]">
                             Language, time, and workspace layout defaults.
                         </p>
                     </div>
 
                     {isSaving && (
-                        <Loader2 size={16} className="animate-spin text-[#31B98F]" />
+                        <Loader2 size={16} className="animate-spin text-[var(--workspace-primary)]" />
                     )}
                 </div>
 
@@ -273,23 +273,23 @@ export default function AppearanceSettings() {
                     <div className="mt-6 grid gap-5 md:grid-cols-2">
                         {Array.from({ length: 4 }).map((_, index) => (
                             <div key={index} className="space-y-2">
-                                <div className="h-3 w-20 animate-pulse rounded bg-slate-100" />
-                                <div className="h-11 w-full animate-pulse rounded-xl bg-slate-100" />
+                                <div className="h-3 w-20 animate-pulse rounded bg-[var(--workspace-surface-elevated)]" />
+                                <div className="h-11 w-full animate-pulse rounded-xl bg-[var(--workspace-surface-elevated)]" />
                             </div>
                         ))}
                     </div>
                 ) : loadError ? (
                     <div className="mt-6 py-6 text-center">
-                        <p className="text-sm font-medium text-slate-900">
+                        <p className="text-sm font-medium text-[var(--workspace-text)]">
                             Something went wrong.
                         </p>
-                        <p className="mt-1 text-sm text-slate-500">
+                        <p className="mt-1 text-sm text-[var(--workspace-text-muted)]">
                             We couldn&apos;t load your preferences.
                         </p>
                         <button
                             type="button"
                             onClick={loadPreferences}
-                            className="mt-4 inline-flex h-9 items-center justify-center rounded-xl border border-slate-200 px-4 text-sm font-medium text-slate-700 transition hover:border-[#31B98F] hover:text-[#238968]"
+                            className="mt-4 inline-flex h-9 items-center justify-center rounded-xl border border-[var(--workspace-border)] px-4 text-sm font-medium text-[var(--workspace-text)] transition hover:border-[var(--workspace-primary)] hover:text-[var(--workspace-primary)]"
                         >
                             Try again
                         </button>
@@ -301,7 +301,7 @@ export default function AppearanceSettings() {
                             <div>
                                 <label
                                     htmlFor="pref-language"
-                                    className="mb-2 block text-sm font-medium text-slate-700"
+                                    className="mb-2 block text-sm font-medium text-[var(--workspace-text-secondary)]"
                                 >
                                     Language
                                 </label>
@@ -312,7 +312,7 @@ export default function AppearanceSettings() {
                                     onChange={(event) =>
                                         persistPreferences({ language: event.target.value })
                                     }
-                                    className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition focus:border-[#31B98F] focus:ring-2 focus:ring-[#31B98F]/10 disabled:cursor-not-allowed disabled:bg-slate-50"
+                                    className="h-11 w-full rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3.5 text-sm text-[var(--workspace-text)] outline-none transition focus:border-[var(--workspace-primary)] focus:ring-2 focus:ring-[var(--workspace-primary-soft)] disabled:cursor-not-allowed disabled:bg-[var(--workspace-surface-elevated)]"
                                 >
                                     <option value="en">English</option>
                                 </select>
@@ -321,7 +321,7 @@ export default function AppearanceSettings() {
                             <div>
                                 <label
                                     htmlFor="pref-timezone"
-                                    className="mb-2 block text-sm font-medium text-slate-700"
+                                    className="mb-2 block text-sm font-medium text-[var(--workspace-text-secondary)]"
                                 >
                                     Timezone
                                 </label>
@@ -332,7 +332,7 @@ export default function AppearanceSettings() {
                                     onChange={(event) =>
                                         persistPreferences({ timezone: event.target.value })
                                     }
-                                    className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition focus:border-[#31B98F] focus:ring-2 focus:ring-[#31B98F]/10 disabled:cursor-not-allowed disabled:bg-slate-50"
+                                    className="h-11 w-full rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3.5 text-sm text-[var(--workspace-text)] outline-none transition focus:border-[var(--workspace-primary)] focus:ring-2 focus:ring-[var(--workspace-primary-soft)] disabled:cursor-not-allowed disabled:bg-[var(--workspace-surface-elevated)]"
                                 >
                                     {timezones.map((tz) => (
                                         <option key={tz} value={tz}>
@@ -345,7 +345,7 @@ export default function AppearanceSettings() {
                             <div>
                                 <label
                                     htmlFor="pref-date-format"
-                                    className="mb-2 block text-sm font-medium text-slate-700"
+                                    className="mb-2 block text-sm font-medium text-[var(--workspace-text-secondary)]"
                                 >
                                     Date format
                                 </label>
@@ -356,7 +356,7 @@ export default function AppearanceSettings() {
                                     onChange={(event) =>
                                         persistPreferences({ dateFormat: event.target.value })
                                     }
-                                    className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition focus:border-[#31B98F] focus:ring-2 focus:ring-[#31B98F]/10 disabled:cursor-not-allowed disabled:bg-slate-50"
+                                    className="h-11 w-full rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3.5 text-sm text-[var(--workspace-text)] outline-none transition focus:border-[var(--workspace-primary)] focus:ring-2 focus:ring-[var(--workspace-primary-soft)] disabled:cursor-not-allowed disabled:bg-[var(--workspace-surface-elevated)]"
                                 >
                                     {DATE_FORMATS.map((format) => (
                                         <option key={format} value={format}>
@@ -367,13 +367,13 @@ export default function AppearanceSettings() {
                             </div>
 
                             <div>
-                                <span className="mb-2 block text-sm font-medium text-slate-700">
+                                <span className="mb-2 block text-sm font-medium text-[var(--workspace-text-secondary)]">
                                     Time format
                                 </span>
                                 <div
                                     role="radiogroup"
                                     aria-label="Time format"
-                                    className="flex h-11 rounded-xl border border-slate-200 p-1"
+                                    className="flex h-11 rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] p-1"
                                 >
                                     {(["12H", "24H"] as const).map((format) => {
                                         const selected = preferences.timeFormat === format;
@@ -387,74 +387,8 @@ export default function AppearanceSettings() {
                                                 disabled={isLoading || isSaving}
                                                 onClick={() => persistPreferences({ timeFormat: format })}
                                                 className={`flex-1 rounded-lg text-sm font-medium transition disabled:cursor-not-allowed ${selected
-                                                    ? "bg-[#31B98F] text-white"
-                                                    : "text-slate-500 hover:bg-slate-50"
-                                                    }`}
-                                            >
-                                                {format === "12H" ? "12-hour" : "24-hour"}
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-                            </div>
-
-                            <div>
-                                <label className="mb-2 block text-sm font-medium text-slate-700">
-                                    Timezone
-                                </label>
-                                <select
-                                    value={preferences.timezone}
-                                    disabled={isLoading || isSaving}
-                                    onChange={(event) =>
-                                        persistPreferences({ timezone: event.target.value })
-                                    }
-                                    className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition focus:border-[#31B98F] focus:ring-2 focus:ring-[#31B98F]/10 disabled:cursor-not-allowed disabled:bg-slate-50"
-                                >
-                                    {timezones.map((tz) => (
-                                        <option key={tz} value={tz}>
-                                            {tz}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
-
-                            <div>
-                                <label className="mb-2 block text-sm font-medium text-slate-700">
-                                    Date format
-                                </label>
-                                <select
-                                    value={preferences.dateFormat}
-                                    disabled={isLoading || isSaving}
-                                    onChange={(event) =>
-                                        persistPreferences({ dateFormat: event.target.value })
-                                    }
-                                    className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition focus:border-[#31B98F] focus:ring-2 focus:ring-[#31B98F]/10 disabled:cursor-not-allowed disabled:bg-slate-50"
-                                >
-                                    {DATE_FORMATS.map((format) => (
-                                        <option key={format} value={format}>
-                                            {format}
-                                        </option>
-                                    ))}
-                                </select>
-                            </div>
-
-                            <div>
-                                <label className="mb-2 block text-sm font-medium text-slate-700">
-                                    Time format
-                                </label>
-                                <div className="flex h-11 rounded-xl border border-slate-200 p-1">
-                                    {(["12H", "24H"] as const).map((format) => {
-                                        const selected = preferences.timeFormat === format;
-
-                                        return (
-                                            <button
-                                                key={format}
-                                                type="button"
-                                                disabled={isLoading || isSaving}
-                                                onClick={() => persistPreferences({ timeFormat: format })}
-                                                className={`flex-1 rounded-lg text-sm font-medium transition disabled:cursor-not-allowed ${selected
-                                                    ? "bg-[#31B98F] text-white"
-                                                    : "text-slate-500 hover:bg-slate-50"
+                                                    ? "bg-[var(--workspace-primary)] text-white"
+                                                    : "text-[var(--workspace-text-muted)] hover:bg-[var(--workspace-surface-elevated)]"
                                                     }`}
                                             >
                                                 {format === "12H" ? "12-hour" : "24-hour"}
@@ -465,12 +399,12 @@ export default function AppearanceSettings() {
                             </div>
                         </div>
 
-                        <div className="mt-6 flex items-center justify-between gap-6 border-t border-slate-100 pt-5">
+                        <div className="mt-6 flex items-center justify-between gap-6 border-t border-[var(--workspace-border)] pt-5">
                             <div>
-                                <p className="text-sm font-medium text-slate-900">
+                                <p className="text-sm font-medium text-[var(--workspace-text)]">
                                     Keep sidebar collapsed
                                 </p>
-                                <p className="mt-1 text-sm text-slate-500">
+                                <p className="mt-1 text-sm text-[var(--workspace-text-muted)]">
                                     Start every session with the workspace sidebar collapsed.
                                 </p>
                             </div>
@@ -486,7 +420,7 @@ export default function AppearanceSettings() {
                                         sidebarCollapsed: !preferences.sidebarCollapsed,
                                     })
                                 }
-                                className={`relative flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-all focus:outline-none focus:ring-2 focus:ring-[#31B98F]/30 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 ${preferences.sidebarCollapsed ? "bg-[#31B98F]" : "bg-slate-300"
+                                className={`relative flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-all focus:outline-none focus:ring-2 focus:ring-[var(--workspace-primary-subtle)] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 ${preferences.sidebarCollapsed ? "bg-[var(--workspace-primary)]" : "bg-[var(--workspace-border-strong)]"
                                     }`}
                             >
                                 <span

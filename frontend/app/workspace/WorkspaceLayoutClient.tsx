@@ -198,7 +198,7 @@ export default function WorkspaceLayoutClient({
                             top-0
                             z-0
                             h-64
-                            bg-[radial-gradient(circle_at_50%_-20%,rgba(49,185,143,0.06),transparent_65%)]
+                            bg-[radial-gradient(circle_at_50%_-20%,rgba(0,159,168,0.08),transparent_65%)]
                         "
                     />
 

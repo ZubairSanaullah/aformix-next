@@ -224,7 +224,7 @@ export default function ProfileSettings() {
                 <button
                     type="button"
                     onClick={loadProfile}
-                    className="mt-4 inline-flex h-9 items-center justify-center rounded-xl border border-slate-200 px-4 text-sm font-medium text-slate-700 transition hover:border-[#31B98F] hover:text-[#238968]"
+                    className="mt-4 inline-flex h-9 items-center justify-center rounded-xl border border-[var(--workspace-border)] px-4 text-sm font-medium text-[var(--workspace-text)] transition hover:border-[var(--workspace-primary)] hover:text-[var(--workspace-primary)]"
                 >
                     Try again
                 </button>
@@ -233,19 +233,19 @@ export default function ProfileSettings() {
     }
 
     return (
-        <section className="rounded-[28px] border border-slate-200 bg-white shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
-            <div className="border-b border-slate-200 px-6 py-6 sm:px-7">
+        <section className="rounded-[28px] border border-[var(--workspace-border)] bg-[var(--workspace-surface)] shadow-[var(--workspace-shadow-sm)]">
+            <div className="border-b border-[var(--workspace-border)] px-6 py-6 sm:px-7">
                 <div className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#31B98F]/10 text-[#31B98F]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--workspace-primary-soft)] text-[var(--workspace-primary)]">
                         <User size={20} />
                     </div>
 
                     <div>
-                        <h2 className="text-base font-semibold text-slate-900">
+                        <h2 className="text-base font-semibold text-[var(--workspace-text)]">
                             Profile
                         </h2>
 
-                        <p className="mt-1 text-sm leading-6 text-slate-500">
+                        <p className="mt-1 text-sm leading-6 text-[var(--workspace-text-muted)]">
                             Manage your personal workspace identity.
                         </p>
                     </div>
@@ -260,25 +260,25 @@ export default function ProfileSettings() {
                 )}
 
                 {saved && (
-                    <div className="mb-5 flex items-center gap-2 rounded-xl border border-[#31B98F]/20 bg-[#31B98F]/5 px-4 py-3 text-sm text-[#238968]">
+                    <div className="mb-5 flex items-center gap-2 rounded-xl border border-[var(--workspace-primary-subtle)] bg-[var(--workspace-primary-softer)] px-4 py-3 text-sm text-[var(--workspace-primary)]">
                         <Check size={16} />
                         Profile updated successfully.
                     </div>
                 )}
 
-                <div className="mb-6 flex items-center gap-4 border-b border-slate-100 pb-6">
+                <div className="mb-6 flex items-center gap-4 border-b border-[var(--workspace-border)] pb-6">
                     {previewSrc ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
                             src={previewSrc}
                             alt="Avatar preview"
-                            className="h-16 w-16 shrink-0 rounded-2xl object-cover ring-1 ring-slate-200"
+                            className="h-16 w-16 shrink-0 rounded-2xl object-cover ring-1 ring-[var(--workspace-border)]"
                             onError={(event) => {
                                 (event.target as HTMLImageElement).style.display = "none";
                             }}
                         />
                     ) : (
-                        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#31B98F]/10 text-lg font-semibold text-[#238968]">
+                        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[var(--workspace-primary-soft)] text-lg font-semibold text-[var(--workspace-primary)]">
                             {initials}
                         </div>
                     )}
@@ -286,7 +286,7 @@ export default function ProfileSettings() {
                     <div className="min-w-0 flex-1">
                         <label
                             htmlFor="settings-avatar-url"
-                            className="mb-2 block text-sm font-medium text-slate-700"
+                            className="mb-2 block text-sm font-medium text-[var(--workspace-text-secondary)]"
                         >
                             Avatar URL
                         </label>
@@ -302,10 +302,10 @@ export default function ProfileSettings() {
                             }}
                             placeholder="https://example.com/avatar.jpg"
                             maxLength={2048}
-                            className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#31B98F] focus:ring-2 focus:ring-[#31B98F]/10 disabled:cursor-not-allowed disabled:bg-slate-50"
+                            className="h-11 w-full rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3.5 text-sm text-[var(--workspace-text)] outline-none transition placeholder:text-[var(--workspace-text-subtle)] focus:border-[var(--workspace-primary)] focus:ring-2 focus:ring-[var(--workspace-primary-soft)] disabled:cursor-not-allowed disabled:bg-[var(--workspace-surface-elevated)]"
                         />
 
-                        <p className="mt-1.5 text-xs text-slate-400">
+                        <p className="mt-1.5 text-xs text-[var(--workspace-text-subtle)]">
                             JPG/PNG link, square images recommended.
                         </p>
                     </div>
@@ -315,7 +315,7 @@ export default function ProfileSettings() {
                     <div>
                         <label
                             htmlFor="settings-name"
-                            className="mb-2 block text-sm font-medium text-slate-700"
+                            className="mb-2 block text-sm font-medium text-[var(--workspace-text-secondary)]"
                         >
                             Full name
                         </label>
@@ -331,14 +331,14 @@ export default function ProfileSettings() {
                                 markDirty();
                             }}
                             placeholder="Your name"
-                            className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#31B98F] focus:ring-2 focus:ring-[#31B98F]/10 disabled:cursor-not-allowed disabled:bg-slate-50"
+                            className="h-11 w-full rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3.5 text-sm text-[var(--workspace-text)] outline-none transition placeholder:text-[var(--workspace-text-subtle)] focus:border-[var(--workspace-primary)] focus:ring-2 focus:ring-[var(--workspace-primary-soft)] disabled:cursor-not-allowed disabled:bg-[var(--workspace-surface-elevated)]"
                         />
                     </div>
 
                     <div>
                         <label
                             htmlFor="settings-email"
-                            className="mb-2 block text-sm font-medium text-slate-700"
+                            className="mb-2 block text-sm font-medium text-[var(--workspace-text-secondary)]"
                         >
                             Email address
                         </label>
@@ -348,30 +348,30 @@ export default function ProfileSettings() {
                             type="email"
                             value={profile.email}
                             disabled
-                            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-500 outline-none disabled:cursor-not-allowed"
+                            className="h-11 w-full rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface-elevated)] px-3.5 text-sm text-[var(--workspace-text-muted)] outline-none disabled:cursor-not-allowed"
                         />
 
-                        <p className="mt-2 text-xs text-slate-400">
+                        <p className="mt-2 text-xs text-[var(--workspace-text-subtle)]">
                             Email changes are not available here.
                         </p>
                     </div>
 
                     <div>
-                        <label className="mb-2 block text-sm font-medium text-slate-700">
+                        <label className="mb-2 block text-sm font-medium text-[var(--workspace-text-secondary)]">
                             Role
                         </label>
 
-                        <div className="flex h-11 w-full items-center rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm font-medium text-slate-600">
+                        <div className="flex h-11 w-full items-center rounded-xl border border-[var(--workspace-border)] bg-[var(--workspace-surface-elevated)] px-3.5 text-sm font-medium text-[var(--workspace-text)]">
                             {roleLabel(profile.role)}
                         </div>
                     </div>
                 </div>
 
-                <div className="mt-7 flex justify-end border-t border-slate-100 pt-5">
+                <div className="mt-7 flex justify-end border-t border-[var(--workspace-border)] pt-5">
                     <button
                         type="submit"
                         disabled={isLoading || isSaving}
-                        className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#31B98F] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#289f7a] focus:outline-none focus:ring-2 focus:ring-[#31B98F]/30 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[var(--workspace-primary)] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--workspace-primary-hover)] focus:outline-none focus:ring-2 focus:ring-[var(--workspace-primary-subtle)] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         {isSaving ? (
                             <>

@@ -41,10 +41,10 @@ export default function SettingsModule() {
     return (
         <div className="mx-auto w-full max-w-6xl space-y-6">
             <div>
-                <h1 className="text-2xl font-semibold tracking-tight text-slate-950">
+                <h1 className="text-2xl font-semibold tracking-tight text-[var(--workspace-text)]">
                     Settings
                 </h1>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 text-sm text-[var(--workspace-text-muted)]">
                     Manage your Aformix workspace and account preferences.
                 </p>
             </div>

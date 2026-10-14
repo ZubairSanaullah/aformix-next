@@ -48,7 +48,7 @@ export default function SettingsSidebar({
     return (
         <>
             {/* Desktop / tablet vertical nav */}
-            <aside className="hidden h-fit rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_8px_30px_rgba(15,23,42,0.04)] lg:block">
+            <aside className="hidden h-fit rounded-2xl border border-[var(--workspace-border)] bg-[var(--workspace-surface)] p-2 shadow-[var(--workspace-shadow-sm)] lg:block">
                 {SECTIONS.map((section) => {
                     const Icon = section.icon;
                     const active = activeSection === section.id;
@@ -61,8 +61,8 @@ export default function SettingsSidebar({
                             aria-current={active ? "page" : undefined}
                             className={`mb-1 flex w-full items-start gap-3 rounded-xl px-3 py-3 text-left transition last:mb-0 ${
                                 active
-                                    ? "bg-[#31B98F]/10 text-[#238567]"
-                                    : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                                    ? "bg-[var(--workspace-primary-soft)] text-[var(--workspace-primary)] font-semibold"
+                                    : "text-[var(--workspace-text-muted)] hover:bg-[var(--workspace-surface-elevated)] hover:text-[var(--workspace-text)]"
                             }`}
                         >
                             <Icon size={18} className="mt-0.5 shrink-0" />
@@ -70,7 +70,7 @@ export default function SettingsSidebar({
                                 <span className="block text-sm font-medium">
                                     {section.title}
                                 </span>
-                                <span className="mt-0.5 block text-xs text-slate-400">
+                                <span className="mt-0.5 block text-xs text-[var(--workspace-text-subtle)]">
                                     {section.description}
                                 </span>
                             </span>
@@ -93,8 +93,8 @@ export default function SettingsSidebar({
                             aria-current={active ? "page" : undefined}
                             className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition ${
                                 active
-                                    ? "border-[#31B98F] bg-[#31B98F]/10 text-[#238567]"
-                                    : "border-slate-200 bg-white text-slate-600"
+                                    ? "border-[var(--workspace-primary)] bg-[var(--workspace-primary-soft)] text-[var(--workspace-primary)] font-semibold"
+                                    : "border-[var(--workspace-border)] bg-[var(--workspace-surface)] text-[var(--workspace-text-muted)] hover:bg-[var(--workspace-surface-elevated)]"
                             }`}
                         >
                             <Icon size={16} />
