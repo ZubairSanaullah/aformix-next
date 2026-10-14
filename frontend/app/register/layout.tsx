@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "@/styles/register.css";
 import { SITE_NAME, SITE_URL } from "@/constants/seo";
 
 export const metadata: Metadata = {

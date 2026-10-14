@@ -3,10 +3,6 @@
 @import "../styles/design-system.css";
 @import "../styles/loading.css";
 @import "../styles/error.css";
-@import "../styles/login.css";
-@import "../styles/register.css";
-@import "../styles/resources.css";
-@import "../styles/products.css";
 
 /* ── GLOBAL NAVIGATION READABILITY OVER LIGHT FOLIO #F4F1EA ──
    Ensure navbar (both unscrolled transparent and scrolled pill) has
