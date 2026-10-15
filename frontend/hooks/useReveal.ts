@@ -39,14 +39,6 @@ const useReveal = (selector = ".reveal", rootMargin = "0px 0px -8% 0px", trigger
 
     observeElements();
 
-    let mutationObserver: MutationObserver | null = null;
-    if ("MutationObserver" in window) {
-      mutationObserver = new MutationObserver(() => {
-        observeElements();
-      });
-      mutationObserver.observe(document.body, { childList: true, subtree: true });
-    }
-
     // Fallback: if for any reason IntersectionObserver didn't run,
     // ensure reveal elements are visible after a short delay to avoid blank sections.
     const fallbackTimer = window.setTimeout(() => {
@@ -64,7 +56,6 @@ const useReveal = (selector = ".reveal", rootMargin = "0px 0px -8% 0px", trigger
 
     return () => {
       observer.disconnect();
-      mutationObserver?.disconnect();
       clearTimeout(fallbackTimer);
     };
   }, [selector, rootMargin, pathname, trigger]);
