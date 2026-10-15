@@ -20,6 +20,13 @@ const ORBIT_START_X = 72; // KF01 rest / loop reset: head and hands clear of the
 const ORBIT_TAB_X = 62; // KF02-KF04 at the tab: fingertips ~14 units inside the paper edge, head clear of the tab
 const ORBIT_PICKUP_X = CARD_START_X - 30; // KF05 pick-up (same offset to the card as before)
 
+// Static connection trace path lengths derived from FolioScene.tsx SVG path data:
+// #trace1: M 370 265 H 154 V 174 -> (370 - 154) + (265 - 174) = 216 + 91 = 307
+// #trace2: M 370 265 H 280 V 182 -> (370 - 280) + (265 - 182) = 90 + 83 = 173
+// NOTE: These constants must be updated if the corresponding SVG path geometry in FolioScene.tsx changes.
+const TRACE_1_LENGTH = 307;
+const TRACE_2_LENGTH = 173;
+
 // QA hooks (?kf=KFxx, window.__folioTimeline, window.__seekKeyframe) are dev-only.
 // To enable them on a preview/production build, set NEXT_PUBLIC_FOLIO_QA=1 at build time.
 const QA_HOOKS_ENABLED =
@@ -127,11 +134,9 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     gsap.set('#cardWaitOutline', { opacity: 0.75 });
     gsap.set('#cardEdgeSpine', { opacity: 0 });
 
-    // Traces setup
-    const trace1 = svg.querySelector<SVGPathElement>('#trace1');
-    const trace2 = svg.querySelector<SVGPathElement>('#trace2');
-    const len1 = trace1?.getTotalLength() || 240;
-    const len2 = trace2?.getTotalLength() || 240;
+    // Traces setup — static lengths avoid forced layout reflow (getTotalLength)
+    const len1 = TRACE_1_LENGTH;
+    const len2 = TRACE_2_LENGTH;
 
     gsap.set('#trace1', {
       strokeDasharray: len1,
