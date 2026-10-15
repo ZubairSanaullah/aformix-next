@@ -222,9 +222,6 @@ export function useHomeGsapReveal(containerRef: RefObject<HTMLElement | null>) {
           }
         );
       });
-
-      // Refresh ScrollTrigger once after initial layout mounts
-      ScrollTrigger.refresh();
     },
     { scope: containerRef }
   );
