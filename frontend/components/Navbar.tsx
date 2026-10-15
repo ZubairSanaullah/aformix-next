@@ -23,6 +23,7 @@ const Navbar: React.FC = () => {
   const [isMobileProfileOpen, setIsMobileProfileOpen] = useState(false);
   const lastScrollY = useRef(0);
   const mobileProfileRef = useRef<HTMLDivElement>(null);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const router = useRouter();
   const baseApiUrl = process.env.NEXT_PUBLIC_API_URL || "";
   const apiUrl = baseApiUrl.includes("vercel.app") && !baseApiUrl.includes("/_/backend")
@@ -107,13 +108,16 @@ const Navbar: React.FC = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setHoveredMenu(null);
-        setIsMobileMenuOpen(false);
+        if (isMobileMenuOpen) {
+          mobileMenuButtonRef.current?.focus();
+          setIsMobileMenuOpen(false);
+        }
         setIsMobileProfileOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [isMobileMenuOpen]);
 
   return (
     <header>
@@ -450,6 +454,7 @@ const Navbar: React.FC = () => {
 
               {/* Hamburger Menu */}
               <button
+                ref={mobileMenuButtonRef}
                 onClick={() => {
                   trackEvent("mobile_menu_toggle", {
                     action: isMobileMenuOpen ? "close" : "open",
@@ -472,6 +477,7 @@ const Navbar: React.FC = () => {
         <div
           id="mobile-navigation"
           aria-hidden={!isMobileMenuOpen}
+          inert={!isMobileMenuOpen}
           className={`md:hidden absolute top-full left-0 w-full px-4 pointer-events-auto transition-all duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] overflow-hidden ${isMobileMenuOpen ? "max-h-[85vh] py-3 opacity-100 overflow-y-auto" : "max-h-0 py-0 opacity-0 pointer-events-none"
             }`}>
           <div className="glass-effect rounded-2xl p-5 flex flex-col gap-1 shadow-2xl border border-[var(--color-glass-border)]">
