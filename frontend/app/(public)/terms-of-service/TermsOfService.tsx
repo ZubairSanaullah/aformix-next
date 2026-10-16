@@ -193,19 +193,17 @@ export default function TermsOfService() {
                       type="button"
                       key={section.id}
                       onClick={() => scrollToSection(section.id)}
-                      className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center justify-between group cursor-pointer ${
-                        isActive
+                      className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center justify-between group cursor-pointer ${isActive
                           ? "bg-[#009FA8]/10 text-[#009FA8] dark:text-primary border-l-2 border-[#009FA8] font-bold"
                           : "text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-border)]/10"
-                      }`}
+                        }`}
                     >
                       <span className="truncate">{section.title}</span>
                       <ChevronRight
-                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          isActive
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${isActive
                             ? "text-[#009FA8] dark:text-primary translate-x-0.5"
                             : "text-transparent group-hover:text-[var(--color-text-muted)]"
-                        }`}
+                          }`}
                       />
                     </button>
                   );

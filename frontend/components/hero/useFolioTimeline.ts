@@ -84,8 +84,8 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
         gsap.set('#orbitHeadGroup', { transformOrigin: '50px 62px', rotation: 8, x: 0, y: 0 });
         gsap.set('#orbitArmGroupL', { transformOrigin: '0 0', rotation: 0 });
         gsap.set('#orbitArmGroupR', { transformOrigin: '0 0', rotation: 0 });
-        gsap.set('#orbitLegGroupL', { transformOrigin: '40px 92px', rotation: 0 });
-        gsap.set('#orbitLegGroupR', { transformOrigin: '60px 92px', rotation: 0 });
+        gsap.set('#orbitLegGroupL', { transformOrigin: '41px 91px', rotation: 0 });
+        gsap.set('#orbitLegGroupR', { transformOrigin: '59px 91px', rotation: 0 });
         gsap.set('#visorSmileNeutral', { opacity: 0 });
         gsap.set('#visorSmileSuccess', { opacity: 1 });
         gsap.set('#folioCameraStage', { scale: 0.96, transformOrigin: '260px 185px' });
@@ -156,8 +156,8 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     gsap.set('#orbitHeadGroup', { transformOrigin: '50px 62px', rotation: 0, x: 0, y: 0 });
     gsap.set('#orbitArmGroupL', { transformOrigin: '0 0', rotation: 0 });
     gsap.set('#orbitArmGroupR', { transformOrigin: '0 0', rotation: 0 });
-    gsap.set('#orbitLegGroupL', { transformOrigin: '40px 92px', rotation: 0 });
-    gsap.set('#orbitLegGroupR', { transformOrigin: '60px 92px', rotation: 0 });
+    gsap.set('#orbitLegGroupL', { transformOrigin: '41px 91px', rotation: 0 });
+    gsap.set('#orbitLegGroupR', { transformOrigin: '59px 91px', rotation: 0 });
 
     gsap.set('#visorSmileNeutral', { opacity: 1 });
     gsap.set('#visorBlink', { opacity: 0 });
@@ -206,7 +206,7 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     // ──────────────────────────────────────────────────────────
     // KF02: 1.0 – 2.0s — ORBIT APPROACHES PULL TAB AT LEFT
     // ──────────────────────────────────────────────────────────
-    tl.to('#orbitHeadGroup', { rotation: -14, duration: 0.35 }, 1.0);
+    tl.to('#orbitHeadGroup', { rotation: -8, duration: 0.35 }, 1.0);
     // Body glides toward the tab. x = 62 keeps the reaching fingertips well inside the paper
     // edge (was 48: fingertips crossed it) while the head stays clear of the tab.
     tl.to('#orbitRig', { x: ORBIT_TAB_X, duration: 0.85, ease: 'power2.out' }, 1.05);
@@ -221,10 +221,12 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     // KF03: 2.0 – 3.2s — GRIP PULL TAB & BROWSER RISE
     // ──────────────────────────────────────────────────────────
     tl.to('#orbitArmGroupL', { rotation: 88, duration: 0.35, ease: 'power2.out' }, 2.0);
+    tl.to('#orbitArmGroupR', { rotation: 12, duration: 0.35, ease: 'power2.out' }, 2.0);
 
     // Short physical pull: tab rests on the slit (x 46..80) and moves 4 units, staying on the paper
     tl.to('#pullTabGroup', { x: -4, duration: 0.4, ease: 'power1.in' }, 2.35);
-    tl.to('#orbitArmGroupL', { rotation: 92, duration: 0.4, ease: 'power1.in' }, 2.35);
+    tl.to('#orbitArmGroupL', { rotation: 91, duration: 0.4, ease: 'power1.in' }, 2.35);
+    tl.to('#orbitArmGroupR', { rotation: 15, duration: 0.4, ease: 'power1.in' }, 2.35);
 
     // Browser panel springs upright out of die-cut void
     tl.to('#browserPanel', {
@@ -249,8 +251,9 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     // KF04: 3.2 – 4.3s — LINKAGE SLIDES, PHONE RISES
     // ──────────────────────────────────────────────────────────
     tl.to('#orbitArmGroupL', { rotation: 0, duration: 0.3 }, 3.2);
+    tl.to('#orbitArmGroupR', { rotation: 0, duration: 0.3 }, 3.2);
     tl.to('#pullTabGroup', { x: 0, duration: 0.3 }, 3.2);
-    tl.to('#orbitHeadGroup', { rotation: 10, duration: 0.4 }, 3.2);
+    tl.to('#orbitHeadGroup', { rotation: 8, duration: 0.4 }, 3.2);
 
     tl.to('#linkageStrip', {
       scaleX: 1,
@@ -281,13 +284,13 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     // KF05: 4.3 – 5.5s — MOVE TO CARD & TWO-HAND CARRY
     // ──────────────────────────────────────────────────────────
     tl.to('#orbitRig', { x: ORBIT_PICKUP_X, duration: 0.45, ease: 'power2.inOut' }, 4.3);
-    tl.to('#orbitHeadGroup', { rotation: 12, duration: 0.25 }, 4.3);
-    tl.to('#orbitLegGroupL', { rotation: 12, duration: 0.15, yoyo: true, repeat: 2 }, 4.3);
-    tl.to('#orbitLegGroupR', { rotation: -12, duration: 0.15, yoyo: true, repeat: 2 }, 4.3);
+    tl.to('#orbitHeadGroup', { rotation: 10, duration: 0.25 }, 4.3);
+    tl.to('#orbitLegGroupL', { rotation: 10, duration: 0.15, yoyo: true, repeat: 2 }, 4.3);
+    tl.to('#orbitLegGroupR', { rotation: -10, duration: 0.15, yoyo: true, repeat: 2 }, 4.3);
     tl.set(['#orbitLegGroupL', '#orbitLegGroupR'], { rotation: 0 }, 4.75);
 
-    tl.to('#orbitArmGroupL', { rotation: -36, duration: 0.2 }, 4.75);
-    tl.to('#orbitArmGroupR', { rotation: -26, duration: 0.2 }, 4.75);
+    tl.to('#orbitArmGroupL', { rotation: -18, duration: 0.2 }, 4.75);
+    tl.to('#orbitArmGroupR', { rotation: -30, duration: 0.2 }, 4.75);
     tl.to('#componentCard', { opacity: 1, duration: 0.15 }, 4.75);
 
     tl.to('#componentCard', { y: 242, duration: 0.22, ease: 'power2.out' }, 4.88);
@@ -295,15 +298,17 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
 
     tl.to('#orbitRig', { x: 215, duration: 0.58, ease: 'power2.inOut' }, 5.05);
     tl.to('#componentCard', { x: 248, duration: 0.58, ease: 'power2.inOut' }, 5.05);
-    tl.to('#orbitLegGroupL', { rotation: 12, duration: 0.14, yoyo: true, repeat: 3 }, 5.05);
-    tl.to('#orbitLegGroupR', { rotation: -12, duration: 0.14, yoyo: true, repeat: 3 }, 5.05);
+    tl.to('#orbitArmGroupL', { rotation: -18, duration: 0.2 }, 5.05);
+    tl.to('#orbitArmGroupR', { rotation: -30, duration: 0.2 }, 5.05);
+    tl.to('#orbitLegGroupL', { rotation: 10, duration: 0.14, yoyo: true, repeat: 3 }, 5.05);
+    tl.to('#orbitLegGroupR', { rotation: -10, duration: 0.14, yoyo: true, repeat: 3 }, 5.05);
     tl.set(['#orbitLegGroupL', '#orbitLegGroupR'], { rotation: 0 }, 5.65);
 
     tl.addLabel('kf05', 5.35);
     tl.call(() => setCurrentKeyframe('KF05'), [], 5.35);
 
     // ──────────────────────────────────────────────────────────
-    // KF06: 5.65s – 7.0s — WRONG INSERTION AT SOCKET
+    // KF06: 5.65s – 7.0s — WRONG INSERTION AT SOCKET (TWO HANDS ON CARD)
     // ──────────────────────────────────────────────────────────
     tl.to('#componentCard', {
       x: 270,
@@ -312,10 +317,12 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
       ease: 'power3.in',
     }, 5.55);
     tl.to('#orbitRig', {
-      x: 215,
+      x: 236,
       duration: 0.18,
       ease: 'power3.in',
     }, 5.55);
+    tl.to('#orbitArmGroupL', { rotation: -16, duration: 0.18 }, 5.55);
+    tl.to('#orbitArmGroupR', { rotation: -28, duration: 0.18 }, 5.55);
 
     tl.to('#componentCard', {
       rotation: -5.5,
@@ -323,8 +330,13 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
       ease: 'bounce.out',
     }, 5.73);
 
-    tl.to('#orbitArmGroupL', { rotation: -30, duration: 0.12 }, 5.73);
-    tl.to('#orbitArmGroupR', { rotation: -18, duration: 0.12 }, 5.73);
+    tl.to('#orbitRig', {
+      x: 234,
+      duration: 0.12,
+      ease: 'power2.out',
+    }, 5.73);
+    tl.to('#orbitArmGroupL', { rotation: -14, duration: 0.12 }, 5.73);
+    tl.to('#orbitArmGroupR', { rotation: -26, duration: 0.12 }, 5.73);
 
     tl.set('#failedTraceGroup', { opacity: 1 }, 5.75);
     tl.set('#gapBracketGroup', { opacity: 1 }, 5.75);
@@ -335,7 +347,7 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     tl.set('#visorSmileNeutral', { opacity: 0 }, 5.75);
     tl.set('#visorSmilePuzzled', { opacity: 1 }, 5.75);
 
-    tl.to('#orbitHeadGroup', { rotation: -14, duration: 0.2 }, 5.73);
+    tl.to('#orbitHeadGroup', { rotation: -12, duration: 0.2 }, 5.73);
 
     tl.addLabel('kf06', 5.85);
     tl.call(() => setCurrentKeyframe('KF06'), [], 5.85);
@@ -345,26 +357,26 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     // ──────────────────────────────────────────────────────────
     // KF07: 7.0 – 8.3s — INSPECTION & CORRECTION FLIP
     // ──────────────────────────────────────────────────────────
-    tl.to('#orbitHeadGroup', { rotation: -16, duration: 0.14 }, 7.0);
-    tl.to('#orbitHeadGroup', { rotation: 8, duration: 0.14 }, 7.14);
-    tl.to('#orbitHeadGroup', { rotation: -14, duration: 0.14 }, 7.28);
+    tl.to('#orbitHeadGroup', { rotation: -12, duration: 0.14 }, 7.0);
+    tl.to('#orbitHeadGroup', { rotation: 6, duration: 0.14 }, 7.14);
+    tl.to('#orbitHeadGroup', { rotation: -10, duration: 0.14 }, 7.28);
 
     tl.to(['#gapBracketGroup', '#failedTraceGroup'], { opacity: 0, duration: 0.15 }, 7.35);
 
     tl.to('#componentCard', {
-      x: 225,
+      x: 228,
       y: 248,
       rotation: 0,
       duration: 0.22,
       ease: 'power2.out',
     }, 7.35);
     tl.to('#orbitRig', {
-      x: 175,
+      x: 195,
       duration: 0.22,
       ease: 'power2.out',
     }, 7.35);
-    tl.to('#orbitArmGroupL', { rotation: -36, duration: 0.2 }, 7.35);
-    tl.to('#orbitArmGroupR', { rotation: -24, duration: 0.2 }, 7.35);
+    tl.to('#orbitArmGroupL', { rotation: -16, duration: 0.2 }, 7.35);
+    tl.to('#orbitArmGroupR', { rotation: -28, duration: 0.2 }, 7.35);
 
     tl.addLabel('kf07-a', 7.58);
     tl.call(() => setCurrentKeyframe('KF07-A'), [], 7.58);
@@ -377,11 +389,10 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     }, 7.78);
     tl.to('#cardEdgeSpine', { opacity: 1, duration: 0.15 }, 7.82);
 
-    // KF07-B: card is edge-on at world x ~245..253. Orbit steps in so his left fingertips
-    // touch the card's left face (arm -80) and his right hand supports it from below (arm -3).
-    tl.to('#orbitRig', { x: 188, duration: 0.2, ease: 'power2.out' }, 7.78);
-    tl.to('#orbitArmGroupL', { rotation: -80, duration: 0.2 }, 7.78);
-    tl.to('#orbitArmGroupR', { rotation: -3, duration: 0.2 }, 7.78);
+    // KF07-B: card is edge-on at world x ~252. Orbit guides the flip with both hands:
+    tl.to('#orbitRig', { x: 205, duration: 0.2, ease: 'power2.out' }, 7.78);
+    tl.to('#orbitArmGroupL', { rotation: -42, duration: 0.2 }, 7.78);
+    tl.to('#orbitArmGroupR', { rotation: -18, duration: 0.2 }, 7.78);
     tl.to('#orbitHeadGroup', { rotation: 6, duration: 0.2 }, 7.78);
 
     tl.addLabel('kf07-b', 8.02);
@@ -400,9 +411,9 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
     tl.to('#cardEdgeSpine', { opacity: 0, duration: 0.12 }, 8.25);
 
     // Step back out as the card widens again, then settle both arms
-    tl.to('#orbitRig', { x: 175, duration: 0.2, ease: 'power2.out' }, 8.22);
-    tl.to('#orbitArmGroupR', { rotation: -26, duration: 0.2 }, 8.28);
-    tl.to('#orbitArmGroupL', { rotation: -36, duration: 0.2 }, 8.28);
+    tl.to('#orbitRig', { x: 195, duration: 0.2, ease: 'power2.out' }, 8.22);
+    tl.to('#orbitArmGroupL', { rotation: -16, duration: 0.2 }, 8.28);
+    tl.to('#orbitArmGroupR', { rotation: -28, duration: 0.2 }, 8.28);
 
     // ──────────────────────────────────────────────────────────
     // KF08: 8.45 – 9.4s — SEATING, TRACES, PASS & RELEASE
@@ -414,7 +425,9 @@ export const useFolioTimeline = ({ svgRef, containerRef }: UseFolioTimelineOptio
       duration: 0.35,
       ease: 'power2.out',
     }, 8.45);
-    tl.to('#orbitRig', { x: 305, duration: 0.35, ease: 'power2.out' }, 8.45);
+    tl.to('#orbitRig', { x: 312, duration: 0.35, ease: 'power2.out' }, 8.45);
+    tl.to('#orbitArmGroupL', { rotation: -16, duration: 0.2 }, 8.45);
+    tl.to('#orbitArmGroupR', { rotation: -32, duration: 0.2 }, 8.45);
 
     tl.to('#socketFrame', { strokeWidth: 3, duration: 0.12, yoyo: true, repeat: 1 }, 8.8);
 

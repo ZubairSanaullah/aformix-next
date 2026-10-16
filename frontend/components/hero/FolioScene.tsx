@@ -354,19 +354,23 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
           id="orbitRig"
           transform={isReducedMotion ? 'translate(195, 186) scale(0.92)' : 'translate(72, 186) scale(0.92)'}
         >
-          <ellipse id="orbitShadow" cx="50" cy="118" rx="24" ry="4" fill="#0B0C38" />
+          <ellipse id="orbitShadow" cx="50" cy="118" rx="23" ry="3.8" fill="#0B0C38" />
 
           <g id="orbitLegGroupL">
-            <rect x="37" y="92" width="6" height="18" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
-            <rect id="orbitFootL" x="33" y="110" width="14" height="8" rx="2" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
+            <rect x="37.5" y="91" width="7" height="19" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
+            <rect x="37" y="108" width="8" height="2.5" rx="1" fill="#2A2E8A" />
+            <rect id="orbitFootL" x="35.5" y="110.5" width="11" height="7.5" rx="2.2" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
+            <line x1="37" y1="116.5" x2="45" y2="116.5" stroke="#009FA8" strokeWidth="0.8" strokeLinecap="round" />
           </g>
 
           <g id="orbitLegGroupR">
-            <rect x="57" y="92" width="6" height="18" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
-            <rect id="orbitFootR" x="53" y="110" width="14" height="8" rx="2" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
+            <rect x="55.5" y="91" width="7" height="19" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
+            <rect x="55" y="108" width="8" height="2.5" rx="1" fill="#2A2E8A" />
+            <rect id="orbitFootR" x="53.5" y="110.5" width="11" height="7.5" rx="2.2" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
+            <line x1="55" y1="116.5" x2="63" y2="116.5" stroke="#009FA8" strokeWidth="0.8" strokeLinecap="round" />
           </g>
 
-          <rect id="orbitHips" x="35" y="90" width="30" height="9" rx="2" fill="#2A2E8A" />
+          <rect id="orbitHips" x="35" y="89" width="30" height="9" rx="2" fill="#2A2E8A" />
 
           <g id="orbitTorsoGroup">
             <polygon points="30,64 35,92 65,92 70,64" fill="#11134D" stroke="#009FA8" strokeWidth="0.5" />
@@ -414,35 +418,34 @@ export const FolioScene: React.FC<FolioSceneProps> = ({ svgRef, isReducedMotion 
           </g>
 
           {/* ── LEFT ARM ──
-              Teal under-stroke gives the navy arm the same thin rim as the head, so it
-              stays readable where it crosses the head or torso (KF03, KF07).
-              Hand is scaled to 0.68 about the wrist (-3,19) so it stays attached to the arm end. */}
-          <g id="orbitArmGroupL" transform="translate(31, 66)">
-            <circle cx="0" cy="0" r="4.5" fill="#2A2E8A" stroke="#009FA8" strokeWidth="0.5" />
-            <line x1="0" y1="0" x2="-3" y2="20" stroke="#009FA8" strokeWidth="7.4" strokeLinecap="round" />
-            <line x1="0" y1="0" x2="-3" y2="20" stroke="#11134D" strokeWidth="6" strokeLinecap="round" />
+              Teal under-stroke gives the navy arm a crisp rim.
+              Natural relaxed stance with comfortable clearance from torso and hips. */}
+          <g id="orbitArmGroupL" transform="translate(28, 66)">
+            <circle cx="0" cy="0" r="4.5" fill="#2A2E8A" stroke="#009FA8" strokeWidth="0.6" />
+            <line x1="0" y1="0" x2="-1" y2="21" stroke="#009FA8" strokeWidth="7.4" strokeLinecap="round" />
+            <line x1="0" y1="0" x2="-1" y2="21" stroke="#11134D" strokeWidth="5.8" strokeLinecap="round" />
 
-            <g id="orbitHandGroupL" transform="translate(-3 19) scale(0.68) translate(3 -19)">
-              <rect x="-13" y="19" width="18" height="10" rx="3" fill="#6A5CD6" stroke="#11134D" strokeWidth="0.8" />
-              <rect x="-13" y="28" width="4.5" height="9" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
-              <rect x="-7" y="28" width="4.5" height="11" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
-              <rect x="-1" y="28" width="4.5" height="9" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
-              <rect x="3" y="21" width="5" height="7" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
+            <g id="orbitHandGroupL" transform="translate(-1, 0)">
+              <rect x="-4.5" y="20" width="9" height="7" rx="2.5" fill="#6A5CD6" stroke="#11134D" strokeWidth="0.8" />
+              <rect x="-3.8" y="26" width="2.2" height="5" rx="1" fill="#009FA8" stroke="#11134D" strokeWidth="0.5" />
+              <rect x="-1.1" y="26" width="2.2" height="5.5" rx="1" fill="#009FA8" stroke="#11134D" strokeWidth="0.5" />
+              <rect x="1.6" y="26" width="2.2" height="5" rx="1" fill="#009FA8" stroke="#11134D" strokeWidth="0.5" />
+              <rect x="2.5" y="21" width="2" height="4" rx="1" fill="#009FA8" stroke="#11134D" strokeWidth="0.5" />
             </g>
           </g>
 
           {/* ── RIGHT ARM ── */}
-          <g id="orbitArmGroupR" transform="translate(69, 66)">
-            <circle cx="0" cy="0" r="4.5" fill="#2A2E8A" stroke="#009FA8" strokeWidth="0.5" />
-            <line x1="0" y1="0" x2="3" y2="20" stroke="#009FA8" strokeWidth="7.4" strokeLinecap="round" />
-            <line x1="0" y1="0" x2="3" y2="20" stroke="#11134D" strokeWidth="6" strokeLinecap="round" />
+          <g id="orbitArmGroupR" transform="translate(72, 66)">
+            <circle cx="0" cy="0" r="4.5" fill="#2A2E8A" stroke="#009FA8" strokeWidth="0.6" />
+            <line x1="0" y1="0" x2="1" y2="21" stroke="#009FA8" strokeWidth="7.4" strokeLinecap="round" />
+            <line x1="0" y1="0" x2="1" y2="21" stroke="#11134D" strokeWidth="5.8" strokeLinecap="round" />
 
-            <g id="orbitHandGroupR" transform="translate(3 19) scale(0.68) translate(-3 -19)">
-              <rect x="-5" y="19" width="18" height="10" rx="3" fill="#6A5CD6" stroke="#11134D" strokeWidth="0.8" />
-              <rect x="-4" y="28" width="4.5" height="9" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
-              <rect x="2" y="28" width="4.5" height="11" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
-              <rect x="8" y="28" width="4.5" height="9" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
-              <rect x="-8" y="21" width="5" height="7" rx="1.5" fill="#009FA8" stroke="#11134D" strokeWidth="0.6" />
+            <g id="orbitHandGroupR" transform="translate(1, 0)">
+              <rect x="-4.5" y="20" width="9" height="7" rx="2.5" fill="#6A5CD6" stroke="#11134D" strokeWidth="0.8" />
+              <rect x="-3.8" y="26" width="2.2" height="5" rx="1" fill="#009FA8" stroke="#11134D" strokeWidth="0.5" />
+              <rect x="-1.1" y="26" width="2.2" height="5.5" rx="1" fill="#009FA8" stroke="#11134D" strokeWidth="0.5" />
+              <rect x="1.6" y="26" width="2.2" height="5" rx="1" fill="#009FA8" stroke="#11134D" strokeWidth="0.5" />
+              <rect x="-4.5" y="21" width="2" height="4" rx="1" fill="#009FA8" stroke="#11134D" strokeWidth="0.5" />
             </g>
           </g>
 
