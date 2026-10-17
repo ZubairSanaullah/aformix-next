@@ -24,6 +24,7 @@ export interface BaseProduct {
   description: string;
   iconName: string;
   logo?: string;
+  conceptImage?: string;
   route: string;
   externalUrl?: string;
   featured: boolean;

@@ -1,4 +1,6 @@
-import React from "react";
+'use client';
+
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { MobileAppProduct } from "@/types/product";
@@ -10,6 +12,8 @@ import {
   Home,
   Users,
   Calendar,
+  Maximize2,
+  X,
 } from "lucide-react";
 
 interface MobileAppProductTemplateProps {
@@ -30,6 +34,9 @@ function renderCapabilityIcon(iconName?: string) {
 export default function MobileAppProductTemplate({
   product,
 }: MobileAppProductTemplateProps) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const conceptArt = product.conceptImage || "/products/Elia-1.png";
+
   return (
     <div
       id="product-detail-page"
@@ -128,20 +135,37 @@ export default function MobileAppProductTemplate({
               </div>
             </div>
 
-            {/* Right Column: Device Frame Mockup */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="product-phone-frame">
+            {/* Right Column: Device Frame Mockup with Concept Illustration */}
+            <div className="lg:col-span-5 flex flex-col items-center justify-center">
+              <div
+                className="product-phone-frame relative group/phone cursor-pointer"
+                onClick={() => setIsModalOpen(true)}
+                title="Click to view full illustration concept"
+              >
                 {/* Phone Speaker Notch */}
-                <div className="w-24 h-4 bg-black/40 rounded-full mx-auto mb-4 shrink-0" />
+                <div className="w-24 h-4 bg-black/50 rounded-full mx-auto mb-3 shrink-0 relative z-20" />
 
-                {/* Mock UI Content */}
-                <div className="flex-1 flex flex-col justify-between py-2">
-                  <div>
-                    {/* Header */}
-                    <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
+                {/* Inner Screen Display with Elia-1 Concept Illustration */}
+                <div className="relative flex-1 rounded-[28px] overflow-hidden flex flex-col justify-between p-3.5 border border-white/10 shadow-inner bg-[#0B0C38]">
+                  {/* Full-bleed Concept Illustration */}
+                  <Image
+                    src={conceptArt}
+                    alt="NYMBO Illustration Concept — Elia"
+                    fill
+                    sizes="(max-width: 768px) 320px, 360px"
+                    className="object-cover object-top select-none pointer-events-none group-hover/phone:scale-105 transition-transform duration-700 ease-out"
+                    priority
+                  />
+
+                  {/* Subtle edge vignette (very low opacity so artwork stays clear and unblurred) */}
+                  <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/35 pointer-events-none opacity-30" />
+
+                  {/* Top Bar Header */}
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between pb-1.5 pt-1 px-3 rounded-xl bg-[#0B0C38]/60 border border-white/15 shadow-sm">
                       <div className="flex items-center gap-2">
                         {product.logo ? (
-                          <div className="w-5 h-5 rounded-md overflow-hidden shrink-0 ring-1 ring-white/20">
+                          <div className="w-5 h-5 rounded-md overflow-hidden shrink-0 ring-1 ring-white/30 shadow-sm">
                             <Image
                               src={product.logo}
                               alt="NYMBO icon"
@@ -153,62 +177,58 @@ export default function MobileAppProductTemplate({
                         ) : (
                           <Home size={16} className="text-[#009FA8]" />
                         )}
-                        <span className="text-xs font-bold text-[#F4F1EA]">
-                          Household Hub
+                        <span className="text-xs font-bold text-[#F4F1EA] tracking-wide">
+                          NYMBO
                         </span>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#009FA8]/20 text-[#009FA8] border border-[#009FA8]/30 font-bold uppercase tracking-wider">
-                          Illustrative concept
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-[9px] font-mono px-2 py-0.5 rounded-full bg-[#009FA8]/25 text-[#F4F1EA] border border-[#009FA8]/40 font-bold uppercase tracking-wider">
+                          Concept
                         </span>
-                        <Bell size={14} className="text-[#F4F1EA]/60" />
-                      </div>
-                    </div>
-
-                    {/* Domestic Commitments Mockup List */}
-                    <div className="space-y-2.5">
-                      <div className="p-3 rounded-xl bg-[#0B0C38]/90 border border-white/10 shadow-sm">
-                        <div className="flex items-center justify-between text-[11px] font-bold text-[#F4F1EA] mb-1">
-                          <span>Take out recycling</span>
-                          <span className="text-emerald-400 text-[10px] font-mono uppercase">Weekly</span>
-                        </div>
-                        <p className="text-[10px] text-[#F4F1EA]/70">
-                          Scheduled for tomorrow • Shared with Household
-                        </p>
-                      </div>
-
-                      <div className="p-3 rounded-xl bg-[#0B0C38]/90 border border-white/10 shadow-sm">
-                        <div className="flex items-center justify-between text-[11px] font-bold text-[#F4F1EA] mb-1">
-                          <span>Weekly grocery list</span>
-                          <span className="text-[#009FA8] text-[10px] font-mono uppercase">Weekly</span>
-                        </div>
-                        <p className="text-[10px] text-[#F4F1EA]/70">
-                          Items updated by household members
-                        </p>
-                      </div>
-
-                      <div className="p-3 rounded-xl bg-[#0B0C38]/90 border border-white/10 shadow-sm">
-                        <div className="flex items-center justify-between text-[11px] font-bold text-[#F4F1EA] mb-1">
-                          <span>HVAC Filter Replacement</span>
-                          <span className="text-purple-300 text-[10px] font-mono uppercase">Quarterly</span>
-                        </div>
-                        <p className="text-[10px] text-[#F4F1EA]/70">
-                          Scheduled for weekend maintenance
-                        </p>
                       </div>
                     </div>
                   </div>
 
-                  {/* App Status indicator inside phone */}
-                  <div className="p-2.5 rounded-xl bg-[#009FA8]/15 border border-[#009FA8]/30 text-center mt-4">
-                    <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-[#009FA8]">
-                      {product.name} • In development
-                    </span>
+                  {/* Lower Floating Living Commitment Widget over Illustration */}
+                  <div className="relative z-10 space-y-2 mt-auto">
+                    <div className="p-3 rounded-xl bg-[#0B0C38]/75 border border-white/15 shadow-xl transition-all">
+                      <div className="flex items-center justify-between text-[11px] font-bold text-[#F4F1EA] mb-1">
+                        <span className="flex items-center gap-1.5 text-[#F4F1EA]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          Morning household sync
+                        </span>
+                        <span className="text-emerald-400 text-[9px] font-mono uppercase">Daily</span>
+                      </div>
+                      <p className="text-[10px] text-[#F4F1EA]/85 leading-snug">
+                        Shared domestic routine • In sync
+                      </p>
+                    </div>
+
+                    <div className="py-1.5 px-2.5 rounded-xl bg-black/40 border border-white/10 text-center">
+                      <span className="text-[10px] font-mono font-bold tracking-wider uppercase text-[#F4F1EA]">
+                        NYMBO • Android In Development
+                      </span>
+                    </div>
                   </div>
                 </div>
 
                 {/* Phone Home Bar */}
-                <div className="w-28 h-1 bg-white/20 rounded-full mx-auto mt-3 shrink-0" />
+                <div className="w-28 h-1 bg-white/30 rounded-full mx-auto mt-3 shrink-0 relative z-20" />
+              </div>
+
+              {/* Caption & Expand Button */}
+              <div className="mt-4 flex items-center gap-2">
+                <span className="text-xs font-mono text-[var(--color-text-muted)]">
+                  Concept Artwork • Elia
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(true)}
+                  className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#009FA8] hover:text-cyan-400 hover:underline cursor-pointer"
+                >
+                  <Maximize2 size={12} />
+                  <span>View Full Concept</span>
+                </button>
               </div>
             </div>
           </div>
@@ -310,6 +330,66 @@ export default function MobileAppProductTemplate({
           </div>
         </div>
       </section>
+
+      {/* Concept Illustration Lightbox Modal */}
+      {isModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in"
+          onClick={() => setIsModalOpen(false)}
+        >
+          <div
+            className="relative max-w-sm sm:max-w-md w-full max-h-[92vh] flex flex-col items-center bg-[#0B0C38] border border-white/20 rounded-3xl p-4 sm:p-5 shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between w-full mb-3 px-1">
+              <div className="flex items-center gap-2">
+                <div className="w-5 h-5 rounded-md overflow-hidden shrink-0 ring-1 ring-white/20">
+                  <Image
+                    src={product.logo || "/products/nymbo.png"}
+                    alt="NYMBO icon"
+                    width={20}
+                    height={20}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <span className="text-xs font-mono uppercase tracking-wider text-[#009FA8] font-bold">
+                  NYMBO • Concept Artwork
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                aria-label="Close concept illustration"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="relative w-full aspect-[9/16] rounded-2xl overflow-hidden shadow-inner border border-white/10 bg-black/40">
+              <Image
+                src={conceptArt}
+                alt="Elia — NYMBO Concept Artwork"
+                fill
+                sizes="(max-width: 640px) 90vw, 480px"
+                className="object-cover object-center"
+                priority
+              />
+            </div>
+
+            <div className="mt-3 text-center">
+              <p className="text-xs font-bold text-white">
+                Elia — Everyday Household Harmony
+              </p>
+              <p className="text-[11px] text-white/60 font-mono mt-0.5">
+                Official illustration concept for NYMBO family routines
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

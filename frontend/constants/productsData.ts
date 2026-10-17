@@ -103,6 +103,7 @@ export const productsData: Record<string, Product> = {
       "NYMBO is a family organizer app for Android, currently in development. Your household, in sync.",
     iconName: "Smartphone",
     logo: "/products/nymbo.png",
+    conceptImage: "/products/Elia-1.png",
     route: "/products/nymbo",
     featured: true,
     order: 2,
