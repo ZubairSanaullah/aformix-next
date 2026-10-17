@@ -163,14 +163,14 @@ export default function SoftwareProductTemplate({
       {/* Planned Capabilities Section */}
       <section className="py-8 sm:py-12 md:py-16 relative z-10" aria-labelledby="capabilities-heading">
         <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
-          <div className="section-header-reveal max-w-3xl mb-10 sm:mb-12">
+          <div className="section-header-reveal flex flex-col items-center text-center max-w-3xl mx-auto mb-10 sm:mb-12">
             <span className="text-[#009FA8] font-black tracking-[0.35em] uppercase mb-3 inline-block text-xs sm:text-sm">
               Product Capabilities
             </span>
             <h2 id="capabilities-heading" className="heading-2 mb-4 text-2xl sm:text-3xl lg:text-4xl font-black text-[var(--color-text)] tracking-tight">
               Planned Capabilities
             </h2>
-            <p className="text-sm sm:text-base text-[var(--color-text-muted)] leading-relaxed">
+            <p className="text-sm sm:text-base text-[var(--color-text-muted)] leading-relaxed max-w-2xl">
               Most functionality is still under development. Listed capabilities are planned.
             </p>
           </div>
