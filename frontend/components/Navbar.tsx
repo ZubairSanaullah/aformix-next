@@ -232,6 +232,7 @@ const Navbar: React.FC = () => {
                                   statusLabel: "Private Beta",
                                   tagline: "Field service management software",
                                   icon: Layers,
+                                  logo: "/products/aforden.png",
                                 },
                                 {
                                   name: "NYMBO",
@@ -239,6 +240,7 @@ const Navbar: React.FC = () => {
                                   statusLabel: "In Development",
                                   tagline: "Family organizer app for Android",
                                   icon: Smartphone,
+                                  logo: "/products/nymbo.png",
                                 },
                               ].map((product) => {
                                 const IconComponent = product.icon;
@@ -255,8 +257,18 @@ const Navbar: React.FC = () => {
                                     className="p-3 hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300 group/item flex gap-3.5 items-start"
                                     role="menuitem"
                                   >
-                                    <div className="w-10 h-10 rounded-lg bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0 group-hover/item:scale-110 transition-transform">
-                                      <IconComponent size={20} />
+                                    <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 group-hover/item:scale-105 transition-transform flex items-center justify-center bg-[var(--color-primary)]/10 ring-1 ring-black/10 dark:ring-white/10 shadow-sm">
+                                      {product.logo ? (
+                                        <Image
+                                          src={product.logo}
+                                          alt={`${product.name} logo`}
+                                          width={40}
+                                          height={40}
+                                          className="w-full h-full object-cover rounded-xl"
+                                        />
+                                      ) : (
+                                        <IconComponent size={20} className="text-[var(--color-primary)]" />
+                                      )}
                                     </div>
                                     <div className="min-w-0 flex-1">
                                       <div className="flex items-center gap-2">
@@ -520,7 +532,18 @@ const Navbar: React.FC = () => {
                             onClick={() => setIsMobileMenuOpen(false)}
                             className="py-2 px-3 text-xs rounded-lg hover:bg-[var(--color-glass)] flex items-center justify-between text-[var(--color-text)] hover:text-[var(--color-primary)] transition-colors"
                           >
-                            <span className="font-medium">{product.name}</span>
+                            <div className="flex items-center gap-2.5">
+                              {product.logo && (
+                                <Image
+                                  src={product.logo}
+                                  alt=""
+                                  width={20}
+                                  height={20}
+                                  className="w-5 h-5 rounded-md object-cover ring-1 ring-black/10 dark:ring-white/10"
+                                />
+                              )}
+                              <span className="font-medium">{product.name}</span>
+                            </div>
                             {product.statusLabel && (
                               <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
                                 {product.statusLabel}

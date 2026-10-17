@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { MobileAppProduct } from "@/types/product";
 import Divider from "@/components/Divider";
 import {
@@ -39,10 +40,6 @@ export default function MobileAppProductTemplate({
 
       {/* Ambient Folio background glows */}
       <div
-        className="product-ambient-glow -top-24 left-1/4 w-[520px] h-[360px] bg-[#009FA8]"
-        aria-hidden="true"
-      />
-      <div
         className="product-ambient-glow bottom-1/4 -right-12 w-[440px] h-[340px] bg-[#684b9e]"
         aria-hidden="true"
       />
@@ -61,6 +58,26 @@ export default function MobileAppProductTemplate({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Left Column: Product Info */}
             <div className="lg:col-span-7">
+              {/* Product Brand Logo */}
+              {product.logo && (
+                <div className="mb-6 sm:mb-8">
+                  <div
+                    data-cursor-hidden="true"
+                    data-product-logo="true"
+                    className="product-logo relative w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-3xl overflow-hidden shadow-2xl ring-1 ring-black/10 dark:ring-white/15 bg-gradient-to-br from-white/10 to-transparent cursor-default"
+                  >
+                    <Image
+                      src={product.logo}
+                      alt={`${product.name} logo`}
+                      width={128}
+                      height={128}
+                      className="w-full h-full object-cover rounded-3xl pointer-events-none"
+                      priority
+                    />
+                  </div>
+                </div>
+              )}
+
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#009FA8] bg-[#009FA8]/10 px-3 py-1 rounded-full border border-[#009FA8]/25 font-bold">
                   Family Organizer
@@ -123,7 +140,19 @@ export default function MobileAppProductTemplate({
                     {/* Header */}
                     <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
                       <div className="flex items-center gap-2">
-                        <Home size={16} className="text-[#009FA8]" />
+                        {product.logo ? (
+                          <div className="w-5 h-5 rounded-md overflow-hidden shrink-0 ring-1 ring-white/20">
+                            <Image
+                              src={product.logo}
+                              alt="NYMBO icon"
+                              width={20}
+                              height={20}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                        ) : (
+                          <Home size={16} className="text-[#009FA8]" />
+                        )}
                         <span className="text-xs font-bold text-[#F4F1EA]">
                           Household Hub
                         </span>

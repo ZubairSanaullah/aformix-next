@@ -14,6 +14,7 @@ export const productsData: Record<string, Product> = {
     description:
       "Aforden is Aformix's web-based field service management software, currently in private beta and under active development. Access is through a web browser.",
     iconName: "Layers",
+    logo: "/products/aforden.png",
     route: "/products/aforden",
     externalUrl: "https://aforden.aformix.com",
     featured: true,
@@ -101,6 +102,7 @@ export const productsData: Record<string, Product> = {
     description:
       "NYMBO is a family organizer app for Android, currently in development. Your household, in sync.",
     iconName: "Smartphone",
+    logo: "/products/nymbo.png",
     route: "/products/nymbo",
     featured: true,
     order: 2,

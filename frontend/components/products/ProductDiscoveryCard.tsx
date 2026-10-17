@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Product } from "@/types/product";
 import {
   Smartphone,
@@ -39,11 +40,28 @@ export default function ProductDiscoveryCard({
       />
 
       <div>
-        {/* Top bar: Icon, category, and status pill */}
+        {/* Top bar: Logo/Icon, category, and status pill */}
         <div className="flex items-start justify-between gap-4 mb-6">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-xl bg-[#009FA8]/10 text-[#009FA8] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <IconComponent size={24} />
+            <div
+              data-cursor-hidden="true"
+              data-product-logo="true"
+              className="product-logo relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden shrink-0 group-hover:scale-105 transition-transform duration-300 shadow-md ring-1 ring-black/10 dark:ring-white/10 flex items-center justify-center bg-gradient-to-br from-white/10 to-transparent"
+            >
+              {product.logo ? (
+                <Image
+                  src={product.logo}
+                  alt={`${product.name} logo`}
+                  width={56}
+                  height={56}
+                  className="w-full h-full object-cover rounded-2xl pointer-events-none"
+                  priority
+                />
+              ) : (
+                <div className="w-full h-full bg-[#009FA8]/10 text-[#009FA8] flex items-center justify-center">
+                  <IconComponent size={24} />
+                </div>
+              )}
             </div>
             <div>
               <span className="text-[11px] font-mono tracking-wider uppercase text-[#009FA8] font-bold">

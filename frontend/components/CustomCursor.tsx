@@ -16,7 +16,11 @@ const HIDE_CURSOR_SELECTOR = [
   '#hero',
   '#blog-hero',
   '[data-cursor-hidden="true"]',
+  '[data-product-logo]',
   '.cursor-hidden',
+  '.product-logo',
+  'img',
+  'picture',
 
   // Navlinks & Navbar (header, nav, nav-link, cta, toggle buttons)
   'header',

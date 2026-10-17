@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { SoftwareProduct } from "@/types/product";
 import Divider from "@/components/Divider";
 import {
@@ -47,10 +48,6 @@ export default function SoftwareProductTemplate({
 
       {/* Ambient Folio background glows */}
       <div
-        className="product-ambient-glow -top-24 right-1/4 w-[520px] h-[360px] bg-[#009FA8]"
-        aria-hidden="true"
-      />
-      <div
         className="product-ambient-glow bottom-1/3 -left-12 w-[440px] h-[340px] bg-[#684b9e]"
         aria-hidden="true"
       />
@@ -67,6 +64,26 @@ export default function SoftwareProductTemplate({
       <section className="relative overflow-hidden mb-12 sm:mb-16 md:mb-20 z-10" aria-label="Product overview">
         <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
           <div className="max-w-4xl">
+            {/* Product Brand Logo */}
+            {product.logo && (
+              <div className="mb-6 sm:mb-8">
+                <div
+                  data-cursor-hidden="true"
+                  data-product-logo="true"
+                  className="product-logo relative w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-3xl overflow-hidden shadow-2xl ring-1 ring-black/10 dark:ring-white/15 bg-gradient-to-br from-white/10 to-transparent cursor-default"
+                >
+                  <Image
+                    src={product.logo}
+                    alt={`${product.name} logo`}
+                    width={128}
+                    height={128}
+                    className="w-full h-full object-cover rounded-3xl pointer-events-none"
+                    priority
+                  />
+                </div>
+              </div>
+            )}
+
             {/* Category, Status & Platform */}
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-6">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#009FA8] bg-[#009FA8]/10 px-3 py-1 rounded-full border border-[#009FA8]/25 font-bold">

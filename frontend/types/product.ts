@@ -23,6 +23,7 @@ export interface BaseProduct {
   summary: string;
   description: string;
   iconName: string;
+  logo?: string;
   route: string;
   externalUrl?: string;
   featured: boolean;
