@@ -238,6 +238,89 @@ html.light .product-back-link:hover {
   letter-spacing: -0.02em;
 }
 
+/* ── NYMBO CUSTOM TEXT SELECTION ────────────────────────────── */
+/* Scoped to NYMBO container & descendants */
+#nymbo-launch-page::selection,
+#nymbo-launch-page ::selection,
+[data-brand="nymbo"]::selection,
+[data-brand="nymbo"] ::selection {
+  background-color: #4A2E4F !important;
+  color: #F7F3E8 !important;
+}
+
+#nymbo-launch-page::-moz-selection,
+#nymbo-launch-page ::-moz-selection,
+[data-brand="nymbo"]::-moz-selection,
+[data-brand="nymbo"] ::-moz-selection {
+  background-color: #4A2E4F !important;
+  color: #F7F3E8 !important;
+}
+
+html.dark #nymbo-launch-page::selection,
+html.dark #nymbo-launch-page ::selection,
+html.dark [data-brand="nymbo"]::selection,
+html.dark [data-brand="nymbo"] ::selection,
+.dark #nymbo-launch-page::selection,
+.dark #nymbo-launch-page ::selection,
+.dark [data-brand="nymbo"]::selection,
+.dark [data-brand="nymbo"] ::selection {
+  background-color: #4A2E4F !important;
+  color: #F7F3E8 !important;
+}
+
+html.dark #nymbo-launch-page::-moz-selection,
+html.dark #nymbo-launch-page ::-moz-selection,
+html.dark [data-brand="nymbo"]::-moz-selection,
+html.dark [data-brand="nymbo"] ::-moz-selection,
+.dark #nymbo-launch-page::-moz-selection,
+.dark #nymbo-launch-page ::-moz-selection,
+.dark [data-brand="nymbo"]::-moz-selection,
+.dark [data-brand="nymbo"] ::-moz-selection {
+  background-color: #4A2E4F !important;
+  color: #F7F3E8 !important;
+}
+
+/* Page-level selection override when NYMBO is mounted (includes header/footer on /products/nymbo) */
+body:has(#nymbo-launch-page)::selection,
+body:has(#nymbo-launch-page) ::selection,
+body:has([data-brand="nymbo"])::selection,
+body:has([data-brand="nymbo"]) ::selection {
+  background-color: #4A2E4F !important;
+  color: #F7F3E8 !important;
+}
+
+body:has(#nymbo-launch-page)::-moz-selection,
+body:has(#nymbo-launch-page) ::-moz-selection,
+body:has([data-brand="nymbo"])::-moz-selection,
+body:has([data-brand="nymbo"]) ::-moz-selection {
+  background-color: #4A2E4F !important;
+  color: #F7F3E8 !important;
+}
+
+html.dark body:has(#nymbo-launch-page)::selection,
+html.dark body:has(#nymbo-launch-page) ::selection,
+html.dark body:has([data-brand="nymbo"])::selection,
+html.dark body:has([data-brand="nymbo"]) ::selection,
+.dark body:has(#nymbo-launch-page)::selection,
+.dark body:has(#nymbo-launch-page) ::selection,
+.dark body:has([data-brand="nymbo"])::selection,
+.dark body:has([data-brand="nymbo"]) ::selection {
+  background-color: #4A2E4F !important;
+  color: #F7F3E8 !important;
+}
+
+html.dark body:has(#nymbo-launch-page)::-moz-selection,
+html.dark body:has(#nymbo-launch-page) ::-moz-selection,
+html.dark body:has([data-brand="nymbo"])::-moz-selection,
+html.dark body:has([data-brand="nymbo"]) ::-moz-selection,
+.dark body:has(#nymbo-launch-page)::-moz-selection,
+.dark body:has(#nymbo-launch-page) ::-moz-selection,
+.dark body:has([data-brand="nymbo"])::-moz-selection,
+.dark body:has([data-brand="nymbo"]) ::-moz-selection {
+  background-color: #4A2E4F !important;
+  color: #F7F3E8 !important;
+}
+
 /* Ambient NYMBO Glows */
 #nymbo-launch-page .nymbo-glow-plum {
   position: absolute;
