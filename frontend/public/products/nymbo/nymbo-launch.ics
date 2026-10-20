@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Aformix//NYMBO Launch//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nymbo-public-launch-20261028@aformix.com
+DTSTAMP:20261020T120000Z
+DTSTART;VALUE=DATE:20261028
+DTEND;VALUE=DATE:20261029
+SUMMARY:NYMBO Public Launch
+DESCRIPTION:NYMBO public launch. NYMBO is a household commitments app for Android helping households coordinate recurring bills, renewals, important dates, and shared routines.
+URL:https://www.aformix.com/products/nymbo
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

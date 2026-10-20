@@ -196,3 +196,240 @@ html.light .product-back-link:hover {
   border-color: #009FA8;
   box-shadow: 0 4px 12px rgba(0, 159, 168, 0.15);
 }
+
+/* ═════════════════════════════════════════════════════════════════
+   NYMBO BRAND SYSTEM — EXCLUSIVELY SCOPED TO #nymbo-launch-page
+   Brand Palette:
+     Plum:        #4A2E4F
+     Forest:      #3C5B4E
+     Ivory:       #F7F3E8
+     Dark:        #171613
+     Copper-rose: #B5654A
+   Typography:
+     Headings:    var(--font-outfit, Outfit, sans-serif)
+     Body:        var(--font-outfit, Outfit, sans-serif)
+   ═════════════════════════════════════════════════════════════════ */
+
+#nymbo-launch-page,
+[data-brand="nymbo"] {
+  --nymbo-plum: #4A2E4F;
+  --nymbo-forest: #3C5B4E;
+  --nymbo-ivory: #F7F3E8;
+  --nymbo-dark: #171613;
+  --nymbo-copper: #B5654A;
+  --nymbo-plum-soft: rgba(74, 46, 79, 0.08);
+  --nymbo-forest-soft: rgba(60, 91, 78, 0.10);
+  --nymbo-copper-soft: rgba(181, 101, 74, 0.12);
+  --nymbo-surface-light: #FBF8F1;
+  --nymbo-surface-dark: #1F1D19;
+  --nymbo-border-light: rgba(23, 22, 19, 0.10);
+  --nymbo-border-dark: rgba(247, 243, 232, 0.12);
+
+  font-family: var(--font-outfit, Outfit, sans-serif);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Scoped Headings Font — Outfit */
+#nymbo-launch-page h1,
+#nymbo-launch-page h2,
+#nymbo-launch-page h3,
+#nymbo-launch-page .nymbo-heading {
+  font-family: var(--font-outfit, Outfit, sans-serif);
+  letter-spacing: -0.02em;
+}
+
+/* Ambient NYMBO Glows */
+#nymbo-launch-page .nymbo-glow-plum {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  background-color: var(--nymbo-plum);
+  opacity: 0.14;
+  z-index: 0;
+}
+
+#nymbo-launch-page .nymbo-glow-forest {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  pointer-events: none;
+  background-color: var(--nymbo-forest);
+  opacity: 0.12;
+  z-index: 0;
+}
+
+/* Parent Brand Endorsement Badge */
+.nymbo-parent-endorsement {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--nymbo-copper);
+}
+
+/* Primary CTA Button: Add launch date to calendar */
+.nymbo-btn-calendar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.75rem;
+  font-family: var(--font-outfit, Outfit, sans-serif);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-radius: 9999px;
+  background-color: var(--nymbo-plum);
+  color: var(--nymbo-ivory) !important;
+  border: 1px solid rgba(247, 243, 232, 0.25);
+  box-shadow: 0 4px 18px -2px rgba(74, 46, 79, 0.35);
+  transition: all 0.22s ease-out;
+  cursor: pointer;
+}
+
+.nymbo-btn-calendar:hover {
+  background-color: var(--nymbo-forest);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -4px rgba(60, 91, 78, 0.45);
+  color: var(--nymbo-ivory) !important;
+}
+
+.nymbo-btn-calendar:active {
+  transform: translateY(0);
+}
+
+.nymbo-btn-calendar:focus-visible {
+  outline: 2px solid var(--nymbo-copper);
+  outline-offset: 3px;
+}
+
+/* Secondary Button */
+.nymbo-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  font-family: var(--font-outfit, Outfit, sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: inherit;
+  border: 1px solid var(--nymbo-border-light);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+html.dark .nymbo-btn-secondary {
+  border-color: var(--nymbo-border-dark);
+}
+
+.nymbo-btn-secondary:hover {
+  border-color: var(--nymbo-forest);
+  background-color: var(--nymbo-forest-soft);
+}
+
+.nymbo-btn-secondary:focus-visible {
+  outline: 2px solid var(--nymbo-copper);
+  outline-offset: 2px;
+}
+
+/* Editorial NYMBO Card */
+.nymbo-card {
+  position: relative;
+  background-color: var(--nymbo-surface-light);
+  border: 1px solid var(--nymbo-border-light);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  box-shadow: 0 6px 20px -4px rgba(23, 22, 19, 0.05);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+html.dark .nymbo-card {
+  background-color: var(--nymbo-surface-dark);
+  border-color: var(--nymbo-border-dark);
+  box-shadow: 0 6px 24px -4px rgba(0, 0, 0, 0.4);
+}
+
+.nymbo-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(74, 46, 79, 0.35);
+  box-shadow: 0 12px 28px -6px rgba(74, 46, 79, 0.12);
+}
+
+html.dark .nymbo-card:hover {
+  border-color: rgba(181, 101, 74, 0.35);
+  box-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.6);
+}
+
+/* Development Preview Banner */
+.nymbo-dev-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: #171613;
+  color: #F7F3E8;
+  border-bottom: 2px solid var(--nymbo-copper);
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: monospace;
+  font-size: 0.75rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Development Floating Toggle Pill */
+.nymbo-dev-floating-toggle {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 9999px;
+  background-color: #171613;
+  color: #F7F3E8;
+  border: 1px solid var(--nymbo-copper);
+  font-family: monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nymbo-dev-floating-toggle:hover {
+  background-color: var(--nymbo-plum);
+  transform: translateY(-1px);
+}
+
+.nymbo-dev-floating-toggle:focus-visible {
+  outline: 2px solid var(--nymbo-copper);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Overrides */
+@media (prefers-reduced-motion: reduce) {
+  #nymbo-launch-page *,
+  .nymbo-btn-calendar,
+  .nymbo-card {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+

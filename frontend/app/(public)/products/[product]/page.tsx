@@ -59,9 +59,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
   }
 
   return (
-    <main className="relative bg-[var(--color-bg)] transition-colors duration-300">
+    <div className="relative bg-[var(--color-bg)] transition-colors duration-300">
       <ProductStructuredData product={product} />
       {content}
-    </main>
+    </div>
   );
 }
