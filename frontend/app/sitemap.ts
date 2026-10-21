@@ -35,6 +35,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     })),
     {
+      url: `${SITE_URL}/nymbo`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${SITE_URL}/services`,
       lastModified: SITE_UPDATED,
       changeFrequency: "weekly",

@@ -10,7 +10,7 @@ DTSTART;VALUE=DATE:20261028
 DTEND;VALUE=DATE:20261029
 SUMMARY:NYMBO Public Launch
 DESCRIPTION:NYMBO public launch. NYMBO is a household commitments app for Android helping households coordinate recurring bills, renewals, important dates, and shared routines.
-URL:https://www.aformix.com/products/nymbo
+URL:https://www.aformix.com/nymbo
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
 END:VEVENT

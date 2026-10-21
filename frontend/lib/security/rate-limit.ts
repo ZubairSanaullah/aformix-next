@@ -5,18 +5,31 @@ interface RateLimitEntry {
 
 const rateLimitStore = new Map<string, RateLimitEntry>();
 
-// Periodic cleanup of expired rate limit entries every 5 minutes
+// Periodic cleanup of expired rate limit entries every 5 minutes and hard ceiling on entries
 const CLEANUP_INTERVAL_MS = 5 * 60 * 1000;
+const MAX_RATE_LIMIT_ENTRIES = 10_000;
 let lastCleanup = Date.now();
 
 function cleanupExpiredEntries() {
     const now = Date.now();
-    if (now - lastCleanup < CLEANUP_INTERVAL_MS) return;
+    const shouldCleanup = (now - lastCleanup >= CLEANUP_INTERVAL_MS) || (rateLimitStore.size >= MAX_RATE_LIMIT_ENTRIES);
+    if (!shouldCleanup) return;
 
     lastCleanup = now;
     for (const [key, entry] of rateLimitStore.entries()) {
         if (entry.resetTime <= now) {
             rateLimitStore.delete(key);
+        }
+    }
+
+    // Hard ceiling: if still oversized after pruning expired entries, evict oldest entries (FIFO)
+    if (rateLimitStore.size >= MAX_RATE_LIMIT_ENTRIES) {
+        const excess = rateLimitStore.size - MAX_RATE_LIMIT_ENTRIES + 100;
+        let evicted = 0;
+        for (const key of rateLimitStore.keys()) {
+            if (evicted >= excess) break;
+            rateLimitStore.delete(key);
+            evicted++;
         }
     }
 }

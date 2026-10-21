@@ -5,6 +5,7 @@ import {
   getAllProducts,
 } from "@/constants/productsData";
 import { generateSEO } from "@/lib/seo";
+import NymboFullLaunchExperience from "@/components/products/NymboFullLaunchExperience";
 import MobileAppProductTemplate from "@/components/products/MobileAppProductTemplate";
 import SoftwareProductTemplate from "@/components/products/SoftwareProductTemplate";
 import ProductStructuredData from "@/components/products/ProductStructuredData";
@@ -44,13 +45,14 @@ export async function generateMetadata({
 export default async function ProductDetailPage({ params }: PageProps) {
   const { product: slug } = await params;
   const product = getProductBySlug(slug);
-
   if (!product) {
     notFound();
   }
 
   let content: React.ReactNode = null;
-  if (product.category === "mobile-apps") {
+  if (product.id === "nymbo") {
+    content = <NymboFullLaunchExperience />;
+  } else if (product.category === "mobile-apps") {
     content = <MobileAppProductTemplate product={product as MobileAppProduct} />;
   } else if (product.category === "software") {
     content = <SoftwareProductTemplate product={product as SoftwareProduct} />;
@@ -65,3 +67,4 @@ export default async function ProductDetailPage({ params }: PageProps) {
     </div>
   );
 }
+

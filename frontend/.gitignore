@@ -94,12 +94,13 @@ target/
 *.so
 
 # =========================
-# Archives
+# Archives & Packages
 # =========================
 *.zip
 *.tar
 *.gz
 *.rar
+*.apk
 
 # =========================
 # Misc

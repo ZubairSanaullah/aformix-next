@@ -20,6 +20,7 @@ import {
   ImagePlus,
   PlusCircle,
   CalendarPlus,
+  MessageSquare,
 } from "lucide-react";
 
 export interface NavSubItem {
@@ -130,6 +131,12 @@ export const workspaceNavigation: NavSection[] = [
           { title: "Pages", href: "/workspace/seo/pages" },
           { title: "Settings", href: "/workspace/seo/settings" },
         ],
+      },
+      {
+        title: "Product Reviews",
+        href: "/workspace/reviews",
+        icon: MessageSquare,
+        adminOnly: true,
       },
     ],
   },
@@ -325,6 +332,7 @@ export function getWorkspaceBreadcrumbs(
   routeTitleMap["/workspace/portfolio/create"] = "New Project";
   routeTitleMap["/workspace/knowledge/articles/new"] = "New Article";
   routeTitleMap["/workspace/seo/pages/create"] = "Create Page";
+  routeTitleMap["/workspace/reviews"] = "Product Reviews";
 
   // Split path segments after /workspace
   const cleanPath = pathname.split("?")[0].replace(/\/$/, "");

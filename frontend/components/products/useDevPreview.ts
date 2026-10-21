@@ -15,27 +15,27 @@ import { useState, useEffect, useCallback } from 'react';
  * - Ignores keypress events originating from inputs, textareas, selects, or contentEditable elements.
  * - Always cleans up event listeners on unmount.
  */
-export function useDevPreview(): [boolean, () => void] {
-  const isDev = process.env.NODE_ENV !== 'production';
+export function useDevPreview(enabled: boolean = true): [boolean, () => void] {
   const [isPreviewActive, setIsPreviewActive] = useState(false);
 
   const togglePreview = useCallback(() => {
-    if (!isDev) return;
+    if (!enabled) return;
     setIsPreviewActive((prev) => !prev);
-  }, [isDev]);
+  }, [enabled]);
 
   useEffect(() => {
-    if (!isDev) return;
+    if (!enabled) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      // Ignore if user is focused inside a text entry element
+      // Ignore if user is focused inside a text entry or editable element
       const target = event.target as HTMLElement | null;
       if (
         target &&
         (target.tagName === 'INPUT' ||
           target.tagName === 'TEXTAREA' ||
           target.tagName === 'SELECT' ||
-          target.isContentEditable)
+          target.isContentEditable ||
+          Boolean(target.closest && target.closest('[contenteditable="true"]')))
       ) {
         return;
       }
@@ -48,7 +48,7 @@ export function useDevPreview(): [boolean, () => void] {
         event.key === 'N' ||
         event.code === 'KeyN';
 
-      // Avoid triggering when Shift is pressed to not conflict with potential IDE/browser shortcuts
+      // Avoid triggering when Shift is pressed to not conflict with potential browser incognito or IDE shortcuts
       if (isModifierPressed && isAltPressed && isKeyN && !event.shiftKey) {
         event.preventDefault();
         setIsPreviewActive((prev) => !prev);
@@ -59,7 +59,7 @@ export function useDevPreview(): [boolean, () => void] {
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isDev]);
+  }, [enabled]);
 
-  return [isDev && isPreviewActive, togglePreview];
+  return [isPreviewActive, togglePreview];
 }
