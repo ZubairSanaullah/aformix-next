@@ -24,6 +24,14 @@ describe("workspace-navigation source of truth", () => {
       "Notes",
     ]);
   });
+
+  it("includes Product Reviews moderation in Content section with adminOnly flag", () => {
+    const content = workspaceNavigation.find((s) => s.title === "Content");
+    const reviewsItem = content?.items.find((i) => i.href === "/workspace/reviews");
+    expect(reviewsItem).toBeDefined();
+    expect(reviewsItem?.title).toBe("Product Reviews");
+    expect(reviewsItem?.adminOnly).toBe(true);
+  });
 });
 
 describe("getWorkspaceBreadcrumbs", () => {
@@ -51,6 +59,11 @@ describe("getWorkspaceBreadcrumbs", () => {
     expect(getWorkspaceBreadcrumbs("/workspace/search")).toEqual([
       { label: "Workspace", href: "/workspace" },
       { label: "Search", href: undefined },
+    ]);
+
+    expect(getWorkspaceBreadcrumbs("/workspace/reviews")).toEqual([
+      { label: "Workspace", href: "/workspace" },
+      { label: "Product Reviews", href: undefined },
     ]);
   });
 

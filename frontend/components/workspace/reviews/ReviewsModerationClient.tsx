@@ -71,22 +71,36 @@ export default function ReviewsModerationClient({
   const [productFilter, setProductFilter] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
-  // In-flight mutation tracking to prevent duplicate actions
-  const [actionInProgress, setActionInProgress] = useState<Record<string, boolean>>({});
+  // In-flight mutation tracking to prevent duplicate actions with specific action awareness
+  const [actionInProgress, setActionInProgress] = useState<Record<string, "PUBLISHED" | "REJECTED" | "DELETE" | null>>({});
 
   // Delete confirmation dialog state
   const [reviewToDelete, setReviewToDelete] = useState<SerializedReview | null>(null);
 
-  // Tabs definition with real counts from server
-  const tabs = useMemo(
-    () => [
-      { id: "PENDING", label: "Pending Approval", count: counts.pending },
-      { id: "PUBLISHED", label: "Published", count: counts.published },
-      { id: "REJECTED", label: "Rejected", count: counts.rejected },
-      { id: "ALL", label: "All Reviews", count: counts.total },
-    ],
-    [counts]
-  );
+  // Tabs definition with real counts from server, dynamically scoped when filtering by product
+  const tabs = useMemo(() => {
+    if (productFilter === "all") {
+      return [
+        { id: "PENDING", label: "Pending Approval", count: counts.pending },
+        { id: "PUBLISHED", label: "Published", count: counts.published },
+        { id: "REJECTED", label: "Rejected", count: counts.rejected },
+        { id: "ALL", label: "All Reviews", count: counts.total },
+      ];
+    }
+    const scopedReviews = initialReviews.filter(
+      (r) => r.productId.toLowerCase() === productFilter.toLowerCase()
+    );
+    const pending = scopedReviews.filter((r) => r.status === "PENDING").length;
+    const published = scopedReviews.filter((r) => r.status === "PUBLISHED").length;
+    const rejected = scopedReviews.filter((r) => r.status === "REJECTED").length;
+
+    return [
+      { id: "PENDING", label: "Pending Approval", count: pending },
+      { id: "PUBLISHED", label: "Published", count: published },
+      { id: "REJECTED", label: "Rejected", count: rejected },
+      { id: "ALL", label: "All Reviews", count: scopedReviews.length },
+    ];
+  }, [counts, initialReviews, productFilter]);
 
   // Filter reviews based on active tab, product, and search query
   const filteredReviews = useMemo(() => {
@@ -119,7 +133,7 @@ export default function ReviewsModerationClient({
   ) => {
     if (actionInProgress[review.id]) return;
 
-    setActionInProgress((prev) => ({ ...prev, [review.id]: true }));
+    setActionInProgress((prev) => ({ ...prev, [review.id]: newStatus }));
 
     try {
       const res = await fetch(
@@ -131,10 +145,16 @@ export default function ReviewsModerationClient({
         }
       );
 
-      const json = await res.json();
+      let errorMessage = `Failed to update review status.`;
+      try {
+        const json = await res.json();
+        if (json?.error) errorMessage = json.error;
+      } catch {
+        // Response was not JSON
+      }
 
       if (!res.ok) {
-        throw new Error(json.error || `Failed to update review status.`);
+        throw new Error(errorMessage);
       }
 
       toast.success(
@@ -150,7 +170,7 @@ export default function ReviewsModerationClient({
       const message = err instanceof Error ? err.message : "An unexpected error occurred.";
       toast.error(message);
     } finally {
-      setActionInProgress((prev) => ({ ...prev, [review.id]: false }));
+      setActionInProgress((prev) => ({ ...prev, [review.id]: null }));
     }
   };
 
@@ -160,7 +180,7 @@ export default function ReviewsModerationClient({
     const review = reviewToDelete;
     setReviewToDelete(null);
 
-    setActionInProgress((prev) => ({ ...prev, [review.id]: true }));
+    setActionInProgress((prev) => ({ ...prev, [review.id]: "DELETE" }));
 
     try {
       const res = await fetch(
@@ -170,10 +190,16 @@ export default function ReviewsModerationClient({
         }
       );
 
-      const json = await res.json();
+      let errorMessage = `Failed to delete review.`;
+      try {
+        const json = await res.json();
+        if (json?.error) errorMessage = json.error;
+      } catch {
+        // Response was not JSON
+      }
 
       if (!res.ok) {
-        throw new Error(json.error || `Failed to delete review.`);
+        throw new Error(errorMessage);
       }
 
       toast.success(`Review from "${review.authorName}" deleted successfully.`);
@@ -185,7 +211,7 @@ export default function ReviewsModerationClient({
       const message = err instanceof Error ? err.message : "Failed to delete review.";
       toast.error(message);
     } finally {
-      setActionInProgress((prev) => ({ ...prev, [review.id]: false }));
+      setActionInProgress((prev) => ({ ...prev, [review.id]: null }));
     }
   };
 
@@ -220,6 +246,7 @@ export default function ReviewsModerationClient({
               placeholder="Search reviewer or content..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search reviews by reviewer or content"
               className="h-8 w-48 sm:w-64 rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] pl-8 pr-3 text-xs text-[var(--workspace-text)] placeholder:text-[var(--workspace-text-muted)] focus:outline-none focus:ring-1 focus:ring-[var(--workspace-primary)]"
             />
           </div>
@@ -231,7 +258,9 @@ export default function ReviewsModerationClient({
         <WorkspaceEmptyState
           icon={MessageSquare}
           title={
-            activeTab === "PENDING"
+            searchQuery.trim()
+              ? "No reviews match your search"
+              : activeTab === "PENDING"
               ? "No pending reviews to moderate"
               : activeTab === "PUBLISHED"
               ? "No published reviews yet"
@@ -240,7 +269,9 @@ export default function ReviewsModerationClient({
               : "No reviews found"
           }
           description={
-            activeTab === "PENDING"
+            searchQuery.trim()
+              ? `No reviews found matching "${searchQuery.trim()}". Try clearing your search or adjusting your filters.`
+              : activeTab === "PENDING"
               ? "All submitted reviews have been moderated. New submissions from users will appear here."
               : "Reviews submitted by community members will display here according to the selected filter."
           }
@@ -259,7 +290,8 @@ export default function ReviewsModerationClient({
           </WorkspaceTableHeader>
           <WorkspaceTableBody>
             {filteredReviews.map((review) => {
-              const inProgress = actionInProgress[review.id] || isPendingTransition;
+              const currentAction = actionInProgress[review.id];
+              const inProgress = Boolean(currentAction) || isPendingTransition;
 
               return (
                 <WorkspaceTableRow key={review.id}>
@@ -361,7 +393,7 @@ export default function ReviewsModerationClient({
                           disabled={inProgress}
                           title="Approve and publish review"
                         >
-                          {inProgress ? (
+                          {currentAction === "PUBLISHED" ? (
                             <Loader2 className="h-3 w-3 animate-spin" />
                           ) : (
                             <Check className="h-3 w-3" />
@@ -379,7 +411,11 @@ export default function ReviewsModerationClient({
                           disabled={inProgress}
                           title="Reject review"
                         >
-                          <X className="h-3 w-3" />
+                          {currentAction === "REJECTED" ? (
+                            <Loader2 className="h-3 w-3 animate-spin" />
+                          ) : (
+                            <X className="h-3 w-3" />
+                          )}
                           <span>Reject</span>
                         </WorkspaceButton>
                       )}
@@ -393,7 +429,11 @@ export default function ReviewsModerationClient({
                         className="text-red-600 hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-950/30"
                         title="Delete review permanently"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        {currentAction === "DELETE" ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <Trash2 className="h-3.5 w-3.5" />
+                        )}
                       </WorkspaceButton>
                     </div>
                   </WorkspaceTableCell>

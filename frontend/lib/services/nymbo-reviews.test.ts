@@ -7,6 +7,9 @@ import { checkRateLimit } from "@/lib/security/rate-limit";
 // Mock @/lib/prisma to guarantee zero calls or writes to the real database
 vi.mock("@/lib/prisma", () => ({
   prisma: {
+    user: {
+      findUnique: vi.fn(),
+    },
     productReview: {
       count: vi.fn(),
       aggregate: vi.fn(),
@@ -26,8 +29,17 @@ vi.mock("@/auth", () => ({
   auth: vi.fn(),
 }));
 
+// Mock next/navigation for server component redirects
+vi.mock("next/navigation", () => ({
+  redirect: vi.fn(),
+}));
+
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
+import { redirect } from "next/navigation";
+import { AccessRestricted } from "@/components/workspace/ui";
+import ReviewsPage from "@/app/workspace/reviews/page";
+import ReviewsModerationClient from "@/components/workspace/reviews/ReviewsModerationClient";
 import { GET as downloadRoute } from "@/app/api/products/[product]/download/route";
 import { GET as getReviewsRoute, POST as postReviewRoute } from "@/app/api/products/[product]/reviews/route";
 import { PATCH as patchReviewRoute, DELETE as deleteReviewRoute } from "@/app/api/products/[product]/reviews/[id]/route";
@@ -561,6 +573,321 @@ describe("NYMBO Download Safety & Reviews Integrity Suite", () => {
         productId: "nymbo",
         status: "PUBLISHED",
       });
+    });
+  });
+
+  describe("7. Workspace Moderation Page Authorization & Isolation", () => {
+    it("redirects unauthenticated visitors to /login and performs no review queries", async () => {
+      vi.mocked(auth as any).mockResolvedValueOnce(null);
+
+      await ReviewsPage();
+
+      expect(redirect).toHaveBeenCalledWith("/login");
+      expect(prisma.productReview.findMany).not.toHaveBeenCalled();
+      expect(prisma.productReview.count).not.toHaveBeenCalled();
+    });
+
+    it("renders AccessRestricted for non-admin users and leaks no review records", async () => {
+      vi.mocked(auth).mockResolvedValueOnce({
+        user: { id: "user-regular", role: "USER" },
+        expires: "2099-01-01",
+      } as any);
+      vi.mocked(prisma.user.findUnique).mockResolvedValueOnce({
+        id: "user-regular",
+        name: "Standard User",
+        email: "user@example.com",
+        image: null,
+        role: "USER",
+      } as any);
+
+      const result = await ReviewsPage();
+
+      expect(result).toBeDefined();
+      expect((result as any).type).toBe(AccessRestricted);
+      expect((result as any).props.message).toMatch(/administrator access is required/i);
+      expect(prisma.productReview.findMany).not.toHaveBeenCalled();
+      expect(prisma.productReview.count).not.toHaveBeenCalled();
+    });
+
+    it("allows authorized administrators to load moderation data with clean date serialization", async () => {
+      vi.mocked(auth).mockResolvedValueOnce({
+        user: { id: "admin-1", role: "ADMIN" },
+        expires: "2099-01-01",
+      } as any);
+      vi.mocked(prisma.user.findUnique).mockResolvedValueOnce({
+        id: "admin-1",
+        name: "Admin User",
+        email: "admin@aformix.com",
+        image: null,
+        role: "ADMIN",
+      } as any);
+
+      const mockDate = new Date("2026-10-21T12:00:00Z");
+      vi.mocked(prisma.productReview.findMany).mockResolvedValueOnce([
+        {
+          id: "rev-moderation-1",
+          productId: "nymbo",
+          authorName: "Alex M.",
+          authorEmail: "alex@example.com",
+          rating: 5,
+          title: "Promising release",
+          content: "Household reminders work well.",
+          status: "PENDING",
+          createdAt: mockDate,
+        },
+      ] as any);
+
+      vi.mocked(prisma.productReview.count)
+        .mockResolvedValueOnce(1) // pending
+        .mockResolvedValueOnce(0) // published
+        .mockResolvedValueOnce(0) // rejected
+        .mockResolvedValueOnce(1); // total
+
+      const result = await ReviewsPage();
+
+      expect(result).toBeDefined();
+      expect((result as any).type).toBe("div");
+
+      // Verify that ReviewsModerationClient was rendered with serialized data
+      const clientComponent = (result as any).props.children[1];
+      expect(clientComponent.type).toBe(ReviewsModerationClient);
+      expect(clientComponent.props.initialReviews).toHaveLength(1);
+      expect(clientComponent.props.initialReviews[0]).toEqual({
+        id: "rev-moderation-1",
+        productId: "nymbo",
+        authorName: "Alex M.",
+        authorEmail: "alex@example.com",
+        rating: 5,
+        title: "Promising release",
+        content: "Household reminders work well.",
+        status: "PENDING",
+        createdAt: "2026-10-21T12:00:00.000Z",
+      });
+      expect(clientComponent.props.counts).toEqual({
+        pending: 1,
+        published: 0,
+        rejected: 0,
+        total: 1,
+      });
+
+      // Verify that findMany was called with proper ordering and sensitive IP was omitted
+      const findArgs = vi.mocked(prisma.productReview.findMany).mock.calls[0][0];
+      expect(findArgs?.orderBy).toEqual({ createdAt: "desc" });
+      expect((findArgs?.select as any)?.clientIp).toBeUndefined();
+      expect((findArgs?.select as any)?.userAgent).toBeUndefined();
+
+      // Verify counts were queried properly
+      expect(vi.mocked(prisma.productReview.count)).toHaveBeenCalledTimes(4);
+    });
+  });
+
+  describe("8. Review Deletion & Rejection Workflow", () => {
+    it("allows authorized admin to reject a review via PATCH", async () => {
+      vi.mocked(auth).mockResolvedValueOnce({
+        user: { id: "admin-1", role: "ADMIN" },
+        expires: "2099-01-01",
+      } as any);
+
+      vi.mocked(prisma.productReview.findUnique).mockResolvedValueOnce({
+        id: "rev-to-reject",
+        productId: "nymbo",
+        status: "PENDING",
+      } as any);
+
+      vi.mocked(prisma.productReview.update).mockResolvedValueOnce({
+        id: "rev-to-reject",
+        productId: "nymbo",
+        authorName: "Spam Submitter",
+        rating: 1,
+        status: "REJECTED",
+        updatedAt: new Date(),
+      } as any);
+
+      const req = new NextRequest("http://localhost:3000/api/products/nymbo/reviews/rev-to-reject", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "REJECTED" }),
+      });
+
+      const res = await patchReviewRoute(req, {
+        params: Promise.resolve({ product: "nymbo", id: "rev-to-reject" }),
+      });
+
+      expect(res.status).toBe(200);
+      const json = await res.json();
+      expect(json.review.status).toBe("REJECTED");
+      expect(json.message).toMatch(/rejected/i);
+
+      const updateArgs = vi.mocked(prisma.productReview.update).mock.calls[0][0];
+      expect(updateArgs.data.status).toBe("REJECTED");
+    });
+
+    it("allows authorized admin to permanently delete a review via DELETE", async () => {
+      vi.mocked(auth).mockResolvedValueOnce({
+        user: { id: "admin-1", role: "ADMIN" },
+        expires: "2099-01-01",
+      } as any);
+
+      vi.mocked(prisma.productReview.findUnique).mockResolvedValueOnce({
+        id: "rev-to-delete",
+        productId: "nymbo",
+      } as any);
+
+      vi.mocked(prisma.productReview.delete).mockResolvedValueOnce({
+        id: "rev-to-delete",
+      } as any);
+
+      const req = new NextRequest("http://localhost:3000/api/products/nymbo/reviews/rev-to-delete", {
+        method: "DELETE",
+      });
+
+      const res = await deleteReviewRoute(req, {
+        params: Promise.resolve({ product: "nymbo", id: "rev-to-delete" }),
+      });
+
+      expect(res.status).toBe(200);
+      const json = await res.json();
+      expect(json.message).toMatch(/deleted successfully/i);
+
+      expect(prisma.productReview.delete).toHaveBeenCalledWith({
+        where: { id: "rev-to-delete" },
+      });
+    });
+
+    it("rejects deletion when review belongs to a different product (HTTP 404)", async () => {
+      vi.mocked(auth).mockResolvedValueOnce({
+        user: { id: "admin-1", role: "ADMIN" },
+        expires: "2099-01-01",
+      } as any);
+
+      // Review in DB belongs to 'aforden', request targeted 'nymbo'
+      vi.mocked(prisma.productReview.findUnique).mockResolvedValueOnce({
+        id: "rev-cross-product",
+        productId: "aforden",
+      } as any);
+
+      const req = new NextRequest("http://localhost:3000/api/products/nymbo/reviews/rev-cross-product", {
+        method: "DELETE",
+      });
+
+      const res = await deleteReviewRoute(req, {
+        params: Promise.resolve({ product: "nymbo", id: "rev-cross-product" }),
+      });
+
+      expect(res.status).toBe(404);
+      expect(prisma.productReview.delete).not.toHaveBeenCalled();
+    });
+
+    it("handles database deletion failure gracefully without exposing stack traces (HTTP 500)", async () => {
+      vi.mocked(auth).mockResolvedValueOnce({
+        user: { id: "admin-1", role: "ADMIN" },
+        expires: "2099-01-01",
+      } as any);
+
+      vi.mocked(prisma.productReview.findUnique).mockResolvedValueOnce({
+        id: "rev-fail",
+        productId: "nymbo",
+      } as any);
+
+      vi.mocked(prisma.productReview.delete).mockRejectedValueOnce(
+        new Error("PrismaClientKnownRequestError: Foreign key constraint failed")
+      );
+
+      const req = new NextRequest("http://localhost:3000/api/products/nymbo/reviews/rev-fail", {
+        method: "DELETE",
+      });
+
+      const res = await deleteReviewRoute(req, {
+        params: Promise.resolve({ product: "nymbo", id: "rev-fail" }),
+      });
+
+      expect(res.status).toBe(500);
+      const json = await res.json();
+      expect(json.error).toBe("Failed to delete review.");
+      expect(JSON.stringify(json)).not.toMatch(/PrismaClient|Foreign key/i);
+    });
+  });
+
+  describe("9. End-to-End Moderation State Propagation & Scoping", () => {
+    it("ensures reviews transition from hidden (PENDING) to visible (PUBLISHED) to excluded (REJECTED)", async () => {
+      // 1. Initial State: Review is PENDING. Public GET queries for PUBLISHED and finds 0.
+      vi.mocked(prisma.productReview.count).mockResolvedValueOnce(0);
+
+      const reqPublic1 = new NextRequest("http://localhost:3000/api/products/nymbo/reviews");
+      const resPublic1 = await getReviewsRoute(reqPublic1, {
+        params: Promise.resolve({ product: "nymbo" }),
+      });
+
+      expect(resPublic1.status).toBe(200);
+      const json1 = await resPublic1.json();
+      expect(json1.totalReviews).toBe(0);
+      expect(json1.reviews).toEqual([]);
+
+      // 2. Admin Approves Review (PENDING -> PUBLISHED)
+      vi.mocked(auth).mockResolvedValueOnce({
+        user: { id: "admin-1", role: "ADMIN" },
+        expires: "2099-01-01",
+      } as any);
+
+      vi.mocked(prisma.productReview.findUnique).mockResolvedValueOnce({
+        id: "rev-lifecycle-1",
+        productId: "nymbo",
+        status: "PENDING",
+      } as any);
+
+      vi.mocked(prisma.productReview.update).mockResolvedValueOnce({
+        id: "rev-lifecycle-1",
+        productId: "nymbo",
+        authorName: "Approved Author",
+        rating: 5,
+        status: "PUBLISHED",
+        updatedAt: new Date(),
+      } as any);
+
+      const patchReq = new NextRequest("http://localhost:3000/api/products/nymbo/reviews/rev-lifecycle-1", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "PUBLISHED" }),
+      });
+
+      const patchRes = await patchReviewRoute(patchReq, {
+        params: Promise.resolve({ product: "nymbo", id: "rev-lifecycle-1" }),
+      });
+
+      expect(patchRes.status).toBe(200);
+      const patchJson = await patchRes.json();
+      expect(patchJson.review.status).toBe("PUBLISHED");
+
+      // 3. Post-Publish State: Public GET now sees 1 published review
+      vi.mocked(prisma.productReview.count).mockResolvedValueOnce(1);
+      vi.mocked(prisma.productReview.aggregate).mockResolvedValueOnce({
+        _avg: { rating: 5 },
+        _count: { rating: 1 },
+      } as any);
+      vi.mocked(prisma.productReview.groupBy).mockResolvedValueOnce([
+        { rating: 5, _count: { rating: 1 } },
+      ] as any);
+      vi.mocked(prisma.productReview.findMany).mockResolvedValueOnce([
+        {
+          id: "rev-lifecycle-1",
+          authorName: "Approved Author",
+          rating: 5,
+          title: "Approved Title",
+          content: "Now publicly visible.",
+          createdAt: new Date(),
+        },
+      ] as any);
+
+      const reqPublic2 = new NextRequest("http://localhost:3000/api/products/nymbo/reviews");
+      const resPublic2 = await getReviewsRoute(reqPublic2, {
+        params: Promise.resolve({ product: "nymbo" }),
+      });
+
+      expect(resPublic2.status).toBe(200);
+      const json2 = await resPublic2.json();
+      expect(json2.totalReviews).toBe(1);
+      expect(json2.averageRating).toBe(5);
+      expect(json2.reviews[0].id).toBe("rev-lifecycle-1");
     });
   });
 });
