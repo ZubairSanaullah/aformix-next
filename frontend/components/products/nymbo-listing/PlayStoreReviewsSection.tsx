@@ -6,16 +6,14 @@ import {
   MessageSquare,
   ShieldCheck,
   Edit3,
-  X,
   ChevronLeft,
   ChevronRight,
   Loader2,
-  CheckCircle2,
 } from 'lucide-react';
-import { toast } from 'sonner';
 import { useProductReviews } from './useProductReviews';
 import { trackEvent } from '@/lib/analytics';
 import { trackPostHogEvent, POSTHOG_EVENTS } from '@/lib/analytics/events';
+import WriteReviewModal from './WriteReviewModal';
 
 interface PlayStoreReviewsSectionProps {
   productId?: string;
@@ -26,19 +24,8 @@ export default function PlayStoreReviewsSection({
 }: PlayStoreReviewsSectionProps) {
   const { data, isLoading, page, setPage, refetch } = useProductReviews(productId);
 
-  // Modal & form states
+  // Modal state
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [rating, setRating] = useState<number>(5);
-  const [hoverRating, setHoverRating] = useState<number | null>(null);
-  const [title, setTitle] = useState('');
-  const [content, setContent] = useState('');
-  const [authorName, setAuthorName] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formErrors, setFormErrors] = useState<{
-    content?: string;
-    authorName?: string;
-    general?: string;
-  }>({});
 
   const totalReviews = data?.totalReviews ?? 0;
   const averageRating = data?.averageRating;
@@ -47,7 +34,6 @@ export default function PlayStoreReviewsSection({
   const pagination = data?.pagination;
 
   const handleOpenModal = () => {
-    setFormErrors({});
     setIsModalOpen(true);
     try {
       trackEvent('cta_click', {
@@ -61,78 +47,6 @@ export default function PlayStoreReviewsSection({
       });
     } catch {
       // Non-blocking telemetry
-    }
-  };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-    setFormErrors({});
-  };
-
-  const handleSubmitReview = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormErrors({});
-
-    // Client-side quick validation before sending to API
-    const trimmedContent = content.trim();
-    if (trimmedContent.length < 10) {
-      setFormErrors((prev) => ({
-        ...prev,
-        content: 'Review must be at least 10 characters long.',
-      }));
-      return;
-    }
-    if (trimmedContent.length > 1000) {
-      setFormErrors((prev) => ({
-        ...prev,
-        content: 'Review cannot exceed 1,000 characters.',
-      }));
-      return;
-    }
-
-    try {
-      setIsSubmitting(true);
-      const res = await fetch(`/api/products/${encodeURIComponent(productId)}/reviews`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          rating,
-          title: title.trim() || undefined,
-          content: trimmedContent,
-          authorName: authorName.trim() || undefined,
-          productId,
-        }),
-      });
-
-      const json = await res.json();
-
-      if (!res.ok) {
-        if (json.details?.content) {
-          setFormErrors((prev) => ({ ...prev, content: json.details.content[0] }));
-        } else if (json.details?.authorName) {
-          setFormErrors((prev) => ({ ...prev, authorName: json.details.authorName[0] }));
-        } else {
-          setFormErrors((prev) => ({ ...prev, general: json.error || 'Submission failed' }));
-        }
-        toast.error(json.error || 'Failed to submit review');
-        return;
-      }
-
-      toast.success(json.message || 'Review submitted successfully!');
-      setTitle('');
-      setContent('');
-      setAuthorName('');
-      setRating(5);
-      setIsModalOpen(false);
-      refetch();
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Submission failed';
-      setFormErrors({ general: msg });
-      toast.error(msg);
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
@@ -373,180 +287,14 @@ export default function PlayStoreReviewsSection({
         )}
       </div>
 
-      {/* Review Submission Modal Dialog */}
-      {isModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="write-review-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm animate-fade-in"
-          onClick={handleCloseModal}
-        >
-          <div
-            className="relative max-w-lg w-full bg-[#FAF7F2] dark:bg-[#1A181F] text-[#171613] dark:text-[#F7F3E8] border border-[#171613]/15 dark:border-white/15 rounded-3xl p-6 sm:p-7 shadow-2xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#171613]/10 dark:border-white/10">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 size={18} className="text-[#3C5B4E] dark:text-[#9EC4AF]" />
-                <h3 id="write-review-title" className="text-base sm:text-lg font-bold">
-                  Write a Review for NYMBO
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={handleCloseModal}
-                className="p-1 rounded-lg text-[#171613]/60 hover:text-[#171613] dark:text-white/60 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
-                aria-label="Close review dialog"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            {/* Modal Form */}
-            <form onSubmit={handleSubmitReview} className="space-y-4">
-              {formErrors.general && (
-                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-medium">
-                  {formErrors.general}
-                </div>
-              )}
-
-              {/* Star Rating Picker */}
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider mb-2 font-mono text-[#171613]/70 dark:text-[#F7F3E8]/70">
-                  Rating <span className="text-rose-500">*</span>
-                </label>
-                <div className="flex items-center gap-2">
-                  {[1, 2, 3, 4, 5].map((star) => {
-                    const isFilled = (hoverRating ?? rating) >= star;
-                    return (
-                      <button
-                        key={star}
-                        type="button"
-                        onClick={() => setRating(star)}
-                        onMouseEnter={() => setHoverRating(star)}
-                        onMouseLeave={() => setHoverRating(null)}
-                        className="p-1 text-amber-500 focus:outline-none focus:scale-110 transition-transform cursor-pointer"
-                        aria-label={`Rate ${star} star${star > 1 ? 's' : ''}`}
-                      >
-                        <Star
-                          size={28}
-                          className={isFilled ? 'fill-amber-500' : 'text-[#171613]/20 dark:text-white/20'}
-                        />
-                      </button>
-                    );
-                  })}
-                  <span className="ml-2 text-xs font-mono font-bold text-[#171613]/70 dark:text-[#F7F3E8]/70">
-                    {hoverRating ?? rating} of 5 stars
-                  </span>
-                </div>
-              </div>
-
-              {/* Review Title */}
-              <div>
-                <label
-                  htmlFor="review-title"
-                  className="block text-xs font-bold uppercase tracking-wider mb-1 font-mono text-[#171613]/70 dark:text-[#F7F3E8]/70"
-                >
-                  Headline / Title (Optional)
-                </label>
-                <input
-                  id="review-title"
-                  type="text"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  maxLength={100}
-                  placeholder="e.g. Great household harmony concept"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#171613]/15 dark:border-white/15 bg-white/70 dark:bg-black/30 text-xs sm:text-sm text-[#171613] dark:text-[#F7F3E8] focus:outline-none focus:ring-2 focus:ring-[#009FA8]/50"
-                />
-              </div>
-
-              {/* Display Name */}
-              <div>
-                <label
-                  htmlFor="review-author"
-                  className="block text-xs font-bold uppercase tracking-wider mb-1 font-mono text-[#171613]/70 dark:text-[#F7F3E8]/70"
-                >
-                  Your Name (Optional for guests)
-                </label>
-                <input
-                  id="review-author"
-                  type="text"
-                  value={authorName}
-                  onChange={(e) => setAuthorName(e.target.value)}
-                  maxLength={50}
-                  placeholder="e.g. Alex M."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#171613]/15 dark:border-white/15 bg-white/70 dark:bg-black/30 text-xs sm:text-sm text-[#171613] dark:text-[#F7F3E8] focus:outline-none focus:ring-2 focus:ring-[#009FA8]/50"
-                />
-                {formErrors.authorName && (
-                  <p className="text-[11px] text-rose-500 mt-1">{formErrors.authorName}</p>
-                )}
-              </div>
-
-              {/* Content Textarea */}
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label
-                    htmlFor="review-content"
-                    className="text-xs font-bold uppercase tracking-wider font-mono text-[#171613]/70 dark:text-[#F7F3E8]/70"
-                  >
-                    Your Review <span className="text-rose-500">*</span>
-                  </label>
-                  <span className="text-[11px] font-mono text-[#171613]/50 dark:text-[#F7F3E8]/50">
-                    {content.length} / 1000
-                  </span>
-                </div>
-                <textarea
-                  id="review-content"
-                  rows={4}
-                  value={content}
-                  onChange={(e) => setContent(e.target.value)}
-                  minLength={10}
-                  maxLength={1000}
-                  required
-                  placeholder="Share what features or domestic routines you are most looking forward to in NYMBO (min. 10 characters)..."
-                  className={`w-full px-3.5 py-2.5 rounded-xl border ${
-                    formErrors.content
-                      ? 'border-rose-500 focus:ring-rose-500/50'
-                      : 'border-[#171613]/15 dark:border-white/15 focus:ring-[#009FA8]/50'
-                  } bg-white/70 dark:bg-black/30 text-xs sm:text-sm text-[#171613] dark:text-[#F7F3E8] focus:outline-none focus:ring-2 resize-none`}
-                />
-                {formErrors.content && (
-                  <p className="text-[11px] text-rose-500 mt-1">{formErrors.content}</p>
-                )}
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#171613]/10 dark:border-white/10">
-                <button
-                  type="button"
-                  onClick={handleCloseModal}
-                  disabled={isSubmitting}
-                  className="px-4 py-2 rounded-full text-xs font-bold text-[#171613]/70 dark:text-white/70 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
-                >
-                  Cancel
-                </button>
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold bg-[#3C5B4E] hover:bg-[#324b40] text-[#F7F3E8] shadow-md hover:shadow-lg transition-all disabled:opacity-50 cursor-pointer"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 size={14} className="animate-spin" />
-                      <span>Submitting...</span>
-                    </>
-                  ) : (
-                    <span>Submit Review</span>
-                  )}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+      {/* ── WRITE A REVIEW POPUP MODAL (CENTERED WITH GSAP ANIMATIONS) ── */}
+      <WriteReviewModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        productId={productId}
+        productName="NYMBO"
+        onSuccess={() => refetch()}
+      />
     </section>
   );
 }

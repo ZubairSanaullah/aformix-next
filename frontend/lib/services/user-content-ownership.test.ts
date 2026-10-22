@@ -67,6 +67,7 @@ describe("Phase 1.3 (Revised) — User-Content Ownership Lockdown", () => {
         name: "Author User",
         email: "author@test.local",
         role: "USER" as const,
+        isBlogWriter: true,
     };
 
     const otherUser = {
@@ -74,6 +75,7 @@ describe("Phase 1.3 (Revised) — User-Content Ownership Lockdown", () => {
         name: "Other User",
         email: "other@test.local",
         role: "USER" as const,
+        isBlogWriter: true,
     };
 
     const adminUser = {
@@ -81,6 +83,15 @@ describe("Phase 1.3 (Revised) — User-Content Ownership Lockdown", () => {
         name: "Admin User",
         email: "admin@test.local",
         role: "ADMIN" as const,
+        isBlogWriter: false,
+    };
+
+    const ordinaryUser = {
+        id: "ordinary-user-4",
+        name: "Ordinary User",
+        email: "ordinary@test.local",
+        role: "USER" as const,
+        isBlogWriter: false,
     };
 
     const samplePost = {
@@ -119,6 +130,7 @@ describe("Phase 1.3 (Revised) — User-Content Ownership Lockdown", () => {
         authorId: "author-user-1",
         createdAt: new Date(),
         author: { id: "author-user-1", name: "Author User", email: "author@test.local", image: null },
+        post: { authorId: "author-user-1" },
     };
 
     const sampleMedia = {
@@ -148,6 +160,13 @@ describe("Phase 1.3 (Revised) — User-Content Ownership Lockdown", () => {
 
     beforeEach(() => {
         vi.clearAllMocks();
+        vi.mocked(prisma.user.findUnique).mockImplementation((async ({ where }: any) => {
+            if (where?.id === authorUser.id) return authorUser as any;
+            if (where?.id === otherUser.id) return otherUser as any;
+            if (where?.id === adminUser.id) return adminUser as any;
+            if (where?.id === ordinaryUser.id) return ordinaryUser as any;
+            return null;
+        }) as any);
     });
 
     describe("1. Canonical requireOwnerOrAdmin & assertOwnerOrAdmin Utilities", () => {
@@ -376,47 +395,56 @@ describe("Phase 1.3 (Revised) — User-Content Ownership Lockdown", () => {
             expect(delRes.status).toBe(401);
         });
 
-        it("Non-admin (including media uploader) is denied (403) on GET, PATCH, DELETE of /api/media/[id], list, and upload", async () => {
+        it("Non-writer is denied (403) on GET, PATCH, DELETE of /api/media/[id], list, and upload, while writer cannot access another user's media", async () => {
             const { GET: listMedia } = await import("@/app/api/media/route");
             const { POST: uploadMedia } = await import("@/app/api/media/upload/route");
 
-            for (const user of [authorUser, otherUser]) {
-                vi.mocked(auth).mockResolvedValue({ user } as any);
-                vi.mocked(prisma.user.findUnique).mockResolvedValue(user as any);
-                vi.mocked(prisma.media.findUnique).mockResolvedValue(sampleMedia as any);
+            // 1. Ordinary user without isBlogWriter is denied (403)
+            vi.mocked(auth).mockResolvedValue({ user: ordinaryUser } as any);
+            vi.mocked(prisma.user.findUnique).mockResolvedValue(ordinaryUser as any);
+            vi.mocked(prisma.media.findUnique).mockResolvedValue(sampleMedia as any);
 
-                // GET /api/media/[id]
-                const getRes = await getMedia(new Request("http://localhost/api/media/media-300"), {
-                    params: Promise.resolve({ id: "media-300" }),
-                });
-                expect(getRes.status).toBe(403);
-                const getJson = await getRes.json();
-                expect(getJson.error).toContain("Administrator access required");
+            // GET /api/media/[id]
+            const getRes = await getMedia(new Request("http://localhost/api/media/media-300"), {
+                params: Promise.resolve({ id: "media-300" }),
+            });
+            expect(getRes.status).toBe(403);
+            const getJson = await getRes.json();
+            expect(getJson.error).toContain("Blog writer access required");
 
-                // PATCH /api/media/[id]
-                const patchRes = await patchMedia(
-                    new Request("http://localhost/api/media/media-300", {
-                        method: "PATCH",
-                        body: JSON.stringify({ alt: "New Alt" }),
-                    }),
-                    { params: Promise.resolve({ id: "media-300" }) }
-                );
-                expect(patchRes.status).toBe(403);
+            // PATCH /api/media/[id]
+            const patchRes = await patchMedia(
+                new Request("http://localhost/api/media/media-300", {
+                    method: "PATCH",
+                    body: JSON.stringify({ alt: "New Alt" }),
+                }),
+                { params: Promise.resolve({ id: "media-300" }) }
+            );
+            expect(patchRes.status).toBe(403);
 
-                // DELETE /api/media/[id]
-                const delRes = await deleteMedia(new Request("http://localhost/api/media/media-300", { method: "DELETE" }), {
-                    params: Promise.resolve({ id: "media-300" }),
-                });
-                expect(delRes.status).toBe(403);
+            // DELETE /api/media/[id]
+            const delRes = await deleteMedia(new Request("http://localhost/api/media/media-300", { method: "DELETE" }), {
+                params: Promise.resolve({ id: "media-300" }),
+            });
+            expect(delRes.status).toBe(403);
 
-                // list GET /api/media
-                const listRes = await listMedia(new Request("http://localhost/api/media"));
-                expect(listRes.status).toBe(403);
+            // list GET /api/media
+            const listRes = await listMedia(new Request("http://localhost/api/media"));
+            expect(listRes.status).toBe(403);
 
-                // upload POST /api/media/upload
-                const uploadRes = await uploadMedia(new Request("http://localhost/api/media/upload", { method: "POST" }));
-                expect(uploadRes.status).toBe(403);
-            }
+            // upload POST /api/media/upload
+            const uploadRes = await uploadMedia(new Request("http://localhost/api/media/upload", { method: "POST" }));
+            expect(uploadRes.status).toBe(403);
+
+            // 2. Blog writer cannot access another author's media
+            vi.mocked(auth).mockResolvedValue({ user: otherUser } as any);
+            vi.mocked(prisma.user.findUnique).mockResolvedValue(otherUser as any);
+            const otherMediaRes = await getMedia(new Request("http://localhost/api/media/media-300"), {
+                params: Promise.resolve({ id: "media-300" }),
+            });
+            expect(otherMediaRes.status).toBe(403);
+            const otherMediaJson = await otherMediaRes.json();
+            expect(otherMediaJson.error).toContain("Forbidden");
         });
 
         it("ADMIN user can GET, PATCH, and DELETE any media regardless of owner, and access list and upload", async () => {

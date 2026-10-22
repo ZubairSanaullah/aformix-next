@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { auth } from "@/auth";
+import { assertBlogWriterOrAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 import { postSchema } from "@/lib/validations/post";
 import { generateSlug } from "@/lib/blog/slug";
@@ -8,21 +8,9 @@ import { calculateReadingTime } from "@/lib/blog/reading-time";
 
 export async function POST(request: Request) {
     try {
-        // 1. Authentication
-
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Unauthorized",
-                },
-                {
-                    status: 401,
-                }
-            );
-        }
+        // 1. Authentication & Authorization: Admin or Blog Writer required
+        const { user, error: authError } = await assertBlogWriterOrAdmin();
+        if (authError) return authError;
 
         // 2. Validate request
 
@@ -90,7 +78,9 @@ export async function POST(request: Request) {
 
                 readingTime,
 
-                authorId: session.user.id,
+                authorId: user.id,
+
+                status: "DRAFT",
 
                 categoryId: data.categoryId,
 

@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { auth } from "@/auth";
-import { assertOwnerOrAdmin } from "@/lib/auth/authorization";
+import { assertBlogWriterOrAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 
 interface RouteContext {
@@ -16,19 +15,8 @@ export async function GET(
     { params }: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Unauthorized",
-                },
-                {
-                    status: 401,
-                }
-            );
-        }
+        const { user, error } = await assertBlogWriterOrAdmin();
+        if (error) return error;
 
         const { id, revisionId } = await params;
 
@@ -47,6 +35,11 @@ export async function GET(
                         image: true,
                     },
                 },
+                post: {
+                    select: {
+                        authorId: true,
+                    },
+                },
             },
         });
 
@@ -62,27 +55,23 @@ export async function GET(
             );
         }
 
-        const { error } = await assertOwnerOrAdmin(
-            revision.authorId,
-            session.user,
-            NextResponse.json(
+        if (user.role !== "ADMIN" && revision.post.authorId !== user.id) {
+            return NextResponse.json(
                 {
                     success: false,
-                    error: "You do not have permission to access this resource.",
+                    message: "Forbidden: You do not have permission to access this resource.",
                 },
                 {
                     status: 403,
                 }
-            )
-        );
-
-        if (error) {
-            return error;
+            );
         }
+
+        const { post, ...revisionData } = revision;
 
         return NextResponse.json({
             success: true,
-            revision,
+            revision: revisionData,
         });
     } catch (error) {
         console.error(error);

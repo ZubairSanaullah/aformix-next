@@ -13,6 +13,8 @@ interface SearchFilteringProps {
   currentCategory: string | null;
   currentTag: string | null;
   searchQuery: string;
+  categories?: string[];
+  tags?: string[];
 }
 
 export default function SearchFiltering({
@@ -22,9 +24,15 @@ export default function SearchFiltering({
   currentCategory,
   currentTag,
   searchQuery,
+  categories,
+  tags,
 }: SearchFilteringProps) {
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [showFilters, setShowFilters] = useState(true);
+
+  const availableCategories =
+    categories && categories.length > 0 ? categories : BLOG_CATEGORIES;
+  const availableTags = tags && tags.length > 0 ? tags : TRENDING_TOPICS;
 
   return (
     <section className="reveal section-padding relative w-full" aria-label="Search and filter articles">
@@ -132,7 +140,7 @@ export default function SearchFiltering({
                     Categories
                   </h3>
                   <div className="flex flex-wrap gap-2 sm:gap-2.5">
-                    {BLOG_CATEGORIES.map((category) => {
+                    {availableCategories.map((category) => {
                       const isSelected = currentCategory === category;
                       return (
                         <button
@@ -160,7 +168,7 @@ export default function SearchFiltering({
                     Topics
                   </h3>
                   <div className="flex flex-wrap gap-2">
-                    {TRENDING_TOPICS.map((topic) => {
+                    {availableTags.map((topic) => {
                       const isSelected = currentTag === topic;
                       return (
                         <button

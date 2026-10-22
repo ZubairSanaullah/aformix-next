@@ -7,10 +7,12 @@ import type { BlogArticle } from '@/constants/blogData';
 import Divider from '@/components/Divider';
 
 interface LatestArticlesProps {
-  onArticleClick: (article: BlogArticle) => void;
+  onArticleClick?: (article: BlogArticle) => void;
   searchQuery?: string;
   selectedCategory?: string | null;
   selectedTag?: string | null;
+  articles?: BlogArticle[];
+  queryError?: boolean;
 }
 
 export default function LatestArticles({
@@ -18,9 +20,13 @@ export default function LatestArticles({
   searchQuery = '',
   selectedCategory = null,
   selectedTag = null,
+  articles,
+  queryError = false,
 }: LatestArticlesProps) {
+  const articleList = articles !== undefined ? articles : BLOG_ARTICLES;
+
   const filteredArticles = useMemo(() => {
-    return BLOG_ARTICLES.filter((article) => {
+    return articleList.filter((article) => {
       const matchesSearch =
         searchQuery === '' ||
         article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -35,7 +41,7 @@ export default function LatestArticles({
 
       return matchesSearch && matchesCategory && matchesTag;
     });
-  }, [searchQuery, selectedCategory, selectedTag]);
+  }, [articleList, searchQuery, selectedCategory, selectedTag]);
 
   return (
     <section className="reveal section-padding relative w-full overflow-hidden" aria-labelledby="latest-articles-heading">
@@ -55,18 +61,46 @@ export default function LatestArticles({
           </p>
         </div>
 
-        {/* No Results Fallback */}
+        {/* Empty / Error States */}
         {filteredArticles.length === 0 && (
           <div className="py-16 text-center rounded-3xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface)] max-w-2xl mx-auto p-8 shadow-sm">
-            <div className="text-4xl mb-4" aria-hidden="true">
-              🔍
-            </div>
-            <h3 className="text-xl font-bold mb-2 text-[var(--color-text)]">
-              No matching articles found
-            </h3>
-            <p className="text-[var(--color-text-muted)] text-sm sm:text-base">
-              Try adjusting your category, topic, or search query to find what you are looking for.
-            </p>
+            {queryError ? (
+              <>
+                <div className="text-4xl mb-4" aria-hidden="true">
+                  ⚠️
+                </div>
+                <h3 className="text-xl font-bold mb-2 text-[var(--color-text)]">
+                  Articles temporarily unavailable
+                </h3>
+                <p className="text-[var(--color-text-muted)] text-sm sm:text-base">
+                  We are currently updating our article feed. Please check back shortly.
+                </p>
+              </>
+            ) : articleList.length === 0 ? (
+              <>
+                <div className="text-4xl mb-4" aria-hidden="true">
+                  ✍️
+                </div>
+                <h3 className="text-xl font-bold mb-2 text-[var(--color-text)]">
+                  No published articles yet
+                </h3>
+                <p className="text-[var(--color-text-muted)] text-sm sm:text-base">
+                  Our editorial team is preparing in-depth guides and system engineering articles. Check back soon!
+                </p>
+              </>
+            ) : (
+              <>
+                <div className="text-4xl mb-4" aria-hidden="true">
+                  🔍
+                </div>
+                <h3 className="text-xl font-bold mb-2 text-[var(--color-text)]">
+                  No matching articles found
+                </h3>
+                <p className="text-[var(--color-text-muted)] text-sm sm:text-base">
+                  Try adjusting your category, topic, or search query to find what you are looking for.
+                </p>
+              </>
+            )}
           </div>
         )}
 
@@ -86,7 +120,7 @@ export default function LatestArticles({
         )}
 
         {/* Load More Button */}
-        {filteredArticles.length > 0 && (
+        {filteredArticles.length > 6 && (
           <div className="flex justify-center mt-16">
             <button
               type="button"

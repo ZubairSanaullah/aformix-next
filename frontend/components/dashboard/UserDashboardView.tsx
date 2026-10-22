@@ -17,6 +17,7 @@ import { userQuickActions } from "@/constants/dashboard";
 import WorkspaceCard from "@/components/workspace/ui/WorkspaceCard";
 import WorkspaceBadge from "@/components/workspace/ui/WorkspaceBadge";
 import WorkspaceButton from "@/components/workspace/ui/WorkspaceButton";
+import type { PostStatus } from "@prisma/client";
 
 export interface UserStatsData {
     totalArticles: number;
@@ -28,7 +29,7 @@ export interface UserStatsData {
 export interface UserRecentPost {
     id: string;
     title: string;
-    status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
+    status: PostStatus;
     readingTime: number;
     createdAt: Date;
     category?: {

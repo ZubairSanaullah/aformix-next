@@ -20,6 +20,122 @@ export type AdminUser = {
     role: "ADMIN" | "USER";
 };
 
+export type BlogWriterUser = {
+    id: string;
+    name: string | null;
+    email: string;
+    image: string | null;
+    role: "ADMIN" | "USER";
+    isBlogWriter: boolean;
+};
+
+export async function requireBlogWriterOrAdmin(
+    currentUser?: (OwnerCheckUser & { isBlogWriter?: boolean }) | null
+): Promise<BlogWriterUser> {
+    let user: any = currentUser ?? null;
+
+    if (!user) {
+        const session = await auth();
+
+        if (!session?.user?.id) {
+            throw new AuthorizationError(
+                "Authentication required.",
+                401
+            );
+        }
+
+        let dbUser;
+        try {
+            dbUser = await prisma.user.findUnique({
+                where: {
+                    id: session.user.id,
+                },
+                select: {
+                    id: true,
+                    name: true,
+                    email: true,
+                    image: true,
+                    role: true,
+                    isBlogWriter: true,
+                },
+            });
+        } catch (err: any) {
+            if (
+                err?.message?.includes("isBlogWriter") ||
+                err?.code === "P2021" ||
+                err?.code === "P2022"
+            ) {
+                const fallbackUser = await prisma.user.findUnique({
+                    where: {
+                        id: session.user.id,
+                    },
+                    select: {
+                        id: true,
+                        name: true,
+                        email: true,
+                        image: true,
+                        role: true,
+                    },
+                });
+                if (fallbackUser) {
+                    dbUser = {
+                        ...fallbackUser,
+                        isBlogWriter: false,
+                    };
+                }
+            } else {
+                throw err;
+            }
+        }
+
+        if (!dbUser) {
+            throw new AuthorizationError(
+                "Authenticated user not found.",
+                401
+            );
+        }
+
+        user = dbUser;
+    }
+
+    if (!user.id) {
+        throw new AuthorizationError(
+            "Authentication required.",
+            401
+        );
+    }
+
+    if (user.role !== "ADMIN" && !user.isBlogWriter) {
+        throw new AuthorizationError(
+            "Blog writer access required.",
+            403
+        );
+    }
+
+    return user;
+}
+
+export async function assertBlogWriterOrAdmin(
+    currentUser?: (OwnerCheckUser & { isBlogWriter?: boolean }) | null,
+    customError?: NextResponse | string
+): Promise<
+    | { user: BlogWriterUser; error: null }
+    | { user: null; error: NextResponse }
+> {
+    try {
+        const user = await requireBlogWriterOrAdmin(currentUser);
+        return { user, error: null };
+    } catch (error) {
+        if (customError instanceof NextResponse && isAuthorizationError(error) && error.status === 403) {
+            return { user: null, error: customError };
+        }
+        const response = handleAuthorizationError(error);
+        if (response) {
+            return { user: null, error: response };
+        }
+        throw error;
+    }
+}
 export async function requireAdmin(): Promise<AdminUser> {
     const session = await auth();
 

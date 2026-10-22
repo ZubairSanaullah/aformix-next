@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllProducts } from "@/constants/productsData";
 import { getAllResources } from "@/lib/resources";
+import { getPublishedBlogSitemapEntries } from "@/lib/services/public-blog";
 
 const SITE_URL = "https://www.aformix.com";
 const SITE_UPDATED = "2026-10-07";
@@ -8,6 +9,7 @@ const SITE_UPDATED = "2026-10-07";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = getAllProducts();
   const resources = getAllResources();
+  const blogEntries = await getPublishedBlogSitemapEntries();
 
   const entries: MetadataRoute.Sitemap = [
     {
@@ -46,6 +48,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: `${SITE_URL}/blog`,
+      lastModified: SITE_UPDATED,
+      changeFrequency: "daily",
+      priority: 0.8,
+    },
+    ...blogEntries.map((entry) => ({
+      url: `${SITE_URL}/blog/${entry.slug}`,
+      lastModified: entry.lastModified.toISOString().split("T")[0],
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
     {
       url: `${SITE_URL}/contact`,
       lastModified: SITE_UPDATED,

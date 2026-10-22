@@ -11,15 +11,18 @@ import { toast } from "sonner";
 
 import WorkspaceCard from "@/components/workspace/ui/WorkspaceCard";
 import WorkspaceButton from "@/components/workspace/ui/WorkspaceButton";
+import { cn } from "@/lib/utils";
 
 interface FeaturedImagePanelProps {
     value?: string | null;
     onChange: (url: string | null) => void;
+    disabled?: boolean;
 }
 
 export default function FeaturedImagePanel({
     value,
     onChange,
+    disabled = false,
 }: FeaturedImagePanelProps) {
     const [uploading, setUploading] =
         useState(false);
@@ -27,6 +30,7 @@ export default function FeaturedImagePanel({
     async function handleUpload(
         event: React.ChangeEvent<HTMLInputElement>
     ) {
+        if (disabled) return;
         const file =
             event.target.files?.[0];
 
@@ -111,6 +115,7 @@ export default function FeaturedImagePanel({
                         variant="outline"
                         size="sm"
                         className="w-full"
+                        disabled={disabled}
                         onClick={() =>
                             onChange(null)
                         }
@@ -120,7 +125,14 @@ export default function FeaturedImagePanel({
                     </WorkspaceButton>
                 </div>
             ) : (
-                <label className="group flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[var(--workspace-border)] bg-[var(--workspace-surface-soft)] px-6 py-10 text-center transition hover:border-[var(--workspace-primary)]/40 hover:bg-[var(--workspace-primary-soft)]/30">
+                <label
+                    className={cn(
+                        "group flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--workspace-border)] bg-[var(--workspace-surface-soft)] px-6 py-10 text-center transition",
+                        disabled
+                            ? "cursor-not-allowed opacity-60"
+                            : "cursor-pointer hover:border-[var(--workspace-primary)]/40 hover:bg-[var(--workspace-primary-soft)]/30"
+                    )}
+                >
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--workspace-primary-soft)] text-[var(--workspace-primary)]">
                         {uploading ? (
                             <Upload className="h-4 w-4 animate-pulse" />
@@ -130,7 +142,9 @@ export default function FeaturedImagePanel({
                     </div>
 
                     <span className="mt-3 text-xs font-medium text-[var(--workspace-text)]">
-                        {uploading
+                        {disabled
+                            ? "Featured image (locked)"
+                            : uploading
                             ? "Uploading..."
                             : "Choose featured image"}
                     </span>
@@ -143,7 +157,7 @@ export default function FeaturedImagePanel({
                         type="file"
                         accept="image/*"
                         className="hidden"
-                        disabled={uploading}
+                        disabled={uploading || disabled}
                         onChange={
                             handleUpload
                         }

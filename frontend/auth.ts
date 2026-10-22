@@ -44,6 +44,15 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                     where: {
                         email: normalizedEmail,
                     },
+                    select: {
+                        id: true,
+                        name: true,
+                        email: true,
+                        password: true,
+                        image: true,
+                        role: true,
+                        emailVerified: true,
+                    },
                 });
 
                 if (!user || !user.password) {

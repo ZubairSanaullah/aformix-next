@@ -10,14 +10,33 @@ import LatestArticles from './LatestArticles';
 import TrendingTopics from './TrendingTopics';
 import NewsletterSection from './NewsletterSection';
 import useReveal from '@/hooks/useReveal';
+import { BLOG_ARTICLES } from '@/constants/blogData';
 import type { BlogArticle } from '@/constants/blogData';
 import Image from 'next/image';
 
-export default function BlogClient() {
+interface BlogClientProps {
+  initialArticles?: BlogArticle[];
+  queryError?: boolean;
+}
+
+export default function BlogClient({
+  initialArticles,
+  queryError = false,
+}: BlogClientProps = {}) {
+  const articles = initialArticles !== undefined ? initialArticles : BLOG_ARTICLES;
   const [selectedArticle, setSelectedArticle] = useState<BlogArticle | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
+
+  const dynamicCategories = React.useMemo(
+    () => Array.from(new Set(articles.map((a) => a.category).filter(Boolean))),
+    [articles]
+  );
+  const dynamicTags = React.useMemo(
+    () => Array.from(new Set(articles.flatMap((a) => a.tags).filter(Boolean))),
+    [articles]
+  );
 
   useReveal();
 
@@ -87,10 +106,14 @@ export default function BlogClient() {
           onExplore={handleExplore}
           onSubscribe={handleSubscribe}
           onArticleClick={setSelectedArticle}
+          articles={articles}
         />
 
         {/* Featured Articles */}
-        <FeaturedArticles onArticleClick={setSelectedArticle} />
+        <FeaturedArticles
+          onArticleClick={setSelectedArticle}
+          articles={articles}
+        />
 
         {/* Search & Filtering */}
         <div id="search-section">
@@ -101,6 +124,8 @@ export default function BlogClient() {
             currentCategory={selectedCategory}
             currentTag={selectedTag}
             searchQuery={searchQuery}
+            categories={dynamicCategories}
+            tags={dynamicTags}
           />
         </div>
 
@@ -110,6 +135,8 @@ export default function BlogClient() {
           searchQuery={searchQuery}
           selectedCategory={selectedCategory}
           selectedTag={selectedTag}
+          articles={articles}
+          queryError={queryError}
         />
 
         {/* Trending Topics */}

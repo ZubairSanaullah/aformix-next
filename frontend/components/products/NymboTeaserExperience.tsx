@@ -8,11 +8,14 @@ import {
   CalendarPlus,
   X,
   Sparkles,
+  Star,
+  Edit3,
 } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { trackPostHogEvent, POSTHOG_EVENTS } from '@/lib/analytics/events';
 import { useDevPreview } from './useDevPreview';
 import NymboFullLaunchExperience from './NymboFullLaunchExperience';
+import WriteReviewModal from './nymbo-listing/WriteReviewModal';
 
 interface NymboTeaserExperienceProps {
   enableReveal?: boolean;
@@ -22,6 +25,7 @@ export default function NymboTeaserExperience({
   enableReveal = true,
 }: NymboTeaserExperienceProps = {}) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [isPreviewActive, togglePreview] = useDevPreview(enableReveal);
 
   // Close modal on Escape key press
@@ -162,15 +166,27 @@ export default function NymboTeaserExperience({
           </span>
         </div>
 
-        {/* Concept Artwork Sneak Peek Link */}
-        <button
-          type="button"
-          onClick={() => setIsModalOpen(true)}
-          className="mt-5 inline-flex items-center gap-2 text-xs font-mono text-white/60 hover:text-white transition-colors cursor-pointer py-1 px-3 rounded-full hover:bg-white/5 border border-transparent hover:border-white/10 group"
-        >
-          <Sparkles size={12} className="text-[#B5654A] group-hover:scale-110 transition-transform" />
-          <span>Preview Concept Artwork: Elia</span>
-        </button>
+        {/* Action Dock: Artwork Sneak Peek & Community Reviews */}
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => setIsModalOpen(true)}
+            className="inline-flex items-center gap-2 text-xs font-mono text-white/60 hover:text-white transition-colors cursor-pointer py-1.5 px-3.5 rounded-full hover:bg-white/5 border border-white/10 hover:border-white/20 group"
+          >
+            <Sparkles size={12} className="text-[#B5654A] group-hover:scale-110 transition-transform" />
+            <span>Preview Concept Artwork: Elia</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsReviewModalOpen(true)}
+            className="inline-flex items-center gap-2 text-xs font-mono text-[#DDB5D7] hover:text-white transition-colors cursor-pointer py-1.5 px-3.5 rounded-full bg-[#4A2E4F]/35 hover:bg-[#4A2E4F]/55 border border-[#4A2E4F]/50 hover:border-[#DDB5D7]/50 shadow-sm transition-all group"
+            id="nymbo-write-review-teaser-btn"
+          >
+            <Edit3 size={12} className="text-[#DDB5D7] group-hover:scale-110 transition-transform" />
+            <span>Write a Review / Feedback</span>
+          </button>
+        </div>
       </main>
 
       {/* ── BOTTOM BAR ── */}
@@ -227,6 +243,14 @@ export default function NymboTeaserExperience({
           </div>
         </div>
       )}
+
+      {/* ── WRITE A REVIEW POPUP MODAL (CENTERED WITH GSAP ANIMATIONS) ── */}
+      <WriteReviewModal
+        isOpen={isReviewModalOpen}
+        onClose={() => setIsReviewModalOpen(false)}
+        productId="nymbo"
+        productName="NYMBO"
+      />
 
       {/* ── DEVELOPMENT-ONLY PREVIEW TOGGLE (Fallback for AltGr & Touch) ── */}
       {process.env.NODE_ENV !== 'production' && enableReveal && (

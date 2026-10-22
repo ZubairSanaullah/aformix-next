@@ -53,14 +53,48 @@ function getStatusVariant(status: PostStatus) {
         case "PUBLISHED":
             return "success" as const;
 
-        case "DRAFT":
+        case "PENDING_REVIEW":
+            return "info" as const;
+
+        case "CHANGES_REQUESTED":
             return "warning" as const;
+
+        case "REJECTED":
+            return "danger" as const;
+
+        case "DRAFT":
+            return "neutral" as const;
 
         case "ARCHIVED":
             return "default" as const;
 
         default:
             return "default" as const;
+    }
+}
+
+function getStatusLabel(status: PostStatus) {
+    switch (status) {
+        case "PUBLISHED":
+            return "Published";
+
+        case "PENDING_REVIEW":
+            return "Pending Review";
+
+        case "CHANGES_REQUESTED":
+            return "Changes Requested";
+
+        case "REJECTED":
+            return "Rejected";
+
+        case "DRAFT":
+            return "Draft";
+
+        case "ARCHIVED":
+            return "Archived";
+
+        default:
+            return status;
     }
 }
 
@@ -258,13 +292,7 @@ export default function PostsTable({
                                                 post.status
                                             )}
                                         >
-                                            {post.status ===
-                                                "PUBLISHED"
-                                                ? "Published"
-                                                : post.status ===
-                                                    "DRAFT"
-                                                    ? "Draft"
-                                                    : "Archived"}
+                                            {getStatusLabel(post.status)}
                                         </WorkspaceBadge>
                                     </WorkspaceTableCell>
 
@@ -406,11 +434,7 @@ export default function PostsTable({
                                     <WorkspaceBadge
                                         variant={getStatusVariant(post.status)}
                                     >
-                                        {post.status === "PUBLISHED"
-                                            ? "Published"
-                                            : post.status === "DRAFT"
-                                              ? "Draft"
-                                              : "Archived"}
+                                        {getStatusLabel(post.status)}
                                     </WorkspaceBadge>
                                 </div>
                             </div>

@@ -110,6 +110,9 @@ export default function PostsFilters({
             >
                 <option value="">All Status</option>
                 <option value="DRAFT">Draft</option>
+                <option value="PENDING_REVIEW">Pending Review</option>
+                <option value="CHANGES_REQUESTED">Changes Requested</option>
+                <option value="REJECTED">Rejected</option>
                 <option value="PUBLISHED">Published</option>
                 <option value="ARCHIVED">Archived</option>
             </FilterSelect>

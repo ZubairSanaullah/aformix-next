@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { assertAdmin, assertOwnerOrAdmin } from "@/lib/auth/authorization";
+import { assertBlogWriterOrAdmin, assertOwnerOrAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 
 export async function GET(
@@ -8,7 +8,7 @@ export async function GET(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const { user, error } = await assertAdmin();
+        const { user, error } = await assertBlogWriterOrAdmin();
         if (error) return error;
 
         const { id } = await params;
@@ -53,7 +53,7 @@ export async function DELETE(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const { user, error } = await assertAdmin();
+        const { user, error } = await assertBlogWriterOrAdmin();
         if (error) return error;
 
         const { id } = await params;
@@ -115,7 +115,7 @@ export async function PATCH(
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const { user, error } = await assertAdmin();
+        const { user, error } = await assertBlogWriterOrAdmin();
         if (error) return error;
 
         const { id } = await params;

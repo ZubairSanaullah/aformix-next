@@ -2,6 +2,7 @@
 
 import React, { useRef } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowRight, BookOpen, Clock, ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -13,17 +14,23 @@ interface HeroSectionProps {
   onExplore: () => void;
   onSubscribe: () => void;
   onArticleClick?: (article: BlogArticle) => void;
+  articles?: BlogArticle[];
 }
 
 const HeroSection: React.FC<HeroSectionProps> = ({
   onExplore,
   onSubscribe,
   onArticleClick,
+  articles,
 }) => {
   const heroRef = useRef<HTMLElement>(null);
-  const featuredArticles = BLOG_ARTICLES.filter((article) => article.featured);
-  const leadArticle = featuredArticles[0] || BLOG_ARTICLES[0];
-  const sideArticles = featuredArticles.slice(1, 3);
+  const articleList = articles !== undefined ? articles : BLOG_ARTICLES;
+  const featuredArticles = articleList.filter((article) => article.featured);
+  const leadArticle = featuredArticles[0] || articleList[0];
+  const sideArticles =
+    featuredArticles.length > 1
+      ? featuredArticles.slice(1, 3)
+      : articleList.filter((a) => a.id !== leadArticle?.id).slice(0, 2);
 
   useGSAP(
     () => {
@@ -135,12 +142,21 @@ const HeroSection: React.FC<HeroSectionProps> = ({
               {/* Plate Body */}
               <div className="p-5 sm:p-6 relative z-10 flex flex-col gap-4">
                 {/* Lead Story Paper Card */}
-                {leadArticle && (
+                {leadArticle ? (
                   <div
                     onClick={() => onArticleClick && onArticleClick(leadArticle)}
                     className={`${styles.leadArticlePaper} p-4 sm:p-5 cursor-pointer block group`}
                   >
-                    <div className="relative h-36 sm:h-40 w-full rounded-xl overflow-hidden mb-3.5 bg-slate-200">
+                    <Link
+                      href={`/blog/${leadArticle.slug}`}
+                      onClick={(e) => {
+                        if (onArticleClick) {
+                          e.preventDefault();
+                          onArticleClick(leadArticle);
+                        }
+                      }}
+                      className="block relative h-36 sm:h-40 w-full rounded-xl overflow-hidden mb-3.5 bg-slate-200"
+                    >
                       <Image
                         src={leadArticle.image}
                         alt={leadArticle.title}
@@ -149,61 +165,113 @@ const HeroSection: React.FC<HeroSectionProps> = ({
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                         priority
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                      <div className="absolute top-2.5 left-2.5">
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+                      <div className="absolute top-2.5 left-2.5 pointer-events-none">
                         <span className="px-2.5 py-1 bg-[#009FA8] text-[#11134D] text-[10px] font-extrabold uppercase tracking-wider rounded-md shadow-sm">
                           {leadArticle.category}
                         </span>
                       </div>
-                      <div className="absolute bottom-2.5 right-2.5">
+                      <div className="absolute bottom-2.5 right-2.5 pointer-events-none">
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-black/60 backdrop-blur-md text-white text-[10px] font-medium rounded-md">
                           <Clock size={10} />
                           {leadArticle.readingTime}
                         </span>
                       </div>
-                    </div>
+                    </Link>
 
                     <h2 className="font-bold text-base sm:text-lg line-clamp-2 text-[#11134D] group-hover:text-[#009FA8] transition-colors leading-snug mb-2">
-                      {leadArticle.title}
+                      <Link
+                        href={`/blog/${leadArticle.slug}`}
+                        onClick={(e) => {
+                          if (onArticleClick) {
+                            e.preventDefault();
+                            onArticleClick(leadArticle);
+                          }
+                        }}
+                      >
+                        {leadArticle.title}
+                      </Link>
                     </h2>
 
                     <div className="flex items-center justify-between text-xs text-[#535978] pt-2 border-t border-[rgba(17,19,77,0.08)]">
                       <span>By {leadArticle.author.name}</span>
-                      <span className="inline-flex items-center gap-1 font-bold text-[#009FA8] group-hover:translate-x-0.5 transition-transform">
+                      <Link
+                        href={`/blog/${leadArticle.slug}`}
+                        onClick={(e) => {
+                          if (onArticleClick) {
+                            e.preventDefault();
+                            onArticleClick(leadArticle);
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 font-bold text-[#009FA8] group-hover:translate-x-0.5 transition-transform"
+                      >
                         Read story <ArrowUpRight size={12} />
-                      </span>
+                      </Link>
                     </div>
+                  </div>
+                ) : (
+                  <div className="p-8 text-center rounded-xl bg-white/5 border border-white/10">
+                    <p className="text-sm font-semibold text-[#F4F1EA] mb-1">
+                      Articles Publishing Soon
+                    </p>
+                    <p className="text-xs text-[#A5A8C7]">
+                      Stay tuned for upcoming engineering patterns and architectural blueprints.
+                    </p>
                   </div>
                 )}
 
                 {/* Secondary Mini Dispatches */}
-                <div className="flex flex-col gap-2">
-                  {sideArticles.map((article) => (
-                    <div
-                      key={article.id}
-                      onClick={() => onArticleClick && onArticleClick(article)}
-                      className={`${styles.miniCard} p-3 cursor-pointer flex items-center justify-between gap-3 group`}
-                    >
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="text-[10px] font-bold text-[#009FA8] uppercase tracking-wider">
-                            {article.category}
-                          </span>
-                          <span className="text-[10px] text-[#A5A8C7]">
-                            • {article.readingTime}
-                          </span>
+                {sideArticles.length > 0 && (
+                  <div className="flex flex-col gap-2">
+                    {sideArticles.map((article) => (
+                      <div
+                        key={article.id}
+                        onClick={() => onArticleClick && onArticleClick(article)}
+                        className={`${styles.miniCard} p-3 cursor-pointer flex items-center justify-between gap-3 group`}
+                      >
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="text-[10px] font-bold text-[#009FA8] uppercase tracking-wider">
+                              {article.category}
+                            </span>
+                            <span className="text-[10px] text-[#A5A8C7]">
+                              • {article.readingTime}
+                            </span>
+                          </div>
+                          <h3 className="text-xs sm:text-sm font-semibold text-[#F4F1EA] group-hover:text-[#009FA8] transition-colors truncate">
+                            <Link
+                              href={`/blog/${article.slug}`}
+                              onClick={(e) => {
+                                if (onArticleClick) {
+                                  e.preventDefault();
+                                  onArticleClick(article);
+                                }
+                              }}
+                            >
+                              {article.title}
+                            </Link>
+                          </h3>
                         </div>
-                        <h3 className="text-xs sm:text-sm font-semibold text-[#F4F1EA] group-hover:text-[#009FA8] transition-colors truncate">
-                          {article.title}
-                        </h3>
+                        <Link
+                          href={`/blog/${article.slug}`}
+                          onClick={(e) => {
+                            if (onArticleClick) {
+                              e.preventDefault();
+                              onArticleClick(article);
+                            }
+                          }}
+                          className="shrink-0"
+                          aria-label={`Read ${article.title}`}
+                        >
+                          <ArrowUpRight
+                            size={15}
+                            className="text-[#A5A8C7] group-hover:text-[#009FA8] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                          />
+                        </Link>
                       </div>
-                      <ArrowUpRight
-                        size={15}
-                        className="text-[#A5A8C7] group-hover:text-[#009FA8] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
-                      />
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>

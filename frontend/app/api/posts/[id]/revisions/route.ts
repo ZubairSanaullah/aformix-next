@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { assertAdmin } from "@/lib/auth/authorization";
+import { assertBlogWriterOrAdmin } from "@/lib/auth/authorization";
 
 export async function GET(
     request: NextRequest,
     { params }: { params: Promise<{ id: string }> }
 ) {
     try {
-        const { error } = await assertAdmin();
+        const { user, error } = await assertBlogWriterOrAdmin();
         if (error) return error;
 
         const { id } = await params;
@@ -25,6 +25,16 @@ export async function GET(
                     message: "Post not found.",
                 },
                 { status: 404 }
+            );
+        }
+
+        if (user.role !== "ADMIN" && post.authorId !== user.id) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Forbidden: You can only view revisions of your own posts.",
+                },
+                { status: 403 }
             );
         }
 

@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/auth";
-import { assertOwnerOrAdmin } from "@/lib/auth/authorization";
+import { assertBlogWriterOrAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 
 interface RouteContext {
@@ -14,14 +13,8 @@ export async function PATCH(
     { params }: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                { success: false, message: "Unauthorized" },
-                { status: 401 }
-            );
-        }
+        const { user, error } = await assertBlogWriterOrAdmin();
+        if (error) return error;
 
         const { id } = await params;
 
@@ -41,20 +34,14 @@ export async function PATCH(
             );
         }
 
-        const { error } = await assertOwnerOrAdmin(
-            post.authorId,
-            session.user,
-            NextResponse.json(
+        if (user.role !== "ADMIN" && post.authorId !== user.id) {
+            return NextResponse.json(
                 {
                     success: false,
                     message: "Forbidden",
                 },
                 { status: 403 }
-            )
-        );
-
-        if (error) {
-            return error;
+            );
         }
 
         if (!post.deletedAt) {
@@ -78,7 +65,7 @@ export async function PATCH(
 
         return NextResponse.json({
             success: true,
-            post,
+            post: updatedPost,
         });
     } catch (error) {
         console.error(error);

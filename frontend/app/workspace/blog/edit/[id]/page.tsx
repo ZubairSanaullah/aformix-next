@@ -80,6 +80,10 @@ export default async function EditPostPage({
             post={post}
             categories={categories}
             tags={tags}
+            currentUser={{
+                id: session.user.id,
+                role: session.user.role as "ADMIN" | "USER",
+            }}
         />
     );
 }

@@ -33,7 +33,9 @@ import {
     postSchema,
     type PostInput,
 } from "@/lib/validations/post";
-import { Save } from "lucide-react";
+import { Lock, Save } from "lucide-react";
+import { cn } from "@/lib/utils";
+import type { PostStatus } from "@prisma/client";
 
 interface Category {
     id: string;
@@ -55,6 +57,10 @@ interface PostFormProps {
     tags: Tag[];
 
     defaultValues?: Partial<PostInput>;
+
+    readOnly?: boolean;
+
+    postStatus?: PostStatus;
 
     onSubmit: SubmitHandler<PostInput>;
 
@@ -85,6 +91,8 @@ export default function PostForm({
     categories,
     tags,
     defaultValues,
+    readOnly = false,
+    postStatus,
     onSubmit,
     children,
     renderWrapper,
@@ -146,18 +154,24 @@ export default function PostForm({
     } = useAutosave({
         enabled:
             mode === "edit" &&
-            !!postId,
+            !!postId &&
+            !readOnly,
         values,
         onSave: autosave,
     });
 
-    useUnsavedChanges(isDirty);
-    useNavigationGuard(isDirty);
+    useUnsavedChanges(!readOnly && isDirty);
+    useNavigationGuard(!readOnly && isDirty);
+
+    const handleFormSubmit = (data: PostInput) => {
+        if (readOnly) return;
+        return onSubmit(data);
+    };
 
     const formElement = (
         <form
             id={mode === "create" ? "create-post-form" : undefined}
-            onSubmit={handleSubmit(onSubmit)}
+            onSubmit={handleSubmit(handleFormSubmit)}
             className="space-y-5"
         >
             {children &&
@@ -199,6 +213,7 @@ export default function PostForm({
 
                         <Input
                             placeholder="Enter post title..."
+                            disabled={readOnly}
                             {...register("title")}
                         />
 
@@ -221,10 +236,11 @@ export default function PostForm({
                             </label>
 
                             <select
+                                disabled={readOnly}
                                 {...register(
                                     "categoryId"
                                 )}
-                                className="h-10 w-full rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 text-sm text-[var(--workspace-text)] outline-none transition focus:border-[var(--workspace-primary)] focus:ring-2 focus:ring-[var(--workspace-primary)]/10"
+                                className="h-10 w-full rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] px-3 text-sm text-[var(--workspace-text)] outline-none transition focus:border-[var(--workspace-primary)] focus:ring-2 focus:ring-[var(--workspace-primary)]/10 disabled:cursor-not-allowed disabled:opacity-60"
                             >
                                 <option value="">
                                     Select category
@@ -278,17 +294,23 @@ export default function PostForm({
                                                 key={
                                                     tag.id
                                                 }
-                                                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--workspace-border)] px-2 py-1 text-[10px] text-[var(--workspace-text-muted)] transition hover:border-[var(--workspace-primary)]/30 hover:bg-[var(--workspace-primary-soft)]"
+                                                className={cn(
+                                                    "inline-flex items-center gap-1.5 rounded-md border border-[var(--workspace-border)] px-2 py-1 text-[10px] text-[var(--workspace-text-muted)] transition",
+                                                    readOnly
+                                                        ? "cursor-not-allowed opacity-60"
+                                                        : "cursor-pointer hover:border-[var(--workspace-primary)]/30 hover:bg-[var(--workspace-primary-soft)]"
+                                                )}
                                             >
                                                 <input
                                                     type="checkbox"
                                                     value={
                                                         tag.id
                                                     }
+                                                    disabled={readOnly}
                                                     {...register(
                                                         "tagIds"
                                                     )}
-                                                    className="h-3 w-3 accent-[var(--workspace-primary)]"
+                                                    className="h-3 w-3 accent-[var(--workspace-primary)] disabled:cursor-not-allowed"
                                                 />
 
                                                 {
@@ -316,6 +338,7 @@ export default function PostForm({
                         <Textarea
                             rows={3}
                             placeholder="Write a short summary of the post..."
+                            disabled={readOnly}
                             {...register(
                                 "excerpt"
                             )}
@@ -373,6 +396,7 @@ export default function PostForm({
                                 onChange={
                                     field.onChange
                                 }
+                                editable={!readOnly}
                             />
                         </div>
                     )}
@@ -398,6 +422,7 @@ export default function PostForm({
                         onChange={
                             field.onChange
                         }
+                        disabled={readOnly}
                     />
                 )}
             />
@@ -426,6 +451,7 @@ export default function PostForm({
 
                         <Input
                             placeholder="SEO optimized title..."
+                            disabled={readOnly}
                             {...register(
                                 "seoTitle"
                             )}
@@ -440,6 +466,7 @@ export default function PostForm({
                         <Textarea
                             rows={4}
                             placeholder="Write a concise search description..."
+                            disabled={readOnly}
                             {...register(
                                 "seoDescription"
                             )}
@@ -453,16 +480,29 @@ export default function PostForm({
                 <WorkspaceButton
                     type="submit"
                     size="sm"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || readOnly}
                 >
-                    <Save className="h-3.5 w-3.5" />
+                    {readOnly ? (
+                        <>
+                            <Lock className="h-3.5 w-3.5" />
+                            {postStatus === "PENDING_REVIEW"
+                                ? "Locked (Pending Review)"
+                                : postStatus === "PUBLISHED"
+                                ? "Locked (Published)"
+                                : "Locked (Read-Only)"}
+                        </>
+                    ) : (
+                        <>
+                            <Save className="h-3.5 w-3.5" />
 
-                    {isSubmitting
-                        ? "Saving..."
-                        : mode ===
-                            "create"
-                            ? "Create Post"
-                            : "Update Post"}
+                            {isSubmitting
+                                ? "Saving..."
+                                : mode ===
+                                    "create"
+                                    ? "Create Post"
+                                    : "Update Post"}
+                        </>
+                    )}
                 </WorkspaceButton>
             </div>
         </form>

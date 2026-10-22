@@ -18,6 +18,7 @@ model User {
   createdAt              DateTime                @default(now())
   updatedAt              DateTime                @updatedAt
   role                   Role                    @default(USER)
+  isBlogWriter           Boolean                 @default(false)
   activities             Activity[]
   companies              Company[]
   contacts               Contact[]
@@ -26,6 +27,7 @@ model User {
   notes                  Note[]
   posts                  Post[]
   postRevisions          PostRevision[]
+  reviewedPosts          Post[]                  @relation("PostReviewer")
   tasks                  Task[]
   calendarEvents         CalendarEvent[]
   settings               UserSettings?
@@ -108,11 +110,16 @@ model Post {
   publishedAt    DateTime?
   createdAt      DateTime   @default(now())
   updatedAt      DateTime   @updatedAt
-  categoryId     String?
-  authorId       String
-  deletedAt      DateTime?
+  categoryId      String?
+  authorId        String
+  deletedAt       DateTime?
+  submittedAt     DateTime?
+  reviewedAt      DateTime?
+  reviewerId      String?
+  rejectionReason String?
 
   author    User           @relation(fields: [authorId], references: [id])
+  reviewer  User?          @relation("PostReviewer", fields: [reviewerId], references: [id])
   category  Category?      @relation(fields: [categoryId], references: [id])
   revisions PostRevision[]
   tags      Tag[]          @relation("PostToTag")
@@ -863,6 +870,9 @@ enum MediaType {
 
 enum PostStatus {
   DRAFT
+  PENDING_REVIEW
+  CHANGES_REQUESTED
+  REJECTED
   PUBLISHED
   ARCHIVED
 }

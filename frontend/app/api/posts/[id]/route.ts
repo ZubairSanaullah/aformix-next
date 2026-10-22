@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { auth } from "@/auth";
-import { assertOwnerOrAdmin } from "@/lib/auth/authorization";
+import { assertBlogWriterOrAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 import { postSchema } from "@/lib/validations/post";
 import { generateSlug } from "@/lib/blog/slug";
@@ -18,17 +17,8 @@ export async function GET(
     { params }: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Unauthorized",
-                },
-                { status: 401 }
-            );
-        }
+        const { user, error: authError } = await assertBlogWriterOrAdmin();
+        if (authError) return authError;
 
         const { id } = await params;
 
@@ -62,10 +52,8 @@ export async function GET(
             );
         }
 
-        const { error } = await assertOwnerOrAdmin(
-            post.authorId,
-            session.user,
-            NextResponse.json(
+        if (user.role !== "ADMIN" && post.authorId !== user.id) {
+            return NextResponse.json(
                 {
                     success: false,
                     error: "You do not have permission to access this resource.",
@@ -73,11 +61,7 @@ export async function GET(
                 {
                     status: 403,
                 }
-            )
-        );
-
-        if (error) {
-            return error;
+            );
         }
 
         return NextResponse.json({
@@ -104,24 +88,14 @@ export async function PATCH(
     { params }: RouteContext
 ) {
     try {
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Unauthorized",
-                },
-                { status: 401 }
-            );
-        }
+        const { user, error: authError } = await assertBlogWriterOrAdmin();
+        if (authError) return authError;
 
         const { id } = await params;
 
         const existingPost = await prisma.post.findUnique({
             where: { id },
         });
-
 
         if (!existingPost) {
             return NextResponse.json(
@@ -133,22 +107,64 @@ export async function PATCH(
             );
         }
 
-        const { error } = await assertOwnerOrAdmin(
-            existingPost.authorId,
-            session.user,
-            NextResponse.json(
+        if (existingPost.deletedAt) {
+            return NextResponse.json(
                 {
                     success: false,
-                    message: "Forbidden",
+                    message: "This post is in Trash and cannot be edited.",
                 },
-                {
-                    status: 403,
-                }
-            )
-        );
+                { status: 410 }
+            );
+        }
 
-        if (error) {
-            return error;
+        if (user.role !== "ADMIN") {
+            if (existingPost.authorId !== user.id) {
+                return NextResponse.json(
+                    {
+                        success: false,
+                        message: "Forbidden",
+                    },
+                    {
+                        status: 403,
+                    }
+                );
+            }
+
+            if (existingPost.status === "PENDING_REVIEW") {
+                return NextResponse.json(
+                    {
+                        success: false,
+                        message: "Posts pending review cannot be edited. Please wait for an admin review decision.",
+                    },
+                    {
+                        status: 403,
+                    }
+                );
+            }
+
+            if (existingPost.status === "PUBLISHED") {
+                return NextResponse.json(
+                    {
+                        success: false,
+                        message: "Published posts cannot be modified directly by blog writers.",
+                    },
+                    {
+                        status: 403,
+                    }
+                );
+            }
+
+            if (!["DRAFT", "CHANGES_REQUESTED", "REJECTED"].includes(existingPost.status)) {
+                return NextResponse.json(
+                    {
+                        success: false,
+                        message: "Forbidden: Post in current status cannot be edited.",
+                    },
+                    {
+                        status: 403,
+                    }
+                );
+            }
         }
 
         const body = await request.json();
@@ -291,20 +307,8 @@ export async function DELETE(
     { params }: RouteContext
 ) {
     try {
-
-        const session = await auth();
-
-        if (!session?.user?.id) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Unauthorized",
-                },
-                {
-                    status: 401,
-                }
-            );
-        }
+        const { user, error: authError } = await assertBlogWriterOrAdmin();
+        if (authError) return authError;
 
         const { id } = await params;
 
@@ -326,10 +330,8 @@ export async function DELETE(
             );
         }
 
-        const { error } = await assertOwnerOrAdmin(
-            existingPost.authorId,
-            session.user,
-            NextResponse.json(
+        if (user.role !== "ADMIN" && existingPost.authorId !== user.id) {
+            return NextResponse.json(
                 {
                     success: false,
                     message: "Forbidden",
@@ -337,11 +339,29 @@ export async function DELETE(
                 {
                     status: 403,
                 }
-            )
-        );
+            );
+        }
 
-        if (error) {
-            return error;
+        if (existingPost.deletedAt) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Post is already in Trash.",
+                },
+                { status: 400 }
+            );
+        }
+
+        if (user.role !== "ADMIN") {
+            if (existingPost.status === "PUBLISHED" || existingPost.status === "PENDING_REVIEW") {
+                return NextResponse.json(
+                    {
+                        success: false,
+                        message: `Forbidden: Cannot delete a post that is ${existingPost.status === "PUBLISHED" ? "published" : "pending review"}.`,
+                    },
+                    { status: 403 }
+                );
+            }
         }
 
         await prisma.post.update({

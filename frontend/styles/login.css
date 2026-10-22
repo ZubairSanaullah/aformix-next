@@ -191,12 +191,14 @@
 
 .login-orbit-mobile .login-orbit-img {
   width: 160px;
+  height: auto;
   animation: login-orbit-float 6s ease-in-out infinite;
 }
 
 @media (min-width: 480px) and (max-width: 1023px) {
   .login-orbit-mobile .login-orbit-img {
     width: 200px;
+    height: auto;
   }
 }
 

@@ -16,7 +16,9 @@ export const createReviewSchema = z.object({
     .trim()
     .max(100, "Title cannot exceed 100 characters")
     .optional()
-    .nullable(),
+    .nullable()
+    .or(z.literal(""))
+    .transform((val) => (val && val.trim().length > 0 ? val.trim() : undefined)),
   content: z
     .string()
     .trim()
@@ -27,7 +29,10 @@ export const createReviewSchema = z.object({
     .trim()
     .min(2, "Name must be at least 2 characters")
     .max(50, "Name cannot exceed 50 characters")
-    .optional(),
+    .optional()
+    .nullable()
+    .or(z.literal(""))
+    .transform((val) => (val && val.trim().length > 0 ? val.trim() : undefined)),
 });
 
 export const updateReviewStatusSchema = z.object({

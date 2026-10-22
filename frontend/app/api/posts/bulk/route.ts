@@ -5,7 +5,7 @@ import { PostStatus } from "@prisma/client";
 
 export async function POST(request: Request) {
     try {
-        const { error } = await assertAdmin();
+        const { user, error } = await assertAdmin();
         if (error) return error;
 
         const { ids, action } = await request.json();
@@ -20,27 +20,32 @@ export async function POST(request: Request) {
             );
         }
 
+        let affectedCount = 0;
+
         switch (action) {
-            case "publish":
-                await prisma.post.updateMany({
+            case "publish": {
+                const result = await prisma.post.updateMany({
                     where: {
                         id: {
                             in: ids,
                         },
                         deletedAt: null,
-                        status: {
-                            not: PostStatus.PUBLISHED,
-                        },
+                        status: PostStatus.PENDING_REVIEW,
                     },
                     data: {
                         status: PostStatus.PUBLISHED,
                         publishedAt: new Date(),
+                        reviewedAt: new Date(),
+                        reviewerId: user.id,
+                        rejectionReason: null,
                     },
                 });
+                affectedCount = result.count;
                 break;
+            }
 
-            case "archive":
-                await prisma.post.updateMany({
+            case "archive": {
+                const result = await prisma.post.updateMany({
                     where: {
                         id: {
                             in: ids,
@@ -51,10 +56,12 @@ export async function POST(request: Request) {
                         status: PostStatus.ARCHIVED,
                     },
                 });
+                affectedCount = result.count;
                 break;
+            }
 
-            case "delete":
-                await prisma.post.updateMany({
+            case "delete": {
+                const result = await prisma.post.updateMany({
                     where: {
                         id: {
                             in: ids,
@@ -65,10 +72,12 @@ export async function POST(request: Request) {
                         deletedAt: new Date(),
                     },
                 });
+                affectedCount = result.count;
                 break;
+            }
 
-            case "restore":
-                await prisma.post.updateMany({
+            case "restore": {
+                const result = await prisma.post.updateMany({
                     where: {
                         id: {
                             in: ids,
@@ -81,10 +90,12 @@ export async function POST(request: Request) {
                         deletedAt: null,
                     },
                 });
+                affectedCount = result.count;
                 break;
+            }
 
-            case "permanentDelete":
-                await prisma.post.deleteMany({
+            case "permanentDelete": {
+                const result = await prisma.post.deleteMany({
                     where: {
                         id: {
                             in: ids,
@@ -94,7 +105,9 @@ export async function POST(request: Request) {
                         },
                     },
                 });
+                affectedCount = result.count;
                 break;
+            }
 
             default:
                 return NextResponse.json(
@@ -108,7 +121,8 @@ export async function POST(request: Request) {
 
         return NextResponse.json({
             success: true,
-            message: "Bulk action completed successfully.",
+            message: `Bulk action completed successfully. Processed ${affectedCount} post(s).`,
+            count: affectedCount,
         });
     } catch (error) {
         console.error("[POST_BULK]", error);

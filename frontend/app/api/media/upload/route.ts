@@ -3,7 +3,7 @@ import crypto from "crypto";
 import sharp from "sharp";
 import { NextResponse } from "next/server";
 
-import { assertAdmin } from "@/lib/auth/authorization";
+import { assertBlogWriterOrAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
@@ -12,7 +12,7 @@ import { getMediaType } from "@/lib/media";
 
 export async function POST(request: Request) {
     try {
-        const { user, error: authError } = await assertAdmin();
+        const { user, error: authError } = await assertBlogWriterOrAdmin();
         if (authError) return authError;
 
         const formData = await request.formData();

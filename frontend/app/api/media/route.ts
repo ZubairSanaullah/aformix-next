@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { assertAdmin } from "@/lib/auth/authorization";
+import { assertBlogWriterOrAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
 import { MediaType, Prisma } from "@prisma/client";
 
 export async function GET(request: Request) {
     try {
-        const { user, error } = await assertAdmin();
+        const { user, error } = await assertBlogWriterOrAdmin();
         if (error) return error;
 
         const { searchParams } = new URL(request.url);
@@ -33,7 +33,7 @@ export async function GET(request: Request) {
          *
          * Non-admin users can only see media that they uploaded.
          */
-        const isAdmin = Boolean(user);
+        const isAdmin = user.role === "ADMIN";
 
         const where: Prisma.MediaWhereInput = {
             ...(!isAdmin
