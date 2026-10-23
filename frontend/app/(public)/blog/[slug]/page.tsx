@@ -8,6 +8,7 @@ import { ArrowLeft, Clock, Calendar, Tag as TagIcon } from "lucide-react";
 import { generateSEO } from "@/lib/seo";
 import { getPublishedBlogPostBySlug } from "@/lib/services/public-blog";
 import { sanitizeBlogContent } from "@/lib/blog/sanitize";
+import { getFeaturedImageAlt } from "@/lib/blog/featured-image-alt";
 import ShareButton from "@/components/blog/ShareButton";
 import { SITE_NAME, SITE_URL } from "@/constants/seo";
 
@@ -46,7 +47,7 @@ export async function generateMetadata({
             `Read ${article.title} on Aformix. Insights into software architecture, SaaS, and product engineering.`,
         path: `/blog/${article.slug}`,
         image: article.featuredImage || undefined,
-        imageAlt: article.title,
+        imageAlt: getFeaturedImageAlt(article.slug, article.title),
         noIndex: false,
         follow: true,
         keywords: [
@@ -187,7 +188,7 @@ export default async function BlogPostPage({ params }: ArticlePageProps) {
                         <div className="mb-12 rounded-2xl sm:rounded-3xl overflow-hidden h-72 sm:h-96 md:h-[460px] relative bg-slate-100 dark:bg-slate-800 border border-[var(--color-border)] shadow-md">
                             <Image
                                 src={article.featuredImage}
-                                alt={article.title}
+                                alt={getFeaturedImageAlt(article.slug, article.title)}
                                 fill
                                 sizes="(max-width: 1024px) 100vw, 896px"
                                 className="w-full h-full object-cover"

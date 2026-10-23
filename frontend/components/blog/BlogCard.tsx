@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Share2, Heart, BookmarkPlus, Clock, ArrowUpRight } from 'lucide-react';
 import type { BlogArticle } from '@/constants/blogData';
+import { getFeaturedImageAlt } from '@/lib/blog/featured-image-alt';
 
 interface BlogCardProps {
   article: BlogArticle;
@@ -62,7 +63,7 @@ export default function BlogCard({
         >
           <Image
             src={article.image}
-            alt={article.title}
+            alt={getFeaturedImageAlt(article.slug, article.title)}
             fill
             sizes="(max-width: 640px) 100vw, 200px"
             className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -153,7 +154,7 @@ export default function BlogCard({
           >
             <Image
               src={article.image}
-              alt={article.title}
+              alt={getFeaturedImageAlt(article.slug, article.title)}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-cover group-hover:scale-105 transition-transform duration-500"

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Clock, ArrowUpRight } from 'lucide-react';
 import type { BlogArticle } from '@/constants/blogData';
 import { BLOG_ARTICLES } from '@/constants/blogData';
+import { getFeaturedImageAlt } from '@/lib/blog/featured-image-alt';
 import Divider from '@/components/Divider';
 
 interface FeaturedArticlesProps {
@@ -154,7 +155,7 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({
                   >
                     <Image
                       src={article.image}
-                      alt={article.title}
+                      alt={getFeaturedImageAlt(article.slug, article.title)}
                       fill
                       sizes="(max-width: 1024px) 100vw, 40vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
