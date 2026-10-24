@@ -111,7 +111,7 @@ export default async function BlogPostPage({ params }: ArticlePageProps) {
             <main className="bg-[var(--color-bg)] text-[var(--color-text)] min-h-screen pt-28 pb-20">
                 <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
                     {/* Back Link */}
-                    <div className="mb-8">
+                    <div className="mt-6 sm:mt-8 mb-8">
                         <Link
                             href="/blog"
                             className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--color-text-muted)] hover:text-[#009FA8] transition-colors group"

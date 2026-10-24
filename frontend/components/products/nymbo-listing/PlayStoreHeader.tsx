@@ -96,7 +96,7 @@ export default function PlayStoreHeader({ onCalendarDownload }: PlayStoreHeaderP
               {NYMBO_IDENTITY.statusLabel}
             </span>
             <span className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#3C5B4E]/10 dark:bg-[#3C5B4E]/25 text-[#3C5B4E] dark:text-[#9EC4AF] border border-[#3C5B4E]/30 font-bold">
-              Private Beta: 26 Oct
+              Private Beta: 2 Nov
             </span>
           </div>
 
@@ -129,13 +129,13 @@ export default function PlayStoreHeader({ onCalendarDownload }: PlayStoreHeaderP
             {/* Direct APK Download (Truthful Pre-release State) */}
             <div
               className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold bg-[#171613]/5 dark:bg-white/10 text-[#171613]/60 dark:text-[#F7F3E8]/60 border border-[#171613]/10 dark:border-white/10 select-none cursor-default"
-              title="Official Android APK release is scheduled for Wednesday, 28 October 2026"
-              aria-label="Direct APK download coming soon for Android on 28 October 2026"
+              title="Official Android APK release is scheduled for Wednesday, 4 November 2026"
+              aria-label="Direct APK download coming soon for Android on 4 November 2026"
             >
               <Download size={16} className="opacity-50" />
               <span>APK Coming Soon</span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#3C5B4E]/15 text-[#3C5B4E] dark:text-[#9EC4AF] font-bold">
-                28 Oct
+                4 Nov
               </span>
             </div>
 
@@ -144,7 +144,7 @@ export default function PlayStoreHeader({ onCalendarDownload }: PlayStoreHeaderP
               download="nymbo-launch.ics"
               onClick={handleCalendarClick}
               className="nymbo-btn-calendar !py-3 !px-6 text-sm font-bold shadow-lg hover:shadow-xl group"
-              aria-label="Add NYMBO public launch date to calendar (Wednesday, 28 October 2026)"
+              aria-label="Add NYMBO public launch date to calendar (Wednesday, 4 November 2026)"
             >
               <CalendarPlus size={16} className="transition-transform group-hover:scale-110" />
               <span>Add to calendar</span>

@@ -53,7 +53,7 @@ export default async function Image() {
               opacity: 0.7,
             }}
           >
-            Private Beta 26 Oct
+            Private Beta 2 Nov
           </div>
         </div>
 
@@ -119,7 +119,7 @@ export default async function Image() {
               textTransform: "uppercase",
             }}
           >
-            Public Launch · 28 October 2026
+            Public Launch · 4 November 2026
           </div>
           <div
             style={{

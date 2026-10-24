@@ -95,12 +95,12 @@ export const productsData: Record<string, Product> = {
     slug: "nymbo",
     category: "mobile-apps",
     status: "in-development",
-    statusLabel: "Coming Soon · 28 Oct",
+    statusLabel: "Coming Soon · 4 Nov",
     tagline: "Your household, in sync.",
     summary:
-      "Household commitments app for Android launching October 2026. Bringing together recurring bills, renewals, important dates, and shared routines.",
+      "Household commitments app for Android launching November 2026. Bringing together recurring bills, renewals, important dates, and shared routines.",
     description:
-      "NYMBO brings together recurring bills, renewals, important dates, shared tasks, and household coordination in one calm, dependable place. Private beta Monday, 26 October 2026. Public launch Wednesday, 28 October 2026.",
+      "NYMBO brings together recurring bills, renewals, important dates, shared tasks, and household coordination in one calm, dependable place. Private beta Monday, 2 November 2026. Public launch Wednesday, 4 November 2026.",
     iconName: "Smartphone",
     logo: "/products/nymbo.png",
     conceptImage: "/products/Elia-1.png",
@@ -110,7 +110,7 @@ export const productsData: Record<string, Product> = {
     seo: {
       title: "NYMBO | Household Commitments App for Android | Aformix",
       description:
-        "NYMBO brings together recurring bills, renewals, important dates, shared tasks, and household coordination in one calm, dependable place. Android launch 28 October 2026.",
+        "NYMBO brings together recurring bills, renewals, important dates, shared tasks, and household coordination in one calm, dependable place. Android launch 4 November 2026.",
       keywords: [
         "NYMBO",
         "Household Commitments App",
@@ -121,7 +121,7 @@ export const productsData: Record<string, Product> = {
       ],
     },
     highlights: [
-      "Android app launching 28 October 2026 (Private beta 26 October)",
+      "Android app launching 4 November 2026 (Private beta 2 November)",
       "Recurring bills, renewals, and domestic commitments in sync",
       "Shared household visibility without noisy group chats or clutter",
     ],
@@ -154,9 +154,9 @@ export const productsData: Record<string, Product> = {
     ],
     appInfo: {
       platformTarget: "Android",
-      accessType: "Private Beta 26 Oct · Public Launch 28 Oct",
+      accessType: "Private Beta 2 Nov · Public Launch 4 Nov",
       status: "Coming Soon",
-      availability: "Launching 28 October 2026",
+      availability: "Launching 4 November 2026",
     },
   },
 };

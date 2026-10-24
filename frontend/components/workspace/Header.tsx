@@ -4,7 +4,6 @@ import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 import {
-  Bell,
   Menu,
   Moon,
   Monitor,
@@ -16,6 +15,7 @@ import {
 
 import LogoutButton from "@/components/auth/LogoutButton";
 import { useTheme } from "@/contexts/ThemeContext";
+import NotificationDropdown from "@/components/workspace/NotificationDropdown";
 
 interface HeaderProps {
   onMenuClick?: () => void;
@@ -38,8 +38,6 @@ export default function Header({
   const router = useRouter();
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [showNotifications, setShowNotifications] = useState(false);
-  const notificationRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -50,16 +48,6 @@ export default function Header({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (notificationRef.current && !notificationRef.current.contains(event.target as Node)) {
-        setShowNotifications(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -218,44 +206,7 @@ export default function Header({
         </form>
 
         {/* Notifications */}
-        <div className="relative" ref={notificationRef}>
-          <button
-            type="button"
-            onClick={() => setShowNotifications(!showNotifications)}
-            aria-label="Notifications"
-            aria-expanded={showNotifications}
-            aria-haspopup="dialog"
-            className="
-                          relative
-                          rounded-lg
-                          p-2
-                          text-[var(--workspace-text-muted)]
-                          transition-colors
-                          hover:bg-[var(--workspace-background)]
-                          hover:text-[var(--workspace-text)]
-                          focus-visible:outline-none
-                          focus-visible:ring-2
-                          focus-visible:ring-[var(--workspace-primary)]
-                      "
-          >
-            <Bell className="h-[16px] w-[16px]" />
-            <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[var(--workspace-primary)] ring-2 ring-[var(--workspace-surface)]" />
-          </button>
-
-          {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 rounded-lg border border-[var(--workspace-border)] bg-[var(--workspace-surface)] shadow-lg z-50">
-              <div className="p-4 border-b border-[var(--workspace-border)] flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-[var(--workspace-text)]">Notifications</h3>
-                <span className="text-xs text-[var(--workspace-primary)] cursor-pointer hover:underline">Mark all as read</span>
-              </div>
-              <div className="p-4 flex flex-col items-center justify-center text-center space-y-2 min-h-[150px]">
-                <Bell className="h-8 w-8 text-[var(--workspace-text-subtle)]" />
-                <p className="text-sm font-medium text-[var(--workspace-text)]">No new notifications</p>
-                <p className="text-xs text-[var(--workspace-text-muted)]">We'll let you know when something arrives.</p>
-              </div>
-            </div>
-          )}
-        </div>
+        <NotificationDropdown />
 
         {/* Theme toggle */}
         <button

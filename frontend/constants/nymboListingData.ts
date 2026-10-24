@@ -15,8 +15,8 @@ export const NYMBO_IDENTITY: NymboAppIdentity = {
   categories: ['House & Home', 'Family Organizer', 'Productivity'],
   statusLabel: 'Pre-release · In Development',
   releaseSchedule: {
-    privateBeta: 'Monday, 26 October 2026',
-    publicLaunch: 'Wednesday, 28 October 2026',
+    privateBeta: 'Monday, 2 November 2026',
+    publicLaunch: 'Wednesday, 4 November 2026',
   },
 };
 
@@ -26,7 +26,7 @@ export const NYMBO_HONEST_STATS: NymboListingStats = {
   reviewCountDisplay: '0',
   reviewSubtext: '0 public reviews',
   downloadsDisplay: 'Pre-release',
-  downloadsSubtext: 'Launch: 28 Oct 2026',
+  downloadsSubtext: 'Launch: 4 Nov 2026',
   contentRatingDisplay: 'Pending',
   contentRatingSubtext: 'Content rating pending',
   compatibilityDisplay: 'Android',
@@ -103,8 +103,8 @@ export const NYMBO_VERIFIED_FEATURES: NymboFeature[] = [
 export const NYMBO_VERIFIED_SPECS: NymboTechSpec[] = [
   { label: 'Platform', value: 'Android (In Development)', verified: true },
   { label: 'Target Compatibility', value: 'Android 10.0+ (Planned target, subject to build validation)', verified: false },
-  { label: 'Private Beta Date', value: 'Monday, 26 October 2026', verified: true },
-  { label: 'Public Launch Date', value: 'Wednesday, 28 October 2026', verified: true },
+  { label: 'Private Beta Date', value: 'Monday, 2 November 2026', verified: true },
+  { label: 'Public Launch Date', value: 'Wednesday, 4 November 2026', verified: true },
   { label: 'Developer', value: 'Aformix Inc.', verified: true },
   { label: 'Distribution Formats', value: 'Approved Android APK & Google Play (Planned)', verified: true },
   { label: 'Category', value: 'House & Home / Productivity', verified: true },
@@ -115,7 +115,7 @@ export const NYMBO_FAQS: NymboFaqItem[] = [
   {
     question: 'When will NYMBO be available for Android?',
     answer:
-      'Private beta testing begins Monday, 26 October 2026 for early households. The public Android release is scheduled for Wednesday, 28 October 2026.',
+      'Private beta testing begins Monday, 2 November 2026 for early households. The public Android release is scheduled for Wednesday, 4 November 2026.',
   },
   {
     question: 'What is NYMBO designed for?',
@@ -130,7 +130,7 @@ export const NYMBO_FAQS: NymboFaqItem[] = [
   {
     question: 'How can I save the launch date to my calendar?',
     answer:
-      'Use the "Add launch date to calendar" button on this listing to download the official all-day calendar invitation (.ics file) for Wednesday, 28 October 2026.',
+      'Use the "Add launch date to calendar" button on this listing to download the official all-day calendar invitation (.ics file) for Wednesday, 4 November 2026.',
   },
   {
     question: 'How do I participate in early household testing?',

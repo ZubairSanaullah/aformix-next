@@ -125,7 +125,7 @@ export default function NymboTeaserExperience({
         {/* Status Pill */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-mono font-bold tracking-wider uppercase bg-white/[0.05] border border-white/10 text-white/80 mb-4 sm:mb-5">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>Coming October 2026 · Android</span>
+          <span>Coming November 2026 · Android</span>
         </div>
 
         {/* Brand Headline */}
@@ -141,11 +141,11 @@ export default function NymboTeaserExperience({
         {/* Launch Schedule Dock */}
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-7 sm:mb-8 text-xs font-mono">
           <span className="px-3.5 py-1 rounded-full bg-[#3C5B4E]/25 text-[#9EC4AF] border border-[#3C5B4E]/40 font-bold">
-            Private Beta: 26 Oct 2026
+            Private Beta: 2 Nov 2026
           </span>
           <span className="text-white/30 hidden sm:inline">•</span>
           <span className="px-3.5 py-1 rounded-full bg-[#4A2E4F]/35 text-[#DDB5D7] border border-[#4A2E4F]/50 font-bold">
-            Public Launch: 28 Oct 2026
+            Public Launch: 4 Nov 2026
           </span>
         </div>
 
@@ -156,13 +156,13 @@ export default function NymboTeaserExperience({
             download="nymbo-launch.ics"
             onClick={() => handleCalendarClick('teaser')}
             className="nymbo-btn-calendar !py-3.5 !px-8 text-sm sm:text-base font-bold shadow-[0_8px_32px_rgba(74,46,79,0.55)] hover:shadow-[0_12px_40px_rgba(60,91,78,0.65)] group"
-            aria-label="Add NYMBO public launch date to calendar (Wednesday, 28 October 2026)"
+            aria-label="Add NYMBO public launch date to calendar (Wednesday, 4 November 2026)"
           >
             <CalendarPlus size={18} className="transition-transform group-hover:scale-110" />
             <span>Add launch date to calendar</span>
           </a>
           <span className="text-[11px] sm:text-xs font-mono text-white/50">
-            Wednesday, 28 October 2026 · Android
+            Wednesday, 4 November 2026 · Android
           </span>
         </div>
 
