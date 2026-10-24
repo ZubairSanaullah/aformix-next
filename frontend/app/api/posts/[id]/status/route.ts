@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 
 import { assertBlogWriterOrAdmin } from "@/lib/auth/authorization";
 import { prisma } from "@/lib/prisma";
+import { persistBlogSubmissionEvent, processNotificationOutbox } from "@/lib/services/domain-events";
+
 
 interface RouteContext {
     params: Promise<{
@@ -274,33 +276,98 @@ export async function PATCH(
             }
         }
 
-        // Guarded conditional update preventing TOCTOU races
-        const updateResult = await prisma.post.updateMany({
-            where: {
-                id,
-                status: post.status,
-                deletedAt: null,
-            },
-            data: updateData,
-        });
+        let updatedPost: any = null;
 
-        if (updateResult.count === 0) {
-            return NextResponse.json(
-                {
-                    success: false,
-                    message: "Conflict: The post was concurrently modified or removed.",
-                },
-                {
-                    status: 409,
+        if (targetStatus === "PENDING_REVIEW") {
+            const submissionTimestamp = updateData.submittedAt ?? new Date();
+            const eventId = `blog_sub_${id}_${submissionTimestamp.getTime()}`;
+
+            const runTx = async (tx: any) => {
+                // Guarded conditional update preventing TOCTOU races
+                const updateResult = await tx.post.updateMany({
+                    where: {
+                        id,
+                        status: post.status,
+                        deletedAt: null,
+                    },
+                    data: updateData,
+                });
+
+                if (updateResult.count === 0) {
+                    return { conflict: true, post: null };
                 }
-            );
-        }
 
-        const updatedPost = await prisma.post.findUnique({
-            where: {
-                id,
-            },
-        });
+                const postRecord = await tx.post.findUnique({
+                    where: { id },
+                });
+
+                if (!postRecord) {
+                    return { conflict: true, post: null };
+                }
+
+                // Atomically persist in-app notifications and email outbox delivery records
+                await persistBlogSubmissionEvent(tx, {
+                    id: postRecord.id,
+                    eventId,
+                    title: postRecord.title,
+                    slug: postRecord.slug,
+                    authorId: postRecord.authorId,
+                    authorName: user.name || "Aformix Writer",
+                    submittedAt: submissionTimestamp,
+                });
+
+                return { conflict: false, post: postRecord };
+            };
+
+            const txResult = typeof prisma.$transaction === "function"
+                ? await prisma.$transaction(runTx)
+                : await runTx(prisma);
+
+            if (txResult.conflict || !txResult.post) {
+                return NextResponse.json(
+                    {
+                        success: false,
+                        message: "Conflict: The post was concurrently modified or removed.",
+                    },
+                    { status: 409 }
+                );
+            }
+
+            updatedPost = txResult.post;
+
+            // Trigger asynchronous outbox processing in background without blocking response
+            processNotificationOutbox({ batchSize: 5 }).catch((outboxErr) => {
+                console.error("[OUTBOX_TRIGGER_ASYNC_ERROR]", outboxErr);
+            });
+        } else {
+            // Guarded conditional update preventing TOCTOU races
+            const updateResult = await prisma.post.updateMany({
+                where: {
+                    id,
+                    status: post.status,
+                    deletedAt: null,
+                },
+                data: updateData,
+            });
+
+            if (updateResult.count === 0) {
+                return NextResponse.json(
+                    {
+                        success: false,
+                        message: "Conflict: The post was concurrently modified or removed.",
+                    },
+                    {
+                        status: 409,
+                    }
+                );
+            }
+
+            updatedPost = await prisma.post.findUnique({
+                where: {
+                    id,
+                },
+            });
+        }
 
         return NextResponse.json({
             success: true,

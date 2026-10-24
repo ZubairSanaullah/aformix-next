@@ -42,6 +42,8 @@ model User {
   passwordResetTokens    PasswordResetToken[]
   media                  Media[]
   productReviews         ProductReview[]
+  notifications          Notification[]
+  notificationDeliveries NotificationDelivery[]
 }
 
 model UserSettings {
@@ -1112,4 +1114,73 @@ model ProductReview {
   @@index([productId, status, createdAt])
   @@index([userId])
   @@index([clientIp, productId, createdAt])
+}
+
+enum NotificationType {
+  BLOG_SUBMISSION
+  BLOG_DECISION
+  PRODUCT_REVIEW_PENDING
+  SYSTEM
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  eventId   String?
+  type      NotificationType
+  title     String
+  message   String           @db.Text
+  link      String?
+  read      Boolean          @default(false)
+  readAt    DateTime?
+  metadata  Json?
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, eventId])
+  @@index([userId, createdAt])
+  @@index([userId, read, createdAt])
+}
+
+enum DeliveryChannel {
+  EMAIL
+  IN_APP
+}
+
+enum DeliveryStatus {
+  PENDING
+  PROCESSING
+  DELIVERED
+  FAILED
+}
+
+model NotificationDelivery {
+  id             String          @id @default(cuid())
+  eventId        String
+  eventType      NotificationType
+  entityId       String
+  channel        DeliveryChannel @default(EMAIL)
+  recipientEmail String
+  recipientName  String?
+  userId         String?
+  subject        String
+  payload        Json
+  status         DeliveryStatus  @default(PENDING)
+  attempts       Int             @default(0)
+  maxAttempts    Int             @default(5)
+  lastError      String?         @db.Text
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  lastAttemptAt  DateTime?
+  deliveredAt    DateTime?
+  nextRetryAt    DateTime?
+  lockedAt       DateTime?
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@unique([eventId, recipientEmail, channel])
+  @@index([status, nextRetryAt])
+  @@index([entityId, eventType])
+  @@index([createdAt])
 }

@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
 import { createReviewSchema } from "@/lib/validations/reviews";
 import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
+import { persistProductReviewEvent, processNotificationOutbox } from "@/lib/services/domain-events";
+
 
 interface RouteParams {
   params: Promise<{
@@ -226,29 +228,54 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     const status = "PENDING" as const;
     const userAgent = request.headers.get("user-agent") || null;
 
-    const newReview = await prisma.productReview.create({
-      data: {
-        productId: normalizedProduct,
-        userId,
-        authorName,
-        authorEmail,
-        rating,
-        title: title || null,
-        content,
-        status,
-        clientIp,
-        userAgent,
-      },
-      select: {
-        id: true,
-        productId: true,
-        authorName: true,
-        rating: true,
-        title: true,
-        content: true,
-        status: true,
-        createdAt: true,
-      },
+    const runTx = async (tx: any) => {
+      const createdReview = await tx.productReview.create({
+        data: {
+          productId: normalizedProduct,
+          userId,
+          authorName,
+          authorEmail,
+          rating,
+          title: title || null,
+          content,
+          status,
+          clientIp,
+          userAgent,
+        },
+        select: {
+          id: true,
+          productId: true,
+          authorName: true,
+          rating: true,
+          title: true,
+          content: true,
+          status: true,
+          createdAt: true,
+        },
+      });
+
+      // Atomically persist in-app notifications and email outbox delivery records
+      await persistProductReviewEvent(tx, {
+        id: createdReview.id,
+        productId: createdReview.productId,
+        authorName: createdReview.authorName,
+        rating: createdReview.rating,
+        title: createdReview.title,
+        content: createdReview.content,
+        submittedAt: createdReview.createdAt,
+      });
+
+      return createdReview;
+    };
+
+    const newReview = typeof prisma.$transaction === "function"
+      ? await prisma.$transaction(runTx)
+      : await runTx(prisma);
+
+    // Email delivery is asynchronous through outbox processor;
+    // Trigger outbox processor in background without blocking customer response
+    processNotificationOutbox({ batchSize: 5 }).catch((eventErr) => {
+      console.error("[OUTBOX_TRIGGER_ASYNC_ERROR]", eventErr);
     });
 
     return NextResponse.json(
