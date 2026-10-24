@@ -260,18 +260,14 @@ describe("Phase 3.2 — Public Blog Database Integration", () => {
             ]);
         });
 
-        it("sets noIndex and noFollow when article is not found", async () => {
+        it("throws notFound when article is not found to return a real 404", async () => {
             vi.mocked(prisma.post.findFirst).mockResolvedValueOnce(null);
 
-            const metadata = await generateSlugMetadata({
-                params: Promise.resolve({ slug: "unknown-article" }),
-            });
-
-            expect(metadata.title).toBe("Article Not Found | Aformix");
-            expect(metadata.robots).toEqual({
-                index: false,
-                follow: false,
-            });
+            await expect(
+                generateSlugMetadata({
+                    params: Promise.resolve({ slug: "unknown-article" }),
+                })
+            ).rejects.toThrow();
         });
     });
 

@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 
-import { getArticleBySlug } from "@/lib/services/knowledge-articles";
+import { getArticleBySlug, KnowledgeArticleServiceError } from "@/lib/services/knowledge-articles";
 import { sanitizeArticleHtml } from "@/lib/kb/sanitize";
 import { getSiteUrl } from "@/lib/kb/site";
 import {
@@ -32,22 +32,32 @@ function formatDate(date: string | Date | null) {
 }
 
 async function getPublicArticle(articleSlug: string) {
-    const article = await getArticleBySlug(articleSlug);
+    try {
+        const article = await getArticleBySlug(articleSlug);
 
-    // Anonymous visitors only ever see published, public, non-deleted
-    // content — anything else is treated as not found, same as a slug
-    // that doesn't exist. This is the entire access-control check for
-    // this route.
-    if (
-        !article ||
-        article.deletedAt ||
-        article.status !== "PUBLISHED" ||
-        article.visibility !== "PUBLIC"
-    ) {
-        return null;
+        // Anonymous visitors only ever see published, public, non-deleted
+        // content — anything else is treated as not found, same as a slug
+        // that doesn't exist. This is the entire access-control check for
+        // this route.
+        if (
+            !article ||
+            article.deletedAt ||
+            article.status !== "PUBLISHED" ||
+            article.visibility !== "PUBLIC"
+        ) {
+            return null;
+        }
+
+        return article;
+    } catch (error) {
+        if (
+            error instanceof KnowledgeArticleServiceError &&
+            error.status === 404
+        ) {
+            return null;
+        }
+        throw error;
     }
-
-    return article;
 }
 
 export async function generateMetadata({
@@ -57,7 +67,7 @@ export async function generateMetadata({
     const article = await getPublicArticle(articleSlug);
 
     if (!article) {
-        return { title: "Article not found" };
+        notFound();
     }
 
     const siteUrl = getSiteUrl();

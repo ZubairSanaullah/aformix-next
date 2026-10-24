@@ -27,14 +27,7 @@ export async function generateMetadata({
     const article = await getPublishedBlogPostBySlug(slug);
 
     if (!article) {
-        return {
-            title: "Article Not Found | Aformix",
-            description: "The requested article does not exist or is no longer available.",
-            robots: {
-                index: false,
-                follow: false,
-            },
-        };
+        notFound();
     }
 
     const keywords = article.seoKeywords
