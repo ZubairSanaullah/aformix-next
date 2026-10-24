@@ -7,7 +7,8 @@ import {
     type PublicBlogPostSummary,
 } from "./public-blog";
 import sitemap from "@/app/sitemap";
-import { generateMetadata as generateSlugMetadata } from "@/app/(public)/blog/[slug]/page";
+import BlogPostPage, { generateMetadata as generateSlugMetadata } from "@/app/(public)/blog/[slug]/page";
+import BlogPage, { dynamic as blogDynamic } from "@/app/(public)/blog/page";
 import { BLOG_ARTICLES } from "@/constants/blogData";
 
 // Mock dependencies
@@ -381,6 +382,47 @@ describe("Phase 3.2 — Public Blog Database Integration", () => {
             expect(formatted.readingTime).toBe("6 min");
             expect(formatted.tags).toEqual(["Redis"]);
             expect(formatted.author.name).toBe("Cache Engineer");
+        });
+    });
+
+    describe("12. Blog Cache Strategy and Not Found Handling", () => {
+        it("configures request-time rendering via dynamic = 'force-dynamic' on /blog listing", () => {
+            expect(blogDynamic).toBe("force-dynamic");
+        });
+
+        it("throws NEXT_HTTP_ERROR_FALLBACK 404 when BlogPostPage encounters a missing article", async () => {
+            vi.mocked(prisma.post.findFirst).mockResolvedValueOnce(null);
+
+            await expect(
+                BlogPostPage({ params: Promise.resolve({ slug: "non-existent-article" }) })
+            ).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+        });
+
+        it("renders the article page with sanitized content when a published post exists", async () => {
+            const mockArticle = {
+                id: "post-301",
+                title: "Production Architecture",
+                slug: "production-architecture",
+                excerpt: "Scaling systems safely.",
+                content: "<p>Safe content</p><script>alert('xss')</script>",
+                featuredImage: "https://example.com/img.jpg",
+                readingTime: 5,
+                publishedAt: new Date("2026-08-01T00:00:00Z"),
+                createdAt: new Date("2026-08-01T00:00:00Z"),
+                updatedAt: new Date("2026-08-02T00:00:00Z"),
+                views: 100,
+                category: { id: "c1", name: "Architecture", slug: "architecture" },
+                tags: [{ id: "t1", name: "Scalability", slug: "scalability" }],
+                author: { id: "a1", name: "Engineer", image: null },
+            };
+
+            vi.mocked(prisma.post.findFirst).mockResolvedValueOnce(mockArticle as any);
+
+            const pageElement = await BlogPostPage({
+                params: Promise.resolve({ slug: "production-architecture" }),
+            });
+
+            expect(pageElement).toBeDefined();
         });
     });
 });

@@ -21,6 +21,7 @@ const GONE_410_SLUGS = [
 
 const nextConfig: NextConfig = {
   compress: true,
+  serverExternalPackages: ["isomorphic-dompurify"],
   experimental: {
     optimizePackageImports: [
       "lucide-react",

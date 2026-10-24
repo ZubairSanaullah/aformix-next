@@ -23,6 +23,8 @@ export const metadata: Metadata = generateSEO({
   ],
 });
 
+export const dynamic = "force-dynamic";
+
 export default async function BlogPage() {
   const { posts, error } = await getPublishedBlogPosts();
   const articles = posts.map(formatPostForBlogClient);
