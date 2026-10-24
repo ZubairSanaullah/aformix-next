@@ -7,7 +7,7 @@ import {
     type PublicBlogPostSummary,
 } from "./public-blog";
 import sitemap from "@/app/sitemap";
-import BlogPostPage, { generateMetadata as generateSlugMetadata } from "@/app/(public)/blog/[slug]/page";
+import BlogPostPage, { generateMetadata as generateSlugMetadata, dynamic as blogSlugDynamic } from "@/app/(public)/blog/[slug]/page";
 import BlogPage, { dynamic as blogDynamic } from "@/app/(public)/blog/page";
 import { BLOG_ARTICLES } from "@/constants/blogData";
 
@@ -386,8 +386,9 @@ describe("Phase 3.2 — Public Blog Database Integration", () => {
     });
 
     describe("12. Blog Cache Strategy and Not Found Handling", () => {
-        it("configures request-time rendering via dynamic = 'force-dynamic' on /blog listing", () => {
+        it("configures request-time rendering via dynamic = 'force-dynamic' on /blog listing and /blog/[slug]", () => {
             expect(blogDynamic).toBe("force-dynamic");
+            expect(blogSlugDynamic).toBe("force-dynamic");
         });
 
         it("throws NEXT_HTTP_ERROR_FALLBACK 404 when BlogPostPage encounters a missing article", async () => {
@@ -424,5 +425,13 @@ describe("Phase 3.2 — Public Blog Database Integration", () => {
 
             expect(pageElement).toBeDefined();
         });
+
+        it("verifies canonical blog article path formatting", () => {
+            const article = BLOG_ARTICLES[0];
+            expect(article.slug).toBeDefined();
+            const canonicalPath = `/blog/${article.slug}`;
+            expect(canonicalPath).toMatch(/^\/blog\/[a-z0-9-]+$/);
+        });
     });
 });
+

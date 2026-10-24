@@ -14,6 +14,8 @@ import { SITE_NAME, SITE_URL } from "@/constants/seo";
 
 import "@/components/workspace/editor/EditorStyles.css";
 
+export const dynamic = "force-dynamic";
+
 interface ArticlePageProps {
     params: Promise<{ slug: string }>;
 }
@@ -177,7 +179,7 @@ export default async function BlogPostPage({ params }: ArticlePageProps) {
 
                         {/* Excerpt Lead */}
                         {article.excerpt && (
-                            <p className="text-lg sm:text-xl my-6 leading-relaxed text-[var(--color-text)] font-medium">
+                            <p className="text-lg sm:text-xl my-6 leading-relaxed text-[var(--color-text-muted)] font-normal">
                                 {article.excerpt}
                             </p>
                         )}
@@ -185,7 +187,7 @@ export default async function BlogPostPage({ params }: ArticlePageProps) {
 
                     {/* Featured Image */}
                     {article.featuredImage && (
-                        <div className="mb-12 rounded-2xl sm:rounded-3xl overflow-hidden h-72 sm:h-96 md:h-[460px] relative bg-slate-100 dark:bg-slate-800 border border-[var(--color-border)] shadow-md">
+                        <div className="mb-12 rounded-2xl sm:rounded-3xl overflow-hidden h-72 sm:h-96 md:h-[460px] relative bg-[#0B0C38] dark:bg-[#07081A] border border-[var(--color-border)] shadow-md">
                             <Image
                                 src={article.featuredImage}
                                 alt={getFeaturedImageAlt(article.slug, article.title)}
@@ -196,6 +198,7 @@ export default async function BlogPostPage({ params }: ArticlePageProps) {
                             />
                         </div>
                     )}
+
 
                     {/* Article Body Content */}
                     <article className="prose dark:prose-invert max-w-none clear-both">

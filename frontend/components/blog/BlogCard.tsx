@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Share2, Heart, BookmarkPlus, Clock, ArrowUpRight } from 'lucide-react';
 import type { BlogArticle } from '@/constants/blogData';
 import { getFeaturedImageAlt } from '@/lib/blog/featured-image-alt';
@@ -18,6 +19,7 @@ export default function BlogCard({
   onArticleClick,
   variant = 'grid',
 }: BlogCardProps) {
+  const router = useRouter();
   const [isLiked, setIsLiked] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
 
@@ -38,9 +40,14 @@ export default function BlogCard({
     }
   };
 
-  const handleCardClick = () => {
+  const handleCardClick = (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest('button, a')) {
+      return;
+    }
     if (onArticleClick) {
       onArticleClick(article);
+    } else {
+      router.push(`/blog/${article.slug}`);
     }
   };
 
@@ -53,13 +60,10 @@ export default function BlogCard({
         {/* Thumbnail Image */}
         <Link
           href={`/blog/${article.slug}`}
-          onClick={(e) => {
-            if (onArticleClick) {
-              e.preventDefault();
-              onArticleClick(article);
-            }
+          onClick={() => {
+            if (onArticleClick) onArticleClick(article);
           }}
-          className="relative w-full sm:w-48 h-44 sm:h-auto flex-shrink-0 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 block"
+          className="relative w-full sm:w-48 h-44 sm:h-auto flex-shrink-0 rounded-xl overflow-hidden bg-[var(--color-surface-elevated)] block"
         >
           <Image
             src={article.image}
@@ -86,14 +90,11 @@ export default function BlogCard({
               <span>{article.publishDate}</span>
             </div>
 
-            <h3 className="text-lg sm:text-xl font-bold text-[var(--color-text)] group-hover:text-primary transition-colors line-clamp-2 leading-snug mb-2">
+            <h3 className="text-lg sm:text-xl font-bold text-[var(--color-text)] group-hover:text-[#009FA8] transition-colors line-clamp-2 leading-snug mb-2">
               <Link
                 href={`/blog/${article.slug}`}
-                onClick={(e) => {
-                  if (onArticleClick) {
-                    e.preventDefault();
-                    onArticleClick(article);
-                  }
+                onClick={() => {
+                  if (onArticleClick) onArticleClick(article);
                 }}
               >
                 {article.title}
@@ -117,11 +118,8 @@ export default function BlogCard({
 
             <Link
               href={`/blog/${article.slug}`}
-              onClick={(e) => {
-                if (onArticleClick) {
-                  e.preventDefault();
-                  onArticleClick(article);
-                }
+              onClick={() => {
+                if (onArticleClick) onArticleClick(article);
               }}
               className="inline-flex items-center gap-1 text-xs font-bold text-[#009FA8] uppercase tracking-wider group-hover:translate-x-1 transition-transform"
             >
@@ -141,14 +139,11 @@ export default function BlogCard({
     >
       <div>
         {/* Cover Image */}
-        <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+        <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-[var(--color-surface-elevated)]">
           <Link
             href={`/blog/${article.slug}`}
-            onClick={(e) => {
-              if (onArticleClick) {
-                e.preventDefault();
-                onArticleClick(article);
-              }
+            onClick={() => {
+              if (onArticleClick) onArticleClick(article);
             }}
             className="block w-full h-full"
           >
@@ -214,14 +209,11 @@ export default function BlogCard({
 
         {/* Card Body */}
         <div className="p-5 sm:p-6">
-          <h3 className="font-bold text-lg sm:text-xl text-[var(--color-text)] group-hover:text-primary transition-colors line-clamp-2 leading-snug mb-2.5">
+          <h3 className="font-bold text-lg sm:text-xl text-[var(--color-text)] group-hover:text-[#009FA8] transition-colors line-clamp-2 leading-snug mb-2.5">
             <Link
               href={`/blog/${article.slug}`}
-              onClick={(e) => {
-                if (onArticleClick) {
-                  e.preventDefault();
-                  onArticleClick(article);
-                }
+              onClick={() => {
+                if (onArticleClick) onArticleClick(article);
               }}
             >
               {article.title}
@@ -264,11 +256,8 @@ export default function BlogCard({
 
         <Link
           href={`/blog/${article.slug}`}
-          onClick={(e) => {
-            if (onArticleClick) {
-              e.preventDefault();
-              onArticleClick(article);
-            }
+          onClick={() => {
+            if (onArticleClick) onArticleClick(article);
           }}
           className="inline-flex items-center gap-1 font-bold text-[#009FA8] group-hover:translate-x-0.5 transition-transform text-xs"
         >
@@ -278,3 +267,4 @@ export default function BlogCard({
     </article>
   );
 }
+

@@ -3,6 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Clock, ArrowUpRight } from 'lucide-react';
 import type { BlogArticle } from '@/constants/blogData';
 import { BLOG_ARTICLES } from '@/constants/blogData';
@@ -18,6 +19,7 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({
   onArticleClick,
   articles,
 }) => {
+  const router = useRouter();
   const articleList = articles !== undefined ? articles : BLOG_ARTICLES;
   const featured = articleList.filter((a) => a.featured);
   const featuredMain = featured[0] || articleList[0];
@@ -27,6 +29,24 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({
       : articleList.filter((a) => a.id !== featuredMain?.id).slice(0, 2);
 
   if (!featuredMain) return null;
+
+  const handleLeadCardClick = (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest('button, a')) return;
+    if (onArticleClick) {
+      onArticleClick(featuredMain);
+    } else {
+      router.push(`/blog/${featuredMain.slug}`);
+    }
+  };
+
+  const handleSideCardClick = (article: BlogArticle, e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest('button, a')) return;
+    if (onArticleClick) {
+      onArticleClick(article);
+    } else {
+      router.push(`/blog/${article.slug}`);
+    }
+  };
 
   return (
     <section className="reveal section-padding relative w-full overflow-hidden" aria-labelledby="featured-stories-heading">
@@ -49,17 +69,14 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({
           {/* Large Lead Featured Article (Left 7 Cols) */}
           <div className="lg:col-span-7 flex">
             <article
-              onClick={() => onArticleClick && onArticleClick(featuredMain)}
+              onClick={handleLeadCardClick}
               className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--color-border)] shadow-xl hover:shadow-2xl transition-all duration-300 group cursor-pointer flex flex-col justify-end min-h-[480px] sm:min-h-[560px]"
             >
               {/* Background Cover Image */}
               <Link
                 href={`/blog/${featuredMain.slug}`}
-                onClick={(e) => {
-                  if (onArticleClick) {
-                    e.preventDefault();
-                    onArticleClick(featuredMain);
-                  }
+                onClick={() => {
+                  if (onArticleClick) onArticleClick(featuredMain);
                 }}
                 className="absolute inset-0 block"
               >
@@ -71,7 +88,7 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                   priority
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#11134D] via-[#11134D]/75 to-transparent opacity-95" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C38] via-[#0B0C38]/70 to-transparent" />
               </Link>
 
               {/* Content Overlay */}
@@ -90,11 +107,8 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({
                   <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#F4F1EA] leading-tight group-hover:text-[#009FA8] transition-colors pointer-events-auto">
                     <Link
                       href={`/blog/${featuredMain.slug}`}
-                      onClick={(e) => {
-                        if (onArticleClick) {
-                          e.preventDefault();
-                          onArticleClick(featuredMain);
-                        }
+                      onClick={() => {
+                        if (onArticleClick) onArticleClick(featuredMain);
                       }}
                     >
                       {featuredMain.title}
@@ -118,11 +132,8 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({
 
                     <Link
                       href={`/blog/${featuredMain.slug}`}
-                      onClick={(e) => {
-                        if (onArticleClick) {
-                          e.preventDefault();
-                          onArticleClick(featuredMain);
-                        }
+                      onClick={() => {
+                        if (onArticleClick) onArticleClick(featuredMain);
                       }}
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-[#009FA8] uppercase tracking-wider group-hover:translate-x-1 transition-transform pointer-events-auto"
                     >
@@ -139,19 +150,16 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({
             {sideArticles.map((article) => (
               <article
                 key={article.id}
-                onClick={() => onArticleClick && onArticleClick(article)}
+                onClick={(e) => handleSideCardClick(article, e)}
                 className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6 shadow-sm hover:shadow-xl hover:border-[#009FA8]/40 transition-all duration-300 hover:-translate-y-1 group cursor-pointer flex flex-col justify-between flex-1"
               >
                 <div>
                   <Link
                     href={`/blog/${article.slug}`}
-                    onClick={(e) => {
-                      if (onArticleClick) {
-                        e.preventDefault();
-                        onArticleClick(article);
-                      }
+                    onClick={() => {
+                      if (onArticleClick) onArticleClick(article);
                     }}
-                    className="block relative h-44 sm:h-48 w-full rounded-xl overflow-hidden mb-4 bg-slate-100 dark:bg-slate-800"
+                    className="block relative h-44 sm:h-48 w-full rounded-xl overflow-hidden mb-4 bg-[var(--color-surface-elevated)]"
                   >
                     <Image
                       src={article.image}
@@ -174,14 +182,11 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({
                     </div>
                   </Link>
 
-                  <h3 className="font-bold text-lg sm:text-xl text-[var(--color-text)] group-hover:text-primary transition-colors line-clamp-2 leading-snug mb-2">
+                  <h3 className="font-bold text-lg sm:text-xl text-[var(--color-text)] group-hover:text-[#009FA8] transition-colors line-clamp-2 leading-snug mb-2">
                     <Link
                       href={`/blog/${article.slug}`}
-                      onClick={(e) => {
-                        if (onArticleClick) {
-                          e.preventDefault();
-                          onArticleClick(article);
-                        }
+                      onClick={() => {
+                        if (onArticleClick) onArticleClick(article);
                       }}
                     >
                       {article.title}
@@ -197,11 +202,8 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({
                   <span>By {article.author.name}</span>
                   <Link
                     href={`/blog/${article.slug}`}
-                    onClick={(e) => {
-                      if (onArticleClick) {
-                        e.preventDefault();
-                        onArticleClick(article);
-                      }
+                    onClick={() => {
+                      if (onArticleClick) onArticleClick(article);
                     }}
                     className="inline-flex items-center gap-1 font-bold text-[#009FA8] group-hover:translate-x-0.5 transition-transform"
                   >
@@ -219,3 +221,4 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({
 };
 
 export default FeaturedArticles;
+

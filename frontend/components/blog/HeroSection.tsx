@@ -3,6 +3,7 @@
 import React, { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ArrowRight, BookOpen, Clock, ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -23,6 +24,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
   onArticleClick,
   articles,
 }) => {
+  const router = useRouter();
   const heroRef = useRef<HTMLElement>(null);
   const articleList = articles !== undefined ? articles : BLOG_ARTICLES;
   const featuredArticles = articleList.filter((article) => article.featured);
@@ -68,6 +70,24 @@ const HeroSection: React.FC<HeroSectionProps> = ({
     },
     { scope: heroRef }
   );
+
+  const handleLeadCardClick = (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest('button, a')) return;
+    if (onArticleClick) {
+      onArticleClick(leadArticle);
+    } else {
+      router.push(`/blog/${leadArticle.slug}`);
+    }
+  };
+
+  const handleMiniCardClick = (article: BlogArticle, e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest('button, a')) return;
+    if (onArticleClick) {
+      onArticleClick(article);
+    } else {
+      router.push(`/blog/${article.slug}`);
+    }
+  };
 
   return (
     <section
@@ -144,18 +164,15 @@ const HeroSection: React.FC<HeroSectionProps> = ({
                 {/* Lead Story Paper Card */}
                 {leadArticle ? (
                   <div
-                    onClick={() => onArticleClick && onArticleClick(leadArticle)}
+                    onClick={handleLeadCardClick}
                     className={`${styles.leadArticlePaper} p-4 sm:p-5 cursor-pointer block group`}
                   >
                     <Link
                       href={`/blog/${leadArticle.slug}`}
-                      onClick={(e) => {
-                        if (onArticleClick) {
-                          e.preventDefault();
-                          onArticleClick(leadArticle);
-                        }
+                      onClick={() => {
+                        if (onArticleClick) onArticleClick(leadArticle);
                       }}
-                      className="block relative h-36 sm:h-40 w-full rounded-xl overflow-hidden mb-3.5 bg-slate-200"
+                      className="block relative h-36 sm:h-40 w-full rounded-xl overflow-hidden mb-3.5 bg-[var(--color-surface-elevated)]"
                     >
                       <Image
                         src={leadArticle.image}
@@ -182,11 +199,8 @@ const HeroSection: React.FC<HeroSectionProps> = ({
                     <h2 className="font-bold text-base sm:text-lg line-clamp-2 text-[#11134D] group-hover:text-[#009FA8] transition-colors leading-snug mb-2">
                       <Link
                         href={`/blog/${leadArticle.slug}`}
-                        onClick={(e) => {
-                          if (onArticleClick) {
-                            e.preventDefault();
-                            onArticleClick(leadArticle);
-                          }
+                        onClick={() => {
+                          if (onArticleClick) onArticleClick(leadArticle);
                         }}
                       >
                         {leadArticle.title}
@@ -197,11 +211,8 @@ const HeroSection: React.FC<HeroSectionProps> = ({
                       <span>By {leadArticle.author.name}</span>
                       <Link
                         href={`/blog/${leadArticle.slug}`}
-                        onClick={(e) => {
-                          if (onArticleClick) {
-                            e.preventDefault();
-                            onArticleClick(leadArticle);
-                          }
+                        onClick={() => {
+                          if (onArticleClick) onArticleClick(leadArticle);
                         }}
                         className="inline-flex items-center gap-1 font-bold text-[#009FA8] group-hover:translate-x-0.5 transition-transform"
                       >
@@ -226,7 +237,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
                     {sideArticles.map((article) => (
                       <div
                         key={article.id}
-                        onClick={() => onArticleClick && onArticleClick(article)}
+                        onClick={(e) => handleMiniCardClick(article, e)}
                         className={`${styles.miniCard} p-3 cursor-pointer flex items-center justify-between gap-3 group`}
                       >
                         <div className="flex-1 min-w-0">
@@ -241,11 +252,8 @@ const HeroSection: React.FC<HeroSectionProps> = ({
                           <h3 className="text-xs sm:text-sm font-semibold text-[#F4F1EA] group-hover:text-[#009FA8] transition-colors truncate">
                             <Link
                               href={`/blog/${article.slug}`}
-                              onClick={(e) => {
-                                if (onArticleClick) {
-                                  e.preventDefault();
-                                  onArticleClick(article);
-                                }
+                              onClick={() => {
+                                if (onArticleClick) onArticleClick(article);
                               }}
                             >
                               {article.title}
@@ -254,11 +262,8 @@ const HeroSection: React.FC<HeroSectionProps> = ({
                         </div>
                         <Link
                           href={`/blog/${article.slug}`}
-                          onClick={(e) => {
-                            if (onArticleClick) {
-                              e.preventDefault();
-                              onArticleClick(article);
-                            }
+                          onClick={() => {
+                            if (onArticleClick) onArticleClick(article);
                           }}
                           className="shrink-0"
                           aria-label={`Read ${article.title}`}
@@ -282,3 +287,4 @@ const HeroSection: React.FC<HeroSectionProps> = ({
 };
 
 export default HeroSection;
+
