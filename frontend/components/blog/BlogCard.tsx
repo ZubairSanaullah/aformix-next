@@ -163,10 +163,10 @@ export default function BlogCard({
               {article.category}
             </span>
           </div>
-          <div className="absolute top-3 right-3 pointer-events-none">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-black/60 backdrop-blur-md text-white text-[10px] font-medium rounded-md">
-              <Clock size={10} />
-              {article.readingTime}
+          <div className="absolute top-3 right-3 pointer-events-none" data-theme-preserve-white>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-black/60 backdrop-blur-md !text-white text-[10px] font-medium rounded-md" data-theme-preserve-white>
+              <Clock size={10} className="!text-white" />
+              <span className="!text-white">{article.readingTime}</span>
             </span>
           </div>
 

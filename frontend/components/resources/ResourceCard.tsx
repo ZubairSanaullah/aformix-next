@@ -27,25 +27,25 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
         {/* Top Left Badges */}
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5 sm:left-4 sm:top-4 sm:gap-2 z-10">
+        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5 sm:left-4 sm:top-4 sm:gap-2 z-10" data-theme-preserve-white>
           <span className="resource-badge-teal">
             {resource.category}
           </span>
 
-          <span className="px-2.5 py-0.5 rounded-md text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-slate-950/80 text-white backdrop-blur-md border border-white/20">
+          <span className="px-2.5 py-0.5 rounded-md text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-slate-950/80 !text-white backdrop-blur-md border border-white/20">
             {resource.type}
           </span>
         </div>
 
         {/* Top Right Badges */}
-        <div className="absolute right-3 top-3 flex flex-col items-end gap-1.5 sm:right-4 sm:top-4 z-10">
+        <div className="absolute right-3 top-3 flex flex-col items-end gap-1.5 sm:right-4 sm:top-4 z-10" data-theme-preserve-white>
           {resource.featured && (
             <span className="px-2.5 py-0.5 rounded-md text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider bg-amber-400 text-[#11134D] shadow-sm">
               ★ Featured
             </span>
           )}
 
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-white/20 text-white backdrop-blur-md">
+          <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-white/20 !text-white backdrop-blur-md">
             PDF
           </span>
         </div>

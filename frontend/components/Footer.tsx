@@ -20,17 +20,19 @@ const Footer: React.FC = () => {
   return (
     <footer className="reveal pt-20 sm:pt-24 lg:pt-32 pb-12 sm:pb-16 border-t border-[var(--color-border)] relative overflow-hidden w-full flex justify-center" style={{ backgroundColor: "var(--color-bg)" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-24 w-full">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-10 lg:gap-8 mb-16 sm:mb-24">
-          {/* Column 1: Logo, Company Info & Newsletter */}
-          <div className="flex flex-col items-start text-left w-full lg:pr-8">
-            <div className="flex items-center gap-3 mb-4">
+        <div className="grid grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] gap-x-6 sm:gap-x-8 gap-y-8 sm:gap-y-10 lg:gap-8 mb-12 sm:mb-16 lg:mb-20">
+          {/* Column 1: Logo & Company Info */}
+          <div className="col-span-2 sm:col-span-1 lg:col-span-1 flex flex-col items-start text-left w-full lg:pr-8">
+            <div className="flex items-center gap-3 mb-2 sm:mb-4">
               <Image src="/images/logo.png" alt="Aformix company logo" className="w-8 sm:w-10 object-contain hover:scale-105 transition-all duration-300" width={35} height={35} />
               <h2 className="text-2xl font-bold tracking-wide text-[var(--color-text)]" id="footer-heading">Aformix</h2>
             </div>
           </div>
-          <div className="flex flex-col items-start text-left">
-            <h3 className="text-[var(--color-text)] font-black uppercase tracking-widest text-xs mb-6 sm:mb-10">Products</h3>
-            <ul className="space-y-3 sm:space-y-5 text-left">
+
+          {/* Column 2: Products */}
+          <div className="col-span-1 flex flex-col items-start text-left">
+            <h3 className="text-[var(--color-text)] font-black uppercase tracking-widest text-xs mb-3 sm:mb-6 lg:mb-8">Products</h3>
+            <ul className="space-y-2.5 sm:space-y-4 text-left">
               {[
                 { label: "All Products", href: "/products" },
                 { label: "Aforden", href: "/products/aforden" },
@@ -45,9 +47,10 @@ const Footer: React.FC = () => {
             </ul>
           </div>
 
-          <div className="flex flex-col items-start text-left">
-            <h3 className="text-[var(--color-text)] font-black uppercase tracking-widest text-xs mb-6 sm:mb-10">Work with us</h3>
-            <ul className="space-y-3 sm:space-y-5 text-left">
+          {/* Column 3: Work with us */}
+          <div className="col-span-1 flex flex-col items-start text-left">
+            <h3 className="text-[var(--color-text)] font-black uppercase tracking-widest text-xs mb-3 sm:mb-6 lg:mb-8">Work with us</h3>
+            <ul className="space-y-2.5 sm:space-y-4 text-left">
               {[
                 { label: "Build", href: "/contact?plan=build" },
                 { label: "Rebuild", href: "/contact?plan=rebuild" },
@@ -63,9 +66,10 @@ const Footer: React.FC = () => {
             </ul>
           </div>
 
-          <div className="flex flex-col items-start text-left">
-            <h3 className="text-[var(--color-text)] font-black uppercase tracking-widest text-xs mb-6 sm:mb-10">Company</h3>
-            <ul className="space-y-3 sm:space-y-5">
+          {/* Column 4: Company */}
+          <div className="col-span-2 sm:col-span-1 lg:col-span-1 flex flex-col items-start text-left">
+            <h3 className="text-[var(--color-text)] font-black uppercase tracking-widest text-xs mb-3 sm:mb-6 lg:mb-8">Company</h3>
+            <ul className="grid grid-cols-2 sm:flex sm:flex-col gap-x-6 gap-y-2.5 sm:gap-y-0 sm:space-y-4 w-full">
               {[
                 { label: "About Us", href: "/about" },
                 { label: "Blog", href: "/blog", prefetch: false },
@@ -80,7 +84,7 @@ const Footer: React.FC = () => {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="footer-link text-[var(--color-text-muted)] hover:text-primary font-bold transition-all text-sm sm:text-base"
+                      className="footer-link text-[var(--color-text-muted)] hover:text-primary font-bold transition-all block text-sm sm:text-base"
                       onClick={() => {
                         if (item.isCalendly) {
                           trackPostHogEvent(POSTHOG_EVENTS.CALENDLY_CLICKED, {
@@ -96,7 +100,7 @@ const Footer: React.FC = () => {
                     <Link
                       href={item.href}
                       prefetch={item.prefetch}
-                      className="footer-link text-[var(--color-text-muted)] hover:text-primary font-bold transition-all text-sm sm:text-base"
+                      className="footer-link text-[var(--color-text-muted)] hover:text-primary font-bold transition-all block text-sm sm:text-base"
                     >
                       {item.label}
                     </Link>
@@ -108,16 +112,9 @@ const Footer: React.FC = () => {
 
         </div>
 
-        <div className="pt-8 sm:pt-12 border-t border-[var(--color-border)] flex flex-col gap-6 sm:gap-8 md:gap-6 text-[var(--color-text-muted)] font-bold text-xs">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 lg:gap-8">
-            <p className="text-xs sm:text-sm">&copy; {new Date().getFullYear()} AFORMIX ALL RIGHTS RESERVED.</p>
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-              <Link href="/privacy-policy" prefetch={false} className="hover:text-[var(--color-text)] transition-colors text-xs sm:text-sm">PRIVACY POLICY</Link>
-              <Link href="/terms-of-service" prefetch={false} className="hover:text-[var(--color-text)] transition-colors text-xs sm:text-sm">TERMS OF SERVICE</Link>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 sm:gap-3 relative flex-wrap">
+        <div className="pt-8 sm:pt-12 border-t border-[var(--color-border)] flex flex-col items-center justify-center gap-6 sm:gap-8 text-[var(--color-text-muted)] font-bold text-xs text-center">
+          {/* Social media icons - positioned above copyright & legal links, centered */}
+          <div className="flex items-center justify-center gap-2.5 sm:gap-3 relative flex-wrap">
             {socialLinks.map((link) => (
               <a
                 key={link.name}
@@ -142,6 +139,13 @@ const Footer: React.FC = () => {
                 <link.icon size={16} className="sm:size-5 group-hover:text-primary group-hover:scale-110 transition-all duration-300" aria-hidden="true"/>
               </a>
             ))}
+          </div>
+
+          {/* Copyright & Legal links - centered in the middle with equal spacing */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 md:gap-8 text-center">
+            <p className="text-xs sm:text-sm tracking-wide">&copy; {new Date().getFullYear()} AFORMIX ALL RIGHTS RESERVED.</p>
+            <Link href="/privacy-policy" prefetch={false} className="hover:text-[var(--color-text)] transition-colors text-xs sm:text-sm tracking-wide">PRIVACY POLICY</Link>
+            <Link href="/terms-of-service" prefetch={false} className="hover:text-[var(--color-text)] transition-colors text-xs sm:text-sm tracking-wide">TERMS OF SERVICE</Link>
           </div>
         </div>
 

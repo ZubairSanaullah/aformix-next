@@ -11,8 +11,58 @@
     outline: none;
 }
 
-.tiptap:focus {
-    outline: none;
+/* Public Blog Reader overrides - prevent double padding */
+.blog-content.tiptap {
+    min-height: auto;
+    padding: 0;
+}
+
+@media (max-width: 640px) {
+    .tiptap h1 {
+        font-size: 1.75rem;
+        margin: 1.75rem 0 1rem;
+    }
+    .tiptap h2 {
+        font-size: 1.45rem;
+        margin: 1.5rem 0 0.85rem;
+    }
+    .tiptap h3 {
+        font-size: 1.25rem;
+        margin: 1.25rem 0 0.75rem;
+    }
+    .tiptap pre {
+        padding: 0.875rem;
+        font-size: 0.8rem;
+        border-radius: 0.5rem;
+    }
+    .tiptap ul,
+    .tiptap ol {
+        margin-left: 1.15rem;
+    }
+}
+
+.tiptap table {
+    width: 100%;
+    max-width: 100%;
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+}
+
+.tiptap table th,
+.tiptap table td {
+    border: 1px solid var(--color-border);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+}
+
+.tiptap iframe,
+.tiptap video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
 }
 
 .tiptap p {

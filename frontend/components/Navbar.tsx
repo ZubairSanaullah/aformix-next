@@ -17,6 +17,7 @@ const Navbar: React.FC = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileProductsOpen, setIsMobileProductsOpen] = useState(false);
+  const [isMobileCompanyOpen, setIsMobileCompanyOpen] = useState(false);
   const [hoverStyle, setHoverStyle] = useState({ left: 0, width: 0, opacity: 0 });
   const [hoveredMenu, setHoveredMenu] = useState<string | null>(null);
   const [user, setUser] = useState<any>(null);
@@ -559,6 +560,85 @@ const Navbar: React.FC = () => {
                           <span>View All Products</span>
                           <ArrowRight size={12} />
                         </Link>
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              if (link.name === 'Company') {
+                const companyLinks = [
+                  { name: "About Us", href: "/about", icon: Users },
+                  { name: "Blog", href: "/blog", icon: BookOpen, prefetch: false },
+                  { name: "Practice builds", href: "/portfolio", icon: BriefcaseBusiness },
+                  { name: "Book a Call", href: "https://calendly.com/aformixtech/30min", icon: Calendar1, external: true },
+                  { name: "Terms of Service", href: "/terms-of-service", icon: FileText, prefetch: false },
+                ];
+
+                return (
+                  <div key={link.name} className="flex flex-col">
+                    <div className="flex items-center justify-between px-4 py-3 text-sm font-semibold text-[var(--color-text)] hover:text-primary hover:bg-[var(--color-glass)] rounded-xl transition-all duration-300">
+                      <Link
+                        href="/about"
+                        className="flex items-center gap-3 flex-1"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-primary)] opacity-40"></span>
+                        {link.name}
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setIsMobileCompanyOpen(!isMobileCompanyOpen);
+                        }}
+                        aria-label="Toggle Company sub-menu"
+                        aria-expanded={isMobileCompanyOpen}
+                        className="p-1 rounded-md text-[var(--color-text-muted)] hover:text-[var(--color-primary)] cursor-pointer"
+                      >
+                        <ChevronDown
+                          size={16}
+                          className={`transition-transform duration-300 ${isMobileCompanyOpen ? "rotate-180 text-[var(--color-primary)]" : ""
+                            }`}
+                        />
+                      </button>
+                    </div>
+                    {isMobileCompanyOpen && (
+                      <div className="pl-6 pr-2 py-1 flex flex-col gap-1 border-l border-[var(--color-glass-border)] ml-6 my-1">
+                        {companyLinks.map((item) => {
+                          const IconComp = item.icon;
+                          const content = (
+                            <div className="flex items-center gap-2.5">
+                              <div className="w-5 h-5 rounded-md bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center shrink-0">
+                                <IconComp size={12} />
+                              </div>
+                              <span className="font-medium">{item.name}</span>
+                            </div>
+                          );
+
+                          return item.external ? (
+                            <a
+                              key={item.name}
+                              href={item.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => setIsMobileMenuOpen(false)}
+                              className="py-2 px-3 text-xs rounded-lg hover:bg-[var(--color-glass)] flex items-center justify-between text-[var(--color-text)] hover:text-[var(--color-primary)] transition-colors"
+                            >
+                              {content}
+                            </a>
+                          ) : (
+                            <Link
+                              key={item.name}
+                              href={item.href}
+                              prefetch={item.prefetch}
+                              onClick={() => setIsMobileMenuOpen(false)}
+                              className="py-2 px-3 text-xs rounded-lg hover:bg-[var(--color-glass)] flex items-center justify-between text-[var(--color-text)] hover:text-[var(--color-primary)] transition-colors"
+                            >
+                              {content}
+                            </Link>
+                          );
+                        })}
                       </div>
                     )}
                   </div>

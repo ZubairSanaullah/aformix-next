@@ -108,10 +108,10 @@ export default async function BlogPostPage({ params }: ArticlePageProps) {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
 
-            <main className="bg-[var(--color-bg)] text-[var(--color-text)] min-h-screen pt-28 pb-20">
-                <div className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
+            <main className="bg-[var(--color-bg)] text-[var(--color-text)] min-h-screen pt-24 sm:pt-28 pb-16 sm:pb-20">
+                <div className="max-w-4xl mx-auto px-4 sm:px-8 lg:px-12">
                     {/* Back Link */}
-                    <div className="mt-6 sm:mt-8 mb-8">
+                    <div className="mt-4 sm:mt-8 mb-6 sm:mb-8">
                         <Link
                             href="/blog"
                             className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--color-text-muted)] hover:text-[#009FA8] transition-colors group"
@@ -125,40 +125,41 @@ export default async function BlogPostPage({ params }: ArticlePageProps) {
                     </div>
 
                     {/* Article Header */}
-                    <header className="mb-10">
+                    <header className="mb-8 sm:mb-10">
                         {/* Meta Tags Bar */}
-                        <div className="flex flex-wrap items-center gap-3 mb-6">
+                        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-4 sm:mb-6">
                             {article.category && (
-                                <span className="px-3.5 py-1.5 rounded-md font-bold text-xs uppercase tracking-wider bg-[#009FA8] text-[#11134D] shadow-sm">
+                                <span className="px-3 py-1 rounded-md font-bold text-[11px] sm:text-xs uppercase tracking-wider bg-[#009FA8] text-[#11134D] shadow-sm">
                                     {article.category.name}
                                 </span>
                             )}
-                            <span className="inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] font-medium">
-                                <Clock size={13} />
+                            <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--color-text)]">
+                                <Clock size={14} className="text-[#009FA8]" />
                                 {article.readingTime || 1} min read
                             </span>
-                            <span className="inline-flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] font-medium">
-                                <Calendar size={13} />
+                            <span className="text-[var(--color-border)] select-none">•</span>
+                            <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--color-text-muted)]">
+                                <Calendar size={14} className="text-[#009FA8]" />
                                 {formattedDate}
                             </span>
                         </div>
 
                         {/* Title */}
-                        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-6 leading-tight text-[var(--color-text)] font-outfit">
+                        <h1 className="text-2xl sm:text-4xl md:text-5xl font-extrabold mb-4 sm:mb-6 leading-tight text-[var(--color-text)] font-outfit break-words">
                             {article.title}
                         </h1>
 
                         {/* Author & Share Bar */}
-                        <div className="flex flex-wrap items-center justify-between gap-4 py-5 border-y border-[var(--color-border)] my-6">
-                            <div className="flex items-center gap-3">
-                                <div className="w-11 h-11 rounded-full bg-[#009FA8]/20 border border-[#009FA8] flex items-center justify-center font-bold text-sm text-[var(--color-text)]">
+                        <div className="flex flex-wrap items-center justify-between gap-4 py-4 sm:py-5 border-y border-[var(--color-border)] my-5 sm:my-6">
+                            <div className="flex items-center gap-3 min-w-0">
+                                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#009FA8]/20 border border-[#009FA8] flex items-center justify-center font-bold text-sm text-[var(--color-text)] shrink-0">
                                     {(article.author?.name || "Aformix").charAt(0)}
                                 </div>
-                                <div>
-                                    <div className="font-bold text-sm sm:text-base text-[var(--color-text)]">
+                                <div className="min-w-0">
+                                    <div className="font-bold text-sm sm:text-base text-[var(--color-text)] truncate">
                                         {article.author?.name || "Aformix"}
                                     </div>
-                                    <div className="text-xs text-[var(--color-text-muted)]">
+                                    <div className="text-[11px] sm:text-xs text-[var(--color-text-muted)] truncate">
                                         Product Studio Engineering &amp; Architecture
                                     </div>
                                 </div>
@@ -172,7 +173,7 @@ export default async function BlogPostPage({ params }: ArticlePageProps) {
 
                         {/* Excerpt Lead */}
                         {article.excerpt && (
-                            <p className="text-lg sm:text-xl my-6 leading-relaxed text-[var(--color-text-muted)] font-normal">
+                            <p className="text-base sm:text-lg md:text-xl my-4 sm:my-6 leading-relaxed text-[var(--color-text-muted)] font-normal">
                                 {article.excerpt}
                             </p>
                         )}
@@ -180,7 +181,7 @@ export default async function BlogPostPage({ params }: ArticlePageProps) {
 
                     {/* Featured Image */}
                     {article.featuredImage && (
-                        <div className="mb-12 rounded-2xl sm:rounded-3xl overflow-hidden h-72 sm:h-96 md:h-[460px] relative bg-[#0B0C38] dark:bg-[#07081A] border border-[var(--color-border)] shadow-md">
+                        <div className="mb-8 sm:mb-12 rounded-xl sm:rounded-3xl overflow-hidden aspect-[16/9] w-full relative bg-[#0B0C38] dark:bg-[#07081A] border border-[var(--color-border)] shadow-md">
                             <Image
                                 src={article.featuredImage}
                                 alt={getFeaturedImageAlt(article.slug, article.title)}
@@ -194,16 +195,16 @@ export default async function BlogPostPage({ params }: ArticlePageProps) {
 
 
                     {/* Article Body Content */}
-                    <article className="prose dark:prose-invert max-w-none clear-both">
+                    <article className="prose dark:prose-invert max-w-none clear-both overflow-hidden">
                         <div
-                            className="tiptap leading-relaxed text-base sm:text-lg text-[var(--color-text)] space-y-6"
+                            className="tiptap blog-content leading-relaxed text-base sm:text-lg text-[var(--color-text)] space-y-6 break-words [overflow-wrap:anywhere]"
                             dangerouslySetInnerHTML={{ __html: sanitizedContent }}
                         />
                     </article>
 
                     {/* Tags Footer */}
                     {article.tags && article.tags.length > 0 && (
-                        <div className="mt-12 pt-8 border-t border-[var(--color-border)]">
+                        <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-[var(--color-border)]">
                             <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--color-text-muted)] mb-4">
                                 <TagIcon size={14} />
                                 <span>Tags</span>
@@ -222,7 +223,7 @@ export default async function BlogPostPage({ params }: ArticlePageProps) {
                     )}
 
                     {/* Navigation Footer */}
-                    <div className="mt-12 pt-8 border-t border-[var(--color-border)] flex flex-wrap items-center justify-between gap-4">
+                    <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-[var(--color-border)] flex flex-wrap items-center justify-between gap-4">
                         <Link
                             href="/blog"
                             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider bg-[#009FA8] text-[#11134D] hover:bg-[#008F9C] transition-colors shadow-sm"

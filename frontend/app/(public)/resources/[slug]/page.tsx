@@ -176,7 +176,10 @@ export default async function ResourcePage({ params }: Params) {
               {/* PRIMARY COVER HERO & CONTENT CARD */}
               <section className="overflow-hidden rounded-2xl sm:rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-xl">
                 {/* Hero Cover Banner with High-Contrast Overlay */}
-                <div className="relative min-h-[340px] sm:min-h-[400px] md:min-h-[440px] lg:aspect-[16/9] overflow-hidden flex flex-col justify-end bg-slate-950">
+                <div
+                  className="relative min-h-[340px] sm:min-h-[400px] md:min-h-[440px] lg:aspect-[16/9] overflow-hidden flex flex-col justify-end bg-slate-950 resource-hero-banner resource-hero-content"
+                  data-theme-preserve-white
+                >
                   <Image
                     src={resource.coverImage}
                     alt={resource.title}
@@ -187,7 +190,7 @@ export default async function ResourcePage({ params }: Params) {
                   />
 
                   {/* Deep Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/65 to-slate-950/25" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/65 to-slate-950/25 pointer-events-none" />
 
                   {/* Top Glowing Beam */}
                   <div
@@ -196,21 +199,21 @@ export default async function ResourcePage({ params }: Params) {
                   />
 
                   {/* Banner Content */}
-                  <div className="relative z-10 p-5 sm:p-8 lg:p-10 text-white">
+                  <div className="relative z-10 p-5 sm:p-8 lg:p-10 !text-white" data-theme-preserve-white>
                     <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3">
                       <span className="resource-badge-teal">
                         {resource.category}
                       </span>
-                      <span className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider bg-white/15 text-white backdrop-blur rounded-md border border-white/20">
+                      <span className="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider bg-white/15 !text-white backdrop-blur rounded-md border border-white/20">
                         Free PDF Guide
                       </span>
                     </div>
 
-                    <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-white tracking-tight drop-shadow-sm max-w-3xl">
+                    <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight !text-white tracking-tight drop-shadow-sm max-w-3xl">
                       {resource.title}
                     </h1>
 
-                    <p className="mt-3 max-w-2xl text-xs sm:text-base lg:text-lg leading-relaxed text-slate-200">
+                    <p className="mt-3 max-w-2xl text-xs sm:text-base lg:text-lg leading-relaxed !text-slate-100 font-normal">
                       {resource.description}
                     </p>
                   </div>

@@ -70,7 +70,8 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({
           <div className="lg:col-span-7 flex">
             <article
               onClick={handleLeadCardClick}
-              className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--color-border)] shadow-xl hover:shadow-2xl transition-all duration-300 group cursor-pointer flex flex-col justify-end min-h-[480px] sm:min-h-[560px]"
+              className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-[var(--color-border)] shadow-xl hover:shadow-2xl transition-all duration-300 group cursor-pointer flex flex-col justify-end min-h-[480px] sm:min-h-[560px] blog-featured-card"
+              data-theme-preserve-white
             >
               {/* Background Cover Image */}
               <Link
@@ -92,19 +93,19 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({
               </Link>
 
               {/* Content Overlay */}
-              <div className="relative z-10 p-6 sm:p-10 flex flex-col h-full justify-between mt-32 pointer-events-none">
+              <div className="relative z-10 p-6 sm:p-10 flex flex-col h-full justify-between mt-32 pointer-events-none" data-theme-preserve-white>
                 <div className="flex items-center justify-between gap-3">
                   <span className="px-3.5 py-1.5 bg-[#009FA8] text-[#11134D] text-xs font-black uppercase tracking-wider rounded-md shadow-md pointer-events-auto">
                     {featuredMain.category}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/15 backdrop-blur-md text-white text-xs font-semibold rounded-md border border-white/20 pointer-events-auto">
-                    <Clock size={12} />
-                    {featuredMain.readingTime} read
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/15 backdrop-blur-md !text-white text-xs font-semibold rounded-md border border-white/20 pointer-events-auto" data-theme-preserve-white>
+                    <Clock size={12} className="!text-white" />
+                    <span className="!text-white font-semibold">{featuredMain.readingTime} read</span>
                   </span>
                 </div>
 
                 <div className="space-y-4 mt-auto pt-8">
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#F4F1EA] leading-tight group-hover:text-[#009FA8] transition-colors pointer-events-auto">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold !text-white leading-tight group-hover:text-[#009FA8] transition-colors pointer-events-auto">
                     <Link
                       href={`/blog/${featuredMain.slug}`}
                       onClick={() => {
@@ -115,18 +116,18 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({
                     </Link>
                   </h3>
 
-                  <p className="text-[#A5A8C7] text-sm sm:text-base line-clamp-2 leading-relaxed">
+                  <p className="!text-[#A5A8C7] text-sm sm:text-base line-clamp-2 leading-relaxed">
                     {featuredMain.description}
                   </p>
 
                   <div className="flex items-center justify-between pt-5 border-t border-white/15">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-[#009FA8]/20 border border-[#009FA8] flex items-center justify-center text-xs font-bold text-white">
+                      <div className="w-8 h-8 rounded-full bg-[#009FA8]/20 border border-[#009FA8] flex items-center justify-center text-xs font-bold !text-white">
                         {featuredMain.author.name.charAt(0)}
                       </div>
                       <div className="text-xs">
-                        <div className="text-white font-bold">{featuredMain.author.name}</div>
-                        <div className="text-[#A5A8C7]">{featuredMain.publishDate}</div>
+                        <div className="!text-white font-bold">{featuredMain.author.name}</div>
+                        <div className="!text-[#A5A8C7]">{featuredMain.publishDate}</div>
                       </div>
                     </div>
 
@@ -174,10 +175,10 @@ const FeaturedArticles: React.FC<FeaturedArticlesProps> = ({
                         {article.category}
                       </span>
                     </div>
-                    <div className="absolute bottom-3 right-3 pointer-events-none">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-black/60 backdrop-blur-md text-white text-[10px] font-medium rounded-md">
-                        <Clock size={10} />
-                        {article.readingTime}
+                    <div className="absolute bottom-3 right-3 pointer-events-none" data-theme-preserve-white>
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-black/60 backdrop-blur-md !text-white text-[10px] font-medium rounded-md" data-theme-preserve-white>
+                        <Clock size={10} className="!text-white" />
+                        <span className="!text-white">{article.readingTime}</span>
                       </span>
                     </div>
                   </Link>

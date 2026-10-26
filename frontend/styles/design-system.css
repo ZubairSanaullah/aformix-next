@@ -845,6 +845,14 @@ html.light .text-white:not([data-theme-preserve-white],
   [data-theme-preserve-white] *,
   .resource-hero-content,
   .resource-hero-content *,
+  .resource-hero-banner,
+  .resource-hero-banner *,
+  .blog-featured-card,
+  .blog-featured-card *,
+  .blog-card-cover,
+  .blog-card-cover *,
+  .resource-paper-card,
+  .resource-paper-card *,
   .resource-preview-dark-box,
   .resource-preview-dark-box *,
   .resource-download-btn,
@@ -866,9 +874,13 @@ html.light .text-white:not([data-theme-preserve-white],
 
 html.light .text-slate-400:not([data-theme-preserve-white] *,
   .resource-hero-content *,
+  .resource-hero-banner *,
+  .blog-featured-card *,
   .resource-preview-dark-box *),
 html.light .text-slate-300:not([data-theme-preserve-white] *,
   .resource-hero-content *,
+  .resource-hero-banner *,
+  .blog-featured-card *,
   .resource-preview-dark-box *) {
   color: var(--color-text-muted) !important;
 }
@@ -877,8 +889,22 @@ html.light .text-slate-300:not([data-theme-preserve-white] *,
 html.light .resource-hero-content,
 html.light .resource-hero-content h1,
 html.light .resource-hero-content p,
-html.light .resource-hero-content span,
+html.light .resource-hero-content span:not(.resource-badge-teal),
 html.light .resource-hero-content div,
+html.light .resource-hero-banner,
+html.light .resource-hero-banner h1,
+html.light .resource-hero-banner h2,
+html.light .resource-hero-banner h3,
+html.light .resource-hero-banner p,
+html.light .resource-hero-banner span:not(.resource-badge-teal),
+html.light .resource-hero-banner div,
+html.light .blog-featured-card,
+html.light .blog-featured-card h1,
+html.light .blog-featured-card h2,
+html.light .blog-featured-card h3,
+html.light .blog-featured-card p:not(.text-primary),
+html.light .blog-featured-card span:not(.resource-badge-teal),
+html.light .blog-featured-card div:not(.resource-badge-teal),
 html.light .resource-preview-dark-box,
 html.light .resource-preview-dark-box p,
 html.light .resource-preview-dark-box span,
@@ -904,22 +930,22 @@ html.light .border-white\/10 {
   border-color: rgba(15, 23, 42, 0.12) !important;
 }
 
-/* Override hardcoded dark backgrounds in pages */
-html.light .bg-slate-950,
-html.light .bg-slate-950\/50,
-html.light .bg-slate-950\/70,
-html.light .bg-slate-950\/75,
-html.light .bg-slate-950\/80,
-html.light .bg-slate-950\/85,
-html.light .bg-slate-950\/90,
-html.light .bg-slate-950\/95 {
+/* Override hardcoded dark backgrounds in general page sections, preserving cards & banners */
+html.light .bg-slate-950:not(.resource-hero-banner, .resource-hero-banner *, .blog-featured-card, .blog-featured-card *, [data-theme-preserve-white]),
+html.light .bg-slate-950\/50:not(.resource-hero-banner, .resource-hero-banner *, .blog-featured-card, .blog-featured-card *),
+html.light .bg-slate-950\/70:not(.resource-hero-banner, .resource-hero-banner *, .blog-featured-card, .blog-featured-card *),
+html.light .bg-slate-950\/75:not(.resource-hero-banner, .resource-hero-banner *, .blog-featured-card, .blog-featured-card *),
+html.light .bg-slate-950\/80:not(.resource-hero-banner, .resource-hero-banner *, .blog-featured-card, .blog-featured-card *),
+html.light .bg-slate-950\/85:not(.resource-hero-banner, .resource-hero-banner *, .blog-featured-card, .blog-featured-card *),
+html.light .bg-slate-950\/90:not(.resource-hero-banner, .resource-hero-banner *, .blog-featured-card, .blog-featured-card *),
+html.light .bg-slate-950\/95:not(.resource-hero-banner, .resource-hero-banner *, .blog-featured-card, .blog-featured-card *) {
   background-color: var(--color-bg) !important;
 }
 
-html.light .bg-slate-900,
-html.light .bg-slate-900\/70,
-html.light .bg-slate-900\/80,
-html.light .bg-slate-900\/90 {
+html.light .bg-slate-900:not(.resource-hero-banner, .resource-hero-banner *, .blog-featured-card, .blog-featured-card *),
+html.light .bg-slate-900\/70:not(.resource-hero-banner, .resource-hero-banner *, .blog-featured-card, .blog-featured-card *),
+html.light .bg-slate-900\/80:not(.resource-hero-banner, .resource-hero-banner *, .blog-featured-card, .blog-featured-card *),
+html.light .bg-slate-900\/90:not(.resource-hero-banner, .resource-hero-banner *, .blog-featured-card, .blog-featured-card *) {
   background-color: var(--color-surface) !important;
 }
 
