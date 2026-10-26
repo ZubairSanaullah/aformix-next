@@ -65,6 +65,10 @@ export interface NymboTechSpec {
 export interface NymboFaqItem {
   question: string;
   answer: string;
+  link?: {
+    text: string;
+    href: string;
+  };
 }
 
 export interface ProductReviewItem {

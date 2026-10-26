@@ -8,7 +8,6 @@ import {
   CalendarPlus,
   X,
   Sparkles,
-  Star,
   Edit3,
 } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
@@ -16,6 +15,7 @@ import { trackPostHogEvent, POSTHOG_EVENTS } from '@/lib/analytics/events';
 import { useDevPreview } from './useDevPreview';
 import NymboFullLaunchExperience from './NymboFullLaunchExperience';
 import WriteReviewModal from './nymbo-listing/WriteReviewModal';
+import PlayStoreFaq from './nymbo-listing/PlayStoreFaq';
 
 interface NymboTeaserExperienceProps {
   enableReveal?: boolean;
@@ -65,7 +65,7 @@ export default function NymboTeaserExperience({
     <div
       id="nymbo-launch-page"
       data-brand="nymbo"
-      className="relative w-full min-h-screen min-h-[100dvh] flex flex-col justify-between overflow-x-hidden overflow-y-auto lg:overflow-hidden bg-[#0C0B0E] text-[#F7F3E8]"
+      className="relative w-full min-h-screen min-h-[100dvh] flex flex-col justify-between overflow-x-hidden overflow-y-auto bg-[#0C0B0E] text-[#F7F3E8]"
     >
       {/* Background ambient glows in NYMBO plum, forest, and copper */}
       <div
@@ -130,6 +130,7 @@ export default function NymboTeaserExperience({
 
         {/* Brand Headline */}
         <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight mb-3 sm:mb-4 leading-[1.08] text-[#F7F3E8] max-w-2xl sm:max-w-none">
+          <span className="sr-only">NYMBO — </span>
           Your household, in sync.
         </h1>
 
@@ -189,10 +190,23 @@ export default function NymboTeaserExperience({
         </div>
       </main>
 
+      {/* ── PUBLIC ACCESSIBLE FAQ SECTION ── */}
+      <section className="relative z-20 w-full max-w-4xl mx-auto px-4 sm:px-10 py-10 sm:py-16">
+        <PlayStoreFaq variant="teaser" />
+      </section>
+
       {/* ── BOTTOM BAR ── */}
       <footer className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-10 py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3 border-t border-white/[0.06] text-xs font-mono text-white/45 text-center sm:text-left">
-        <span>© 2026 Aformix Inc. All rights reserved.</span>
-        <span className="text-[11px] text-white/30 font-mono">NYMBO · Android Pre-release</span>
+        <span>© 2026 Aformix. All rights reserved.</span>
+        <div className="flex items-center gap-4">
+          <Link
+            href="/nymbo/privacy-policy"
+            className="text-white/60 hover:text-white transition-colors underline-offset-4 hover:underline"
+          >
+            Privacy Policy
+          </Link>
+          <span className="text-[11px] text-white/30 font-mono">NYMBO · Android Pre-release</span>
+        </div>
       </footer>
 
       {/* ── CONCEPT ILLUSTRATION LIGHTBOX MODAL ── */}

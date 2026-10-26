@@ -237,7 +237,7 @@ const Navbar: React.FC = () => {
                                 },
                                 {
                                   name: "NYMBO",
-                                  route: "/products/nymbo",
+                                  route: "/nymbo",
                                   statusLabel: "In Development",
                                   tagline: "Family organizer app for Android",
                                   icon: Smartphone,

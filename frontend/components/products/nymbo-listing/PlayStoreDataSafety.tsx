@@ -25,10 +25,10 @@ export default function PlayStoreDataSafety() {
           </p>
         </div>
         <Link
-          href="/privacy-policy"
+          href="/nymbo/privacy-policy"
           className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#3C5B4E] dark:text-[#9EC4AF] hover:underline shrink-0"
         >
-          <span>See privacy policy</span>
+          <span>See NYMBO privacy policy</span>
           <ExternalLink size={12} />
         </Link>
       </div>
@@ -42,7 +42,7 @@ export default function PlayStoreDataSafety() {
             </div>
             <div>
               <h3 className="text-xs sm:text-sm font-bold text-[#171613] dark:text-[#F7F3E8]">
-                Governed by Aformix Inc. Privacy Standards
+                Governed by Aformix Privacy Standards
               </h3>
               <p className="text-xs text-[#171613]/70 dark:text-[#F7F3E8]/70 leading-relaxed mt-0.5">
                 Product development, early tester communications, and web inquiries are governed by Aformix&apos;s published privacy policy and data governance practices.
@@ -56,10 +56,10 @@ export default function PlayStoreDataSafety() {
             </div>
             <div>
               <h3 className="text-xs sm:text-sm font-bold text-[#171613] dark:text-[#F7F3E8]">
-                Store Data Safety Declaration Pending
+                Direct Distribution &amp; Dedicated Policy
               </h3>
               <p className="text-xs text-[#171613]/70 dark:text-[#F7F3E8]/70 leading-relaxed mt-0.5">
-                Because the Android app is currently in development, formal Google Play Data safety disclosures detailing app permissions, data handling, and encryption practices will be registered with the production build candidate.
+                NYMBO is distributed directly with dedicated privacy terms covering account authentication, household data isolation, encrypted data transit, and time-limited signed attachment URLs.
               </p>
             </div>
           </div>
@@ -69,24 +69,30 @@ export default function PlayStoreDataSafety() {
         <div className="pt-4 border-t border-[#171613]/10 dark:border-[#F7F3E8]/10 flex flex-wrap items-center justify-between gap-2.5 text-xs font-mono">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Link
-              href="/privacy-policy"
+              href="/nymbo/privacy-policy"
               className="text-[#4A2E4F] dark:text-[#E8BDDF] hover:underline flex items-center gap-1 font-bold"
             >
               <FileText size={12} />
-              <span>Aformix Privacy Policy</span>
+              <span>NYMBO Privacy Policy</span>
+            </Link>
+            <span className="text-[#171613]/30 dark:text-[#F7F3E8]/30">•</span>
+            <Link
+              href="/privacy-policy"
+              className="text-[#171613]/70 dark:text-[#F7F3E8]/70 hover:underline flex items-center gap-1"
+            >
+              <span>Aformix Legal</span>
             </Link>
             <span className="text-[#171613]/30 dark:text-[#F7F3E8]/30">•</span>
             <Link
               href="/terms-of-service"
-              className="text-[#4A2E4F] dark:text-[#E8BDDF] hover:underline flex items-center gap-1 font-bold"
+              className="text-[#171613]/70 dark:text-[#F7F3E8]/70 hover:underline flex items-center gap-1"
             >
-              <FileText size={12} />
               <span>Terms of Service</span>
             </Link>
           </div>
 
           <span className="text-[#171613]/50 dark:text-[#F7F3E8]/50">
-            Developer: Aformix Inc.
+            Developer: Aformix
           </span>
         </div>
       </div>

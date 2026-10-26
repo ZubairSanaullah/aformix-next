@@ -30,17 +30,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...products.map((product) => ({
-      url: `${SITE_URL}${product.route}`,
-      lastModified: SITE_UPDATED,
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-    })),
+    ...products
+      .filter((product) => product.route !== "/nymbo")
+      .map((product) => ({
+        url: `${SITE_URL}${product.route}`,
+        lastModified: SITE_UPDATED,
+        changeFrequency: "weekly" as const,
+        priority: 0.8,
+      })),
     {
       url: `${SITE_URL}/nymbo`,
       lastModified: SITE_UPDATED,
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/nymbo/privacy-policy`,
+      lastModified: "2026-10-26",
+      changeFrequency: "monthly",
+      priority: 0.4,
     },
     {
       url: `${SITE_URL}/services`,

@@ -73,7 +73,7 @@ const About: React.FC<AboutProps> = ({
                   </li>
                   <li>
                     <Link
-                      href="/products/nymbo"
+                      href="/nymbo"
                       className="text-primary hover:underline font-medium"
                     >
                       NYMBO

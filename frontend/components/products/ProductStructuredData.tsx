@@ -1,5 +1,6 @@
 import { SITE_URL } from "@/constants/seo";
 import { Product } from "@/types/product";
+import { NYMBO_FAQS } from "@/constants/nymboListingData";
 
 interface ProductStructuredDataProps {
   product: Product;
@@ -9,6 +10,7 @@ export default function ProductStructuredData({
   product,
 }: ProductStructuredDataProps) {
   const isAforden = product.id === "aforden";
+  const isNymbo = product.id === "nymbo";
 
   const appSchema = isAforden
     ? {
@@ -68,9 +70,27 @@ export default function ProductStructuredData({
     ],
   };
 
+  const faqSchema = isNymbo
+    ? {
+        "@type": "FAQPage",
+        mainEntity: NYMBO_FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      }
+    : null;
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@graph": [appSchema, breadcrumbsSchema],
+    "@graph": [
+      appSchema,
+      breadcrumbsSchema,
+      ...(faqSchema ? [faqSchema] : []),
+    ],
   };
 
   return (

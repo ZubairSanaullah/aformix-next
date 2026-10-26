@@ -10,7 +10,7 @@ import {
 export const NYMBO_IDENTITY: NymboAppIdentity = {
   name: 'NYMBO',
   tagline: 'Household commitments, recurring bills, renewals, and routines in sync.',
-  developer: 'Aformix Inc.',
+  developer: 'Aformix',
   developerUrl: 'https://www.aformix.com',
   categories: ['House & Home', 'Family Organizer', 'Productivity'],
   statusLabel: 'Pre-release · In Development',
@@ -105,7 +105,7 @@ export const NYMBO_VERIFIED_SPECS: NymboTechSpec[] = [
   { label: 'Target Compatibility', value: 'Android 10.0+ (Planned target, subject to build validation)', verified: false },
   { label: 'Private Beta Date', value: 'Monday, 2 November 2026', verified: true },
   { label: 'Public Launch Date', value: 'Wednesday, 4 November 2026', verified: true },
-  { label: 'Developer', value: 'Aformix Inc.', verified: true },
+  { label: 'Developer', value: 'Aformix', verified: true },
   { label: 'Distribution Formats', value: 'Approved Android APK & Google Play (Planned)', verified: true },
   { label: 'Category', value: 'House & Home / Productivity', verified: true },
   { label: 'Content Rating', value: 'Content rating pending (Awaiting formal classification)', verified: false },
@@ -113,28 +113,37 @@ export const NYMBO_VERIFIED_SPECS: NymboTechSpec[] = [
 
 export const NYMBO_FAQS: NymboFaqItem[] = [
   {
-    question: 'When will NYMBO be available for Android?',
-    answer:
-      'Private beta testing begins Monday, 2 November 2026 for early households. The public Android release is scheduled for Wednesday, 4 November 2026.',
-  },
-  {
     question: 'What is NYMBO designed for?',
     answer:
-      'NYMBO is engineered specifically for household commitments. It brings together recurring domestic bills, insurance and service renewals, household routines, and shared family coordination into one calm, dependable record.',
+      'NYMBO is a calm domestic organizer designed for household commitments. It brings together recurring bills, utility cycles, insurance renewals, routine maintenance, and family chore coordination into a single, dependable record.',
   },
   {
-    question: 'What Android devices are supported?',
+    question: 'How does shared household coordination work?',
     answer:
-      'NYMBO is being developed for Android devices running modern Android versions (targeting Android 10.0 and up, subject to final build validation).',
+      'Household members share visibility into common commitments, chores, and schedules within their shared household space. All data is strictly partitioned by household identifier on the server, meaning members of one household cannot access or view records belonging to any other household.',
   },
   {
-    question: 'How can I save the launch date to my calendar?',
+    question: 'When will NYMBO be available on Android?',
     answer:
-      'Use the "Add launch date to calendar" button on this listing to download the official all-day calendar invitation (.ics file) for Wednesday, 4 November 2026.',
+      'NYMBO for Android is currently in active pre-release development, with public release messaging Syncing Soon. Distribution will be provided directly via approved Android package (APK) downloads on the official Aformix website.',
   },
   {
-    question: 'How do I participate in early household testing?',
+    question: 'How are my files and document attachments protected?',
     answer:
-      'Private beta invitations are managed directly by Aformix. Contact hello@aformix.com with the subject "NYMBO Private Beta" to request early access.',
+      'Attachments such as appliance manuals, receipts, and warranties are stored in private storage buckets with volume-level encryption at rest. Attachments have no public URLs; access is mediated through authenticated household membership, generating secure signed URLs that expire after 300 seconds (5 minutes).',
+  },
+  {
+    question: 'Can I delete my account or leave a household?',
+    answer:
+      'Yes. NYMBO supports self-service account deletion directly in the app. If you are the sole member of a household, your account and household data are deleted immediately. If you are the sole owner of a multi-member household, ownership must be transferred to another member before your account can be deleted. When leaving a household, your personal credentials and sessions are deleted, and historical activity timestamps are anonymized. Disaster recovery database backups expire according to standard infrastructure lifecycle schedules.',
+  },
+  {
+    question: 'Where can I read the full NYMBO Privacy Policy?',
+    answer:
+      'You can review our complete data safety disclosures, zero-tracker mobile implementation audit, third-party infrastructure providers, and privacy contact details on our dedicated privacy policy page.',
+    link: {
+      text: 'Read the NYMBO Privacy Policy',
+      href: '/nymbo/privacy-policy',
+    },
   },
 ];

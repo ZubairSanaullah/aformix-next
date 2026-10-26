@@ -104,13 +104,13 @@ export const productsData: Record<string, Product> = {
     iconName: "Smartphone",
     logo: "/products/nymbo.png",
     conceptImage: "/products/Elia-1.png",
-    route: "/products/nymbo",
+    route: "/nymbo",
     featured: true,
     order: 2,
     seo: {
       title: "NYMBO | Household Commitments App for Android | Aformix",
       description:
-        "NYMBO brings together recurring bills, renewals, important dates, shared tasks, and household coordination in one calm, dependable place. Android launch 4 November 2026.",
+        "NYMBO organizes recurring bills, renewals, important dates, and shared routines in one calm, dependable Android app. Launching Wednesday, 4 November 2026.",
       keywords: [
         "NYMBO",
         "Household Commitments App",
