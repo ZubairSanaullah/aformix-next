@@ -357,7 +357,7 @@ export default function WriteReviewModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="write-review-title"
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
     >
       {/* ── GSAP BACKDROP ── */}
       <div
@@ -371,7 +371,7 @@ export default function WriteReviewModal({
       <div
         ref={modalRef}
         onClick={(e) => e.stopPropagation()}
-        className="relative max-w-lg w-full bg-[#FAF7F2] dark:bg-[#1A181F] text-[#171613] dark:text-[#F7F3E8] border border-[#171613]/15 dark:border-white/15 rounded-3xl p-6 sm:p-7 shadow-[0_24px_64px_rgba(0,0,0,0.5)] overflow-hidden z-10 my-auto"
+        className="relative max-w-lg w-full bg-[#FAF7F2] dark:bg-[#1A181F] text-[#171613] dark:text-[#F7F3E8] border border-[#171613]/15 dark:border-white/15 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-[0_24px_64px_rgba(0,0,0,0.5)] z-10 my-auto max-h-[92vh] overflow-y-auto"
       >
         {/* Brand Ambient Accent Top Bar */}
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#4A2E4F] via-[#3C5B4E] to-[#B5654A]" />
@@ -452,27 +452,29 @@ export default function WriteReviewModal({
                 <label className="block text-xs font-bold uppercase tracking-wider mb-2 font-mono text-[#171613]/70 dark:text-[#F7F3E8]/70">
                   Rating <span className="text-rose-500">*</span>
                 </label>
-                <div className="flex items-center gap-2">
-                  {[1, 2, 3, 4, 5].map((star) => {
-                    const isFilled = (hoverRating ?? rating) >= star;
-                    return (
-                      <button
-                        key={star}
-                        type="button"
-                        onClick={() => setRating(star)}
-                        onMouseEnter={() => setHoverRating(star)}
-                        onMouseLeave={() => setHoverRating(null)}
-                        className="p-1 text-amber-500 focus:outline-none focus:scale-110 hover:scale-115 active:scale-95 transition-transform cursor-pointer"
-                        aria-label={`Rate ${star} star${star > 1 ? 's' : ''}`}
-                      >
-                        <Star
-                          size={28}
-                          className={isFilled ? 'fill-amber-500 text-amber-500' : 'text-[#171613]/20 dark:text-white/20'}
-                        />
-                      </button>
-                    );
-                  })}
-                  <span className="ml-2 text-xs font-mono font-bold text-[#171613]/70 dark:text-[#F7F3E8]/70">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <div className="flex items-center gap-1">
+                    {[1, 2, 3, 4, 5].map((star) => {
+                      const isFilled = (hoverRating ?? rating) >= star;
+                      return (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setRating(star)}
+                          onMouseEnter={() => setHoverRating(star)}
+                          onMouseLeave={() => setHoverRating(null)}
+                          className="p-1 text-amber-500 focus:outline-none focus:scale-110 hover:scale-115 active:scale-95 transition-transform cursor-pointer"
+                          aria-label={`Rate ${star} star${star > 1 ? 's' : ''}`}
+                        >
+                          <Star
+                            size={26}
+                            className={isFilled ? 'fill-amber-500 text-amber-500' : 'text-[#171613]/20 dark:text-white/20'}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <span className="text-xs font-mono font-bold text-[#171613]/70 dark:text-[#F7F3E8]/70">
                     {RATING_DESCRIPTIONS[hoverRating ?? rating] || `${hoverRating ?? rating} of 5 stars`}
                   </span>
                 </div>
@@ -591,12 +593,12 @@ export default function WriteReviewModal({
               </div>
 
               {/* Action Buttons */}
-              <div className="review-stagger-item flex items-center justify-end gap-3 pt-3.5 border-t border-[#171613]/10 dark:border-white/10">
+              <div className="review-stagger-item flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 sm:gap-3 pt-3.5 border-t border-[#171613]/10 dark:border-white/10">
                 <button
                   type="button"
                   onClick={handleAnimatedClose}
                   disabled={isSubmitting}
-                  className="px-4 py-2.5 rounded-full text-xs font-bold text-[#171613]/70 dark:text-white/70 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2.5 rounded-full text-xs font-bold text-[#171613]/70 dark:text-white/70 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer disabled:opacity-50 text-center order-2 sm:order-1"
                 >
                   Cancel
                 </button>
@@ -604,7 +606,7 @@ export default function WriteReviewModal({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold bg-[#3C5B4E] hover:bg-[#324b40] text-[#F7F3E8] shadow-md hover:shadow-lg transition-all disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-xs font-bold bg-[#3C5B4E] hover:bg-[#324b40] text-[#F7F3E8] shadow-md hover:shadow-lg transition-all disabled:opacity-50 cursor-pointer text-center order-1 sm:order-2"
                 >
                   {isSubmitting ? (
                     <>

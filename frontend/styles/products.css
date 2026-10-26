@@ -476,8 +476,9 @@ html.dark .nymbo-card:hover {
 /* Development Floating Toggle Pill */
 .nymbo-dev-floating-toggle {
   position: fixed;
-  bottom: 1.25rem;
-  left: 1.25rem;
+  bottom: 1rem;
+  left: 1rem;
+  max-width: calc(100vw - 2rem);
   z-index: 90;
   display: inline-flex;
   align-items: center;

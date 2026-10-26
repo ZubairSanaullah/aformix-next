@@ -11,29 +11,29 @@ import {
 
 export default function PlayStoreDataSafety() {
   return (
-    <section className="w-full my-8" aria-labelledby="data-safety-heading">
-      <div className="flex items-center justify-between mb-4">
+    <section className="w-full my-6 sm:my-8" aria-labelledby="data-safety-heading">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 mb-4">
         <div>
           <h2
             id="data-safety-heading"
-            className="text-lg sm:text-xl font-bold text-[#171613] dark:text-[#F7F3E8] tracking-tight"
+            className="text-base sm:text-lg md:text-xl font-bold text-[#171613] dark:text-[#F7F3E8] tracking-tight"
           >
             Data safety
           </h2>
-          <p className="text-xs text-[#171613]/60 dark:text-[#F7F3E8]/60 mt-0.5">
+          <p className="text-[11px] sm:text-xs text-[#171613]/60 dark:text-[#F7F3E8]/60 mt-0.5 leading-relaxed">
             Safety starts with understanding how developers collect and handle your data.
           </p>
         </div>
         <Link
           href="/privacy-policy"
-          className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#3C5B4E] dark:text-[#9EC4AF] hover:underline"
+          className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#3C5B4E] dark:text-[#9EC4AF] hover:underline shrink-0"
         >
           <span>See privacy policy</span>
           <ExternalLink size={12} />
         </Link>
       </div>
 
-      <div className="p-5 sm:p-6 rounded-2xl border border-[#171613]/10 dark:border-[#F7F3E8]/12 bg-white/60 dark:bg-[#1A181F]/70 shadow-sm space-y-4">
+      <div className="p-4 sm:p-6 rounded-2xl border border-[#171613]/10 dark:border-[#F7F3E8]/12 bg-white/60 dark:bg-[#1A181F]/70 shadow-sm space-y-4">
         {/* Confirmed Fact Badges */}
         <div className="space-y-3.5">
           <div className="flex items-start gap-3">
@@ -66,8 +66,8 @@ export default function PlayStoreDataSafety() {
         </div>
 
         {/* Footer links */}
-        <div className="pt-4 border-t border-[#171613]/10 dark:border-[#F7F3E8]/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-          <div className="flex items-center gap-3">
+        <div className="pt-4 border-t border-[#171613]/10 dark:border-[#F7F3E8]/10 flex flex-wrap items-center justify-between gap-2.5 text-xs font-mono">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Link
               href="/privacy-policy"
               className="text-[#4A2E4F] dark:text-[#E8BDDF] hover:underline flex items-center gap-1 font-bold"

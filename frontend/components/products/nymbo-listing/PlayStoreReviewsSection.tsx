@@ -57,17 +57,17 @@ export default function PlayStoreReviewsSection({
         <div>
           <h2
             id="reviews-heading"
-            className="text-lg sm:text-xl font-bold text-[#171613] dark:text-[#F7F3E8] tracking-tight"
+            className="text-base sm:text-lg md:text-xl font-bold text-[#171613] dark:text-[#F7F3E8] tracking-tight"
           >
             Ratings and reviews
           </h2>
-          <p className="text-xs text-[#171613]/60 dark:text-[#F7F3E8]/60 mt-0.5">
+          <p className="text-[11px] sm:text-xs text-[#171613]/60 dark:text-[#F7F3E8]/60 mt-0.5 leading-relaxed">
             Aformix website reviews. Independent of upcoming Google Play ratings.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-[#3C5B4E] dark:text-[#9EC4AF]">
+        <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto">
+          <div className="flex items-center gap-1.5 text-xs font-mono text-[#3C5B4E] dark:text-[#9EC4AF]">
             <ShieldCheck size={14} />
             <span>Community Ratings</span>
           </div>
@@ -75,7 +75,7 @@ export default function PlayStoreReviewsSection({
           <button
             type="button"
             onClick={handleOpenModal}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold bg-[#4A2E4F]/10 hover:bg-[#4A2E4F]/20 dark:bg-[#4A2E4F]/30 dark:hover:bg-[#4A2E4F]/45 text-[#4A2E4F] dark:text-[#E8BDDF] border border-[#4A2E4F]/30 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold bg-[#4A2E4F]/10 hover:bg-[#4A2E4F]/20 dark:bg-[#4A2E4F]/30 dark:hover:bg-[#4A2E4F]/45 text-[#4A2E4F] dark:text-[#E8BDDF] border border-[#4A2E4F]/30 transition-colors cursor-pointer shrink-0"
             aria-label="Write a product review"
           >
             <Edit3 size={14} />
@@ -85,7 +85,7 @@ export default function PlayStoreReviewsSection({
       </div>
 
       {/* Main Review Card */}
-      <div className="p-6 rounded-2xl border border-[#171613]/10 dark:border-[#F7F3E8]/12 bg-white/60 dark:bg-[#1A181F]/70 shadow-sm">
+      <div className="p-4 sm:p-6 rounded-2xl border border-[#171613]/10 dark:border-[#F7F3E8]/12 bg-white/60 dark:bg-[#1A181F]/70 shadow-sm">
         {isLoading ? (
           <div className="flex items-center justify-center py-12 text-[#171613]/50 dark:text-[#F7F3E8]/50 gap-2">
             <Loader2 size={18} className="animate-spin text-[#009FA8]" />

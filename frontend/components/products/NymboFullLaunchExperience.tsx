@@ -49,23 +49,23 @@ export default function NymboFullLaunchExperience({
         />
 
         {/* ── TOP NAV DOCK ── */}
-        <div className="max-w-5xl mx-auto px-6 sm:px-8 mb-6 sm:mb-8 relative z-10 flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 mb-5 sm:mb-8 relative z-10 flex items-center justify-between gap-3">
           <Link
             href="/products"
-            className="product-back-link group !border-[#4A2E4F]/20 hover:!border-[#4A2E4F] hover:!text-[#4A2E4F] dark:hover:!text-[#E8BDDF]"
+            className="product-back-link group !border-[#4A2E4F]/20 hover:!border-[#4A2E4F] hover:!text-[#4A2E4F] dark:hover:!text-[#E8BDDF] !px-3 !py-1.5 sm:!px-4 sm:!py-2 text-[11px] sm:text-xs shrink-0"
           >
             <ArrowLeft size={14} className="group-hover:-translate-x-0.5 transition-transform" />
             <span>Back to Products</span>
           </Link>
 
-          <span className="nymbo-parent-endorsement !text-[#B5654A] font-mono tracking-[0.22em] text-[11px] sm:text-xs font-bold uppercase">
+          <span className="nymbo-parent-endorsement !text-[#B5654A] font-mono tracking-[0.2em] sm:tracking-[0.22em] text-[10px] sm:text-xs font-bold uppercase text-right">
             An Aformix Product
           </span>
         </div>
 
         {/* ── MAIN PLAY STORE CONTAINER ── */}
-        <main className="max-w-5xl mx-auto px-6 sm:px-8 relative z-10">
-          <div className="p-6 sm:p-10 rounded-3xl bg-white/70 dark:bg-[#18161D]/80 border border-[#171613]/10 dark:border-white/10 shadow-2xl backdrop-blur-sm">
+        <main className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 relative z-10">
+          <div className="p-4 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-white/70 dark:bg-[#18161D]/80 border border-[#171613]/10 dark:border-white/10 shadow-2xl backdrop-blur-sm">
             {/* 1. App Identity Header */}
             <PlayStoreHeader />
 

@@ -43,37 +43,37 @@ export default function PlayStoreSupportContact() {
             href={NYMBO_IDENTITY.developerUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between px-5 py-3.5 hover:bg-[#171613]/[0.02] dark:hover:bg-white/[0.02] transition-colors group"
+            className="flex flex-wrap items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 gap-2 hover:bg-[#171613]/[0.02] dark:hover:bg-white/[0.02] transition-colors group"
           >
-            <div className="flex items-center gap-3">
-              <Globe size={16} className="text-[#3C5B4E] dark:text-[#9EC4AF]" />
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <Globe size={16} className="text-[#3C5B4E] dark:text-[#9EC4AF] shrink-0" />
               <span className="text-[#171613]/70 dark:text-[#F7F3E8]/70 font-medium">Website</span>
             </div>
             <div className="flex items-center gap-1 font-mono font-bold text-[#171613] dark:text-[#F7F3E8] group-hover:text-[#3C5B4E] dark:group-hover:text-[#9EC4AF]">
               <span>www.aformix.com</span>
-              <ExternalLink size={12} />
+              <ExternalLink size={12} className="shrink-0" />
             </div>
           </a>
 
           {/* Email Support */}
           <a
             href="mailto:hello@aformix.com"
-            className="flex items-center justify-between px-5 py-3.5 hover:bg-[#171613]/[0.02] dark:hover:bg-white/[0.02] transition-colors group"
+            className="flex flex-wrap items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 gap-2 hover:bg-[#171613]/[0.02] dark:hover:bg-white/[0.02] transition-colors group"
           >
-            <div className="flex items-center gap-3">
-              <Mail size={16} className="text-[#4A2E4F] dark:text-[#E8BDDF]" />
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <Mail size={16} className="text-[#4A2E4F] dark:text-[#E8BDDF] shrink-0" />
               <span className="text-[#171613]/70 dark:text-[#F7F3E8]/70 font-medium">Support Email</span>
             </div>
             <div className="flex items-center gap-1 font-mono font-bold text-[#171613] dark:text-[#F7F3E8] group-hover:text-[#4A2E4F] dark:group-hover:text-[#E8BDDF]">
               <span>hello@aformix.com</span>
-              <ExternalLink size={12} />
+              <ExternalLink size={12} className="shrink-0" />
             </div>
           </a>
 
           {/* Developer Entity */}
-          <div className="flex items-center justify-between px-5 py-3.5">
-            <div className="flex items-center gap-3">
-              <Building size={16} className="text-[#B5654A] dark:text-[#E09A85]" />
+          <div className="flex flex-wrap items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 gap-2">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <Building size={16} className="text-[#B5654A] dark:text-[#E09A85] shrink-0" />
               <span className="text-[#171613]/70 dark:text-[#F7F3E8]/70 font-medium">Company</span>
             </div>
             <span className="font-mono font-bold text-[#171613] dark:text-[#F7F3E8]">
@@ -84,15 +84,15 @@ export default function PlayStoreSupportContact() {
           {/* Privacy Policy */}
           <Link
             href="/privacy-policy"
-            className="flex items-center justify-between px-5 py-3.5 hover:bg-[#171613]/[0.02] dark:hover:bg-white/[0.02] transition-colors group"
+            className="flex flex-wrap items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 gap-2 hover:bg-[#171613]/[0.02] dark:hover:bg-white/[0.02] transition-colors group"
           >
-            <div className="flex items-center gap-3">
-              <ShieldCheck size={16} className="text-[#3C5B4E] dark:text-[#9EC4AF]" />
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <ShieldCheck size={16} className="text-[#3C5B4E] dark:text-[#9EC4AF] shrink-0" />
               <span className="text-[#171613]/70 dark:text-[#F7F3E8]/70 font-medium">Privacy Policy</span>
             </div>
             <div className="flex items-center gap-1 font-mono font-bold text-[#171613] dark:text-[#F7F3E8] group-hover:text-[#3C5B4E] dark:group-hover:text-[#9EC4AF]">
               <span>Read Policy</span>
-              <ExternalLink size={12} />
+              <ExternalLink size={12} className="shrink-0" />
             </div>
           </Link>
         </div>

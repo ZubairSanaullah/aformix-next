@@ -77,7 +77,7 @@ export default function PlayStoreAboutApp() {
 
       {/* Planned Feature Architecture Grid */}
       <div className="mt-6">
-        <div className="flex items-center gap-2 mb-3">
+        <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="text-xs font-mono uppercase tracking-widest text-[#B5654A] dark:text-[#E09A85] font-bold">
             Core Feature Architecture
           </span>
@@ -86,11 +86,11 @@ export default function PlayStoreAboutApp() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
           {NYMBO_VERIFIED_FEATURES.map((feature) => (
             <div
               key={feature.id}
-              className="p-5 rounded-2xl border border-[#171613]/10 dark:border-[#F7F3E8]/12 bg-white/60 dark:bg-[#1A181F]/70 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+              className="p-4 sm:p-5 rounded-2xl border border-[#171613]/10 dark:border-[#F7F3E8]/12 bg-white/60 dark:bg-[#1A181F]/70 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
@@ -109,7 +109,7 @@ export default function PlayStoreAboutApp() {
                 </p>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-[#171613]/10 dark:border-[#F7F3E8]/10 flex items-center justify-between text-[11px] font-mono text-[#171613]/50 dark:text-[#F7F3E8]/50">
+              <div className="mt-4 pt-3 border-t border-[#171613]/10 dark:border-[#F7F3E8]/10 flex flex-wrap items-center justify-between gap-1 text-[11px] font-mono text-[#171613]/50 dark:text-[#F7F3E8]/50">
                 <span>Status: In Development</span>
                 <span>Initial Release Planned</span>
               </div>

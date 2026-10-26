@@ -66,25 +66,28 @@ export default function PlayStoreStatsBar() {
 
   return (
     <section
-      className="w-full py-4 border-y border-[#171613]/10 dark:border-[#F7F3E8]/10 my-6"
+      className="w-full py-4 border-y border-[#171613]/10 dark:border-[#F7F3E8]/10 my-5 sm:my-6"
       aria-label="App release statistics and requirements"
     >
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-[#171613]/10 dark:divide-[#F7F3E8]/10">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-4 lg:gap-0 lg:divide-x divide-[#171613]/10 dark:divide-[#F7F3E8]/10">
         {stats.map((stat, idx) => {
           const IconComp = stat.icon;
+          const isLastOdd = idx === stats.length - 1 && stats.length % 2 !== 0;
           return (
             <div
               key={stat.id}
-              className={`flex flex-col items-center text-center ${idx > 0 ? 'pt-3 sm:pt-0 sm:pl-4' : ''}`}
+              className={`flex flex-col items-center text-center p-2.5 sm:p-2 rounded-xl sm:rounded-none bg-[#171613]/[0.025] dark:bg-white/[0.03] sm:bg-transparent sm:dark:bg-transparent ${
+                isLastOdd ? 'col-span-2 sm:col-span-1' : ''
+              }`}
             >
-              <div className="flex items-center gap-1.5 font-black text-lg sm:text-xl text-[#171613] dark:text-[#F7F3E8] tracking-tight">
-                <IconComp size={16} className="text-[#B5654A] shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-1.5 font-black text-base sm:text-lg lg:text-xl text-[#171613] dark:text-[#F7F3E8] tracking-tight">
+                <IconComp size={15} className="text-[#B5654A] shrink-0" aria-hidden="true" />
                 <span>{stat.value}</span>
               </div>
-              <span className="text-xs font-bold text-[#171613]/85 dark:text-[#F7F3E8]/85 mt-0.5">
+              <span className="text-[11px] sm:text-xs font-bold text-[#171613]/85 dark:text-[#F7F3E8]/85 mt-0.5">
                 {stat.label}
               </span>
-              <span className="text-[11px] font-mono text-[#171613]/60 dark:text-[#F7F3E8]/60 mt-0.5">
+              <span className="text-[10px] sm:text-[11px] font-mono text-[#171613]/60 dark:text-[#F7F3E8]/60 mt-0.5">
                 {stat.subtext}
               </span>
             </div>

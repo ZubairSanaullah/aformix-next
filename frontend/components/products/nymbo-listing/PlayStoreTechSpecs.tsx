@@ -16,7 +16,7 @@ export default function PlayStoreTechSpecs() {
           What&apos;s new
         </h2>
         <div className="p-4 sm:p-5 rounded-2xl border border-[#171613]/10 dark:border-[#F7F3E8]/12 bg-[#4A2E4F]/5 dark:bg-[#4A2E4F]/15">
-          <div className="flex items-center justify-between mb-2">
+          <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
             <span className="text-xs font-mono font-bold text-[#4A2E4F] dark:text-[#E8BDDF]">
               Pre-release Milestone Notes
             </span>
