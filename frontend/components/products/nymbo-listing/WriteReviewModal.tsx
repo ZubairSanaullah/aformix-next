@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Star,
   X,
@@ -38,6 +39,9 @@ export default function WriteReviewModal({
   productName = 'NYMBO',
   onSuccess,
 }: WriteReviewModalProps) {
+  // Client-side hydration guard for createPortal
+  const [mounted, setMounted] = useState(false);
+
   // DOM element references for GSAP animations
   const backdropRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
@@ -62,6 +66,10 @@ export default function WriteReviewModal({
     rating?: string;
     general?: string;
   }>({});
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Reset form to clean initial state
   const resetForm = useCallback(() => {
@@ -92,7 +100,7 @@ export default function WriteReviewModal({
       tl.to(
         modalRef.current,
         {
-          scale: 0.92,
+          scale: 0.9,
           y: 20,
           opacity: 0,
           duration: 0.22,
@@ -132,7 +140,7 @@ export default function WriteReviewModal({
 
   // Lock body scroll and trigger GSAP entrance animation when modal opens
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || !mounted) return;
 
     // Body scroll lock
     const originalOverflow = document.body.style.overflow;
@@ -145,7 +153,7 @@ export default function WriteReviewModal({
     const ctx = gsap.context(() => {
       if (backdropRef.current && modalRef.current) {
         gsap.set(backdropRef.current, { opacity: 0 });
-        gsap.set(modalRef.current, { scale: 0.88, y: 30, opacity: 0 });
+        gsap.set(modalRef.current, { scale: 0.85, y: 35, opacity: 0 });
 
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
@@ -159,10 +167,10 @@ export default function WriteReviewModal({
             scale: 1,
             y: 0,
             opacity: 1,
-            duration: 0.42,
-            ease: 'back.out(1.25)',
+            duration: 0.45,
+            ease: 'back.out(1.35)',
           },
-          '-=0.2'
+          '-=0.15'
         );
 
         // Stagger inner form items for rich polish
@@ -170,12 +178,12 @@ export default function WriteReviewModal({
         if (formItems.length > 0) {
           tl.fromTo(
             formItems,
-            { y: 12, opacity: 0 },
+            { y: 14, opacity: 0 },
             {
               y: 0,
               opacity: 1,
               stagger: 0.04,
-              duration: 0.3,
+              duration: 0.32,
               ease: 'power2.out',
             },
             '-=0.25'
@@ -188,18 +196,18 @@ export default function WriteReviewModal({
       document.body.style.overflow = originalOverflow;
       ctx.revert();
     };
-  }, [isOpen]);
+  }, [isOpen, mounted]);
 
   // GSAP animation when submission is successful
   useEffect(() => {
-    if (!isSubmitted) return;
+    if (!isSubmitted || !mounted) return;
 
     const ctx = gsap.context(() => {
       if (successRef.current) {
         gsap.fromTo(
           successRef.current,
           { scale: 0.85, opacity: 0, y: 15 },
-          { scale: 1, opacity: 1, y: 0, duration: 0.4, ease: 'back.out(1.3)' }
+          { scale: 1, opacity: 1, y: 0, duration: 0.42, ease: 'back.out(1.3)' }
         );
       }
       if (checkIconRef.current) {
@@ -212,7 +220,7 @@ export default function WriteReviewModal({
     });
 
     return () => ctx.revert();
-  }, [isSubmitted]);
+  }, [isSubmitted, mounted]);
 
   // Form Submission
   const handleSubmitReview = async (e: React.FormEvent) => {
@@ -298,7 +306,6 @@ export default function WriteReviewModal({
         nextErrors.general = json.error || 'Failed to submit review. Please try again.';
         setFormErrors(nextErrors);
 
-        // Shake modal
         if (modalRef.current) {
           gsap.fromTo(
             modalRef.current,
@@ -315,8 +322,6 @@ export default function WriteReviewModal({
             }
           );
         }
-
-        toast.error(json.error || 'Review submission failed');
         return;
       }
 
@@ -350,20 +355,20 @@ export default function WriteReviewModal({
     }
   };
 
-  if (!isOpen) return null;
+  if (!mounted || !isOpen || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="write-review-title"
-      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
     >
       {/* ── GSAP BACKDROP ── */}
       <div
         ref={backdropRef}
         onClick={handleAnimatedClose}
-        className="fixed inset-0 bg-black/80 backdrop-blur-md transition-none"
+        className="fixed inset-0 bg-black/80 backdrop-blur-md cursor-pointer"
         aria-hidden="true"
       />
 
@@ -371,10 +376,10 @@ export default function WriteReviewModal({
       <div
         ref={modalRef}
         onClick={(e) => e.stopPropagation()}
-        className="relative max-w-lg w-full bg-[#FAF7F2] dark:bg-[#1A181F] text-[#171613] dark:text-[#F7F3E8] border border-[#171613]/15 dark:border-white/15 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-[0_24px_64px_rgba(0,0,0,0.5)] z-10 my-auto max-h-[92vh] overflow-y-auto"
+        className="relative max-w-lg w-full bg-[#FAF7F2] dark:bg-[#1A181F] text-[#171613] dark:text-[#F7F3E8] border border-[#171613]/15 dark:border-white/15 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-[0_24px_64px_rgba(0,0,0,0.6)] z-10 my-auto max-h-[90vh] overflow-y-auto"
       >
         {/* Brand Ambient Accent Top Bar */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#4A2E4F] via-[#3C5B4E] to-[#B5654A]" />
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#4A2E4F] via-[#3C5B4E] to-[#B5654A]" />
 
         {isSubmitted ? (
           /* ── SUCCESS STATE SCREEN ── */
@@ -463,11 +468,11 @@ export default function WriteReviewModal({
                           onClick={() => setRating(star)}
                           onMouseEnter={() => setHoverRating(star)}
                           onMouseLeave={() => setHoverRating(null)}
-                          className="p-1 text-amber-500 focus:outline-none focus:scale-110 hover:scale-115 active:scale-95 transition-transform cursor-pointer"
+                          className="p-1 text-amber-500 focus:outline-none focus:scale-110 hover:scale-120 active:scale-95 transition-transform duration-150 cursor-pointer"
                           aria-label={`Rate ${star} star${star > 1 ? 's' : ''}`}
                         >
                           <Star
-                            size={26}
+                            size={28}
                             className={isFilled ? 'fill-amber-500 text-amber-500' : 'text-[#171613]/20 dark:text-white/20'}
                           />
                         </button>
@@ -622,6 +627,7 @@ export default function WriteReviewModal({
           </>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
