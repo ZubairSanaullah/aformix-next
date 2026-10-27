@@ -44,7 +44,7 @@ export default function NymboTeaserExperience({
     <div
       id="nymbo-launch-page"
       data-brand="nymbo"
-      className="relative w-full min-h-screen min-h-[100dvh] flex flex-col justify-between overflow-x-hidden overflow-y-auto bg-[#0C0B0E] text-[#F7F3E8]"
+      className="relative w-full min-h-screen min-h-[100dvh] flex flex-col justify-between overflow-x-hidden bg-[#0C0B0E] text-[#F7F3E8]"
     >
       {/* Background ambient glows in NYMBO plum, forest, and copper */}
       <div

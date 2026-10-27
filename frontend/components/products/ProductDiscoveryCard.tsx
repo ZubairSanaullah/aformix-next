@@ -118,10 +118,10 @@ export default function ProductDiscoveryCard({
       </div>
 
       {/* Action Footer */}
-      <div className="pt-4 sm:pt-5 border-t border-[var(--color-glass-border)] flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
+      <div className="pt-4 sm:pt-5 border-t border-[var(--color-glass-border)] flex flex-wrap items-center gap-2.5 sm:gap-3">
         <Link
           href={product.route}
-          className="btn-product-primary w-full sm:w-auto text-center"
+          className="btn-product-primary w-full sm:w-auto text-center shrink-0"
         >
           <span>Explore {product.name}</span>
           <ArrowRight size={13} />
@@ -132,15 +132,15 @@ export default function ProductDiscoveryCard({
             href={product.externalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-product-secondary w-full sm:w-auto text-center"
+            className="btn-product-secondary w-full sm:w-auto text-center max-w-full"
           >
-            <span>
+            <span className="truncate">
               Visit{" "}
               {"subdomain" in product && product.subdomain
                 ? product.subdomain
                 : product.name}
             </span>
-            <ExternalLink size={13} />
+            <ExternalLink size={13} className="shrink-0" />
           </a>
         )}
       </div>
