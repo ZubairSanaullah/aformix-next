@@ -12,6 +12,8 @@ interface SEOProps {
   imageAlt?: string;
 }
 
+const DEFAULT_OG_IMAGE = `${SITE_URL}/opengraph-image`;
+
 export function generateSEO({
   title,
   description,
@@ -30,18 +32,19 @@ export function generateSEO({
   const isIndex = !noIndex;
   const isFollow = follow !== undefined ? follow : isIndex;
 
-  const openGraphImages = image
-    ? [
-        {
-          url: image,
-          width: 1200,
-          height: 630,
-          alt: imageAlt || finalTitle,
-        },
-      ]
-    : undefined;
+  const resolvedImage = image || DEFAULT_OG_IMAGE;
+  const resolvedImageAlt = imageAlt || finalTitle;
 
-  const twitterImages = image ? [image] : undefined;
+  const openGraphImages = [
+    {
+      url: resolvedImage,
+      width: 1200,
+      height: 630,
+      alt: resolvedImageAlt,
+    },
+  ];
+
+  const twitterImages = [resolvedImage];
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -69,14 +72,14 @@ export function generateSEO({
       siteName: SITE_NAME,
       title: finalTitle,
       description,
-      ...(openGraphImages ? { images: openGraphImages } : {}),
+      images: openGraphImages,
     },
 
     twitter: {
       card: "summary_large_image",
       title: finalTitle,
       description,
-      ...(twitterImages ? { images: twitterImages } : {}),
+      images: twitterImages,
       creator: "@Afromixtech",
       site: "@Afromixtech",
     },

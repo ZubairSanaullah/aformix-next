@@ -14,8 +14,8 @@ export const metadata: Metadata = generateSEO({
 
 export default function PortfolioPage() {
   return (
-    <main className="pt-24">
+    <div className="pt-24">
       <Portfolio />
-    </main>
+    </div>
   );
 }

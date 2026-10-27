@@ -213,7 +213,14 @@ export default function ServicesPage() {
             Selected engineering engagements from Aformix: Build, Rebuild, and Scale. Aformix&apos;s own products come first; engagements are taken selectively.
           </p>
           <p className="text-base sm:text-lg text-[var(--color-text-muted)] leading-relaxed mb-4">
-            Aformix builds its own software products and also takes on client work: custom web development, WordPress development, SEO, and software and SaaS engineering.
+            Aformix builds its own{" "}
+            <Link
+              href="/products"
+              className="text-[var(--color-text)] underline underline-offset-4 decoration-[var(--color-primary)] hover:text-[var(--color-primary)] transition-colors"
+            >
+              software products
+            </Link>{" "}
+            and also takes on client work: custom web development, WordPress development, SEO, and software and SaaS engineering.
           </p>
           <p className="text-base sm:text-lg text-[var(--color-text-muted)] leading-relaxed">
             We work with founders, businesses, and product teams that need to build something new, improve an existing website or software product, or extend their engineering capacity. Engagements can take the form of defined projects with agreed milestones or ongoing engineering partnerships.

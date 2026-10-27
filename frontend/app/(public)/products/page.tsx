@@ -23,7 +23,7 @@ export default function ProductsPage() {
   const products = getAllProducts();
 
   return (
-    <main className="min-h-screen pt-24 sm:pt-32 md:pt-36 pb-16 sm:pb-20 relative bg-[var(--color-bg)] text-[var(--color-text)] transition-colors duration-300">
+    <div className="min-h-screen pt-24 sm:pt-32 md:pt-36 pb-16 sm:pb-20 relative bg-[var(--color-bg)] text-[var(--color-text)] transition-colors duration-300">
       {/* 01 — PAGE TITLE & OVERVIEW */}
       <section className="relative w-full overflow-hidden" aria-labelledby="products-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-24 relative">
@@ -80,6 +80,6 @@ export default function ProductsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

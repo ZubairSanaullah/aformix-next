@@ -108,7 +108,7 @@ export default async function BlogPostPage({ params }: ArticlePageProps) {
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
 
-            <main className="bg-[var(--color-bg)] text-[var(--color-text)] min-h-screen pt-24 sm:pt-28 pb-16 sm:pb-20">
+            <div className="bg-[var(--color-bg)] text-[var(--color-text)] min-h-screen pt-24 sm:pt-28 pb-16 sm:pb-20">
                 <div className="max-w-4xl mx-auto px-4 sm:px-8 lg:px-12">
                     {/* Back Link */}
                     <div className="mt-4 sm:mt-8 mb-6 sm:mb-8">
@@ -238,7 +238,7 @@ export default async function BlogPostPage({ params }: ArticlePageProps) {
                         />
                     </div>
                 </div>
-            </main>
+            </div>
         </>
     );
 }
