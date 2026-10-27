@@ -19,6 +19,8 @@ import ReadingProgress from "@/components/resources/ReadingProgress";
 import SectionReveal from "@/components/resources/SectionReveal";
 import MobileResourceBottomBar from "@/components/resources/MobileResourceBottomBar";
 
+export const dynamicParams = false;
+
 interface Params {
   params: Promise<{ slug: string }>;
 }
@@ -28,17 +30,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const resource = getResourceBySlug(slug);
 
   if (!resource) {
-    return {
-      ...generateSEO({
-        title: "Resource Not Found | Aformix",
-        description: "The requested resource could not be found.",
-        path: "/resources",
-      }),
-      robots: {
-        index: false,
-        follow: false,
-      },
-    };
+    notFound();
   }
 
   return {

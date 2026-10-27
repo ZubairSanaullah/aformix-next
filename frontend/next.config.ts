@@ -8,12 +8,12 @@ const REDIRECT_301_SLUGS = [
   "ui-ux-design",
   "mern-stack-development",
   "web-application-development",
+  "wordpress-development",
 ] as const;
 const GONE_410_SLUGS = [
   "crm-development",
   "erp-solutions",
   "e-commerce-development",
-  "wordpress-development",
   "seo",
   "portfolio-websites",
   "hospital-management-systems",
@@ -64,7 +64,7 @@ const nextConfig: NextConfig = {
         destination: "/services",
         statusCode: 301 as const,
       })),
-      { source: "/pricing", destination: "/services", statusCode: 301 as const },
+      { source: "/pricing/:path*", destination: "/services", statusCode: 301 as const },
       { source: "/downloads", destination: "/resources", statusCode: 301 as const },
       { source: "/products/nymbo", destination: "/nymbo", statusCode: 301 as const },
     ];
