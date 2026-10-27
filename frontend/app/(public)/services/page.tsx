@@ -11,6 +11,8 @@ export const metadata: Metadata = generateSEO({
     "Selected engineering engagements from Aformix: Build, Rebuild, and Scale. Aformix's own products come first; engagements are taken selectively.",
   path: "/services",
   keywords: ["Aformix", "software engineering", "build", "rebuild", "scale"],
+  image: "https://www.aformix.com/opengraph-image",
+  imageAlt: "Aformix Engineering Engagements",
 });
 
 export default function ServicesPage() {
@@ -31,7 +33,7 @@ export default function ServicesPage() {
   };
 
   return (
-    <main className="min-h-screen pt-28 pb-20 md:pt-36 md:pb-28">
+    <div className="min-h-screen pt-28 pb-20 md:pt-36 md:pb-28">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -108,6 +110,6 @@ export default function ServicesPage() {
           ))}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

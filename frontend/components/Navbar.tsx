@@ -273,9 +273,9 @@ const Navbar: React.FC = () => {
                                     </div>
                                     <div className="min-w-0 flex-1">
                                       <div className="flex items-center gap-2">
-                                        <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">
+                                        <span className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors block">
                                           {product.name}
-                                        </h4>
+                                        </span>
                                         {product.statusLabel && (
                                           <span className="text-[10px] px-1.5 py-0.5 rounded-full font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
                                             {product.statusLabel}
@@ -317,7 +317,7 @@ const Navbar: React.FC = () => {
                                   <Users size={20} />
                                 </div>
                                 <div>
-                                  <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">About Us</h4>
+                                  <span className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors block">About Us</span>
                                   <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Learn about our mission and vision.</p>
                                 </div>
                               </Link>
@@ -327,7 +327,7 @@ const Navbar: React.FC = () => {
                                   <BookOpen size={20} />
                                 </div>
                                 <div>
-                                  <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">Blog</h4>
+                                  <span className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors block">Blog</span>
                                   <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Notes and articles</p>
                                 </div>
                               </Link>
@@ -337,7 +337,7 @@ const Navbar: React.FC = () => {
                                   <BriefcaseBusiness size={20} />
                                 </div>
                                 <div>
-                                  <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">Practice builds</h4>
+                                  <span className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors block">Practice builds</span>
                                   <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Practice projects</p>
                                 </div>
                               </Link>
@@ -347,7 +347,7 @@ const Navbar: React.FC = () => {
                                   <Calendar1 size={20} />
                                 </div>
                                 <div>
-                                  <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">Book a Call</h4>
+                                  <span className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors block">Book a Call</span>
                                   <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Schedule a conversation</p>
                                 </div>
                               </Link>
@@ -357,7 +357,7 @@ const Navbar: React.FC = () => {
                                   <FileText size={20} />
                                 </div>
                                 <div>
-                                  <h4 className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors">Terms of Service</h4>
+                                  <span className="text-[var(--color-text)] font-semibold text-sm group-hover/item:text-[var(--color-primary)] transition-colors block">Terms of Service</span>
                                   <p className="text-[var(--color-text-muted)] text-xs mt-1 leading-relaxed">Terms & conditions</p>
                                 </div>
                               </Link>
