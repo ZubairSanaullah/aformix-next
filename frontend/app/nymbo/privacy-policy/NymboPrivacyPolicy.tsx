@@ -285,14 +285,14 @@ export default function NymboPrivacyPolicy() {
                   <strong>Pre-Login Privacy:</strong> Launching the NYMBO app initiates zero background network requests or tracking beacons prior to user-initiated authentication. The welcome splash screen plays a local bundled media asset without connecting to external servers.
                 </p>
                 <p>
-                  <strong>Security Rate Limiting:</strong> On public authentication endpoints, our server logs transient client IP addresses for the sole purpose of rate limiting brute-force attempts (10 attempts per hour). These transient counters are not combined with user profiles or shared externally.
+                  <strong>Security Rate Limiting:</strong> On public authentication endpoints, our server logs transient client IP addresses for the purpose of rate limiting automated requests and brute-force attempts (such as 10 to 20 attempts per sliding window depending on the endpoint). These transient counters are stored in our application database and are not combined with user profiles or shared externally.
                 </p>
                 <div className="p-4 rounded-xl bg-[#4A2E4F]/5 dark:bg-[#4A2E4F]/20 border border-[#4A2E4F]/20 dark:border-[#E8BDDF]/20 text-xs sm:text-sm text-[#171613]/85 dark:text-[#F7F3E8]/90">
                   <strong className="block font-bold text-[#4A2E4F] dark:text-[#E8BDDF] mb-1">
                     No Sale of Personal Information
                   </strong>
                   <p className="leading-relaxed">
-                    We do not sell personal data, trade user information for monetary consideration, or disclose personal records to data brokers or third parties for cross-context behavioral advertising. Our revenue model does not depend on advertising or data monetization.
+                    We do not sell personal data, trade user information for monetary consideration, or disclose personal records to data brokers or third parties for cross-context behavioral advertising. Cloud infrastructure providers (such as database, push notification, and email delivery vendors) receive data solely to transmit communications and host application functionality.
                   </p>
                 </div>
               </div>
@@ -334,13 +334,13 @@ export default function NymboPrivacyPolicy() {
                 </p>
                 <ul className="list-disc pl-5 space-y-2">
                   <li>
-                    <strong>Private Storage Buckets:</strong> File attachments are stored in an access-restricted private storage bucket (<code className="text-xs bg-[#171613]/5 dark:bg-white/10 px-1 py-0.5 rounded font-mono">records</code>) on Supabase Storage with volume-level encryption at rest.
+                    <strong>Private Storage Buckets:</strong> File attachments are stored in an access-restricted private storage bucket (<code className="text-xs bg-[#171613]/5 dark:bg-white/10 px-1 py-0.5 rounded font-mono">records</code>) on Supabase Storage with provider-managed volume encryption at rest.
                   </li>
                   <li>
                     <strong>Zero Public URLs:</strong> Files are never assigned public or permanent URLs. File retrieval requires authenticated membership in the household and generates a time-limited signed URL that strictly expires after <strong>300 seconds (5 minutes)</strong>.
                   </li>
                   <li>
-                    <strong>Attachment Deletion:</strong> When a record or file attachment is deleted, the file object is deleted from the storage bucket.
+                    <strong>Attachment Deletion:</strong> When an individual record is deleted, its file object is deleted from the storage bucket. When a household is deleted, associated storage attachments under that household are cleared before the household is removed.
                   </li>
                 </ul>
               </div>
@@ -393,7 +393,7 @@ export default function NymboPrivacyPolicy() {
                       <tr>
                         <td className="py-2.5 pr-4 font-medium text-[#171613] dark:text-[#F7F3E8]">Supabase Inc.</td>
                         <td className="py-2.5 pr-4">PostgreSQL Database &amp; Private Storage</td>
-                        <td className="py-2.5">Database storage (volume-level encryption at rest) and private file attachment storage</td>
+                        <td className="py-2.5">Database storage (with provider-managed volume encryption at rest) and private file attachment storage</td>
                       </tr>
                       <tr>
                         <td className="py-2.5 pr-4 font-medium text-[#171613] dark:text-[#F7F3E8]">Resend Inc.</td>
@@ -433,19 +433,19 @@ export default function NymboPrivacyPolicy() {
                 </p>
                 <ul className="list-disc pl-5 space-y-2">
                   <li>
-                    <strong>Self-Service Account Deletion:</strong> You can delete your NYMBO account at any time directly through the app (<code className="text-xs bg-[#171613]/5 dark:bg-white/10 px-1 py-0.5 rounded font-mono">DELETE /api/me</code>).
+                    <strong>Self-Service Account Deletion:</strong> You can delete your NYMBO account at any time directly through the app (<code className="text-xs bg-[#171613]/5 dark:bg-white/10 px-1 py-0.5 rounded font-mono">DELETE /api/me</code>). Deleting your account permanently removes your credentials, active sessions, and personal notification preferences.
                   </li>
                   <li>
                     <strong>Owner Transfer Safeguard:</strong> If you are the sole Owner of a household that has other active members, ownership must be transferred to another member before your account can be deleted, preventing accidental loss of access for family members.
                   </li>
                   <li>
-                    <strong>Cascading Deletion:</strong> If you are the sole member of a household, deleting your account immediately triggers a cascading deletion of the household, all its chores, bills, records, files, and activity history.
+                    <strong>Household Deletion &amp; Attachment Cleanup:</strong> If you are the sole member of a household, deleting your account triggers the deletion of that household, including its chores, bills, records, and activity feed. Stored file attachments under the household are cleared from cloud storage prior to database deletion.
                   </li>
                   <li>
-                    <strong>Non-Owner Departure:</strong> If you leave a multi-member household, your personal account credentials, sessions, and notification settings are destroyed. Historical chore completions in the shared household feed retain the action timestamp, while your user reference is set to null (<code className="text-xs bg-[#171613]/5 dark:bg-white/10 px-1 py-0.5 rounded font-mono">SetNull</code>) to preserve household record integrity without retaining your identity.
+                    <strong>Household Departure vs. Account Deletion:</strong> Leaving a multi-member household (<code className="text-xs bg-[#171613]/5 dark:bg-white/10 px-1 py-0.5 rounded font-mono">POST /api/households/current/leave</code>) removes your membership from that household only; it does not delete your account, credentials, or sessions. If you choose to delete your account, your user account is removed and relational references on past household chores and activity are unlinked (<code className="text-xs bg-[#171613]/5 dark:bg-white/10 px-1 py-0.5 rounded font-mono">SetNull</code>). Static activity descriptions recorded prior to deletion (such as a historical member departure record or item title) may remain in the household log.
                   </li>
                   <li>
-                    <strong>Backup Retention:</strong> Automated infrastructure backups (managed via PostgreSQL write-ahead logs on Supabase) are retained for disaster recovery purposes and expire per standard database lifecycle schedules.
+                    <strong>Operational Deletion vs. Disaster Recovery Backups:</strong> Deletion of accounts, households, or records takes effect immediately in the live operational database. Automated disaster recovery backups maintained by our database provider (Supabase) are retained for system recovery and expire or are overwritten according to provider infrastructure lifecycle schedules.
                   </li>
                 </ul>
               </div>

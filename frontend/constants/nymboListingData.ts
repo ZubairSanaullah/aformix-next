@@ -15,8 +15,8 @@ export const NYMBO_IDENTITY: NymboAppIdentity = {
   categories: ['House & Home', 'Family Organizer', 'Productivity'],
   statusLabel: 'Pre-release · In Development',
   releaseSchedule: {
-    privateBeta: 'Monday, 2 November 2026',
-    publicLaunch: 'Wednesday, 4 November 2026',
+    privateBeta: 'Syncing Soon',
+    publicLaunch: 'Syncing Soon',
   },
 };
 
@@ -26,7 +26,7 @@ export const NYMBO_HONEST_STATS: NymboListingStats = {
   reviewCountDisplay: '0',
   reviewSubtext: '0 public reviews',
   downloadsDisplay: 'Pre-release',
-  downloadsSubtext: 'Launch: 4 Nov 2026',
+  downloadsSubtext: 'Syncing Soon',
   contentRatingDisplay: 'Pending',
   contentRatingSubtext: 'Content rating pending',
   compatibilityDisplay: 'Android',
@@ -103,8 +103,7 @@ export const NYMBO_VERIFIED_FEATURES: NymboFeature[] = [
 export const NYMBO_VERIFIED_SPECS: NymboTechSpec[] = [
   { label: 'Platform', value: 'Android (In Development)', verified: true },
   { label: 'Target Compatibility', value: 'Android 10.0+ (Planned target, subject to build validation)', verified: false },
-  { label: 'Private Beta Date', value: 'Monday, 2 November 2026', verified: true },
-  { label: 'Public Launch Date', value: 'Wednesday, 4 November 2026', verified: true },
+  { label: 'Release Status', value: 'Pre-release · Syncing Soon', verified: true },
   { label: 'Developer', value: 'Aformix', verified: true },
   { label: 'Distribution Formats', value: 'Approved Android APK & Google Play (Planned)', verified: true },
   { label: 'Category', value: 'House & Home / Productivity', verified: true },
@@ -125,17 +124,17 @@ export const NYMBO_FAQS: NymboFaqItem[] = [
   {
     question: 'When will NYMBO be available on Android?',
     answer:
-      'NYMBO for Android is currently in active pre-release development, with public release messaging Syncing Soon. Distribution will be provided directly via approved Android package (APK) downloads on the official Aformix website.',
+      'NYMBO for Android is currently in active pre-release development, with public release Syncing Soon. Distribution will be provided directly via approved Android package (APK) downloads on the official Aformix website.',
   },
   {
     question: 'How are my files and document attachments protected?',
     answer:
-      'Attachments such as appliance manuals, receipts, and warranties are stored in private storage buckets with volume-level encryption at rest. Attachments have no public URLs; access is mediated through authenticated household membership, generating secure signed URLs that expire after 300 seconds (5 minutes).',
+      'Attachments such as appliance manuals, receipts, and warranties are stored in private storage buckets with provider-managed volume encryption at rest. Attachments have no public URLs; access is mediated through authenticated household membership, generating secure signed URLs that expire after 300 seconds (5 minutes).',
   },
   {
     question: 'Can I delete my account or leave a household?',
     answer:
-      'Yes. NYMBO supports self-service account deletion directly in the app. If you are the sole member of a household, your account and household data are deleted immediately. If you are the sole owner of a multi-member household, ownership must be transferred to another member before your account can be deleted. When leaving a household, your personal credentials and sessions are deleted, and historical activity timestamps are anonymized. Disaster recovery database backups expire according to standard infrastructure lifecycle schedules.',
+      'Yes. NYMBO supports self-service account deletion directly in the app. Leaving a household removes your membership while preserving your account. Deleting your account permanently removes your credentials and active sessions, while unlinking your user references on past household tasks. If you are the sole owner of a multi-member household, ownership must be transferred to another member before your account can be deleted. If you are the sole member of a household, deleting your account cleans up household storage attachments and deletes household records immediately. Operational deletions are immediate; provider disaster-recovery backups expire according to infrastructure lifecycle schedules.',
   },
   {
     question: 'Where can I read the full NYMBO Privacy Policy?',

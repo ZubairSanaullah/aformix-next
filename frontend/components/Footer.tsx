@@ -36,7 +36,7 @@ const Footer: React.FC = () => {
               {[
                 { label: "All Products", href: "/products" },
                 { label: "Aforden", href: "/products/aforden" },
-                { label: "NYMBO", href: "/nymbo" },
+                { label: "NYMBO", href: "/products/nymbo" },
               ].map((item) => (
                 <li key={item.label}>
                   <Link href={item.href} className="footer-link text-[var(--color-text-muted)] hover:text-primary font-bold transition-all block text-sm sm:text-base">
@@ -136,7 +136,7 @@ const Footer: React.FC = () => {
                   }
                 }}
               >
-                <link.icon size={16} className="sm:size-5 group-hover:text-primary group-hover:scale-110 transition-all duration-300" aria-hidden="true"/>
+                <link.icon size={16} className="sm:size-5 group-hover:text-primary group-hover:scale-110 transition-all duration-300" aria-hidden="true" />
               </a>
             ))}
           </div>

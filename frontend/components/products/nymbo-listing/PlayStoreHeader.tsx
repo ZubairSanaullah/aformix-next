@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  CalendarPlus,
   Share2,
   Smartphone,
   Check,
@@ -13,33 +12,9 @@ import {
 import { toast } from 'sonner';
 import { NYMBO_IDENTITY } from '@/constants/nymboListingData';
 import { trackEvent } from '@/lib/analytics';
-import { trackPostHogEvent, POSTHOG_EVENTS } from '@/lib/analytics/events';
 
-interface PlayStoreHeaderProps {
-  onCalendarDownload?: () => void;
-}
-
-export default function PlayStoreHeader({ onCalendarDownload }: PlayStoreHeaderProps) {
+export default function PlayStoreHeader() {
   const [copied, setCopied] = useState(false);
-
-  const handleCalendarClick = () => {
-    try {
-      trackEvent('cta_click', {
-        cta_name: 'add_launch_date_to_calendar',
-        product: 'nymbo',
-        location: 'playstore_header',
-      });
-      trackPostHogEvent(POSTHOG_EVENTS.CTA_CLICKED, {
-        cta_name: 'add_launch_date_to_calendar',
-        location: 'playstore_header',
-        page: '/nymbo',
-        destination: '/products/nymbo/nymbo-launch.ics',
-      });
-    } catch {
-      // Non-blocking telemetry
-    }
-    if (onCalendarDownload) onCalendarDownload();
-  };
 
   const handleShare = async () => {
     const shareData = {
@@ -129,26 +104,15 @@ export default function PlayStoreHeader({ onCalendarDownload }: PlayStoreHeaderP
             {/* Direct APK Download (Truthful Pre-release State) */}
             <div
               className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#171613]/5 dark:bg-white/10 text-[#171613]/60 dark:text-[#F7F3E8]/60 border border-[#171613]/10 dark:border-white/10 select-none cursor-default text-center"
-              title="Official Android APK release is scheduled for Wednesday, 4 November 2026"
-              aria-label="Direct APK download coming soon for Android on 4 November 2026"
+              title="Official Android APK release is Syncing Soon"
+              aria-label="Direct APK download Syncing Soon for Android"
             >
               <Download size={16} className="opacity-50 shrink-0" />
-              <span>APK Coming Soon</span>
+              <span>APK Syncing Soon</span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#3C5B4E]/15 text-[#3C5B4E] dark:text-[#9EC4AF] font-bold shrink-0">
-                4 Nov
+                Pre-release
               </span>
             </div>
-
-            <a
-              href="/products/nymbo/nymbo-launch.ics"
-              download="nymbo-launch.ics"
-              onClick={handleCalendarClick}
-              className="nymbo-btn-calendar !py-2.5 sm:!py-3 !px-5 sm:!px-6 text-xs sm:text-sm font-bold shadow-lg hover:shadow-xl group text-center"
-              aria-label="Add NYMBO public launch date to calendar (Wednesday, 4 November 2026)"
-            >
-              <CalendarPlus size={16} className="shrink-0 transition-transform group-hover:scale-110" />
-              <span>Add to calendar</span>
-            </a>
 
             <button
               type="button"

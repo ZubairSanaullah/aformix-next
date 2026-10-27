@@ -119,7 +119,7 @@ export default async function Image() {
               textTransform: "uppercase",
             }}
           >
-            Public Launch · 4 November 2026
+            Android App · Syncing Soon
           </div>
           <div
             style={{

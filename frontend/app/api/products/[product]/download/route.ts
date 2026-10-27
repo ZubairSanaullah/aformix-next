@@ -31,9 +31,8 @@ export async function GET(_request: NextRequest, { params }: RouteParams) {
     return NextResponse.json(
       {
         error:
-          "Public Android APK download is currently unavailable. The official production release build is scheduled for release on Wednesday, 4 November 2026.",
-        status: "coming_soon",
-        releaseDate: "2026-11-04",
+          "Public Android APK download is currently unavailable. The official production release build is Syncing Soon.",
+        status: "syncing_soon",
       },
       {
         status: 503,

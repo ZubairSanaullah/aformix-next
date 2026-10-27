@@ -21,7 +21,7 @@ export default function PlayStoreTechSpecs() {
               Pre-release Milestone Notes
             </span>
             <span className="text-[11px] font-mono text-[#171613]/60 dark:text-[#F7F3E8]/60">
-              Target Release: November 2026
+              Target Release: Syncing Soon
             </span>
           </div>
           <ul className="space-y-1.5 text-xs sm:text-sm text-[#171613]/80 dark:text-[#F7F3E8]/80 leading-relaxed">
@@ -31,11 +31,11 @@ export default function PlayStoreTechSpecs() {
             </li>
             <li className="flex items-start gap-2">
               <span className="text-[#3C5B4E] dark:text-[#9EC4AF] font-bold">•</span>
-              <span>All-day calendar invitation sync for public launch on Wednesday, 4 November 2026.</span>
+              <span>Direct Android package (APK) release in active preparation (Syncing Soon).</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-[#3C5B4E] dark:text-[#9EC4AF] font-bold">•</span>
-              <span>Private beta onboarding queue for early households opening Monday, 2 November 2026.</span>
+              <span>Early household testing and release verification in progress.</span>
             </li>
           </ul>
         </div>
