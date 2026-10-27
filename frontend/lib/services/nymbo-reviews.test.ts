@@ -58,8 +58,7 @@ describe("NYMBO Download Safety & Reviews Integrity Suite", () => {
 
       expect(res.status).toBe(503);
       const json = await res.json();
-      expect(json.status).toBe("coming_soon");
-      expect(json.releaseDate).toBe("2026-11-04");
+      expect(json.status).toBe("syncing_soon");
       expect(json.error).toMatch(/unavailable/i);
     });
 

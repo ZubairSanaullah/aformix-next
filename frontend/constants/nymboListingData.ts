@@ -15,8 +15,8 @@ export const NYMBO_IDENTITY: NymboAppIdentity = {
   categories: ['House & Home', 'Family Organizer', 'Productivity'],
   statusLabel: 'Pre-release · In Development',
   releaseSchedule: {
-    privateBeta: 'Syncing Soon',
-    publicLaunch: 'Syncing Soon',
+    privateBeta: 'Wednesday, 4 November 2026',
+    publicLaunch: 'Friday, 6 November 2026',
   },
 };
 

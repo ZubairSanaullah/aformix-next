@@ -77,7 +77,7 @@ export default async function Image({
                 opacity: 0.7,
               }}
             >
-              Private Beta 2 Nov
+              Private Beta 4 Nov
             </div>
           </div>
 

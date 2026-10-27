@@ -71,7 +71,7 @@ export default function PlayStoreHeader() {
               {NYMBO_IDENTITY.statusLabel}
             </span>
             <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#3C5B4E]/10 dark:bg-[#3C5B4E]/25 text-[#3C5B4E] dark:text-[#9EC4AF] border border-[#3C5B4E]/30 font-bold">
-              Private Beta: 2 Nov
+              Private Beta: 4 Nov
             </span>
           </div>
 
