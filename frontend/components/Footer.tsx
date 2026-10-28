@@ -12,7 +12,7 @@ const socialLinks = [
   { name: "Facebook", icon: FaFacebookF, href: "https://www.facebook.com/groups/1307102654425341/" },
   { name: "Discord", icon: FaDiscord, href: "https://discord.com/channels/1510971122164699237/1510971123288899607" },
   { name: "TikTok", icon: FaTiktok, href: "https://www.tiktok.com/@aformixtech" },
-  { name: "X", icon: FaXTwitter, href: "https://x.com/Afromixtech" },
+  { name: "X", icon: FaXTwitter, href: "https://x.com/Aformixtech" },
   { name: "Email", icon: FaEnvelope, href: "mailto:hello@aformix.com" },
 ];
 
