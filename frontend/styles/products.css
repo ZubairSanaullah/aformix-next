@@ -225,16 +225,16 @@ html.light .product-back-link:hover {
   --nymbo-border-light: rgba(23, 22, 19, 0.10);
   --nymbo-border-dark: rgba(247, 243, 232, 0.12);
 
-  font-family: var(--font-outfit, Outfit, sans-serif);
+  font-family: var(--font-nymbo-sans, var(--font-outfit, 'Plus Jakarta Sans', Outfit, sans-serif));
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-/* Scoped Headings Font — Outfit */
+/* Scoped Headings Font */
 #nymbo-launch-page h1,
 #nymbo-launch-page h2,
 #nymbo-launch-page h3,
 #nymbo-launch-page .nymbo-heading {
-  font-family: var(--font-outfit, Outfit, sans-serif);
+  font-family: var(--font-nymbo-sans, var(--font-outfit, 'Plus Jakarta Sans', Outfit, sans-serif));
   letter-spacing: -0.02em;
 }
 
