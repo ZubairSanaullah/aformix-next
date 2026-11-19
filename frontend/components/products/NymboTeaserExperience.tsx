@@ -1,13 +1,10 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
   ArrowLeft,
-  X,
-  Sparkles,
-  Edit3,
   CreditCard,
   ShieldCheck,
   Users,
@@ -17,7 +14,6 @@ import {
 } from 'lucide-react';
 import { useDevPreview } from './useDevPreview';
 import NymboFullLaunchExperience from './NymboFullLaunchExperience';
-import WriteReviewModal from './nymbo-listing/WriteReviewModal';
 import PlayStoreFaq from './nymbo-listing/PlayStoreFaq';
 
 interface NymboTeaserExperienceProps {
@@ -72,19 +68,7 @@ const NYMBO_CORE_CAPABILITIES = [
 export default function NymboTeaserExperience({
   enableReveal = true,
 }: NymboTeaserExperienceProps = {}) {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [isPreviewActive, togglePreview] = useDevPreview(enableReveal);
-
-  // Close modal on Escape key press
-  useEffect(() => {
-    if (!isModalOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsModalOpen(false);
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isModalOpen]);
 
   // If developer/reveal preview is active, render the full launch experience with Navbar & Footer
   if (enableReveal && isPreviewActive) {
@@ -186,26 +170,15 @@ export default function NymboTeaserExperience({
               <span>Direct Android package (APK) distribution in active preparation</span>
             </div>
 
-            {/* Action Dock: Review / Feedback & Preview Concept Artwork */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
-              <button
-                type="button"
-                onClick={() => setIsReviewModalOpen(true)}
-                id="nymbo-write-review-teaser-btn"
-                className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-[#F7F3E8] bg-[#4A2E4F] hover:bg-[#3C5B4E] active:scale-[0.98] transition-all cursor-pointer py-3 px-5 sm:px-6 rounded-full shadow-[0_8px_20px_-4px_rgba(74,46,79,0.35)] group"
+            {/* Action Dock: Apply for the beta CTA Link */}
+            <div className="flex items-center w-full sm:w-auto">
+              <Link
+                href="/nymbo/beta"
+                data-cta="nymbo-beta-apply"
+                className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-[#F7F3E8] bg-[#4A2E4F] hover:bg-[#3C5B4E] active:scale-[0.98] transition-all cursor-pointer py-3 px-5 sm:px-6 rounded-full shadow-[0_8px_20px_-4px_rgba(74,46,79,0.35)]"
               >
-                <Edit3 size={15} className="text-[#C99DD1] group-hover:scale-110 transition-transform" />
-                <span>Write a Review / Feedback</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(true)}
-                className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-[#171613] hover:text-[#4A2E4F] bg-white/80 hover:bg-white border border-[#171613]/12 hover:border-[#4A2E4F]/30 active:scale-[0.98] transition-all cursor-pointer py-3 px-5 sm:px-6 rounded-full shadow-sm group"
-              >
-                <Sparkles size={15} className="text-[#B5654A] group-hover:scale-110 transition-transform" />
-                <span>Preview Concept Artwork</span>
-              </button>
+                Apply for the beta
+              </Link>
             </div>
           </div>
 
@@ -305,63 +278,6 @@ export default function NymboTeaserExperience({
           </Link>
         </div>
       </footer>
-
-      {/* ── CONCEPT ILLUSTRATION LIGHTBOX MODAL ── */}
-      {isModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#171613]/80 backdrop-blur-md animate-fade-in"
-          onClick={() => setIsModalOpen(false)}
-        >
-          <div
-            className="relative max-w-sm sm:max-w-md w-full max-h-[92vh] flex flex-col items-center bg-[#FAF7F0] border border-[#171613]/15 rounded-3xl p-4 sm:p-5 shadow-2xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between w-full mb-3 px-1">
-              <span className="text-xs font-mono uppercase tracking-wider text-[#B5654A] font-bold">
-                NYMBO · Concept Artwork
-              </span>
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#171613]/70 hover:text-[#171613] hover:bg-[#171613]/8 transition-colors cursor-pointer"
-                aria-label="Close modal"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            <div className="relative w-full aspect-[9/16] rounded-2xl overflow-hidden bg-black/5 shadow-inner border border-[#171613]/10">
-              <Image
-                src="/products/Elia-1.png"
-                alt="Elia — Everyday Household Harmony official concept illustration"
-                fill
-                sizes="(max-width: 640px) 90vw, 480px"
-                className="object-cover object-top"
-                priority
-              />
-            </div>
-
-            <div className="mt-3 text-center">
-              <p className="text-xs font-bold text-[#171613]">
-                Elia — Everyday Household Harmony
-              </p>
-              <p className="text-[11px] text-[#171613]/60 font-mono mt-0.5">
-                Official illustration concept for NYMBO family routines
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ── WRITE A REVIEW POPUP MODAL (CENTERED WITH GSAP ANIMATIONS) ── */}
-      <WriteReviewModal
-        isOpen={isReviewModalOpen}
-        onClose={() => setIsReviewModalOpen(false)}
-        productId="nymbo"
-        productName="NYMBO"
-      />
 
       {/* ── DEVELOPMENT-ONLY PREVIEW TOGGLE (Fallback for AltGr & Touch) ── */}
       {process.env.NODE_ENV !== 'production' && enableReveal && (
