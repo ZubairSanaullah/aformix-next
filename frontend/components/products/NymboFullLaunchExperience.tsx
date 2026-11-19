@@ -24,55 +24,41 @@ export default function NymboFullLaunchExperience({
     <div
       id="nymbo-launch-page"
       data-brand="nymbo"
-      className="relative w-full min-h-screen font-['Outfit',var(--font-outfit),sans-serif] bg-[#FBF8F1] dark:bg-[#121115] text-[#171613] dark:text-[#F7F3E8] transition-colors duration-300"
+      className="relative w-full min-h-screen bg-[#F7F3E8] text-[#171613] font-sans overflow-x-clip"
     >
       {/* Main Listing Viewport */}
       <div
         id="product-detail-page"
-        className={`relative overflow-hidden ${standalone ? 'pt-8 sm:pt-12' : 'pt-24 sm:pt-28 md:pt-32'} pb-16`}
+        className={`relative ${standalone ? 'pt-6 sm:pt-10' : 'pt-20 sm:pt-24 md:pt-28'} pb-16`}
       >
-        {/* Subtle architectural background grid */}
-        <div className="product-page-grid opacity-20 dark:opacity-10" aria-hidden="true" />
-
-        {/* Brand Ambient Glows (NYMBO Plum, Forest Sage, and Warm Copper) */}
-        <div
-          className="product-ambient-glow top-20 -right-20 w-[500px] h-[400px] bg-[#4A2E4F]/15 dark:bg-[#4A2E4F]/25"
-          aria-hidden="true"
-        />
-        <div
-          className="product-ambient-glow top-1/2 -left-24 w-[460px] h-[380px] bg-[#3C5B4E]/12 dark:bg-[#3C5B4E]/20"
-          aria-hidden="true"
-        />
-        <div
-          className="product-ambient-glow bottom-24 right-1/4 w-[380px] h-[320px] bg-[#B5654A]/10 dark:bg-[#B5654A]/15"
-          aria-hidden="true"
-        />
-
         {/* ── TOP NAV DOCK ── */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 mb-5 sm:mb-8 relative z-10 flex items-center justify-between gap-3">
           <Link
             href="/products"
-            className="product-back-link group !border-[#4A2E4F]/20 hover:!border-[#4A2E4F] hover:!text-[#4A2E4F] dark:hover:!text-[#E8BDDF] !px-3 !py-1.5 sm:!px-4 sm:!py-2 text-[11px] sm:text-xs shrink-0"
+            className="group inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/70 hover:bg-white text-[#171613]/80 hover:text-[#171613] border border-[#171613]/10 hover:border-[#4A2E4F]/30 text-xs font-medium transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E] focus-visible:ring-offset-2"
           >
-            <ArrowLeft size={14} className="group-hover:-translate-x-0.5 transition-transform" />
+            <ArrowLeft size={14} className="group-hover:-translate-x-0.5 transition-transform text-[#4A2E4F]" />
             <span>Back to Products</span>
           </Link>
 
-          <span className="nymbo-parent-endorsement !text-[#B5654A] font-mono tracking-[0.2em] sm:tracking-[0.22em] text-[10px] sm:text-xs font-bold uppercase text-right">
+          <span
+            className="nymbo-parent-endorsement !text-[#B5654A] font-mono tracking-[0.2em] sm:tracking-[0.24em] text-[10px] sm:text-xs font-bold uppercase text-right"
+            aria-label="Parent company attribution"
+          >
             An Aformix Product
           </span>
         </div>
 
         {/* ── MAIN PLAY STORE CONTAINER ── */}
-        <main className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 relative z-10">
-          <div className="p-4 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-white/70 dark:bg-[#18161D]/80 border border-[#171613]/10 dark:border-white/10 shadow-2xl backdrop-blur-sm">
+        <main className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 relative z-10 space-y-6 sm:space-y-8">
+          <div className="p-4 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-white/70 border border-[#171613]/10 shadow-sm">
             {/* 1. App Identity Header */}
             <PlayStoreHeader />
 
             {/* 2. Honest Statistics Bar */}
             <PlayStoreStatsBar />
 
-            {/* 3. Media Gallery Foundation */}
+            {/* 3. Media Gallery */}
             <PlayStoreMediaGallery />
 
             {/* 4. About NYMBO & Verified Planned Features */}
@@ -93,6 +79,25 @@ export default function NymboFullLaunchExperience({
             {/* 9. Developer Contact & Support */}
             <PlayStoreSupportContact />
           </div>
+
+          {/* ── CLOSING INVITATION BAND (Primary Apply Link to /nymbo/beta) ── */}
+          <section className="relative w-full rounded-2xl sm:rounded-3xl bg-white/70 border border-[#171613]/10 p-6 sm:p-10 md:p-12 text-center shadow-sm">
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-[#171613] mb-3 text-balance">
+              Want to try NYMBO before public release?
+            </h2>
+            <p className="text-xs sm:text-sm text-[#171613]/70 max-w-xl mx-auto mb-6 leading-relaxed">
+              We are inviting a first cohort of 10 testers to help shape the household experience on Android. Applications are reviewed manually.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link
+                href="/nymbo/beta"
+                data-cta="nymbo-reveal-apply-band"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#4A2E4F] px-7 py-3 text-sm font-semibold text-[#F7F3E8] shadow-sm hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E] focus-visible:ring-offset-2"
+              >
+                Apply for the private beta
+              </Link>
+            </div>
+          </section>
         </main>
       </div>
     </div>

@@ -22,13 +22,13 @@ export const NYMBO_IDENTITY: NymboAppIdentity = {
 
 export const NYMBO_HONEST_STATS: NymboListingStats = {
   ratingDisplay: '—',
-  ratingSubtext: 'Not yet rated (Pre-release)',
+  ratingSubtext: 'Not yet rated',
   reviewCountDisplay: '0',
-  reviewSubtext: '0 public reviews',
+  reviewSubtext: '0 reviews',
   downloadsDisplay: 'Pre-release',
   downloadsSubtext: 'Syncing Soon',
   contentRatingDisplay: 'Pending',
-  contentRatingSubtext: 'Content rating pending',
+  contentRatingSubtext: 'Rating pending',
   compatibilityDisplay: 'Android',
   compatibilitySubtext: 'In development',
 };
@@ -102,10 +102,9 @@ export const NYMBO_VERIFIED_FEATURES: NymboFeature[] = [
 
 export const NYMBO_VERIFIED_SPECS: NymboTechSpec[] = [
   { label: 'Platform', value: 'Android (In Development)', verified: true },
-  { label: 'Target Compatibility', value: 'Android 10.0+ (Planned target, subject to build validation)', verified: false },
   { label: 'Release Status', value: 'Pre-release · Syncing Soon', verified: true },
   { label: 'Developer', value: 'Aformix', verified: true },
-  { label: 'Distribution Formats', value: 'Approved Android APK & Google Play (Planned)', verified: true },
+  { label: 'Distribution Formats', value: 'Android APK, private beta (restricted access)', verified: true },
   { label: 'Category', value: 'House & Home / Productivity', verified: true },
   { label: 'Content Rating', value: 'Content rating pending (Awaiting formal classification)', verified: false },
 ];

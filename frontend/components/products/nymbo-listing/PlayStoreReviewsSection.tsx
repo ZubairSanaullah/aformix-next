@@ -57,17 +57,17 @@ export default function PlayStoreReviewsSection({
         <div>
           <h2
             id="reviews-heading"
-            className="text-base sm:text-lg md:text-xl font-bold text-[#171613] dark:text-[#F7F3E8] tracking-tight"
+            className="text-base sm:text-lg md:text-xl font-bold text-[#171613] tracking-tight"
           >
             Ratings and reviews
           </h2>
-          <p className="text-[11px] sm:text-xs text-[#171613]/60 dark:text-[#F7F3E8]/60 mt-0.5 leading-relaxed">
+          <p className="text-[11px] sm:text-xs text-[#171613]/70 mt-0.5 leading-relaxed">
             Aformix website reviews. Independent of upcoming Google Play ratings.
           </p>
         </div>
 
-        <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto">
-          <div className="flex items-center gap-1.5 text-xs font-mono text-[#3C5B4E] dark:text-[#9EC4AF]">
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 sm:gap-3 w-full sm:w-auto">
+          <div className="flex items-center gap-1.5 text-xs font-mono text-[#3C5B4E]">
             <ShieldCheck size={14} />
             <span>Community Ratings</span>
           </div>
@@ -75,7 +75,7 @@ export default function PlayStoreReviewsSection({
           <button
             type="button"
             onClick={handleOpenModal}
-            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold bg-[#4A2E4F]/10 hover:bg-[#4A2E4F]/20 dark:bg-[#4A2E4F]/30 dark:hover:bg-[#4A2E4F]/45 text-[#4A2E4F] dark:text-[#E8BDDF] border border-[#4A2E4F]/30 transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold bg-[#4A2E4F]/10 hover:bg-[#4A2E4F]/20 text-[#4A2E4F] border border-[#4A2E4F]/30 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E] focus-visible:ring-offset-2"
             aria-label="Write a product review"
           >
             <Edit3 size={14} />
@@ -85,55 +85,55 @@ export default function PlayStoreReviewsSection({
       </div>
 
       {/* Main Review Card */}
-      <div className="p-4 sm:p-6 rounded-2xl border border-[#171613]/10 dark:border-[#F7F3E8]/12 bg-white/60 dark:bg-[#1A181F]/70 shadow-sm">
+      <div className="p-4 sm:p-6 rounded-2xl border border-[#171613]/10 bg-white/70 shadow-sm">
         {isLoading ? (
-          <div className="flex items-center justify-center py-12 text-[#171613]/50 dark:text-[#F7F3E8]/50 gap-2">
-            <Loader2 size={18} className="animate-spin text-[#009FA8]" />
+          <div className="flex items-center justify-center py-12 text-[#171613]/50 gap-2">
+            <Loader2 size={18} className="animate-spin text-[#3C5B4E]" />
             <span className="text-xs font-mono">Loading reviews...</span>
           </div>
         ) : totalReviews === 0 ? (
           /* Empty State (Pre-release) */
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
             {/* Big Score Block */}
-            <div className="flex flex-col items-center sm:items-start text-center sm:text-left shrink-0 sm:border-r sm:border-[#171613]/10 sm:dark:border-[#F7F3E8]/10 sm:pr-8">
-              <div className="text-4xl sm:text-5xl font-black text-[#171613] dark:text-[#F7F3E8] tracking-tight">
+            <div className="flex flex-col items-center sm:items-start text-center sm:text-left shrink-0 sm:border-r sm:border-[#171613]/10 sm:pr-8">
+              <div className="text-4xl sm:text-5xl font-black text-[#171613] tracking-tight">
                 —
               </div>
-              <div className="flex items-center gap-1 my-1.5 text-[#171613]/25 dark:text-white/20">
+              <div className="flex items-center gap-1 my-1.5 text-[#171613]/25">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} size={16} />
                 ))}
               </div>
-              <span className="text-xs font-mono text-[#171613]/60 dark:text-[#F7F3E8]/60 font-bold">
+              <span className="text-xs font-mono text-[#171613]/70 font-bold">
                 Not yet rated
               </span>
-              <span className="text-[11px] font-mono text-[#171613]/40 dark:text-[#F7F3E8]/40">
+              <span className="text-[11px] font-mono text-[#171613]/50">
                 No public reviews yet
               </span>
             </div>
 
             {/* Pre-Release Notice */}
             <div className="flex-1 flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left pt-2 sm:pt-0">
-              <div className="p-3 rounded-2xl bg-[#4A2E4F]/10 dark:bg-[#4A2E4F]/25 text-[#4A2E4F] dark:text-[#E8BDDF] shrink-0">
+              <div className="p-3 rounded-2xl bg-[#4A2E4F]/10 text-[#4A2E4F] shrink-0">
                 <MessageSquare size={22} />
               </div>
               <div className="flex-1">
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5">
-                  <h3 className="text-sm sm:text-base font-bold text-[#171613] dark:text-[#F7F3E8]">
+                  <h3 className="text-sm sm:text-base font-bold text-[#171613]">
                     Be the first to review NYMBO
                   </h3>
-                  <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#3C5B4E]/10 dark:bg-[#3C5B4E]/20 text-[#3C5B4E] dark:text-[#9EC4AF] border border-[#3C5B4E]/30 font-bold">
+                  <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#3C5B4E]/10 text-[#3C5B4E] border border-[#3C5B4E]/30 font-bold">
                     Pre-release
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#171613]/70 dark:text-[#F7F3E8]/70 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#171613]/75 leading-relaxed">
                   NYMBO is currently in active pre-release development ahead of the upcoming Android launch. Share your thoughts, domestic routine priorities, or early beta feedback to help shape the household experience.
                 </p>
                 <div className="mt-3">
                   <button
                     type="button"
                     onClick={handleOpenModal}
-                    className="inline-flex items-center gap-2 text-xs font-bold text-[#4A2E4F] dark:text-[#E8BDDF] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-2 text-xs font-bold text-[#4A2E4F] hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E] rounded"
                   >
                     <span>Submit the first community review &rarr;</span>
                   </button>
@@ -144,10 +144,10 @@ export default function PlayStoreReviewsSection({
         ) : (
           /* Populated State with Real Aggregate Ratings & Distribution */
           <div className="space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center gap-8 pb-6 border-b border-[#171613]/10 dark:border-[#F7F3E8]/10">
+            <div className="flex flex-col md:flex-row md:items-center gap-8 pb-6 border-b border-[#171613]/10">
               {/* Average Rating Score */}
-              <div className="flex flex-col items-center md:items-start text-center md:text-left shrink-0 md:pr-8 md:border-r md:border-[#171613]/10 md:dark:border-[#F7F3E8]/10">
-                <div className="text-4xl sm:text-5xl font-black text-[#171613] dark:text-[#F7F3E8] tracking-tight">
+              <div className="flex flex-col items-center md:items-start text-center md:text-left shrink-0 md:pr-8 md:border-r md:border-[#171613]/10">
+                <div className="text-4xl sm:text-5xl font-black text-[#171613] tracking-tight">
                   {averageRating?.toFixed(1) ?? '—'}
                 </div>
                 <div className="flex items-center gap-1 my-1.5 text-amber-500">
@@ -160,15 +160,15 @@ export default function PlayStoreReviewsSection({
                           ? 'fill-amber-500 text-amber-500'
                           : (averageRating ?? 0) >= s - 0.5
                           ? 'fill-amber-500/50 text-amber-500'
-                          : 'text-[#171613]/25 dark:text-white/20'
+                          : 'text-[#171613]/25'
                       }
                     />
                   ))}
                 </div>
-                <span className="text-xs font-mono font-bold text-[#171613]/80 dark:text-[#F7F3E8]/80">
+                <span className="text-xs font-mono font-bold text-[#171613]/80">
                   {totalReviews} {totalReviews === 1 ? 'published review' : 'published reviews'}
                 </span>
-                <span className="text-[11px] font-mono text-[#171613]/50 dark:text-[#F7F3E8]/50 mt-0.5">
+                <span className="text-[11px] font-mono text-[#171613]/70 mt-0.5">
                   Website community feedback
                 </span>
               </div>
@@ -180,11 +180,11 @@ export default function PlayStoreReviewsSection({
                   const pct = totalReviews > 0 ? Math.round((count / totalReviews) * 100) : 0;
                   return (
                     <div key={star} className="flex items-center gap-3 text-xs font-mono">
-                      <span className="w-4 text-right text-[#171613]/70 dark:text-[#F7F3E8]/70">
+                      <span className="w-4 text-right text-[#171613]/70">
                         {star}
                       </span>
                       <Star size={12} className="text-amber-500 fill-amber-500 shrink-0" />
-                      <div className="flex-1 h-2 rounded-full bg-[#171613]/10 dark:bg-white/10 overflow-hidden">
+                      <div className="flex-1 h-2 rounded-full bg-[#171613]/10 overflow-hidden">
                         <div
                           className="h-full bg-amber-500 rounded-full transition-all duration-500"
                           style={{ width: `${pct}%` }}
@@ -194,7 +194,7 @@ export default function PlayStoreReviewsSection({
                           aria-valuemax={100}
                         />
                       </div>
-                      <span className="w-8 text-right text-[#171613]/50 dark:text-[#F7F3E8]/50 text-[11px]">
+                      <span className="w-8 text-right text-[#171613]/70 text-[11px]">
                         {count}
                       </span>
                     </div>
@@ -205,20 +205,20 @@ export default function PlayStoreReviewsSection({
 
             {/* Reviews List */}
             <div className="space-y-4">
-              <h3 className="text-sm font-bold text-[#171613] dark:text-[#F7F3E8] tracking-tight">
+              <h3 className="text-sm font-bold text-[#171613] tracking-tight">
                 Community Feedback ({totalReviews})
               </h3>
 
-              <div className="divide-y divide-[#171613]/10 dark:divide-[#F7F3E8]/10 space-y-4">
+              <div className="divide-y divide-[#171613]/10 space-y-4">
                 {reviews.map((rev) => (
                   <div key={rev.id} className="pt-4 first:pt-0">
                     <div className="flex items-center justify-between mb-1.5">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-[#171613] dark:text-[#F7F3E8]">
+                        <span className="text-xs font-bold text-[#171613]">
                           {rev.authorName}
                         </span>
                       </div>
-                      <span className="text-[11px] font-mono text-[#171613]/50 dark:text-[#F7F3E8]/50">
+                      <span className="text-[11px] font-mono text-[#171613]/70">
                         {new Date(rev.createdAt).toLocaleDateString(undefined, {
                           year: 'numeric',
                           month: 'short',
@@ -235,19 +235,19 @@ export default function PlayStoreReviewsSection({
                           className={
                             rev.rating >= s
                               ? 'fill-amber-500 text-amber-500'
-                              : 'text-[#171613]/20 dark:text-white/20'
+                              : 'text-[#171613]/20'
                           }
                         />
                       ))}
                     </div>
 
                     {rev.title && (
-                      <h4 className="text-xs sm:text-sm font-bold text-[#171613] dark:text-[#F7F3E8] mb-1">
+                      <h4 className="text-xs sm:text-sm font-bold text-[#171613] mb-1">
                         {rev.title}
                       </h4>
                     )}
 
-                    <p className="text-xs sm:text-sm text-[#171613]/75 dark:text-[#F7F3E8]/75 leading-relaxed font-sans">
+                    <p className="text-xs sm:text-sm text-[#171613]/75 leading-relaxed font-sans">
                       {rev.content}
                     </p>
                   </div>
@@ -256,18 +256,18 @@ export default function PlayStoreReviewsSection({
 
               {/* Pagination Controls */}
               {pagination && pagination.totalPages > 1 && (
-                <div className="flex items-center justify-between pt-4 border-t border-[#171613]/10 dark:border-[#F7F3E8]/10 text-xs font-mono">
+                <div className="flex items-center justify-between pt-4 border-t border-[#171613]/10 text-xs font-mono">
                   <button
                     type="button"
                     onClick={() => setPage(Math.max(1, page - 1))}
                     disabled={page <= 1}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#171613]/10 dark:border-white/10 hover:bg-[#171613]/5 dark:hover:bg-white/5 disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#171613]/10 hover:bg-[#171613]/5 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E]"
                   >
                     <ChevronLeft size={14} />
                     <span>Previous</span>
                   </button>
 
-                  <span className="text-[#171613]/60 dark:text-[#F7F3E8]/60">
+                  <span className="text-[#171613]/70">
                     Page {page} of {pagination.totalPages}
                   </span>
 
@@ -275,7 +275,7 @@ export default function PlayStoreReviewsSection({
                     type="button"
                     onClick={() => setPage(Math.min(pagination.totalPages, page + 1))}
                     disabled={page >= pagination.totalPages}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#171613]/10 dark:border-white/10 hover:bg-[#171613]/5 dark:hover:bg-white/5 disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#171613]/10 hover:bg-[#171613]/5 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E]"
                   >
                     <span>Next</span>
                     <ChevronRight size={14} />
