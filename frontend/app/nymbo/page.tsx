@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import { getProductBySlug } from "@/constants/productsData";
 import { generateSEO } from "@/lib/seo";
+import { SITE_URL } from "@/constants/seo";
 import NymboTeaserExperience from "@/components/products/NymboTeaserExperience";
 import ProductStructuredData from "@/components/products/ProductStructuredData";
 import "@/styles/products.css";
@@ -29,9 +30,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return generateSEO({
     title: product.seo.title,
-    description: product.seo.description,
+    description:
+      "NYMBO helps households organise shared tasks, bills, renewals, reminders and documents in one place. Private beta on Android: apply to join the first 10 testers.",
     path: "/nymbo",
     keywords: product.seo.keywords,
+    image: `${SITE_URL}/nymbo/opengraph-image`,
+    imageAlt: "NYMBO — household app for Android, private beta",
   });
 }
 

@@ -40,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
     {
       url: `${SITE_URL}/nymbo`,
-      lastModified: SITE_UPDATED,
+      lastModified: "2026-11-19",
       changeFrequency: "weekly",
       priority: 0.9,
     },

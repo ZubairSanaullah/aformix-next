@@ -114,7 +114,7 @@ export const NYMBO_FAQS: NymboFaqItem[] = [
   {
     question: 'What is NYMBO designed for?',
     answer:
-      'NYMBO is a calm domestic organizer designed for household commitments. It brings together recurring bills, utility cycles, insurance renewals, routine maintenance, and family chore coordination into a single, dependable record.',
+      'NYMBO is an Android app from Aformix that helps households organise shared tasks, bills and payments, recurring commitments and renewals, reminders, household members, and documents. It is not a budgeting or financial management app.',
   },
   {
     question: 'How does shared household coordination work?',
@@ -122,9 +122,13 @@ export const NYMBO_FAQS: NymboFaqItem[] = [
       'Household members share visibility into common commitments, chores, and schedules within their shared household space. All data is strictly partitioned by household identifier on the server, meaning members of one household cannot access or view records belonging to any other household.',
   },
   {
-    question: 'When will NYMBO be available on Android?',
+    question: 'Is NYMBO available on Android yet?',
     answer:
-      'NYMBO for Android is currently in active pre-release development, with public release Syncing Soon. Distribution will be provided directly via approved Android package (APK) downloads on the official Aformix website.',
+      'NYMBO is currently in a private beta for Android. We are inviting a first cohort of 10 testers, selected by manual review, and there is no public release date yet. Selected testers receive the test build through restricted Google Drive access.',
+    link: {
+      text: 'Apply for the private beta',
+      href: '/nymbo/beta',
+    },
   },
   {
     question: 'How are my files and document attachments protected?',

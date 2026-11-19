@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "NYMBO — Household Commitments App for Android";
+export const alt = "NYMBO — household app for Android, private beta";
 export const size = {
   width: 1200,
   height: 630,
@@ -17,13 +17,13 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#171613",
-          backgroundImage: "radial-gradient(circle at 85% 20%, #4A2E4F 0%, #171613 65%)",
+          backgroundColor: "#F7F3E8",
           padding: "80px",
           fontFamily: "system-ui, sans-serif",
-          color: "#F7F3E8",
+          color: "#171613",
         }}
       >
+        {/* Top Bar */}
         <div
           style={{
             display: "flex",
@@ -38,38 +38,27 @@ export default async function Image() {
               fontWeight: "bold",
               letterSpacing: "0.28em",
               textTransform: "uppercase",
-              color: "#B5654A",
+              color: "#4A2E4F",
             }}
           >
-            An Aformix Product
-          </div>
-          <div
-            style={{
-              fontSize: "16px",
-              fontWeight: "bold",
-              letterSpacing: "0.15em",
-              textTransform: "uppercase",
-              color: "#F7F3E8",
-              opacity: 0.7,
-            }}
-          >
-            Private Beta 4 Nov
+            AN AFORMIX PRODUCT
           </div>
         </div>
 
+        {/* Center Block: Title & Tagline */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "20px",
+            gap: "24px",
           }}
         >
           <div
             style={{
-              fontSize: "80px",
+              fontSize: "96px",
               fontWeight: "900",
-              color: "#F7F3E8",
-              letterSpacing: "-0.02em",
+              color: "#171613",
+              letterSpacing: "-0.03em",
               lineHeight: 1,
             }}
           >
@@ -77,58 +66,44 @@ export default async function Image() {
           </div>
           <div
             style={{
-              fontSize: "34px",
-              fontWeight: "700",
-              color: "#F7F3E8",
-              opacity: 0.95,
+              fontSize: "44px",
+              fontWeight: "800",
+              color: "#B5654A",
+              letterSpacing: "-0.02em",
+              lineHeight: 1.1,
             }}
           >
             Your household, in sync.
           </div>
-          <div
-            style={{
-              fontSize: "22px",
-              fontWeight: "500",
-              color: "#F7F3E8",
-              opacity: 0.75,
-              maxWidth: "800px",
-              lineHeight: 1.4,
-            }}
-          >
-            Household commitments app for Android. Recurring bills, renewals, important dates, and shared routines.
-          </div>
         </div>
 
+        {/* Bottom Bar: Status & URL */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "18px",
+            justifyContent: "space-between",
+            width: "100%",
           }}
         >
           <div
             style={{
-              fontSize: "20px",
-              fontWeight: "bold",
-              color: "#F7F3E8",
-              backgroundColor: "#3C5B4E",
-              border: "1px solid rgba(247, 243, 232, 0.25)",
-              padding: "12px 28px",
-              borderRadius: "9999px",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
+              fontSize: "22px",
+              fontWeight: "700",
+              color: "#4A2E4F",
             }}
           >
-            Android App · Syncing Soon
+            Android · Private beta
           </div>
           <div
             style={{
-              fontSize: "18px",
-              color: "#F7F3E8",
-              opacity: 0.65,
+              fontSize: "20px",
+              fontWeight: "600",
+              color: "#3C5B4E",
+              letterSpacing: "0.05em",
             }}
           >
-            Android App
+            aformix.com/nymbo
           </div>
         </div>
       </div>

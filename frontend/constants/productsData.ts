@@ -100,7 +100,7 @@ export const productsData: Record<string, Product> = {
     summary:
       "Household commitments app for Android in active development. Bringing together recurring bills, renewals, important dates, and shared routines.",
     description:
-      "NYMBO brings together recurring bills, renewals, important dates, shared tasks, and household coordination in one calm, dependable place. Pre-release development in progress (Syncing Soon).",
+      "NYMBO brings together recurring bills, renewals, important dates, shared tasks, and household coordination in one calm, dependable place. Private beta on Android; applications are open for a first cohort of 10 testers.",
     iconName: "Smartphone",
     logo: "/products/nymbo.png",
     conceptImage: "/products/Elia-1.png",
