@@ -108,3 +108,7 @@ target/
 *.pid
 *.seed
 /generated/prisma
+
+
+# Local NYMBO beta design assets
+nymbo-beta-assets/
