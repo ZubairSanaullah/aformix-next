@@ -27,8 +27,8 @@ export const NYMBO_HONEST_STATS: NymboListingStats = {
   reviewSubtext: '0 reviews',
   downloadsDisplay: 'Pre-release',
   downloadsSubtext: 'Syncing Soon',
-  contentRatingDisplay: 'Pending',
-  contentRatingSubtext: 'Rating pending',
+  cohortDisplay: '10',
+  cohortSubtext: 'Android testers',
   compatibilityDisplay: 'Android',
   compatibilitySubtext: 'In development',
 };
@@ -106,7 +106,6 @@ export const NYMBO_VERIFIED_SPECS: NymboTechSpec[] = [
   { label: 'Developer', value: 'Aformix', verified: true },
   { label: 'Distribution Formats', value: 'Android APK, private beta (restricted access)', verified: true },
   { label: 'Category', value: 'House & Home / Productivity', verified: true },
-  { label: 'Content Rating', value: 'Content rating pending (Awaiting formal classification)', verified: false },
 ];
 
 export const NYMBO_FAQS: NymboFaqItem[] = [

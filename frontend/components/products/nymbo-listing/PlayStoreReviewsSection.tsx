@@ -127,7 +127,7 @@ export default function PlayStoreReviewsSection({
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-[#171613]/75 leading-relaxed">
-                  NYMBO is currently in active pre-release development ahead of the upcoming Android launch. Share your thoughts, domestic routine priorities, or early beta feedback to help shape the household experience.
+                  NYMBO is in private beta for Android. Share your thoughts or early feedback to help shape the household experience.
                 </p>
                 <div className="mt-3">
                   <button

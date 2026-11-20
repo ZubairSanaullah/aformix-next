@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Star, MessageSquare, Download, Shield, Smartphone } from 'lucide-react';
+import { Star, MessageSquare, Download, Users, Smartphone } from 'lucide-react';
 import { NYMBO_HONEST_STATS } from '@/constants/nymboListingData';
 import { useProductReviews } from './useProductReviews';
 
@@ -13,7 +13,7 @@ export default function PlayStoreStatsBar() {
     totalReviews > 0 && data?.averageRating != null
       ? `${data.averageRating.toFixed(1)} ★`
       : NYMBO_HONEST_STATS.ratingDisplay;
-  const ratingLabel = totalReviews > 0 ? 'Community Rating' : 'Not yet rated';
+  const ratingLabel = totalReviews > 0 ? 'Community Rating' : 'Rating';
   const ratingSubtext =
     totalReviews > 0
       ? `Based on ${totalReviews} review${totalReviews === 1 ? '' : 's'}`
@@ -49,11 +49,11 @@ export default function PlayStoreStatsBar() {
       subtext: NYMBO_HONEST_STATS.downloadsSubtext,
     },
     {
-      id: 'stat-content-rating',
-      icon: Shield,
-      value: NYMBO_HONEST_STATS.contentRatingDisplay,
-      label: 'Content Rating',
-      subtext: NYMBO_HONEST_STATS.contentRatingSubtext,
+      id: 'stat-cohort',
+      icon: Users,
+      value: NYMBO_HONEST_STATS.cohortDisplay,
+      label: 'First cohort',
+      subtext: NYMBO_HONEST_STATS.cohortSubtext,
     },
     {
       id: 'stat-compatibility',

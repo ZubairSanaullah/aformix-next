@@ -25,8 +25,10 @@ export interface NymboListingStats {
   reviewSubtext: string;
   downloadsDisplay: string;
   downloadsSubtext: string;
-  contentRatingDisplay: string;
-  contentRatingSubtext: string;
+  cohortDisplay: string;
+  cohortSubtext: string;
+  contentRatingDisplay?: string;
+  contentRatingSubtext?: string;
   compatibilityDisplay: string;
   compatibilitySubtext: string;
 }
