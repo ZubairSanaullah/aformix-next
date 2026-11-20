@@ -27,7 +27,7 @@ export default function PlayStoreTechSpecs() {
           <ul className="space-y-1.5 text-xs sm:text-sm text-[#171613]/85 leading-relaxed">
             <li className="flex items-start gap-2">
               <span className="text-[#3C5B4E] font-bold">•</span>
-              <span>Initial public preview of NYMBO household commitments architecture.</span>
+              <span>Applications are open for a first private beta cohort of 10 Android testers.</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-[#3C5B4E] font-bold">•</span>

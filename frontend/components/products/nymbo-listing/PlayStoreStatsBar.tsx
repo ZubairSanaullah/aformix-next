@@ -81,7 +81,9 @@ export default function PlayStoreStatsBar() {
               }`}
             >
               <div className="flex items-center gap-1.5 font-black text-base sm:text-lg lg:text-xl text-[#171613] tracking-tight">
-                <IconComp size={15} className="text-[#B5654A] shrink-0" aria-hidden="true" />
+                {stat.id !== 'stat-rating' && (
+                  <IconComp size={15} className="text-[#B5654A] shrink-0" aria-hidden="true" />
+                )}
                 <span>{stat.value}</span>
               </div>
               <span className="text-[11px] sm:text-xs font-bold text-[#171613]/85 mt-0.5">

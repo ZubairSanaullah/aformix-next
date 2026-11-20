@@ -62,7 +62,7 @@ export default function PlayStoreReviewsSection({
             Ratings and reviews
           </h2>
           <p className="text-[11px] sm:text-xs text-[#171613]/70 mt-0.5 leading-relaxed">
-            Aformix website reviews. Independent of upcoming Google Play ratings.
+            Reviews submitted through the Aformix website.
           </p>
         </div>
 

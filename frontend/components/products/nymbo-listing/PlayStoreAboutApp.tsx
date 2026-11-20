@@ -53,7 +53,7 @@ export default function PlayStoreAboutApp() {
         </p>
 
         <p>
-          <strong className="text-[#171613] font-bold">NYMBO</strong> is engineered to serve as a calm, dedicated home for your household&apos;s recurring commitments. Instead of treating family logistics like an endless corporate task board, NYMBO provides clear, shared domestic visibility so everyone in the home knows what is coming up, what has been taken care of, and who is responsible.
+          <strong className="text-[#171613] font-bold">NYMBO</strong>{' '}is engineered to serve as a calm, dedicated home for your household&apos;s recurring commitments. Instead of treating family logistics like an endless corporate task board, NYMBO provides clear, shared domestic visibility so everyone in the home knows what is coming up, what has been taken care of, and who is responsible.
         </p>
 
         {/* Collapsible Expanded Narrative */}
