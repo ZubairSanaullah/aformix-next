@@ -13,11 +13,12 @@ import {
 } from "lucide-react";
 import { generateSEO } from "@/lib/seo";
 import { SITE_URL } from "@/constants/seo";
+import { productsData } from "@/constants/productsData";
 
 export const metadata: Metadata = generateSEO({
-  title: "Engineering Engagements: Build, Rebuild, Scale | Aformix",
+  title: "Web, WordPress & SaaS Engineering Engagements | Aformix",
   description:
-    "Selected engineering engagements from Aformix: Build, Rebuild, and Scale. Custom web development, WordPress development, technical SEO, and SaaS engineering.",
+    "Selected engineering engagements from Aformix: custom web, WordPress, technical SEO and SaaS development for founders and product teams.",
   path: "/services",
   keywords: [
     "Aformix",
@@ -178,9 +179,9 @@ export default function ServicesPage() {
     "@type": "WebPage",
     "@id": `${SITE_URL}/services#webpage`,
     url: `${SITE_URL}/services`,
-    name: "Engineering Engagements: Build, Rebuild, Scale | Aformix",
+    name: "Web, WordPress & SaaS Engineering Engagements | Aformix",
     description:
-      "Selected engineering engagements from Aformix: Build, Rebuild, and Scale. Custom web development, WordPress development, technical SEO, and SaaS engineering.",
+      "Selected engineering engagements from Aformix: custom web, WordPress, technical SEO and SaaS development for founders and product teams.",
     isPartOf: {
       "@id": `${SITE_URL}/#website`,
     },
@@ -189,12 +190,31 @@ export default function ServicesPage() {
     },
   };
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
     <div className="min-h-screen pt-28 pb-20 md:pt-36 md:pb-28">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd),
         }}
       />
       <div className="max-w-7xl mx-auto px-6 space-y-24 md:space-y-32">
@@ -348,6 +368,126 @@ export default function ServicesPage() {
                 </div>
               );
             })}
+          </div>
+        </section>
+
+        {/* Section: Built by Aformix (Proof Section) */}
+        <section aria-labelledby="built-by-aformix-heading">
+          <div className="max-w-3xl mb-12 text-center sm:text-left">
+            <span className="text-xs font-mono uppercase tracking-wider text-[var(--color-primary)] font-bold">
+              Proprietary Products
+            </span>
+            <h2
+              id="built-by-aformix-heading"
+              className="text-2xl sm:text-4xl font-black text-[var(--color-text)] tracking-tight mt-2 mb-4"
+            >
+              Built by Aformix
+            </h2>
+            <p className="text-base sm:text-lg text-[var(--color-text-muted)] leading-relaxed">
+              Software products designed, engineered, and operated by our studio:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch mb-10">
+            {/* Card 1: Aforden */}
+            <article
+              className="rounded-2xl border border-[var(--color-border)] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-[var(--color-border-hover)] hover:shadow-lg"
+              style={{ backgroundColor: "var(--color-surface)" }}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[var(--color-text)]">
+                    {productsData.aforden.name}
+                  </h3>
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/25">
+                    Private Beta
+                  </span>
+                </div>
+                <p className="text-sm font-semibold text-[var(--color-primary)] mb-3 leading-snug">
+                  Field service management software in private beta.
+                </p>
+                <p className="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed mb-6">
+                  {productsData.aforden.summary}
+                </p>
+              </div>
+              <div>
+                <Link
+                  href="/products/aforden"
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[var(--color-primary)] hover:underline"
+                >
+                  <span>View product</span>
+                  <ArrowRight size={14} />
+                </Link>
+              </div>
+            </article>
+
+            {/* Card 2: NYMBO */}
+            <article
+              className="rounded-2xl border border-[var(--color-border)] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-[var(--color-border-hover)] hover:shadow-lg"
+              style={{ backgroundColor: "var(--color-surface)" }}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[var(--color-text)]">
+                    {productsData.nymbo.name}
+                  </h3>
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-[#009FA8] border border-[#009FA8]/25">
+                    Private Beta
+                  </span>
+                </div>
+                <p className="text-sm font-semibold text-[var(--color-primary)] mb-3 leading-snug">
+                  Household app for Android in private beta.
+                </p>
+                <p className="text-xs sm:text-sm text-[var(--color-text-muted)] leading-relaxed mb-6">
+                  Household commitments app for Android in private beta. Bringing together recurring bills, renewals, important dates, and shared routines.
+                </p>
+              </div>
+              <div>
+                <Link
+                  href="/nymbo"
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[var(--color-primary)] hover:underline"
+                >
+                  <span>View product</span>
+                  <ArrowRight size={14} />
+                </Link>
+              </div>
+            </article>
+          </div>
+
+          {/* From our engineering notes */}
+          <div className="pt-8 border-t border-[var(--color-border)]">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--color-primary)] font-bold mb-4">
+              From our engineering notes
+            </h3>
+            <ul className="space-y-3">
+              <li>
+                <Link
+                  href="/blog/seo-strategy-saas"
+                  className="text-sm sm:text-base font-semibold text-[var(--color-text)] hover:text-[var(--color-primary)] hover:underline transition-colors inline-flex items-center gap-2"
+                >
+                  <ArrowRight size={14} className="text-[var(--color-primary)] shrink-0" />
+                  <span>SEO Strategy for Enterprise SaaS: Search Intent, Technical Foundations, and Conversion</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/blog/saas-architecture-best-practices"
+                  className="text-sm sm:text-base font-semibold text-[var(--color-text)] hover:text-[var(--color-primary)] hover:underline transition-colors inline-flex items-center gap-2"
+                >
+                  <ArrowRight size={14} className="text-[var(--color-primary)] shrink-0" />
+                  <span>SaaS Architecture Best Practices: Patterns for Scalable Multi-Tenant Systems</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/blog/react-native-mobile-development"
+                  className="text-sm sm:text-base font-semibold text-[var(--color-text)] hover:text-[var(--color-primary)] hover:underline transition-colors inline-flex items-center gap-2"
+                >
+                  <ArrowRight size={14} className="text-[var(--color-primary)] shrink-0" />
+                  <span>Cross-Platform Mobile Development with React Native: Architecture, Navigation, and Native Trade-offs</span>
+                </Link>
+              </li>
+            </ul>
           </div>
         </section>
 

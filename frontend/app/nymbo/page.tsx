@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return generateSEO({
     title: product.seo.title,
     description:
-      "NYMBO helps households organise shared tasks, bills, renewals, reminders and documents in one place. Private beta on Android: apply to join the first 10 testers.",
+      "NYMBO helps households organise shared tasks, bills, renewals, reminders and documents in one place. Private beta on Android: apply for the first 10 testers.",
     path: "/nymbo",
     keywords: product.seo.keywords,
     image: `${SITE_URL}/nymbo/opengraph-image`,

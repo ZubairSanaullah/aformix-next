@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Calendar, Tag as TagIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Calendar, Tag as TagIcon } from "lucide-react";
 
 import { generateSEO } from "@/lib/seo";
 import { getPublishedBlogPostBySlug } from "@/lib/services/public-blog";
@@ -201,6 +201,40 @@ export default async function BlogPostPage({ params }: ArticlePageProps) {
                             dangerouslySetInnerHTML={{ __html: sanitizedContent }}
                         />
                     </article>
+
+                    {/* Work with Aformix CTA Block */}
+                    <section
+                        aria-labelledby="work-with-aformix-heading"
+                        className="my-10 sm:my-14 rounded-2xl border border-[var(--color-border)] p-6 sm:p-8 bg-[var(--color-surface)] shadow-md text-left"
+                    >
+                        <span className="text-xs font-mono uppercase tracking-wider text-[var(--color-primary)] font-bold">
+                            Engineering Engagements
+                        </span>
+                        <h2
+                            id="work-with-aformix-heading"
+                            className="text-xl sm:text-2xl font-black text-[var(--color-text)] tracking-tight mt-2 mb-3"
+                        >
+                            Work with Aformix
+                        </h2>
+                        <p className="text-sm sm:text-base text-[var(--color-text-muted)] leading-relaxed mb-6">
+                            Aformix takes selected engineering engagements: Build, Rebuild, and Scale.
+                        </p>
+                        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+                            <Link
+                                href="/services"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider bg-[#009FA8] text-[#11134D] hover:bg-[#008F9C] transition-colors shadow-sm"
+                            >
+                                <span>See engagement models</span>
+                                <ArrowRight size={14} />
+                            </Link>
+                            <Link
+                                href="/contact"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider border border-[var(--color-border)] text-[var(--color-text)] hover:bg-[var(--color-surface-elevated)] transition-colors shadow-sm"
+                            >
+                                <span>Discuss your project</span>
+                            </Link>
+                        </div>
+                    </section>
 
                     {/* Tags Footer */}
                     {article.tags && article.tags.length > 0 && (
