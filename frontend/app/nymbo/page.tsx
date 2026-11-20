@@ -6,6 +6,7 @@ import { generateSEO } from "@/lib/seo";
 import { SITE_URL } from "@/constants/seo";
 import NymboTeaserExperience from "@/components/products/NymboTeaserExperience";
 import ProductStructuredData from "@/components/products/ProductStructuredData";
+import CookieConsent from "@/components/CookieConsent";
 import "@/styles/products.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -57,6 +58,7 @@ export default async function NymboPage() {
     >
       <ProductStructuredData product={nymboProduct} />
       <NymboTeaserExperience enableReveal={true} />
+      <CookieConsent />
     </div>
   );
 }

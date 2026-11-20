@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FaLinkedin, FaInstagram, FaFacebookF, FaDiscord, FaTiktok, FaXTwitter, FaEnvelope } from "react-icons/fa6";
 import Image from "next/image";
 import { trackPostHogEvent, POSTHOG_EVENTS } from "@/lib/analytics/events";
+import { openCookieConsent } from "@/lib/consent";
 
 const socialLinks = [
   { name: "LinkedIn", icon: FaLinkedin, href: "https://www.linkedin.com/company/aformix/" },
@@ -146,6 +147,13 @@ const Footer: React.FC = () => {
             <p className="text-xs sm:text-sm tracking-wide">&copy; {new Date().getFullYear()} AFORMIX ALL RIGHTS RESERVED.</p>
             <Link href="/privacy-policy" prefetch={false} className="hover:text-[var(--color-text)] transition-colors text-xs sm:text-sm tracking-wide">PRIVACY POLICY</Link>
             <Link href="/terms-of-service" prefetch={false} className="hover:text-[var(--color-text)] transition-colors text-xs sm:text-sm tracking-wide">TERMS OF SERVICE</Link>
+            <button
+              type="button"
+              onClick={openCookieConsent}
+              className="hover:text-[var(--color-text)] transition-colors text-xs sm:text-sm tracking-wide uppercase cursor-pointer bg-transparent border-0 p-0 text-inherit font-inherit"
+            >
+              Cookie settings
+            </button>
           </div>
         </div>
 

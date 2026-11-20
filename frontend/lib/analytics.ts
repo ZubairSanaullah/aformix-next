@@ -5,18 +5,36 @@ declare global {
             eventName: string,
             params?: Record<string, unknown>
         ) => void;
+        dataLayer?: unknown[];
     }
 }
 
 export { };
 
+import { hasConsent } from "./consent";
+
+/**
+ * Global analytics event dispatch helper.
+ *
+ * Rules:
+ * - Checks cookie consent at call time — silent no-op if user has not accepted cookies.
+ * - SSR-safe (returns cleanly if window is undefined).
+ * - Never throws.
+ */
 export function trackEvent(
     eventName: string,
     params?: Record<string, unknown>
-) {
-    if (typeof window === "undefined") return;
+): void {
+    try {
+        if (typeof window === "undefined") return;
 
-    if (!window.gtag) return;
+        // Consent gating: do not track if visitor has not accepted cookies
+        if (!hasConsent()) return;
 
-    window.gtag("event", eventName, params);
+        if (!window.gtag) return;
+
+        window.gtag("event", eventName, params);
+    } catch {
+        // Analytics must never throw or break caller
+    }
 }

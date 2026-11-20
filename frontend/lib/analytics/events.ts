@@ -27,6 +27,7 @@
  */
 
 import { getPostHogClient } from "./posthog-client";
+import { hasConsent } from "@/lib/consent";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Event Name Registry
@@ -307,6 +308,7 @@ export function trackPostHogEvent<E extends PostHogEventName>(
     properties: PostHogEventProperties[E]
 ): void {
     try {
+        if (!hasConsent()) return;
         const ph = getPostHogClient();
         if (!ph) return;
         ph.capture(event, properties);

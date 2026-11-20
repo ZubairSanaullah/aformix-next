@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { openCookieConsent } from "@/lib/consent";
 import {
   ArrowLeft,
   ShieldCheck,
@@ -556,6 +557,14 @@ export default function NymboPrivacyPolicy() {
           <Link href="/terms-of-service" className="hover:underline text-[#4A2E4F] dark:text-[#E8BDDF]">
             Terms of Service
           </Link>
+          <span className="mx-2">•</span>
+          <button
+            type="button"
+            onClick={openCookieConsent}
+            className="hover:underline text-[#4A2E4F] dark:text-[#E8BDDF] cursor-pointer bg-transparent border-0 p-0 font-inherit"
+          >
+            Cookie settings
+          </button>
         </div>
         <span className="text-[11px] text-[#171613]/40 dark:text-[#F7F3E8]/40">
           NYMBO Data Safety · Built under the Aformix Brand

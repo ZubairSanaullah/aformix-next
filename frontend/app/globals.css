@@ -443,82 +443,64 @@ html.dark .cookie-consent-card,
   box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 159, 168, 0.15);
 }
 
-.btn-cookie-accept {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1.75rem;
-  background-color: #009FA8 !important;
-  color: #11134D !important;
-  font-weight: 700 !important;
-  font-size: 0.75rem !important;
-  letter-spacing: 0.14em !important;
-  text-transform: uppercase !important;
-  text-decoration: none !important;
-  border-radius: 10px !important;
-  border: none !important;
-  cursor: pointer;
-  white-space: nowrap;
-  box-shadow: 0 2px 10px rgba(0, 159, 168, 0.25);
-  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-}
-
-.btn-cookie-accept:hover {
-  background-color: #008F9C !important;
-  color: #11134D !important;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(0, 159, 168, 0.35);
-}
-
-.btn-cookie-accept:active {
-  transform: translateY(0);
-}
-
-.btn-cookie-accept span {
-  color: #11134D !important;
-}
-
+.btn-cookie-accept,
 .btn-cookie-decline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0.75rem 1.75rem;
-  background-color: transparent !important;
-  color: #11134D !important;
+  background-color: #11134D !important;
+  color: #F4F1EA !important;
   font-weight: 700 !important;
   font-size: 0.75rem !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   text-decoration: none !important;
   border-radius: 10px !important;
-  border: 1.5px solid rgba(17, 19, 77, 0.30) !important;
+  border: 1.5px solid #11134D !important;
   cursor: pointer;
   white-space: nowrap;
-  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+  box-shadow: 0 2px 8px rgba(17, 19, 77, 0.15);
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
+.btn-cookie-accept:hover,
 .btn-cookie-decline:hover {
-  border-color: #11134D !important;
-  background-color: rgba(17, 19, 77, 0.05) !important;
-  color: #11134D !important;
+  background-color: #23266B !important;
+  border-color: #23266B !important;
+  color: #FFFFFF !important;
   transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(17, 19, 77, 0.25);
 }
 
+.btn-cookie-accept:active,
 .btn-cookie-decline:active {
   transform: translateY(0);
 }
 
-html.dark .btn-cookie-decline,
-:root:not(.light) .btn-cookie-decline {
-  color: #F4F1EA !important;
-  border-color: rgba(244, 241, 234, 0.28) !important;
+.btn-cookie-accept span,
+.btn-cookie-decline span {
+  color: inherit !important;
 }
 
+html.dark .btn-cookie-accept,
+html.dark .btn-cookie-decline,
+:root:not(.light) .btn-cookie-accept,
+:root:not(.light) .btn-cookie-decline {
+  background-color: #F4F1EA !important;
+  color: #11134D !important;
+  border-color: #F4F1EA !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+html.dark .btn-cookie-accept:hover,
 html.dark .btn-cookie-decline:hover,
+:root:not(.light) .btn-cookie-accept:hover,
 :root:not(.light) .btn-cookie-decline:hover {
-  border-color: #009FA8 !important;
-  color: #009FA8 !important;
-  background-color: rgba(0, 159, 168, 0.1) !important;
+  background-color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  color: #11134D !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
 }
 
 /* ── PRODUCTS PAGE: FOLIO HOMEPAGE DESIGN SYSTEM ALIGNMENT ─── */

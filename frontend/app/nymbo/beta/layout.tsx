@@ -1,6 +1,7 @@
 import React from "react";
 import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import "@/styles/products.css";
+import CookieConsent from "@/components/CookieConsent";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -31,6 +32,7 @@ export default function NymboBetaLayout({
       }}
     >
       {children}
+      <CookieConsent />
     </div>
   );
 }

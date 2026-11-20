@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { generateSEO } from "@/lib/seo";
 import NymboPrivacyPolicy from "./NymboPrivacyPolicy";
+import CookieConsent from "@/components/CookieConsent";
 import "@/styles/products.css";
 
 export const metadata: Metadata = generateSEO({
@@ -17,5 +18,10 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function NymboPrivacyPolicyPage() {
-  return <NymboPrivacyPolicy />;
+  return (
+    <>
+      <NymboPrivacyPolicy />
+      <CookieConsent />
+    </>
+  );
 }

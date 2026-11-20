@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import KBHeader from "@/components/kb/KBHeader";
 import KBFooter from "@/components/kb/KBFooter";
+import CookieConsent from "@/components/CookieConsent";
 import { getSiteUrl } from "@/lib/kb/site";
 
 export const metadata: Metadata = {
@@ -42,6 +43,7 @@ export default function KBLayout({
             <KBHeader />
             <main className="flex-1">{children}</main>
             <KBFooter />
+            <CookieConsent />
         </div>
     );
 }

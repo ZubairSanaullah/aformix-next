@@ -1,6 +1,9 @@
+'use client';
+
 import React from "react";
 import Link from "next/link";
 import { NYMBO_BETA_CONTENT } from "@/constants/nymboBetaContent";
+import { openCookieConsent } from "@/lib/consent";
 
 export default function BetaFooter() {
   const { footer } = NYMBO_BETA_CONTENT;
@@ -34,6 +37,16 @@ export default function BetaFooter() {
           >
             {footer.aformixLink.text}
           </Link>
+
+          <span className="text-[var(--nymbo-dark)]/70">·</span>
+
+          <button
+            type="button"
+            onClick={openCookieConsent}
+            className="text-[var(--nymbo-dark)]/80 hover:text-[var(--nymbo-plum)] underline underline-offset-4 transition-colors motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nymbo-forest)] rounded-sm cursor-pointer bg-transparent border-0 p-0 font-inherit"
+          >
+            Cookie settings
+          </button>
         </div>
 
         {/* Copyright */}

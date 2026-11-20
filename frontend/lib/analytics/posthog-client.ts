@@ -4,7 +4,8 @@
  * PostHog browser client singleton.
  *
  * Rules:
- * - Initializes exactly once via module-level singleton pattern.
+ * - Initializes exactly once via module-level singleton pattern when consent is present.
+ * - Consent-gated: returns null and skips initialization if cookie consent is not accepted.
  * - Safe for SSR — all posthog-js access is guarded by typeof window check.
  * - Privacy-first session replay configuration (inputs masked by default).
  * - Respects Next.js App Router / React 19 rendering model.
@@ -12,17 +13,31 @@
  */
 
 import posthog, { type PostHog } from "posthog-js";
+import { hasConsent, onConsentChange, CONSENT_DECLINED } from "@/lib/consent";
 
 let _client: PostHog | null = null;
 
+if (typeof window !== "undefined") {
+    onConsentChange((status) => {
+        if (status === CONSENT_DECLINED) {
+            resetPostHogClientInstance();
+        }
+    });
+}
+
 /**
- * Returns the initialized PostHog client, or null on the server.
- * Safe to call anywhere — SSR environments return null and calling code
+ * Returns the initialized PostHog client, or null on the server or when consent is not granted.
+ * Safe to call anywhere — SSR environments and unconsented sessions return null and calling code
  * must handle that gracefully.
  */
 export function getPostHogClient(): PostHog | null {
     // Server environment — PostHog is browser-only
     if (typeof window === "undefined") return null;
+
+    // Consent gating — do not initialise if visitor has not accepted cookies
+    if (!hasConsent()) {
+        return null;
+    }
 
     if (_client) return _client;
 
@@ -89,4 +104,21 @@ export function getPostHogClient(): PostHog | null {
 
     _client = posthog;
     return _client;
+}
+
+/**
+ * Resets the PostHog client singleton instance and opts out of capturing.
+ * Called when consent is withdrawn or declined.
+ */
+export function resetPostHogClientInstance(): void {
+    if (typeof window === "undefined") return;
+    if (_client) {
+        try {
+            _client.opt_out_capturing();
+            _client.reset();
+        } catch {
+            // Defensive — ignore cleanup errors
+        }
+        _client = null;
+    }
 }

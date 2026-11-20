@@ -6,24 +6,18 @@
  * PostHog initialization provider for Next.js App Router.
  *
  * Responsibilities:
- * - Initializes PostHog exactly once when the client mounts
+ * - Initializes PostHog only when visitor cookie consent has been granted
  * - Tracks page views on client-side route changes (App Router navigation)
- * - Does NOT depend on next-auth/react SessionProvider
+ * - Does NOT replay events that happened prior to consent
  * - User identification is handled separately via PostHogIdentify
- *   (called from WorkspaceLayoutClient which already has the user object)
- *
- * Architecture notes:
- * - capture_pageview: false in posthog-client.ts prevents automatic
- *   double-counting; this provider manually fires page_view events
- * - React Strict Mode in development causes effects to fire twice —
- *   PostHog's singleton pattern handles this gracefully (init is idempotent)
- * - Wrapped in Suspense because useSearchParams() requires it in App Router
+ * - Listens for consent updates reactively via useConsent
  */
 
-import { Suspense, useEffect, useRef } from "react";
+import { Suspense, useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { getPostHogClient } from "./posthog-client";
+import { getPostHogClient, resetPostHogClientInstance } from "./posthog-client";
 import { POSTHOG_EVENTS } from "./events";
+import { useConsent } from "@/lib/consent";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Inner component — needs Suspense boundary because of useSearchParams
@@ -32,17 +26,15 @@ import { POSTHOG_EVENTS } from "./events";
 function PostHogPageView() {
     const pathname = usePathname();
     const searchParams = useSearchParams();
-    const initializedRef = useRef(false);
+    const consented = useConsent();
 
-    // Initialize PostHog exactly once on mount
+    // Track page views only when consented, on route changes or when consent is first granted
     useEffect(() => {
-        if (initializedRef.current) return;
-        initializedRef.current = true;
-        getPostHogClient();
-    }, []);
+        if (!consented) {
+            resetPostHogClientInstance();
+            return;
+        }
 
-    // Track page views on client-side route changes
-    useEffect(() => {
         const ph = getPostHogClient();
         if (!ph) return;
 
@@ -56,7 +48,7 @@ function PostHogPageView() {
             referrer:
                 typeof document !== "undefined" ? document.referrer : "",
         });
-    }, [pathname, searchParams]);
+    }, [consented, pathname, searchParams]);
 
     return null;
 }

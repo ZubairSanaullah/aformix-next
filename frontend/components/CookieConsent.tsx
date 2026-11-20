@@ -4,35 +4,60 @@ import React, { useState, useEffect } from "react";
 import { X, Cookie } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import Link from "next/link";
+import {
+  getConsentStatus,
+  setConsentStatus,
+  CONSENT_ACCEPTED,
+  CONSENT_DECLINED,
+  OPEN_COOKIE_CONSENT_EVENT,
+} from "@/lib/consent";
 
 const CookieConsent: React.FC = () => {
   const [showBanner, setShowBanner] = useState(false);
 
   useEffect(() => {
-    const cookieConsent = localStorage.getItem("cookieConsent");
+    const consent = getConsentStatus();
 
-    if (!cookieConsent) {
+    // Default state is "no consent" (null). Show banner only if no choice is saved.
+    if (!consent) {
+      // trackEvent checks hasConsent() at call time, so this is a silent no-op
+      // preserving existing telemetry taxonomy without leaking requests before consent
       trackEvent("cookie_banner_shown");
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setShowBanner(true);
     }
+
+    const handleOpen = () => {
+      setShowBanner(true);
+    };
+
+    window.addEventListener(OPEN_COOKIE_CONSENT_EVENT, handleOpen);
+    return () => {
+      window.removeEventListener(OPEN_COOKIE_CONSENT_EVENT, handleOpen);
+    };
   }, []);
 
   const handleAccept = () => {
+    // 1. Persist consent and notify analytics loaders
+    setConsentStatus(CONSENT_ACCEPTED);
+
+    // 2. Track consent choice from this moment onward
     trackEvent("cookie_consent", {
       action: "accepted",
     });
 
-    localStorage.setItem("cookieConsent", "accepted");
     setShowBanner(false);
   };
 
   const handleDecline = () => {
+    // 1. Attempt to track consent decline (silent no-op due to lack of consent)
     trackEvent("cookie_consent", {
       action: "declined",
     });
 
-    localStorage.setItem("cookieConsent", "declined");
+    // 2. Persist decline, stop tracking, and purge any cookies / storage
+    setConsentStatus(CONSENT_DECLINED);
+
     setShowBanner(false);
   };
 

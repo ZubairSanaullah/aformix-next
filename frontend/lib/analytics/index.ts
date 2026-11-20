@@ -25,3 +25,17 @@ export { getPostHogClient } from "./posthog-client";
 // React components
 export { default as PostHogProvider } from "./PostHogProvider";
 export { default as PostHogIdentify } from "./PostHogIdentify";
+
+// Consent management (single source of truth)
+export {
+    getConsentStatus,
+    hasConsent,
+    setConsentStatus,
+    clearAnalyticsData,
+    onConsentChange,
+    COOKIE_CONSENT_KEY,
+    CONSENT_ACCEPTED,
+    CONSENT_DECLINED,
+    type ConsentStatus,
+} from "../consent";
+

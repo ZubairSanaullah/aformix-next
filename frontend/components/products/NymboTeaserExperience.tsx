@@ -13,6 +13,7 @@ import {
   DoodleHouse,
 } from '@/components/nymbo-beta/BetaDoodles';
 import { NYMBO_BETA_CONTENT } from '@/constants/nymboBetaContent';
+import { openCookieConsent } from '@/lib/consent';
 
 interface NymboTeaserExperienceProps {
   enableReveal?: boolean;
@@ -214,6 +215,13 @@ export default function NymboTeaserExperience({
           >
             Privacy Policy
           </Link>
+          <button
+            type="button"
+            onClick={openCookieConsent}
+            className="text-[#171613]/70 hover:text-[#4A2E4F] transition-colors cursor-pointer bg-transparent border-0 p-0 font-inherit"
+          >
+            Cookie settings
+          </button>
         </div>
       </footer>
 
