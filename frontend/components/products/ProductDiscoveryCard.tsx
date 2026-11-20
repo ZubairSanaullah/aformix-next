@@ -127,6 +127,15 @@ export default function ProductDiscoveryCard({
           <ArrowRight size={13} />
         </Link>
 
+        {product.id === "nymbo" && (
+          <Link
+            href="/nymbo/beta"
+            className="inline-flex min-h-[44px] items-center text-xs sm:text-sm font-semibold text-[#4A2E4F] hover:text-[#3C5B4E] underline underline-offset-4 font-['Plus_Jakarta_Sans',sans-serif] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E] focus-visible:ring-offset-2 rounded"
+          >
+            Apply for the NYMBO private beta
+          </Link>
+        )}
+
         {product.externalUrl && (
           <a
             href={product.externalUrl}
