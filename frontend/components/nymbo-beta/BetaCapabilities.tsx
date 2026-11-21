@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import { NYMBO_BETA_CONTENT } from "@/constants/nymboBetaContent";
 import { DoodleSprig } from "./BetaDoodles";
 
@@ -34,13 +33,10 @@ export default function BetaCapabilities() {
             >
               {/* 56px Icon Container */}
               <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[var(--nymbo-ivory)] border border-[var(--nymbo-border-light)] p-2.5 shrink-0">
-                <Image
-                  src={item.iconSrc}
-                  alt=""
-                  width={128}
-                  height={128}
-                  loading="lazy"
-                  className="h-full w-full object-contain"
+                <div
+                  aria-hidden="true"
+                  className="h-full w-full bg-contain bg-center bg-no-repeat"
+                  style={{ backgroundImage: `url(${item.iconSrc})` }}
                 />
               </div>
 

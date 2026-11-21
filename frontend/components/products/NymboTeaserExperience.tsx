@@ -145,13 +145,10 @@ export default function NymboTeaserExperience({
               >
                 {/* 56px Icon Container */}
                 <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#F7F3E8] border border-[#171613]/8 p-2.5 shrink-0">
-                  <Image
-                    src={item.iconSrc}
-                    alt=""
-                    width={128}
-                    height={128}
-                    loading="lazy"
-                    className="h-full w-full object-contain"
+                  <div
+                    aria-hidden="true"
+                    className="h-full w-full bg-contain bg-center bg-no-repeat"
+                    style={{ backgroundImage: `url(${item.iconSrc})` }}
                   />
                 </div>
 
