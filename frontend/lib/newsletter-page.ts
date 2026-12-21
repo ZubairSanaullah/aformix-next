@@ -1,8 +1,14 @@
 import { prisma } from "@/lib/prisma";
 
+const styles = `body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;box-sizing:border-box;background:#F4F1EA;color:#11134D;font-family:system-ui,sans-serif}
+main{width:100%;max-width:26rem;box-sizing:border-box;background:#fff;border-radius:12px;border-top:4px solid #009FA8;padding:32px;text-align:center}
+.brand{font-weight:700;font-size:1.25rem}
+button{background:#009FA8;color:#11134D;border:0;border-radius:8px;padding:14px 24px;font:700 1rem system-ui,sans-serif;cursor:pointer}
+a{color:#11134D}`;
+
 const page = (title: string, body: string, status = 200) =>
     new Response(
-        `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title} | Aformix</title><body style="font-family:system-ui;max-width:32rem;margin:4rem auto;padding:0 1rem"><h1>${title}</h1>${body}<p><a href="/">Back to Aformix</a></p>`,
+        `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title} | Aformix</title><style>${styles}</style><body><main><p class="brand">Aformix</p><h1>${title}</h1>${body}<p><a href="/">Back to Aformix</a></p></main></body></html>`,
         { status, headers: { "Content-Type": "text/html; charset=utf-8", "Referrer-Policy": "no-referrer" } }
     );
 
@@ -16,7 +22,7 @@ export async function handleNewsletterLink(request: Request, action: "confirm" |
 
     const label = action === "confirm" ? "Confirm subscription" : "Unsubscribe";
     if (request.method !== "POST") {
-        return page(label, `<form method="post"><button style="padding:.75rem 1.5rem">${label}</button></form>`);
+        return page(label, `<form method="post"><button>${label}</button></form>`);
     }
 
     await prisma.newsletterSubscriber.update({
@@ -25,5 +31,7 @@ export async function handleNewsletterLink(request: Request, action: "confirm" |
             ? { confirmedAt: new Date(), unsubscribedAt: null }
             : { unsubscribedAt: new Date() },
     });
-    return page(action === "confirm" ? "You're subscribed" : "You're unsubscribed", "");
+    return action === "confirm"
+        ? page("You're subscribed", `<p>Thanks for joining. <a href="/blog">Read the latest articles</a>.</p>`)
+        : page("You're unsubscribed", "<p>You will not receive further updates from us.</p>");
 }
