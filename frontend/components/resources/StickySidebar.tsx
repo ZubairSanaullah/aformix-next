@@ -30,7 +30,7 @@ export default function StickySidebar({ resource, url }: StickySidebarProps) {
         </p>
 
         <div className="flex flex-col gap-5">
-          <DownloadButton href={resource.pdf} label="Download Free PDF" />
+          <DownloadButton resource={resource} placement="sidebar" label="Download Free PDF" />
 
           {/* Quick Specifications */}
           <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)]/60 p-4 space-y-2.5">

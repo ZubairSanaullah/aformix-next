@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowDownToLine, Share2 } from "lucide-react";
 import type { Resource } from "@/types/resource";
-import { trackEvent } from "@/lib/analytics";
+import { trackDownload } from "./trackDownload";
 import ShareButtons from "./ShareButtons";
 
 interface MobileResourceBottomBarProps {
@@ -16,15 +16,6 @@ export default function MobileResourceBottomBar({
   url,
 }: MobileResourceBottomBarProps) {
   const [showShare, setShowShare] = useState(false);
-
-  const handleDownload = () => {
-    trackEvent("resource_download_mobile_bottom", {
-      resource_title: resource.title,
-      resource_slug: resource.slug,
-      category: resource.category,
-      file_type: "pdf",
-    });
-  };
 
   return (
     <div className="fixed bottom-4 left-3 right-3 z-40 mx-auto max-w-md lg:hidden transition-all duration-300 font-outfit">
@@ -42,7 +33,7 @@ export default function MobileResourceBottomBar({
           href={resource.pdf}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={handleDownload}
+          onClick={() => trackDownload(resource, "mobile_bar")}
           className="btn-resource-primary flex-1 !h-11 !py-0 !px-4 !text-xs !shadow-none flex items-center justify-center gap-2"
         >
           <ArrowDownToLine size={15} />

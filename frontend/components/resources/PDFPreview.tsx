@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Eye, FileText } from "lucide-react";
 import type { Resource } from "@/types/resource";
+import { trackDownload } from "./trackDownload";
 
 interface PDFPreviewProps {
   resource: Resource;
@@ -33,6 +36,7 @@ export default function PDFPreview({ resource }: PDFPreviewProps) {
       <Link
         href={resource.pdf}
         target="_blank"
+        onClick={() => trackDownload(resource, "preview")}
         className="group relative block overflow-hidden rounded-2xl border border-[var(--color-border)] shadow-xl hover:border-[#009FA8]/50 transition-all duration-300"
       >
         <div className="relative aspect-[3/4] sm:aspect-[16/10] md:aspect-[3/4]">
