@@ -8,19 +8,30 @@ export default function NewsletterSection() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
+  const [error, setError] = useState('');
+
   const handleSubscribe = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
+    setError('');
 
-    // Simulate subscription
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-
-    setIsSubmitted(true);
-    setEmail('');
-    setIsLoading(false);
-
-    // Reset after 4 seconds
-    setTimeout(() => setIsSubmitted(false), 4000);
+    try {
+      const res = await fetch('/api/newsletter/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error || 'Something went wrong. Please try again.');
+      }
+      setIsSubmitted(true);
+      setEmail('');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -90,7 +101,7 @@ export default function NewsletterSection() {
                   {isSubmitted ? (
                     <>
                       <CheckCircle size={18} />
-                      <span>Subscribed!</span>
+                      <span>Check your inbox</span>
                     </>
                   ) : isLoading ? (
                     <>
@@ -105,6 +116,9 @@ export default function NewsletterSection() {
                   )}
                 </button>
               </div>
+              {error && (
+                <p role="alert" className="text-sm text-red-300 mt-3">{error}</p>
+              )}
               <p className="text-xs text-[#A5A8C7]/75 mt-3">
                 We value your time and attention. Unsubscribe with a single click anytime.
               </p>

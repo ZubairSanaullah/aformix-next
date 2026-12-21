@@ -62,6 +62,7 @@ export interface SendEmailPayload {
     subject: string;
     html: string;
     text: string;
+    replyTo?: string;
 }
 
 export function resetEmailTransporter(): void {
@@ -175,6 +176,7 @@ export async function sendEmail(payload: SendEmailPayload): Promise<{ success: b
         const info = await transporter.sendMail({
             from: `"${config.fromName}" <${config.fromEmail}>`,
             to: payload.to,
+            replyTo: payload.replyTo,
             subject: payload.subject,
             html: payload.html,
             text: payload.text,
