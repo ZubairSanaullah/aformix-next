@@ -1184,3 +1184,12 @@ model NotificationDelivery {
   @@index([entityId, eventType])
   @@index([createdAt])
 }
+
+model NewsletterSubscriber {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  token          String    @unique
+  createdAt      DateTime  @default(now())
+  confirmedAt    DateTime?
+  unsubscribedAt DateTime?
+}
