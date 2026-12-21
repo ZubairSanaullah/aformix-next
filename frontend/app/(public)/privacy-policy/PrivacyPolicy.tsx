@@ -69,6 +69,12 @@ const policyCards: PolicyCard[] = [
 
 const usageItems = [
   {
+    title: "Newsletter",
+    description:
+      "If you subscribe, we store your email address and the dates you subscribed, confirmed or unsubscribed. We use it only to send Aformix updates. You can unsubscribe using the link in our email, or ask us to delete your address at hello@aformix.com.",
+    icon: Mail,
+  },
+  {
     title: "Improve Services",
     description:
       "We use data to optimize website performance, enhance product workflows, and build features that matter to our clients.",
@@ -303,7 +309,7 @@ export default function PrivacyPolicyPage() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/70 dark:bg-slate-800/70 border border-[var(--color-border)] text-[var(--color-text-muted)] shadow-sm backdrop-blur-sm">
               <Clock3 className="w-3.5 h-3.5 text-[#009FA8] dark:text-primary" />
-              <span>Last Updated: October 1, 2026</span>
+              <span>Last Updated: December 21, 2026</span>
             </div>
             <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/70 dark:bg-slate-800/70 border border-[var(--color-border)] text-[var(--color-text-muted)] shadow-sm backdrop-blur-sm">
               <ShieldCheck className="w-3.5 h-3.5 text-[#009FA8] dark:text-primary" />

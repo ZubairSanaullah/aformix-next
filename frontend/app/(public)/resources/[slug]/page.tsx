@@ -223,7 +223,7 @@ export default async function ResourcePage({ params }: Params) {
                         Free {resource.fileSize} PDF
                       </span>
                     </div>
-                    <DownloadButton href={resource.pdf} label="Download Free PDF" />
+                    <DownloadButton resource={resource} placement="quick" label="Download Free PDF" />
                   </div>
 
                   {/* Metadata Row */}

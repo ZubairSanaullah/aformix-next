@@ -1,7 +1,6 @@
 "use client";
 
 import { FileText, Clock, HardDrive, BadgeInfo } from "lucide-react";
-import { trackEvent } from "@/lib/analytics";
 import DownloadButton from "./DownloadButton";
 import type { Resource } from "@/types/resource";
 
@@ -10,16 +9,6 @@ interface DownloadCardProps {
 }
 
 export default function DownloadCard({ resource }: DownloadCardProps) {
-  const handleDownload = () => {
-    trackEvent("resource_download", {
-      resource_title: resource.title,
-      resource_slug: resource.slug,
-      category: resource.category,
-      file_size: resource.fileSize,
-      file_type: "pdf",
-    });
-  };
-
   return (
     <div className="resource-stage-plate p-6 sm:p-8 flex flex-col justify-between font-outfit">
       {/* Architectural Grid Overlay */}
@@ -89,9 +78,10 @@ export default function DownloadCard({ resource }: DownloadCardProps) {
       {/* Button */}
       <div className="relative z-10 pt-2 border-t border-white/10">
         <DownloadButton
-          href={resource.pdf}
+          resource={resource}
+          placement="card"
           label="Download Free PDF"
-          onClick={handleDownload}
+          
         />
       </div>
     </div>

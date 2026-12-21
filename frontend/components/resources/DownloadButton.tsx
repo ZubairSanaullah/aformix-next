@@ -1,32 +1,36 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowDownToLine } from "lucide-react";
 import { cn } from "@/lib/utils";
+import type { Resource } from "@/types/resource";
+import { trackDownload, type DownloadPlacement } from "./trackDownload";
 
 interface DownloadButtonProps {
-  href: string;
+  resource: Resource;
+  placement: DownloadPlacement;
   label?: string;
   compact?: boolean;
   children?: React.ReactNode;
   className?: string;
-  onClick?: () => void;
 }
 
 export default function DownloadButton({
-  href,
+  resource,
+  placement,
   label = "Download Free PDF",
   compact = false,
   children,
   className = "",
-  onClick,
 }: DownloadButtonProps) {
   return (
     <Link
-      href={href}
+      href={resource.pdf}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
       className={cn("w-full block", className)}
-      onClick={onClick}
+      onClick={() => trackDownload(resource, placement)}
     >
       <div
         className={cn(
