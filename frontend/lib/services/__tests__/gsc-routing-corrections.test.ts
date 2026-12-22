@@ -61,11 +61,29 @@ describe("GSC Routing Corrections: Approved Fixes Verification", () => {
       expect(erpGone).toBeDefined();
       expect(erpGone?.destination).toBe("/gone");
 
-      const portfolioGone = beforeFiles.find(
-        (r: any) => r.source === "/services/portfolio-websites"
+      const crmGone = beforeFiles.find(
+        (r: any) => r.source === "/services/crm-development"
       );
-      expect(portfolioGone).toBeDefined();
-      expect(portfolioGone?.destination).toBe("/gone");
+      expect(crmGone).toBeDefined();
+      expect(crmGone?.destination).toBe("/gone");
+    });
+
+    it.each([
+      "/services/seo",
+      "/services/portfolio-websites",
+      "/services/web-application-development",
+    ])("redirects %s permanently (301) to /services and removes any 410 rewrite", async (source) => {
+      const redirects = (await nextConfig.redirects?.()) || [];
+      const redirectRule = redirects.find((r: any) => r.source === source);
+
+      expect(redirectRule).toBeDefined();
+      expect(redirectRule?.destination).toBe("/services");
+      expect(redirectRule?.statusCode).toBe(301);
+
+      const rewrites = await nextConfig.rewrites?.();
+      const beforeFiles = (rewrites as any)?.beforeFiles || [];
+      const goneRewrite = beforeFiles.find((r: any) => r.source === source);
+      expect(goneRewrite).toBeUndefined();
     });
   });
 

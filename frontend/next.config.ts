@@ -9,13 +9,13 @@ const REDIRECT_301_SLUGS = [
   "mern-stack-development",
   "web-application-development",
   "wordpress-development",
+  "seo",
+  "portfolio-websites",
 ] as const;
 const GONE_410_SLUGS = [
   "crm-development",
   "erp-solutions",
   "e-commerce-development",
-  "seo",
-  "portfolio-websites",
   "hospital-management-systems",
 ] as const;
 
