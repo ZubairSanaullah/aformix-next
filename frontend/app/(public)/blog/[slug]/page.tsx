@@ -10,6 +10,7 @@ import { getPublishedBlogPostBySlug } from "@/lib/services/public-blog";
 import { sanitizeBlogContent } from "@/lib/blog/sanitize";
 import { getFeaturedImageAlt } from "@/lib/blog/featured-image-alt";
 import ShareButton from "@/components/blog/ShareButton";
+import BlogArticleContent from "@/components/blog/BlogArticleContent";
 import { SITE_NAME, SITE_URL } from "@/constants/seo";
 
 import "@/components/workspace/editor/EditorStyles.css";
@@ -196,10 +197,7 @@ export default async function BlogPostPage({ params }: ArticlePageProps) {
 
                     {/* Article Body Content */}
                     <article className="prose dark:prose-invert max-w-none clear-both overflow-hidden">
-                        <div
-                            className="tiptap blog-content leading-relaxed text-base sm:text-lg text-[var(--color-text)] space-y-6 break-words [overflow-wrap:anywhere]"
-                            dangerouslySetInnerHTML={{ __html: sanitizedContent }}
-                        />
+                        <BlogArticleContent html={sanitizedContent} />
                     </article>
 
                     {/* Work with Aformix CTA Block */}

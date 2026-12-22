@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="SaaS Security Pre-Launch Checklist cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0C38" />
+      <stop offset="55%" stop-color="#11134D" />
+      <stop offset="100%" stop-color="#0A2B45" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#009FA8" />
+      <stop offset="100%" stop-color="#38D3DC" />
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)" />
+  <rect width="1280" height="720" fill="url(#grid)" />
+  <circle cx="1090" cy="140" r="240" fill="#009FA8" fill-opacity="0.14" />
+  <circle cx="180" cy="640" r="200" fill="#009FA8" fill-opacity="0.08" />
+
+  <!-- Left copy -->
+  <g transform="translate(88, 170)">
+    <rect width="136" height="34" rx="8" fill="#009FA8" />
+    <text x="68" y="22" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#11134D" text-anchor="middle" letter-spacing="1.8">AFORMIX</text>
+
+    <text x="0" y="102" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="800" fill="#FFFFFF" letter-spacing="-1">SaaS Security</text>
+    <text x="0" y="166" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="800" fill="#FFFFFF" letter-spacing="-1">Pre-Launch</text>
+    <text x="0" y="230" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="800" fill="url(#accent)" letter-spacing="-1">Checklist</text>
+
+    <rect x="0" y="264" width="120" height="5" rx="2.5" fill="url(#accent)" />
+    <text x="0" y="314" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" fill="#CBD5E1" font-weight="500">2-page printable defense-in-depth guide</text>
+    <text x="0" y="348" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19" fill="#94A3B8">P0 / P1 / P2 controls • Verification steps • Sign-off sheet</text>
+  </g>
+
+  <!-- Right mini checklist sheet -->
+  <g transform="translate(790, 96)">
+    <rect x="14" y="18" width="400" height="516" rx="18" fill="#070824" fill-opacity="0.55" />
+    <rect width="400" height="516" rx="18" fill="#FFFFFF" />
+    <rect width="400" height="86" rx="18" fill="#11134D" />
+    <rect y="68" width="400" height="18" fill="#11134D" />
+    <rect y="82" width="400" height="4" fill="#009FA8" />
+    <rect x="26" y="22" width="66" height="18" rx="4" fill="#009FA8" />
+    <text x="59" y="35" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#11134D" text-anchor="middle" letter-spacing="1">AFORMIX</text>
+    <text x="26" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">Pre-Launch Security Sheet</text>
+
+    <!-- Checklist rows -->
+    <g transform="translate(26, 118)">
+      <rect width="18" height="18" rx="4" fill="#FFFFFF" stroke="#009FA8" stroke-width="2" />
+      <rect x="30" y="1" width="32" height="16" rx="4" fill="#FEE2E2" />
+      <text x="46" y="13" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#B91C1C" text-anchor="middle">P0</text>
+      <rect x="72" y="3" width="210" height="8" rx="4" fill="#1E293B" />
+      <rect x="72" y="17" width="250" height="6" rx="3" fill="#CBD5E1" />
+    </g>
+    <g transform="translate(26, 174)">
+      <rect width="18" height="18" rx="4" fill="#FFFFFF" stroke="#009FA8" stroke-width="2" />
+      <rect x="30" y="1" width="32" height="16" rx="4" fill="#FEE2E2" />
+      <text x="46" y="13" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#B91C1C" text-anchor="middle">P0</text>
+      <rect x="72" y="3" width="185" height="8" rx="4" fill="#1E293B" />
+      <rect x="72" y="17" width="235" height="6" rx="3" fill="#CBD5E1" />
+    </g>
+    <g transform="translate(26, 230)">
+      <rect width="18" height="18" rx="4" fill="#FFFFFF" stroke="#009FA8" stroke-width="2" />
+      <rect x="30" y="1" width="32" height="16" rx="4" fill="#FEF3C7" />
+      <text x="46" y="13" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#B45309" text-anchor="middle">P1</text>
+      <rect x="72" y="3" width="225" height="8" rx="4" fill="#1E293B" />
+      <rect x="72" y="17" width="245" height="6" rx="3" fill="#CBD5E1" />
+    </g>
+    <g transform="translate(26, 286)">
+      <rect width="18" height="18" rx="4" fill="#FFFFFF" stroke="#009FA8" stroke-width="2" />
+      <rect x="30" y="1" width="32" height="16" rx="4" fill="#FEF3C7" />
+      <text x="46" y="13" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#B45309" text-anchor="middle">P1</text>
+      <rect x="72" y="3" width="198" height="8" rx="4" fill="#1E293B" />
+      <rect x="72" y="17" width="220" height="6" rx="3" fill="#CBD5E1" />
+    </g>
+    <g transform="translate(26, 342)">
+      <rect width="18" height="18" rx="4" fill="#FFFFFF" stroke="#009FA8" stroke-width="2" />
+      <rect x="30" y="1" width="32" height="16" rx="4" fill="#E0F2FE" />
+      <text x="46" y="13" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#0369A1" text-anchor="middle">P2</text>
+      <rect x="72" y="3" width="215" height="8" rx="4" fill="#1E293B" />
+      <rect x="72" y="17" width="240" height="6" rx="3" fill="#CBD5E1" />
+    </g>
+
+    <!-- Sign-off box -->
+    <g transform="translate(26, 404)">
+      <rect width="348" height="74" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
+      <rect x="14" y="12" width="140" height="7" rx="3.5" fill="#11134D" />
+      <line x1="14" y1="50" x2="112" y2="50" stroke="#94A3B8" stroke-width="1.5" />
+      <line x1="126" y1="50" x2="224" y2="50" stroke="#94A3B8" stroke-width="1.5" />
+      <line x1="238" y1="50" x2="334" y2="50" stroke="#94A3B8" stroke-width="1.5" />
+    </g>
+  </g>
+</svg>

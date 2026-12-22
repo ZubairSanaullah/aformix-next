@@ -210,6 +210,59 @@ export const resources: Resource[] = [
       },
     ],
   },
+  {
+    title: "SaaS Security Pre-Launch Checklist",
+    slug: "saas-security-checklist",
+    category: "Development",
+    type: "Checklist",
+    level: "Intermediate",
+    description:
+      "A concise, printable 2-page defense-in-depth checklist for multi-tenant SaaS teams verifying access control, tenant isolation, data protection, monitoring, and compliance readiness before launch.",
+    coverImage: "/images/resources/saas-security-checklist.svg",
+    previewImage: "/images/resources/saas-security-checklist-preview.svg",
+    pdf: "/downloads/SaaS-Security-Pre-Launch-Checklist.pdf",
+    pages: 2,
+    fileSize: "0.19 MB",
+    readingTime: 5,
+    updatedAt: "2026-12-22",
+    version: "1.0",
+    publishedAt: "2026-12-22",
+    keywords: [
+      "SaaS security checklist",
+      "multi-tenant security",
+      "pre-launch security",
+      "tenant isolation",
+      "PostgreSQL RLS",
+      "API security",
+    ],
+    featured: false,
+    relatedResources: [],
+    overview:
+      "A printable 2-page companion to the Aformix SaaS security guide. Controls are grouped into seven domains with P0/P1/P2 priority tiers, concrete verification steps, owner columns, a pre-launch sign-off block, and a clear general-guidance disclaimer.",
+    learnings: [
+      "Identity, authentication, session, and MFA launch blockers",
+      "Multi-tenant isolation, RBAC, and PostgreSQL RLS verification",
+      "API schema validation, injection/XSS defenses, CSP, and rate limiting",
+      "Encryption, secrets management, TLS/HSTS, and backup restore drills",
+      "Audit logging, monitoring alerts, and incident response readiness",
+      "Compliance readiness habits and CI/CD release gates",
+    ],
+    audience: ["SaaS founders", "Engineering leads", "Full-stack developers", "DevOps & security owners"],
+    whyItExists:
+      "Security reviews often turn into sprawling documents nobody finishes before launch. This checklist condenses the highest-impact multi-tenant SaaS controls into two printable pages with concrete verification checks and sign-off fields.",
+    faqs: [
+      {
+        question: "Does this checklist certify compliance with SOC 2, ISO 27001, GDPR, or HIPAA?",
+        answer:
+          "No. It provides general software engineering and operational readiness guidance only and does not constitute legal advice, a security certification, or a guarantee of regulatory compliance.",
+      },
+      {
+        question: "How is it prioritized?",
+        answer:
+          "Items are tagged P0 (launch blockers to verify before go-live), P1 (high-priority defense and hardening), and P2 (monitoring, auditability, and readiness governance).",
+      },
+    ],
+  },
 ];
 
 export function getAllResources() {
