@@ -136,12 +136,13 @@ describe("Phase 9D: llms.txt & AI Crawler Rules Suite", () => {
   });
 
   describe("Sitemap Integrity", () => {
-    it("contains exactly 26 URLs and does not include llms.txt", async () => {
+    it("contains exactly 27 URLs and does not include llms.txt", async () => {
       const sitemapEntries = await sitemap();
-      expect(sitemapEntries).toHaveLength(26);
+      expect(sitemapEntries).toHaveLength(27);
 
       const urls = sitemapEntries.map((e) => e.url);
       expect(urls.some((u) => u.includes("llms.txt"))).toBe(false);
+      expect(urls).toContain("https://www.aformix.com/resources/saas-security-checklist");
     });
   });
 });
