@@ -8,7 +8,7 @@ import sanitizeHtml from "sanitize-html";
  * incompatibilities in serverless functions.
  *
  * The allowlist below preserves only what TipTap extensions actually produce:
- * StarterKit, Underline, Link, Image, Highlight, TaskList/TaskItem,
+ * StarterKit, Underline, Link, Image, Highlight, TaskList/TaskItem, Table,
  * TextAlign (via style attr), and CodeBlockLowlight.
  *
  * Forms and interactive elements (like `<input>`) are strictly disallowed.
@@ -30,6 +30,13 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
         "ul",
         "ol",
         "li",
+        "table",
+        "thead",
+        "tbody",
+        "tfoot",
+        "tr",
+        "th",
+        "td",
         "blockquote",
         "pre",
         "code",
@@ -47,6 +54,8 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
         ol: ["type"],
         li: ["data-type", "data-checked"],
         ul: ["data-type"],
+        th: ["colspan", "rowspan", "scope"],
+        td: ["colspan", "rowspan"],
         "*": ["class", "style", "title", "data-type", "data-checked"],
     },
     allowedStyles: {

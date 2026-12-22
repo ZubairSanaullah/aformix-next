@@ -64,6 +64,50 @@ describe("Blog & Knowledge Base Content Sanitization", () => {
             expect(sanitized).toContain("Completed task");
             expect(sanitized).toContain("Pending task");
         });
+
+        it("preserves semantic table markup and safe table attributes while stripping XSS vectors", () => {
+            const tableHtml = `
+                <table class="security-table" onclick="alert(1)">
+                    <thead>
+                        <tr>
+                            <th scope="col">Priority</th>
+                            <th scope="col" colspan="2">Control &amp; Verification</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="1" style="text-align: center; position: fixed"><strong>P0</strong></td>
+                            <td>Tenant isolation<script>alert("xss")</script></td>
+                            <td onmouseover="steal()">Cross-tenant tests<input type="checkbox" /></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">Review before every production launch.</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            `;
+
+            const sanitized = sanitizeBlogContent(tableHtml);
+
+            expect(sanitized).toContain('<table class="security-table">');
+            expect(sanitized).toContain("<thead>");
+            expect(sanitized).toContain("<tbody>");
+            expect(sanitized).toContain("<tfoot>");
+            expect(sanitized).toContain('<th scope="col">Priority</th>');
+            expect(sanitized).toContain('<th scope="col" colspan="2">Control &amp; Verification</th>');
+            expect(sanitized).toContain('<td rowspan="1"');
+            expect(sanitized).toMatch(/text-align:\s*center/);
+            expect(sanitized).toContain('<td colspan="3">Review before every production launch.</td>');
+            expect(sanitized).toContain("<strong>P0</strong>");
+            expect(sanitized).not.toContain("onclick");
+            expect(sanitized).not.toContain("onmouseover");
+            expect(sanitized).not.toContain("position");
+            expect(sanitized).not.toContain("<script");
+            expect(sanitized).not.toContain("alert(");
+            expect(sanitized).not.toContain("<input");
+        });
     });
 
     describe("CSS & Style Attribute Sanitization", () => {
