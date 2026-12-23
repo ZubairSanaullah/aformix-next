@@ -3,7 +3,7 @@ import { generateSEO } from "@/lib/seo";
 import Contact from "@/components/Contact";
 
 export const metadata = generateSEO({
-  title: "Contact | Aformix",
+  title: "Contact Aformix: Discuss Your Web or SaaS App Project",
   description:
     "Contact Aformix to discuss building new software products, modernizing existing software systems, or scaling engineering capacity.",
   path: "/contact",

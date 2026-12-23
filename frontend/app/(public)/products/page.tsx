@@ -6,7 +6,7 @@ import Divider from "@/components/Divider";
 import { ShieldCheck } from "lucide-react";
 
 export const metadata = generateSEO({
-  title: "Products | Aformix",
+  title: "Aformix Products: NYMBO and Aforden SaaS in Development",
   description:
     "Software products built by Aformix: Aforden, a field service management product in private beta, and NYMBO, a household organizer app in development.",
   path: "/products",
