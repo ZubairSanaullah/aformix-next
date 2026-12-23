@@ -35,8 +35,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   return {
     ...generateSEO({
-      title: `${resource.title} | Aformix`,
-      description: resource.description,
+      title: resource.seoTitle ?? `${resource.title} | Aformix`,
+      description: resource.seoDescription ?? resource.description,
       path: `/resources/${resource.slug}`,
       keywords: resource.keywords,
     }),
@@ -372,6 +372,44 @@ export default async function ResourcePage({ params }: Params) {
                                 {item.answer}
                               </p>
                             </div>
+                          ))}
+                        </div>
+                      </section>
+                    ) : null}
+
+                    {/* Related Links (optional per-resource) */}
+                    {resource.relatedLinks?.length ? (
+                      <section className="resource-detail-section">
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#009FA8]">
+                          RELATED LINKS
+                        </span>
+                        <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--color-text)] tracking-tight mt-1 mb-4">
+                          Go further
+                        </h2>
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          {resource.relatedLinks.map((link) => (
+                            <Link
+                              key={link.href}
+                              href={link.href}
+                              className="group flex flex-col justify-between rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)]/60 p-4 sm:p-5 transition-colors hover:border-[#009FA8]/50"
+                            >
+                              <div>
+                                <div className="flex items-start justify-between gap-2">
+                                  <h3 className="text-sm sm:text-base font-extrabold text-[var(--color-text)] group-hover:text-[#009FA8] transition-colors">
+                                    {link.label}
+                                  </h3>
+                                  <ArrowRight
+                                    size={16}
+                                    className="text-[#009FA8] shrink-0 mt-0.5 transition-transform group-hover:translate-x-0.5"
+                                  />
+                                </div>
+                                {link.description ? (
+                                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--color-text-muted)]">
+                                    {link.description}
+                                  </p>
+                                ) : null}
+                              </div>
+                            </Link>
                           ))}
                         </div>
                       </section>

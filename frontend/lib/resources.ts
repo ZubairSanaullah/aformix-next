@@ -263,6 +263,80 @@ export const resources: Resource[] = [
       },
     ],
   },
+  {
+    title: "The Household Bills & Renewals Checklist",
+    slug: "household-bills-renewals-checklist",
+    category: "Household",
+    type: "Checklist",
+    level: "Beginner",
+    description:
+      "A printable 7-page A4 checklist to track monthly bills, yearly renewals, home maintenance, weekly reviews, responsibilities, and important household information.",
+    seoTitle: "Free Household Bills & Renewals Checklist (PDF)",
+    seoDescription:
+      "Download a free printable checklist to track monthly bills, renewals, home maintenance and who handles each task.",
+    coverImage: "/images/resources/household-bills-renewals-checklist.svg",
+    previewImage: "/images/resources/household-bills-renewals-checklist-preview.svg",
+    pdf: "/downloads/household-bills-renewals-checklist.pdf",
+    pages: 7,
+    fileSize: "0.67 MB",
+    readingTime: 5,
+    updatedAt: "2026-12-23",
+    version: "1.0",
+    publishedAt: "2026-12-23",
+    keywords: [
+      "household bills checklist",
+      "renewals checklist",
+      "printable household checklist",
+      "home maintenance checklist",
+      "weekly household review",
+      "NYMBO",
+    ],
+    featured: false,
+    relatedResources: [],
+    relatedLinks: [
+      {
+        label: "Read: How to Keep Track of Household Bills and Renewals",
+        href: "/blog/how-to-keep-track-of-household-bills-and-renewals-free-checklist",
+        description:
+          "Read the companion guide on setting up a simple system for recurring bills, renewals, and household tasks.",
+      },
+      {
+        label: "NYMBO Private Beta (Android)",
+        href: "/nymbo/beta",
+        description:
+          "NYMBO brings household bills, subscriptions, renewals, chores, and important dates together in one place.",
+      },
+    ],
+    overview:
+      "A printable 7-page A4 companion from NYMBO by Aformix to help households organize recurring commitments. It includes dedicated sheets for monthly bills and payments, yearly and occasional renewals, home maintenance, a 10-minute weekly review with a tracker, a reusable responsibilities table, and a quick-reference page for important household information.",
+    learnings: [
+      "Monthly bills & payments (electricity, gas, water, internet, mobile phone, rent or loan instalment, school or tuition fees, streaming subscriptions, and other recurring payments)",
+      "Yearly & occasional renewals (insurance, vehicle registration and tax, domain, cloud storage, software subscriptions, warranties, identity documents, and other annual payments)",
+      "Home maintenance (water filter replacement, air conditioner servicing, gas heater or geyser inspection, pest control, appliance maintenance, general home repairs, and other tasks)",
+      "A 10-minute weekly review checklist and weekly review tracker table",
+      "A reusable responsibilities sheet showing who handles each commitment, a backup person, reminder date, and status",
+      "Quick-reference household information blocks for important contacts, service provider details, payment reference notes, upcoming renewals, and other reminders",
+    ],
+    audience: [
+      "Households tracking recurring bills and renewals",
+      "Couples and families sharing home responsibilities",
+      "Anyone who prefers a printable A4 checklist",
+    ],
+    whyItExists:
+      "Bills, annual renewals, and home maintenance tasks are easy to miss when they live across separate messages, receipts, and reminders. This checklist puts what is due, who handles it, and when to take action into seven printable pages you can review every week.",
+    faqs: [
+      {
+        question: "What sections are included in the PDF?",
+        answer:
+          "The 7-page A4 PDF covers: a cover page, monthly bills & payments, yearly & occasional renewals, home maintenance, a 10-minute weekly review and tracker, a reusable responsibilities sheet (who handles what), and an important household information quick-reference page.",
+      },
+      {
+        question: "Can I reuse the checklist for each month or when responsibilities change?",
+        answer:
+          "Yes. The monthly bills page includes a blank month field and blank extra rows, and the responsibilities page is designed to be printed fresh whenever responsibilities change.",
+      },
+    ],
+  },
 ];
 
 export function getAllResources() {

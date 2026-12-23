@@ -3,6 +3,12 @@ export interface ResourceFAQ {
   answer: string;
 }
 
+export interface ResourceRelatedLink {
+  label: string;
+  href: string;
+  description?: string;
+}
+
 export type ResourceType =
   | "Guide"
   | "Checklist"
@@ -25,6 +31,8 @@ export interface Resource {
   level: ResourceLevel;
 
   description: string;
+  seoTitle?: string;
+  seoDescription?: string;
   overview: string;
   whyItExists: string;
 
@@ -52,6 +60,8 @@ export interface Resource {
   learnings: string[];
 
   relatedResources: string[];
+
+  relatedLinks?: ResourceRelatedLink[];
 
   faqs?: ResourceFAQ[];
 }
