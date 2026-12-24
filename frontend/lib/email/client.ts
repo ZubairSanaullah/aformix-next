@@ -1,4 +1,4 @@
-import nodemailer from "nodemailer";
+import nodemailer, { type Transporter } from "nodemailer";
 
 export interface SmtpConfig {
     host: string;
@@ -37,9 +37,9 @@ export function getSmtpConfig(): SmtpConfig | null {
     };
 }
 
-let transporterInstance: nodemailer.Transporter | null = null;
+let transporterInstance: Transporter | null = null;
 
-export function getEmailTransporter(): nodemailer.Transporter | null {
+export function getEmailTransporter(): Transporter | null {
     const config = getSmtpConfig();
     if (!config) {
         return null;
