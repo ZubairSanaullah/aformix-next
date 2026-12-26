@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="SaaS MVP Scope Worksheet cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0C38" />
+      <stop offset="55%" stop-color="#11134D" />
+      <stop offset="100%" stop-color="#0A2B45" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#009FA8" />
+      <stop offset="100%" stop-color="#38D3DC" />
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)" />
+  <rect width="1280" height="720" fill="url(#grid)" />
+  <circle cx="1090" cy="140" r="240" fill="#009FA8" fill-opacity="0.14" />
+  <circle cx="180" cy="640" r="200" fill="#009FA8" fill-opacity="0.08" />
+
+  <!-- Left copy -->
+  <g transform="translate(88, 170)">
+    <rect width="136" height="34" rx="8" fill="#009FA8" />
+    <text x="68" y="22" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#11134D" text-anchor="middle" letter-spacing="1.8">AFORMIX</text>
+
+    <text x="0" y="102" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="800" fill="#FFFFFF" letter-spacing="-1">SaaS MVP</text>
+    <text x="0" y="166" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="800" fill="#FFFFFF" letter-spacing="-1">Scope</text>
+    <text x="0" y="230" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="800" fill="url(#accent)" letter-spacing="-1">Worksheet</text>
+
+    <rect x="0" y="264" width="120" height="5" rx="2.5" fill="url(#accent)" />
+    <text x="0" y="314" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" fill="#CBD5E1" font-weight="500">2-page printable planning sheet</text>
+    <text x="0" y="348" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19" fill="#94A3B8">User &amp; problem • Core workflow • Must / Later / Never • Risks</text>
+  </g>
+
+  <!-- Right mini worksheet sheet -->
+  <g transform="translate(790, 96)">
+    <rect x="14" y="18" width="400" height="516" rx="18" fill="#070824" fill-opacity="0.55" />
+    <rect width="400" height="516" rx="18" fill="#FFFFFF" />
+    <rect width="400" height="86" rx="18" fill="#11134D" />
+    <rect y="68" width="400" height="18" fill="#11134D" />
+    <rect y="82" width="400" height="4" fill="#009FA8" />
+    <rect x="26" y="22" width="66" height="18" rx="4" fill="#009FA8" />
+    <text x="59" y="35" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#11134D" text-anchor="middle" letter-spacing="1">AFORMIX</text>
+    <text x="26" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" fill="#FFFFFF">MVP Scope Worksheet</text>
+
+    <!-- Section rows -->
+    <g transform="translate(26, 112)">
+      <text x="0" y="10" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#11134D">1. Primary User</text>
+      <rect y="18" width="348" height="28" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+    </g>
+    <g transform="translate(26, 174)">
+      <text x="0" y="10" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#11134D">2. Problem Statement</text>
+      <rect y="18" width="348" height="48" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+      <line x1="12" y1="34" x2="260" y2="34" stroke="#CBD5E1" stroke-width="1.5" />
+      <line x1="12" y1="50" x2="210" y2="50" stroke="#CBD5E1" stroke-width="1.5" />
+    </g>
+    <g transform="translate(26, 256)">
+      <text x="0" y="10" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#11134D">5. Core Workflow</text>
+      <rect y="18" width="348" height="72" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+      <line x1="0" y1="42" x2="348" y2="42" stroke="#E2E8F0" stroke-width="1" />
+      <line x1="0" y1="66" x2="348" y2="66" stroke="#E2E8F0" stroke-width="1" />
+      <line x1="42" y1="18" x2="42" y2="90" stroke="#E2E8F0" stroke-width="1" />
+      <line x1="150" y1="18" x2="150" y2="90" stroke="#E2E8F0" stroke-width="1" />
+      <line x1="258" y1="18" x2="258" y2="90" stroke="#E2E8F0" stroke-width="1" />
+    </g>
+
+    <!-- Must / Later / Never pills -->
+    <g transform="translate(26, 366)">
+      <text x="0" y="10" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#11134D">6. Feature Scope</text>
+      <g transform="translate(0, 20)">
+        <rect width="62" height="22" rx="5" fill="#CCFBF1" />
+        <text x="31" y="15" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#0F766E" text-anchor="middle">MUST</text>
+        <rect x="70" y="0" width="66" height="22" rx="5" fill="#FEF3C7" />
+        <text x="103" y="15" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#B45309" text-anchor="middle">LATER</text>
+        <rect x="144" y="0" width="66" height="22" rx="5" fill="#FEE2E2" />
+        <text x="177" y="15" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#B91C1C" text-anchor="middle">NEVER</text>
+      </g>
+    </g>
+
+    <!-- Definition of done box -->
+    <g transform="translate(26, 428)">
+      <rect width="348" height="62" rx="8" fill="#F8FAFC" stroke="#009FA8" stroke-width="1.5" />
+      <rect x="14" y="14" width="132" height="7" rx="3.5" fill="#11134D" />
+      <line x1="14" y1="38" x2="334" y2="38" stroke="#CBD5E1" stroke-width="1.5" />
+    </g>
+  </g>
+</svg>

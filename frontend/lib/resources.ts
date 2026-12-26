@@ -264,6 +264,67 @@ export const resources: Resource[] = [
     ],
   },
   {
+    title: "SaaS MVP Scope Worksheet",
+    slug: "saas-mvp-scope-worksheet",
+    category: "Development",
+    type: "Template",
+    level: "Beginner",
+    description:
+      "A free 2-page worksheet to define your user, problem, core workflow, features, risks and definition of done before writing code.",
+    coverImage: "/images/resources/saas-mvp-scope-worksheet.svg",
+    previewImage: "/images/resources/saas-mvp-scope-worksheet-preview.svg",
+    pdf: "/downloads/SaaS-MVP-Scope-Worksheet.pdf",
+    pages: 2,
+    fileSize: "5 KB",
+    readingTime: 5,
+    updatedAt: "2026-12-26",
+    version: "1.0",
+    publishedAt: "2026-12-26",
+    keywords: [
+      "SaaS MVP scope worksheet",
+      "MVP planning template",
+      "SaaS MVP checklist",
+      "product scoping",
+      "core workflow",
+      "definition of done",
+    ],
+    featured: false,
+    relatedResources: ["saas-security-checklist"],
+    relatedLinks: [
+      {
+        label: "Read: How to Scope a SaaS MVP",
+        href: "/blog/how-to-scope-a-saas-mvp",
+        description:
+          "Companion guide walking through how to fill out each section of the worksheet before writing code.",
+      },
+    ],
+    overview:
+      "A printable 2-page worksheet for SaaS founders and product teams to write down short, evidence-backed answers before development starts. It covers your primary user, problem statement, current workaround, demand evidence, core workflow, Must/Later/Never feature cuts, build/buy/skip decisions, top three risks, definition of done, success measures, and target launch date.",
+    learnings: [
+      "Defining one primary user and an observable problem statement",
+      "Recording current workarounds and demand evidence (including evidence against)",
+      "Mapping the core workflow step by step with data needed and failure points",
+      "Sorting features into Must, Later, and Never around the core workflow",
+      "Making explicit build, buy, or skip choices for login, payments, email, storage, analytics, and admin",
+      "Capturing your top 3 risks, pilot definition of done, and success measures before estimating a launch date",
+    ],
+    audience: ["SaaS founders", "Product managers", "Indie hackers", "Engineering leads"],
+    whyItExists:
+      "Most MVPs stall because scope keeps expanding before anyone agrees on the core workflow or what counts as done. This worksheet puts the essential scoping decisions onto two printable pages so teams can align on evidence before writing code.",
+    faqs: [
+      {
+        question: "Do I need to sign up to download the worksheet?",
+        answer:
+          "No. The PDF is free to download immediately with no signup required.",
+      },
+      {
+        question: "What sections are included across the two pages?",
+        answer:
+          "Page 1 covers primary user, problem statement, current workaround, demand evidence (and evidence against), and core workflow. Page 2 covers Must/Later/Never feature scoping, build/buy/skip decisions, top 3 risks, definition of done, success measures, and target launch date.",
+      },
+    ],
+  },
+  {
     title: "The Household Bills & Renewals Checklist",
     slug: "household-bills-renewals-checklist",
     category: "Household",

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" role="img" aria-label="SaaS MVP Scope Worksheet page preview">
+  <rect width="900" height="1200" fill="#F4F1EA" />
+  <rect x="52" y="44" width="796" height="1112" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+
+  <!-- Header banner -->
+  <rect x="86" y="78" width="728" height="116" rx="12" fill="#11134D" />
+  <rect x="86" y="190" width="728" height="5" fill="#009FA8" />
+  <rect x="112" y="102" width="84" height="22" rx="5" fill="#009FA8" />
+  <text x="154" y="117" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#11134D" text-anchor="middle" letter-spacing="1.4">AFORMIX</text>
+  <text x="112" y="156" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF">SaaS MVP Scope Worksheet</text>
+  <text x="112" y="178" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#CBD5E1">Write short answers. Record what people have done, not what they say they might do.</text>
+
+  <!-- Meta strip -->
+  <rect x="86" y="214" width="728" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+  <text x="108" y="237" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#11134D">Product or idea:</text>
+  <text x="520" y="237" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#11134D">Date:</text>
+  <text x="794" y="237" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748B" text-anchor="end">Page 1 of 2</text>
+
+  <!-- Section blocks -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="86" y="288" font-size="16" font-weight="800" fill="#11134D">1. User</text>
+    <text x="156" y="288" font-size="12" fill="#64748B">One primary user</text>
+    <line x1="86" y1="298" x2="814" y2="298" stroke="#11134D" stroke-width="2" />
+    <rect x="86" y="312" width="728" height="54" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+
+    <text x="86" y="406" font-size="16" font-weight="800" fill="#11134D">2. Problem statement</text>
+    <text x="272" y="406" font-size="12" fill="#64748B">Name a task, a cause and a result you can observe</text>
+    <line x1="86" y1="416" x2="814" y2="416" stroke="#11134D" stroke-width="2" />
+    <g transform="translate(86, 434)" font-size="13" fill="#334155">
+      <text x="0" y="18">(User)</text>
+      <line x1="80" y1="20" x2="728" y2="20" stroke="#CBD5E1" stroke-width="1.5" />
+      <text x="0" y="54">struggles to (task)</text>
+      <line x1="150" y1="56" x2="728" y2="56" stroke="#CBD5E1" stroke-width="1.5" />
+      <text x="0" y="90">because (cause)</text>
+      <line x1="140" y1="92" x2="728" y2="92" stroke="#CBD5E1" stroke-width="1.5" />
+      <text x="0" y="126">which leads to (consequence)</text>
+      <line x1="215" y1="128" x2="728" y2="128" stroke="#CBD5E1" stroke-width="1.5" />
+    </g>
+
+    <text x="86" y="610" font-size="16" font-weight="800" fill="#11134D">3. Current workaround</text>
+    <text x="278" y="610" font-size="12" fill="#64748B">What do they use or pay for today?</text>
+    <line x1="86" y1="620" x2="814" y2="620" stroke="#11134D" stroke-width="2" />
+    <rect x="86" y="634" width="728" height="64" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+
+    <text x="86" y="738" font-size="16" font-weight="800" fill="#11134D">4. Demand evidence</text>
+    <text x="256" y="738" font-size="12" fill="#64748B">Recent failures, payments, workarounds, pilot offers</text>
+    <line x1="86" y1="748" x2="814" y2="748" stroke="#11134D" stroke-width="2" />
+    <rect x="86" y="762" width="728" height="82" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+
+    <text x="86" y="884" font-size="16" font-weight="800" fill="#11134D">5. Core workflow</text>
+    <text x="234" y="884" font-size="12" fill="#64748B">Who does what, from problem to result</text>
+    <line x1="86" y1="894" x2="814" y2="894" stroke="#11134D" stroke-width="2" />
+    <g transform="translate(86, 910)">
+      <rect width="728" height="34" fill="#11134D" />
+      <text x="16" y="21" font-size="11" font-weight="800" fill="#FFFFFF">Step</text>
+      <text x="84" y="21" font-size="11" font-weight="800" fill="#FFFFFF">Actor</text>
+      <text x="210" y="21" font-size="11" font-weight="800" fill="#FFFFFF">Action</text>
+      <text x="410" y="21" font-size="11" font-weight="800" fill="#FFFFFF">Data needed</text>
+      <text x="570" y="21" font-size="11" font-weight="800" fill="#FFFFFF">What can go wrong</text>
+      <rect y="34" width="728" height="160" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+      <line x1="0" y1="66" x2="728" y2="66" stroke="#E2E8F0" stroke-width="1" />
+      <line x1="0" y1="98" x2="728" y2="98" stroke="#E2E8F0" stroke-width="1" />
+      <line x1="0" y1="130" x2="728" y2="130" stroke="#E2E8F0" stroke-width="1" />
+      <line x1="0" y1="162" x2="728" y2="162" stroke="#E2E8F0" stroke-width="1" />
+      <line x1="68" y1="34" x2="68" y2="194" stroke="#E2E8F0" stroke-width="1" />
+      <line x1="194" y1="34" x2="194" y2="194" stroke="#E2E8F0" stroke-width="1" />
+      <line x1="394" y1="34" x2="394" y2="194" stroke="#E2E8F0" stroke-width="1" />
+      <line x1="554" y1="34" x2="554" y2="194" stroke="#E2E8F0" stroke-width="1" />
+    </g>
+  </g>
+</svg>
