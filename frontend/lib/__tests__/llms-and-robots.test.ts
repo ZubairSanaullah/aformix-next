@@ -1,7 +1,25 @@
-import { describe, it, expect, beforeAll } from "vitest";
+import { describe, it, expect, beforeAll, vi } from "vitest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { GET } from "@/app/llms.txt/route";
+
+vi.mock("@/lib/services/public-blog", () => ({
+  getPublishedBlogSitemapEntries: vi.fn(async () =>
+    [
+      "saas-architecture-best-practices",
+      "react-performance-optimization",
+      "saas-security-checklist",
+      "seo-strategy-saas",
+      "react-native-mobile-development",
+      "api-design-principles",
+      "typescript-best-practices",
+      "kubernetes-cloud-native",
+    ].map((slug) => ({
+      slug,
+      lastModified: new Date("2026-10-07T00:00:00.000Z"),
+    }))
+  ),
+}));
 
 describe("Phase 9D: llms.txt & AI Crawler Rules Suite", () => {
   let llmsContent = "";
@@ -136,14 +154,16 @@ describe("Phase 9D: llms.txt & AI Crawler Rules Suite", () => {
   });
 
   describe("Sitemap Integrity", () => {
-    it("contains exactly 30 URLs and does not include llms.txt", async () => {
+    it("contains expected URLs (mocked blog entries) and does not include llms.txt", async () => {
       const sitemapEntries = await sitemap();
-      expect(sitemapEntries).toHaveLength(30);
+      // 12 static + 1 product + 8 mocked blog + 8 resources = 29
+      expect(sitemapEntries).toHaveLength(29);
 
       const urls = sitemapEntries.map((e) => e.url);
       expect(urls.some((u) => u.includes("llms.txt"))).toBe(false);
       expect(urls).toContain("https://www.aformix.com/resources/saas-security-checklist");
       expect(urls).toContain("https://www.aformix.com/resources/saas-mvp-scope-worksheet");
+      expect(urls).toContain("https://www.aformix.com/resources/saas-tenant-isolation-checklist");
       expect(urls).toContain("https://www.aformix.com/resources/household-bills-renewals-checklist");
     });
   });

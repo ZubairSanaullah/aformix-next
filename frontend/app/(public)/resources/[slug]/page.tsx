@@ -416,9 +416,10 @@ export default async function ResourcePage({ params }: Params) {
                       </section>
                     ) : null}
 
-                    {/* Optional Newsletter Signup for SaaS Security Checklist & MVP Scope Worksheet */}
+                    {/* Optional Newsletter Signup for SaaS Checklists & MVP Scope Worksheet */}
                     {resource.slug === "saas-security-checklist" ||
-                    resource.slug === "saas-mvp-scope-worksheet" ? (
+                    resource.slug === "saas-mvp-scope-worksheet" ||
+                    resource.slug === "saas-tenant-isolation-checklist" ? (
                       <NewsletterSection
                         eyebrow="OPTIONAL UPDATES"
                         heading="Get new SaaS checklists by email"

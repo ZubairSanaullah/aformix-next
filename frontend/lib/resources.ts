@@ -293,7 +293,7 @@ export const resources: Resource[] = [
     relatedLinks: [
       {
         label: "Read: How to Scope a SaaS MVP",
-        href: "/blog/how-to-scope-a-saas-mvp",
+        href: "/blog/how-to-scope-a-saas-mvp-before-writing-code",
         description:
           "Companion guide walking through how to fill out each section of the worksheet before writing code.",
       },
@@ -321,6 +321,67 @@ export const resources: Resource[] = [
         question: "What sections are included across the two pages?",
         answer:
           "Page 1 covers primary user, problem statement, current workaround, demand evidence (and evidence against), and core workflow. Page 2 covers Must/Later/Never feature scoping, build/buy/skip decisions, top 3 risks, definition of done, success measures, and target launch date.",
+      },
+    ],
+  },
+  {
+    title: "SaaS Tenant Isolation Checklist",
+    slug: "saas-tenant-isolation-checklist",
+    category: "Development",
+    type: "Checklist",
+    level: "Intermediate",
+    description:
+      "A free 2-page checklist covering identity, queries, PostgreSQL RLS, files, caches, jobs, exports, admin access, testing and leak response.",
+    coverImage: "/images/resources/saas-tenant-isolation-checklist.svg",
+    previewImage: "/images/resources/saas-tenant-isolation-checklist-preview.svg",
+    pdf: "/downloads/saas-tenant-isolation-checklist.pdf",
+    pages: 2,
+    fileSize: "25 KB",
+    readingTime: 5,
+    updatedAt: "2026-12-26",
+    version: "1.0",
+    publishedAt: "2026-12-26",
+    keywords: [
+      "SaaS tenant isolation checklist",
+      "multi-tenant data isolation",
+      "PostgreSQL RLS",
+      "row-level security",
+      "multi-tenant SaaS",
+      "tenant isolation testing",
+    ],
+    featured: false,
+    relatedResources: ["saas-security-checklist", "saas-mvp-scope-worksheet"],
+    relatedLinks: [
+      {
+        label: "Read: How to Keep Customer Data Separate in a Multi-Tenant SaaS",
+        href: "/blog/how-to-keep-customer-data-separate-in-a-multi-tenant-saas",
+        description:
+          "Companion guide explaining the isolation checks across identity, queries, PostgreSQL RLS, files, caches, jobs, and testing.",
+      },
+    ],
+    overview:
+      "A printable 2-page starting checklist for multi-tenant SaaS teams checking where tenant data could leak across the stack. Page 1 covers identity, queries, database rules (PostgreSQL), and files. Page 2 covers cache, search and jobs, exports and logs, admin access, testing on a separate test database, and what to do if you find a leak.",
+    learnings: [
+      "Deriving the tenant from a verified session and server-side membership check",
+      "Scoping reads, writes, raw SQL, and related records by tenant ID",
+      "Configuring PostgreSQL row-level security, restricted app roles, and transaction-local tenant settings",
+      "Keeping file storage private with tenant ownership checks and short-lived signed links",
+      "Scoping caches, search indexes, background jobs, webhooks, exports, logs, and support access",
+      "Testing cross-tenant isolation with two test tenants and responding quickly if a leak is found",
+    ],
+    audience: ["SaaS founders", "Backend engineers", "Engineering leads", "Full-stack developers"],
+    whyItExists:
+      "Multi-tenant leaks rarely come from a single bug — they happen when one path (a background job, raw SQL query, export, cache key, or storage link) skips tenant scoping. This checklist puts the core checks onto two printable pages so teams can review every layer consistently.",
+    faqs: [
+      {
+        question: "Do I need to sign up to download the checklist?",
+        answer:
+          "No. The PDF is free to download immediately with no signup required.",
+      },
+      {
+        question: "Is this checklist a security audit?",
+        answer:
+          "No. It is a starting list, not a security audit — ticking every box does not prove your app is secure.",
       },
     ],
   },

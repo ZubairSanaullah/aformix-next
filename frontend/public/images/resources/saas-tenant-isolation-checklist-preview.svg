@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" role="img" aria-label="SaaS Tenant Isolation Checklist page preview">
+  <rect width="900" height="1200" fill="#F4F1EA" />
+  <rect x="52" y="44" width="796" height="1112" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+
+  <!-- Top accent bar -->
+  <rect x="52" y="44" width="796" height="12" rx="6" fill="#009FA8" />
+  <rect x="52" y="50" width="796" height="6" fill="#009FA8" />
+
+  <!-- Header -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="86" y="96" font-size="18" font-weight="800" fill="#11134D" letter-spacing="1.2">AFORMIX</text>
+    <text x="814" y="96" font-size="13" fill="#64748B" text-anchor="end">aformix.com</text>
+
+    <text x="86" y="156" font-size="34" font-weight="800" fill="#11134D">SaaS Tenant Isolation Checklist</text>
+    <text x="86" y="186" font-size="14" fill="#475569">A starting list, not a security audit. Ticking every box does not prove your app is secure.</text>
+
+    <!-- Meta strip -->
+    <rect x="86" y="206" width="728" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="108" y="229" font-size="12" font-weight="700" fill="#11134D">Product: ______________________</text>
+    <text x="366" y="229" font-size="12" font-weight="700" fill="#11134D">Checked by: ________________</text>
+    <text x="646" y="229" font-size="12" font-weight="700" fill="#11134D">Date: ____________</text>
+
+    <!-- Identity -->
+    <g transform="translate(86, 276)">
+      <rect x="0" y="0" width="6" height="22" rx="1" fill="#009FA8" />
+      <text x="18" y="17" font-size="18" font-weight="800" fill="#11134D">Identity</text>
+      <g transform="translate(0, 38)" font-size="14" fill="#1E293B">
+        <rect x="0" y="0" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="13">The tenant comes from a verified session plus a server-side membership check.</text>
+
+        <rect x="0" y="34" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="47">A tenant ID sent by the browser is treated as a selection, never as proof.</text>
+
+        <rect x="0" y="68" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="81">A missing tenant stops the request with an error.</text>
+
+        <rect x="0" y="102" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="115">Removed users lose access promptly.</text>
+
+        <rect x="0" y="136" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="149">Roles are checked on the server for each protected action.</text>
+      </g>
+    </g>
+
+    <!-- Queries -->
+    <g transform="translate(86, 488)">
+      <rect x="0" y="0" width="6" height="22" rx="1" fill="#009FA8" />
+      <text x="18" y="17" font-size="18" font-weight="800" fill="#11134D">Queries</text>
+      <g transform="translate(0, 38)" font-size="14" fill="#1E293B">
+        <rect x="0" y="0" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="13">Every read, update and delete is filtered by tenant.</text>
+
+        <rect x="0" y="34" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="47">New records get their tenant ID from the server.</text>
+
+        <rect x="0" y="68" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="81">Request bodies are never passed straight into database writes.</text>
+
+        <rect x="0" y="102" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="115">Raw SQL has its own tenant condition and uses parameters.</text>
+
+        <rect x="0" y="136" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="149">Related records must belong to the same tenant.</text>
+      </g>
+    </g>
+
+    <!-- Database rules (PostgreSQL) -->
+    <g transform="translate(86, 700)">
+      <rect x="0" y="0" width="6" height="22" rx="1" fill="#009FA8" />
+      <text x="18" y="17" font-size="18" font-weight="800" fill="#11134D">Database rules (PostgreSQL)</text>
+      <g transform="translate(0, 38)" font-size="14" fill="#1E293B">
+        <rect x="0" y="0" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="13">Row-level security is enabled on every tenant-owned table, with policies for reads and writes.</text>
+
+        <rect x="0" y="34" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="47">The app role is not a superuser, does not own the tables and lacks BYPASSRLS.</text>
+
+        <rect x="0" y="68" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="81">The tenant setting is local to each transaction, so pooled connections cannot reuse it.</text>
+
+        <rect x="0" y="102" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="115">Views and database functions have been checked for ways around policies.</text>
+      </g>
+    </g>
+
+    <!-- Files -->
+    <g transform="translate(86, 878)">
+      <rect x="0" y="0" width="6" height="22" rx="1" fill="#009FA8" />
+      <text x="18" y="17" font-size="18" font-weight="800" fill="#11134D">Files</text>
+      <g transform="translate(0, 38)" font-size="14" fill="#1E293B">
+        <rect x="0" y="0" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="13">Storage is private.</text>
+
+        <rect x="0" y="34" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="47">Tenant ownership is checked before upload, download, delete or link signing.</text>
+
+        <rect x="0" y="68" width="16" height="16" rx="2" fill="#FFFFFF" stroke="#475569" stroke-width="1.5" />
+        <text x="28" y="81">Signed links expire after a short time.</text>
+      </g>
+    </g>
+
+    <!-- Footer -->
+    <line x1="86" y1="1084" x2="814" y2="1084" stroke="#E2E8F0" stroke-width="1.5" />
+    <text x="86" y="1112" font-size="12" fill="#64748B">Aformix  |  More guides: aformix.com/blog</text>
+    <text x="814" y="1112" font-size="12" fill="#64748B" text-anchor="end">Page 1 of 2</text>
+  </g>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="SaaS Tenant Isolation Checklist cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0C38" />
+      <stop offset="55%" stop-color="#11134D" />
+      <stop offset="100%" stop-color="#0A2B45" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#009FA8" />
+      <stop offset="100%" stop-color="#38D3DC" />
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)" />
+  <rect width="1280" height="720" fill="url(#grid)" />
+  <circle cx="1090" cy="140" r="240" fill="#009FA8" fill-opacity="0.14" />
+  <circle cx="180" cy="640" r="200" fill="#009FA8" fill-opacity="0.08" />
+
+  <!-- Left copy -->
+  <g transform="translate(88, 170)">
+    <rect width="136" height="34" rx="8" fill="#009FA8" />
+    <text x="68" y="22" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#11134D" text-anchor="middle" letter-spacing="1.8">AFORMIX</text>
+
+    <text x="0" y="102" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="800" fill="#FFFFFF" letter-spacing="-1">SaaS Tenant</text>
+    <text x="0" y="166" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="800" fill="#FFFFFF" letter-spacing="-1">Isolation</text>
+    <text x="0" y="230" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="56" font-weight="800" fill="url(#accent)" letter-spacing="-1">Checklist</text>
+
+    <rect x="0" y="264" width="120" height="5" rx="2.5" fill="url(#accent)" />
+    <text x="0" y="314" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" fill="#CBD5E1" font-weight="500">2-page printable verification list</text>
+    <text x="0" y="348" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19" fill="#94A3B8">Identity • Queries • PostgreSQL RLS • Files • Jobs • Testing</text>
+  </g>
+
+  <!-- Right mini checklist sheet -->
+  <g transform="translate(790, 96)">
+    <rect x="14" y="18" width="400" height="516" rx="18" fill="#070824" fill-opacity="0.55" />
+    <rect width="400" height="516" rx="18" fill="#FFFFFF" />
+    <rect width="400" height="86" rx="18" fill="#11134D" />
+    <rect y="68" width="400" height="18" fill="#11134D" />
+    <rect y="82" width="400" height="4" fill="#009FA8" />
+    <rect x="26" y="22" width="66" height="18" rx="4" fill="#009FA8" />
+    <text x="59" y="35" font-family="Segoe UI, Arial, sans-serif" font-size="9" font-weight="800" fill="#11134D" text-anchor="middle" letter-spacing="1">AFORMIX</text>
+    <text x="26" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">Tenant Isolation Checklist</text>
+
+    <!-- Identity section -->
+    <g transform="translate(26, 112)">
+      <rect x="0" y="0" width="4" height="14" rx="1" fill="#009FA8" />
+      <text x="12" y="11" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#11134D">Identity</text>
+      <rect x="0" y="24" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" />
+      <line x1="20" y1="30" x2="290" y2="30" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
+      <rect x="0" y="46" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" />
+      <line x1="20" y1="52" x2="260" y2="52" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
+      <rect x="0" y="68" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" />
+      <line x1="20" y1="74" x2="220" y2="74" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+    <!-- Queries section -->
+    <g transform="translate(26, 214)">
+      <rect x="0" y="0" width="4" height="14" rx="1" fill="#009FA8" />
+      <text x="12" y="11" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#11134D">Queries</text>
+      <rect x="0" y="24" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" />
+      <line x1="20" y1="30" x2="275" y2="30" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
+      <rect x="0" y="46" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" />
+      <line x1="20" y1="52" x2="245" y2="52" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
+      <rect x="0" y="68" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" />
+      <line x1="20" y1="74" x2="295" y2="74" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+    <!-- Database rules section -->
+    <g transform="translate(26, 316)">
+      <rect x="0" y="0" width="4" height="14" rx="1" fill="#009FA8" />
+      <text x="12" y="11" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="800" fill="#11134D">Database rules (PostgreSQL)</text>
+      <rect x="0" y="24" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" />
+      <line x1="20" y1="30" x2="310" y2="30" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
+      <rect x="0" y="46" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" />
+      <line x1="20" y1="52" x2="280" y2="52" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
+      <rect x="0" y="68" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" />
+      <line x1="20" y1="74" x2="255" y2="74" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+    <!-- Bottom note box -->
+    <g transform="translate(26, 428)">
+      <rect width="348" height="62" rx="8" fill="#F8FAFC" stroke="#009FA8" stroke-width="1.5" />
+      <rect x="14" y="14" width="144" height="7" rx="3.5" fill="#11134D" />
+      <line x1="14" y1="38" x2="334" y2="38" stroke="#CBD5E1" stroke-width="1.5" />
+    </g>
+  </g>
+</svg>
