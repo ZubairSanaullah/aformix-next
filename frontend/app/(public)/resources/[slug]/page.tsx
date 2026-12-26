@@ -18,6 +18,7 @@ import DownloadCard from "@/components/resources/DownloadCard";
 import ReadingProgress from "@/components/resources/ReadingProgress";
 import SectionReveal from "@/components/resources/SectionReveal";
 import MobileResourceBottomBar from "@/components/resources/MobileResourceBottomBar";
+import NewsletterSection from "@/components/blog/NewsletterSection";
 
 export const dynamicParams = false;
 
@@ -413,6 +414,18 @@ export default async function ResourcePage({ params }: Params) {
                           ))}
                         </div>
                       </section>
+                    ) : null}
+
+                    {/* Optional Newsletter Signup for SaaS Security Checklist */}
+                    {resource.slug === "saas-security-checklist" ? (
+                      <NewsletterSection
+                        eyebrow="OPTIONAL UPDATES"
+                        heading="Get new SaaS checklists by email"
+                        description="Signing up is optional — the checklist above is completely free to download. Subscribe to get new SaaS security and launch checklists by email, with one-click unsubscribe."
+                        buttonLabel="Subscribe"
+                        showBenefits={false}
+                        compact
+                      />
                     ) : null}
 
                     {/* Related Resources */}
