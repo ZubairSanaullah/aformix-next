@@ -19,16 +19,17 @@ interface SectionLink {
 
 const sectionLinks: SectionLink[] = [
   { id: "overview", label: "1. Overview & Scope" },
-  { id: "data-collected", label: "2. Information We Collect" },
-  { id: "no-tracking", label: "3. Telemetry & No-Sale Policy" },
-  { id: "household-sharing", label: "4. Household Data Boundaries" },
-  { id: "attachments-security", label: "5. Storage & Signed URLs" },
-  { id: "notifications", label: "6. Push Tokens & Alerts" },
-  { id: "service-providers", label: "7. Third-Party Infrastructure" },
-  { id: "retention-deletion", label: "8. Retention & Deletion" },
-  { id: "children", label: "9. Age Restrictions" },
-  { id: "user-rights", label: "10. User Rights & Contact" },
-  { id: "governance-notes", label: "11. Governance Disclosures" },
+  { id: "public-beta", label: "2. Public Beta" },
+  { id: "data-collected", label: "3. Information We Collect" },
+  { id: "no-tracking", label: "4. Telemetry & No-Sale Policy" },
+  { id: "household-sharing", label: "5. Household Data Boundaries" },
+  { id: "attachments-security", label: "6. Storage & Signed URLs" },
+  { id: "notifications", label: "7. Push Tokens & Alerts" },
+  { id: "service-providers", label: "8. Third-Party Infrastructure" },
+  { id: "retention-deletion", label: "9. Retention & Deletion" },
+  { id: "children", label: "10. Age Restrictions" },
+  { id: "user-rights", label: "11. User Rights & Contact" },
+  { id: "governance-notes", label: "12. Governance Disclosures" },
 ];
 
 const primaryContactEmail = "contact@aformix.com";
@@ -161,9 +162,9 @@ export default function NymboPrivacyPolicy() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 mt-6 text-xs font-mono text-[#171613]/55">
-            <span>Effective Date: 26 October 2026</span>
+            <span>Effective Date: 31 December 2026</span>
             <span>•</span>
-            <span>Version: 1.0</span>
+            <span>Version: 1.1</span>
           </div>
         </div>
 
@@ -225,7 +226,10 @@ export default function NymboPrivacyPolicy() {
               </h2>
               <div className="p-6 rounded-2xl bg-white/70 border border-[#171613]/10 shadow-sm space-y-3.5 text-sm sm:text-base leading-relaxed text-[#171613]/80">
                 <p>
-                  This Privacy Policy governs the NYMBO mobile application (with public Android release Syncing Soon) and its associated cloud synchronization services provided under the Aformix brand (&ldquo;Aformix&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;).
+                  This Privacy Policy governs the NYMBO mobile application (Public beta APK coming soon) and its associated cloud synchronization services provided under the Aformix brand (&ldquo;Aformix&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;).
+                </p>
+                <p>
+                  <strong>NYMBO Plus:</strong> NYMBO Plus is coming soon and cannot be bought yet. When NYMBO Plus becomes available, payments will be handled by Paddle.com as described in Section 8.
                 </p>
                 <p>
                   <strong>Platform Distinction:</strong> This policy specifically describes data practices within the NYMBO mobile application and its backend APIs. General browsing on the public Aformix marketing website (<Link href="/" className="underline hover:text-[#4A2E4F]">www.aformix.com</Link>) remains governed by the <Link href="/privacy-policy" className="underline hover:text-[#4A2E4F]">Aformix Corporate Privacy Policy</Link>.
@@ -233,10 +237,23 @@ export default function NymboPrivacyPolicy() {
               </div>
             </section>
 
-            {/* 2. Information We Collect */}
-            <section id="data-collected" className="scroll-mt-24 space-y-4">
+            {/* 2. Public Beta */}
+            <section id="public-beta" className="scroll-mt-24 space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#171613] flex items-center gap-2">
                 <span className="text-[#4A2E4F]">2.</span>
+                Public Beta
+              </h2>
+              <div className="p-6 rounded-2xl bg-white/70 border border-[#171613]/10 shadow-sm space-y-3.5 text-sm sm:text-base leading-relaxed text-[#171613]/80">
+                <p>
+                  NYMBO is a beta product. It may have bugs, crash or lose data, so keep your own copy of important files. We plan to keep your account and household data when the beta ends. You can still delete your account at any time.
+                </p>
+              </div>
+            </section>
+
+            {/* 3. Information We Collect */}
+            <section id="data-collected" className="scroll-mt-24 space-y-4">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#171613] flex items-center gap-2">
+                <span className="text-[#4A2E4F]">3.</span>
                 Information We Collect
               </h2>
               <div className="p-6 rounded-2xl bg-white/70 border border-[#171613]/10 shadow-sm space-y-4 text-sm sm:text-base leading-relaxed text-[#171613]/80">
@@ -269,10 +286,10 @@ export default function NymboPrivacyPolicy() {
               </div>
             </section>
 
-            {/* 3. Telemetry & No-Sale Policy */}
+            {/* 4. Telemetry & No-Sale Policy */}
             <section id="no-tracking" className="scroll-mt-24 space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#171613] flex items-center gap-2">
-                <span className="text-[#4A2E4F]">3.</span>
+                <span className="text-[#4A2E4F]">4.</span>
                 App Telemetry, Tracking &amp; No-Sale Policy
               </h2>
               <div className="p-6 rounded-2xl bg-white/70 border border-[#171613]/10 shadow-sm space-y-3.5 text-sm sm:text-base leading-relaxed text-[#171613]/80">
@@ -300,10 +317,10 @@ export default function NymboPrivacyPolicy() {
               </div>
             </section>
 
-            {/* 4. Household Data Boundaries */}
+            {/* 5. Household Data Boundaries */}
             <section id="household-sharing" className="scroll-mt-24 space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#171613] flex items-center gap-2">
-                <span className="text-[#4A2E4F]">4.</span>
+                <span className="text-[#4A2E4F]">5.</span>
                 Household Sharing &amp; Privacy Boundaries
               </h2>
               <div className="p-6 rounded-2xl bg-white/70 border border-[#171613]/10 shadow-sm space-y-3.5 text-sm sm:text-base leading-relaxed text-[#171613]/80">
@@ -324,10 +341,10 @@ export default function NymboPrivacyPolicy() {
               </div>
             </section>
 
-            {/* 5. Storage & Signed URLs */}
+            {/* 6. Storage & Signed URLs */}
             <section id="attachments-security" className="scroll-mt-24 space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#171613] flex items-center gap-2">
-                <span className="text-[#4A2E4F]">5.</span>
+                <span className="text-[#4A2E4F]">6.</span>
                 Storage &amp; Access-Mediated Signed URLs
               </h2>
               <div className="p-6 rounded-2xl bg-white/70 border border-[#171613]/10 shadow-sm space-y-3.5 text-sm sm:text-base leading-relaxed text-[#171613]/80">
@@ -336,7 +353,7 @@ export default function NymboPrivacyPolicy() {
                 </p>
                 <ul className="list-disc pl-5 space-y-2">
                   <li>
-                    <strong>Private Storage Buckets:</strong> File attachments are stored in an access-restricted private storage bucket (<code className="text-xs bg-[#171613]/5 px-1 py-0.5 rounded font-mono">records</code>) on Supabase Storage with provider-managed volume encryption at rest.
+                    <strong>Private Storage Buckets:</strong> Uploaded files are stored on Cloudflare R2. Some older files may remain on Supabase Storage. Both use access-restricted private storage with provider-managed encryption at rest.
                   </li>
                   <li>
                     <strong>Zero Public URLs:</strong> Files are never assigned public or permanent URLs. File retrieval requires authenticated membership in the household and generates a time-limited signed URL that strictly expires after <strong>300 seconds (5 minutes)</strong>.
@@ -348,10 +365,10 @@ export default function NymboPrivacyPolicy() {
               </div>
             </section>
 
-            {/* 6. Push Tokens & Alerts */}
+            {/* 7. Push Tokens & Alerts */}
             <section id="notifications" className="scroll-mt-24 space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#171613] flex items-center gap-2">
-                <span className="text-[#4A2E4F]">6.</span>
+                <span className="text-[#4A2E4F]">7.</span>
                 Push Tokens &amp; Notification Preferences
               </h2>
               <div className="p-6 rounded-2xl bg-white/70 border border-[#171613]/10 shadow-sm space-y-3.5 text-sm sm:text-base leading-relaxed text-[#171613]/80">
@@ -372,10 +389,10 @@ export default function NymboPrivacyPolicy() {
               </div>
             </section>
 
-            {/* 7. Third-Party Infrastructure */}
+            {/* 8. Third-Party Infrastructure */}
             <section id="service-providers" className="scroll-mt-24 space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#171613] flex items-center gap-2">
-                <span className="text-[#4A2E4F]">7.</span>
+                <span className="text-[#4A2E4F]">8.</span>
                 Third-Party Service Providers
               </h2>
               <div className="p-6 rounded-2xl bg-white/70 border border-[#171613]/10 shadow-sm space-y-4 text-sm sm:text-base leading-relaxed text-[#171613]/80">
@@ -394,8 +411,18 @@ export default function NymboPrivacyPolicy() {
                     <tbody className="divide-y divide-[#171613]/10 text-[#171613]/75">
                       <tr>
                         <td className="py-2.5 pr-4 font-medium text-[#171613]">Supabase Inc.</td>
-                        <td className="py-2.5 pr-4">PostgreSQL Database &amp; Private Storage</td>
-                        <td className="py-2.5">Database storage (with provider-managed volume encryption at rest) and private file attachment storage</td>
+                        <td className="py-2.5 pr-4">PostgreSQL Database &amp; Legacy File Storage</td>
+                        <td className="py-2.5">Database storage (with provider-managed volume encryption at rest) and some older file attachments that may remain on Supabase Storage</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2.5 pr-4 font-medium text-[#171613]">Cloudflare Inc.</td>
+                        <td className="py-2.5 pr-4">Private File Storage (Cloudflare R2)</td>
+                        <td className="py-2.5">Uploaded household record file attachments stored in a private bucket with access-mediated signed URLs</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2.5 pr-4 font-medium text-[#171613]">Paddle.com</td>
+                        <td className="py-2.5 pr-4">Payments &amp; Merchant of Record (Coming Soon)</td>
+                        <td className="py-2.5">Merchant of Record for NYMBO Plus payments, when Plus becomes available. Receives account and payment information needed for purchases, taxes, refunds and support.</td>
                       </tr>
                       <tr>
                         <td className="py-2.5 pr-4 font-medium text-[#171613]">Resend Inc.</td>
@@ -423,10 +450,10 @@ export default function NymboPrivacyPolicy() {
               </div>
             </section>
 
-            {/* 8. Retention & Deletion */}
+            {/* 9. Retention & Deletion */}
             <section id="retention-deletion" className="scroll-mt-24 space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#171613] flex items-center gap-2">
-                <span className="text-[#4A2E4F]">8.</span>
+                <span className="text-[#4A2E4F]">9.</span>
                 Data Retention &amp; Self-Service Deletion
               </h2>
               <div className="p-6 rounded-2xl bg-white/70 border border-[#171613]/10 shadow-sm space-y-3.5 text-sm sm:text-base leading-relaxed text-[#171613]/80">
@@ -453,10 +480,10 @@ export default function NymboPrivacyPolicy() {
               </div>
             </section>
 
-            {/* 9. Age Restrictions */}
+            {/* 10. Age Restrictions */}
             <section id="children" className="scroll-mt-24 space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#171613] flex items-center gap-2">
-                <span className="text-[#4A2E4F]">9.</span>
+                <span className="text-[#4A2E4F]">10.</span>
                 Age Restrictions &amp; Children&apos;s Privacy
               </h2>
               <div className="p-6 rounded-2xl bg-white/70 border border-[#171613]/10 shadow-sm space-y-3.5 text-sm sm:text-base leading-relaxed text-[#171613]/80">
@@ -469,10 +496,10 @@ export default function NymboPrivacyPolicy() {
               </div>
             </section>
 
-            {/* 10. User Rights & Contact */}
+            {/* 11. User Rights & Contact */}
             <section id="user-rights" className="scroll-mt-24 space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#171613] flex items-center gap-2">
-                <span className="text-[#4A2E4F]">10.</span>
+                <span className="text-[#4A2E4F]">11.</span>
                 User Rights &amp; Support Contact
               </h2>
               <div className="p-6 rounded-2xl bg-white/70 border border-[#171613]/10 shadow-sm space-y-4 text-sm sm:text-base leading-relaxed text-[#171613]/80">
@@ -512,15 +539,15 @@ export default function NymboPrivacyPolicy() {
               </div>
             </section>
 
-            {/* 11. Governance & Distribution Disclosures */}
+            {/* 12. Governance & Distribution Disclosures */}
             <section id="governance-notes" className="scroll-mt-24 space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#171613] flex items-center gap-2">
-                <span className="text-[#4A2E4F]">11.</span>
+                <span className="text-[#4A2E4F]">12.</span>
                 Governance &amp; Distribution Disclosures
               </h2>
               <div className="p-6 rounded-2xl bg-white/70 border border-[#171613]/10 shadow-sm space-y-3.5 text-xs sm:text-sm leading-relaxed text-[#171613]/75">
                 <p>
-                  <strong>Distribution Model:</strong> NYMBO is currently in pre-release with public Android availability Syncing Soon. Direct Android package distribution will be provided via the official Aformix website, with any future marketplace releases accompanied by corresponding store-specific compliance filings.
+                  <strong>Distribution Model:</strong> Public beta APK coming soon. Direct Android package distribution will be provided via the official Aformix website, with any future marketplace releases accompanied by corresponding store-specific compliance filings.
                 </p>
                 <p>
                   <strong>Cross-Border Processing:</strong> Cloud infrastructure services supporting NYMBO are hosted in secure data center environments. Where processing involves cross-border transmission, contractual safeguards and encryption standards are maintained with our infrastructure partners.

@@ -110,12 +110,6 @@ export const NYMBO_BETA_CONTENT = {
         description: "Try NYMBO on your Android device before public release.",
       },
       {
-        id: "benefit-free-plus",
-        title: "Free NYMBO Plus during the beta",
-        description:
-          "Plus is free for beta testers. Access is temporary and does not promise permanent Plus access.",
-      },
-      {
         id: "benefit-voice",
         title: "A voice in the product",
         description: "Your feedback can influence how NYMBO develops.",
@@ -168,7 +162,7 @@ export const NYMBO_BETA_CONTENT = {
     iframeTitle: "NYMBO private beta application form",
     disclosure: {
       part1:
-        "We collect the details you enter in this form (your name, contact email, Google account email, country, household size, Android device and version, and your answers) to review your application. If you are selected, we use your Google account email only to grant access to the test build through restricted Google Drive. Applications are stored in Google Forms and Google Sheets and reviewed manually by the Aformix team. We delete application data when the beta ends. If you are selected, free NYMBO Plus on your account also ends when the beta ends, and the documents and records you add to NYMBO during the beta are deleted. To ask about your data or request deletion sooner, contact ",
+        "We collect the details you enter in this form (your name, contact email, Google account email, country, household size, Android device and version, and your answers) to review your application. Applications are stored in Google Forms and Google Sheets and reviewed manually by the Aformix team. We plan to keep your account and household data when the beta ends, and you can delete your account at any time. To ask about your data or request deletion sooner, contact ",
       contactEmail: "contact@aformix.com",
       part2: ". See the ",
       privacyPolicyText: "NYMBO Privacy Policy",
@@ -222,20 +216,7 @@ export const NYMBO_BETA_CONTENT = {
         id: "faq-what-included",
         question: "What does beta access include?",
         answer:
-          "Early access to the NYMBO Android test build, shared through restricted Google Drive access, and free NYMBO Plus access during the beta.",
-        approved: true,
-      },
-      {
-        id: "faq-plus-free",
-        question: "Is NYMBO Plus free during the beta?",
-        answer:
-          "Yes. NYMBO Plus is free for beta testers during the beta. This access is temporary and does not guarantee permanent Plus access or subscription benefits.",
-        approved: true,
-      },
-      {
-        id: "faq-permanent-access",
-        question: "Is beta access permanent?",
-        answer: "No. Beta access and free Plus access are temporary.",
+          "Early access to the NYMBO Android beta APK.",
         approved: true,
       },
     ] as BetaFaqItem[],
