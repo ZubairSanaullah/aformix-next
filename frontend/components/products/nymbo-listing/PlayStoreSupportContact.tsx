@@ -110,6 +110,36 @@ export default function PlayStoreSupportContact() {
               <ExternalLink size={12} className="shrink-0" />
             </div>
           </Link>
+
+          {/* Terms of Service */}
+          <Link
+            href="/nymbo/terms"
+            className="flex flex-wrap items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 gap-2 hover:bg-[#171613]/[0.02] transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E]"
+          >
+            <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+              <ShieldCheck size={16} className="text-[#4A2E4F] shrink-0" />
+              <span className="text-[#171613]/70 font-medium">Terms of Service</span>
+            </div>
+            <div className="flex items-center gap-1 font-mono font-bold text-[#171613] group-hover:text-[#4A2E4F]">
+              <span>Read NYMBO Terms</span>
+              <ExternalLink size={12} className="shrink-0" />
+            </div>
+          </Link>
+
+          {/* Refund Policy */}
+          <Link
+            href="/nymbo/refund-policy"
+            className="flex flex-wrap items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 gap-2 hover:bg-[#171613]/[0.02] transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E]"
+          >
+            <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+              <ShieldCheck size={16} className="text-[#B5654A] shrink-0" />
+              <span className="text-[#171613]/70 font-medium">Refund Policy</span>
+            </div>
+            <div className="flex items-center gap-1 font-mono font-bold text-[#171613] group-hover:text-[#B5654A]">
+              <span>Read Refund Policy</span>
+              <ExternalLink size={12} className="shrink-0" />
+            </div>
+          </Link>
         </div>
       )}
     </section>

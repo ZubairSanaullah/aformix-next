@@ -247,6 +247,14 @@ export const NYMBO_BETA_CONTENT = {
       text: "Privacy Policy",
       href: "/nymbo/privacy-policy",
     },
+    termsLink: {
+      text: "Terms of Service",
+      href: "/nymbo/terms",
+    },
+    refundLink: {
+      text: "Refund Policy",
+      href: "/nymbo/refund-policy",
+    },
     aformixLink: {
       text: "Aformix",
       href: "/",

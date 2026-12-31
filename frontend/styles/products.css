@@ -227,6 +227,118 @@ html.light .product-back-link:hover {
 
   font-family: var(--font-nymbo-sans, var(--font-outfit, 'Plus Jakarta Sans', Outfit, sans-serif));
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  color-scheme: light;
+}
+
+/* ── FORCE LIGHT-ONLY THEME ON ALL NYMBO PAGES ──────────────── */
+html.dark #nymbo-launch-page,
+html.dark [data-brand="nymbo"],
+.dark #nymbo-launch-page,
+.dark [data-brand="nymbo"] {
+  color-scheme: light;
+  color: #171613;
+}
+
+html.dark #nymbo-launch-page .product-page-grid,
+html.dark [data-brand="nymbo"] .product-page-grid,
+.dark #nymbo-launch-page .product-page-grid,
+.dark [data-brand="nymbo"] .product-page-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 77, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 77, 0.035) 1px, transparent 1px);
+}
+
+html.dark #nymbo-launch-page .product-ambient-glow,
+html.dark [data-brand="nymbo"] .product-ambient-glow,
+.dark #nymbo-launch-page .product-ambient-glow,
+.dark [data-brand="nymbo"] .product-ambient-glow {
+  opacity: 0.10;
+  mix-blend-mode: multiply;
+}
+
+html.dark #nymbo-launch-page .product-back-link,
+html.dark [data-brand="nymbo"] .product-back-link,
+.dark #nymbo-launch-page .product-back-link,
+.dark [data-brand="nymbo"] .product-back-link {
+  background-color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(17, 19, 77, 0.12);
+  color: #171613;
+}
+
+html.dark #nymbo-launch-page .product-back-link:hover,
+html.dark [data-brand="nymbo"] .product-back-link:hover,
+.dark #nymbo-launch-page .product-back-link:hover,
+.dark [data-brand="nymbo"] .product-back-link:hover {
+  background-color: #ffffff;
+  border-color: #4A2E4F;
+  color: #4A2E4F !important;
+}
+
+html.dark #nymbo-launch-page .nymbo-card,
+html.dark [data-brand="nymbo"] .nymbo-card,
+.dark #nymbo-launch-page .nymbo-card,
+.dark [data-brand="nymbo"] .nymbo-card {
+  background-color: var(--nymbo-surface-light);
+  border-color: var(--nymbo-border-light);
+  box-shadow: 0 6px 20px -4px rgba(23, 22, 19, 0.05);
+}
+
+html.dark #nymbo-launch-page .nymbo-card:hover,
+html.dark [data-brand="nymbo"] .nymbo-card:hover,
+.dark #nymbo-launch-page .nymbo-card:hover,
+.dark [data-brand="nymbo"] .nymbo-card:hover {
+  border-color: rgba(74, 46, 79, 0.35);
+  box-shadow: 0 12px 28px -6px rgba(74, 46, 79, 0.12);
+}
+
+html.dark #nymbo-launch-page .nymbo-btn-secondary,
+html.dark [data-brand="nymbo"] .nymbo-btn-secondary,
+.dark #nymbo-launch-page .nymbo-btn-secondary,
+.dark [data-brand="nymbo"] .nymbo-btn-secondary {
+  border-color: var(--nymbo-border-light);
+  color: #171613;
+}
+
+/* Keep Cookie Consent banner light when viewing any NYMBO page */
+html.dark body:has([data-brand="nymbo"]) .cookie-consent-card,
+.dark body:has([data-brand="nymbo"]) .cookie-consent-card,
+body:has([data-brand="nymbo"]) .cookie-consent-card {
+  background-color: rgba(251, 248, 241, 0.96);
+  border-color: rgba(23, 22, 19, 0.12);
+  box-shadow: 0 20px 45px -10px rgba(23, 22, 19, 0.16), 0 0 0 1px rgba(23, 22, 19, 0.04);
+  color: #171613;
+}
+
+html.dark body:has([data-brand="nymbo"]) .cookie-consent-card h3,
+.dark body:has([data-brand="nymbo"]) .cookie-consent-card h3 {
+  color: #171613 !important;
+}
+
+html.dark body:has([data-brand="nymbo"]) .cookie-consent-card p,
+.dark body:has([data-brand="nymbo"]) .cookie-consent-card p {
+  color: rgba(23, 22, 19, 0.78) !important;
+}
+
+html.dark body:has([data-brand="nymbo"]) .cookie-consent-card button[aria-label="Close cookie consent"],
+.dark body:has([data-brand="nymbo"]) .cookie-consent-card button[aria-label="Close cookie consent"] {
+  color: rgba(23, 22, 19, 0.6) !important;
+}
+
+html.dark body:has([data-brand="nymbo"]) .btn-cookie-accept,
+html.dark body:has([data-brand="nymbo"]) .btn-cookie-decline,
+.dark body:has([data-brand="nymbo"]) .btn-cookie-accept,
+.dark body:has([data-brand="nymbo"]) .btn-cookie-decline {
+  background-color: #171613 !important;
+  color: #FBF8F1 !important;
+  border-color: #171613 !important;
+}
+
+/* Keep page background ivory even under html.dark for /nymbo routes */
+html.dark body:has(.nymbo-light-root),
+.dark body:has(.nymbo-light-root) {
+  background-color: #FBF8F1 !important;
+  color: #171613 !important;
+  color-scheme: light;
 }
 
 /* Scoped Headings Font */

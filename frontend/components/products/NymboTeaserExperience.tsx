@@ -199,7 +199,7 @@ export default function NymboTeaserExperience({
           <span className="hidden sm:inline text-[#171613]/40">·</span>
           <span className="text-xs text-[#171613]/70">NYMBO · Android private beta</span>
         </div>
-        <div className="flex items-center gap-5">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
           <Link
             href="/products"
             className="text-[#171613]/70 hover:text-[#4A2E4F] transition-colors"
@@ -211,6 +211,18 @@ export default function NymboTeaserExperience({
             className="text-[#4A2E4F] hover:text-[#3C5B4E] underline underline-offset-4 transition-colors font-semibold"
           >
             Privacy Policy
+          </Link>
+          <Link
+            href="/nymbo/terms"
+            className="text-[#4A2E4F] hover:text-[#3C5B4E] underline underline-offset-4 transition-colors font-semibold"
+          >
+            Terms of Service
+          </Link>
+          <Link
+            href="/nymbo/refund-policy"
+            className="text-[#4A2E4F] hover:text-[#3C5B4E] underline underline-offset-4 transition-colors font-semibold"
+          >
+            Refund Policy
           </Link>
           <button
             type="button"

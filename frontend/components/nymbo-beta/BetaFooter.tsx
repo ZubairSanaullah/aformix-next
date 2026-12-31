@@ -21,12 +21,30 @@ export default function BetaFooter() {
         </div>
 
         {/* Footer Navigation Links */}
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
           <Link
             href={footer.privacyLink.href}
             className="text-[var(--nymbo-dark)]/80 hover:text-[var(--nymbo-plum)] underline underline-offset-4 transition-colors motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nymbo-forest)] rounded-sm"
           >
             {footer.privacyLink.text}
+          </Link>
+
+          <span className="text-[var(--nymbo-dark)]/70">·</span>
+
+          <Link
+            href={footer.termsLink.href}
+            className="text-[var(--nymbo-dark)]/80 hover:text-[var(--nymbo-plum)] underline underline-offset-4 transition-colors motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nymbo-forest)] rounded-sm"
+          >
+            {footer.termsLink.text}
+          </Link>
+
+          <span className="text-[var(--nymbo-dark)]/70">·</span>
+
+          <Link
+            href={footer.refundLink.href}
+            className="text-[var(--nymbo-dark)]/80 hover:text-[var(--nymbo-plum)] underline underline-offset-4 transition-colors motion-safe:transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--nymbo-forest)] rounded-sm"
+          >
+            {footer.refundLink.text}
           </Link>
 
           <span className="text-[var(--nymbo-dark)]/70">·</span>

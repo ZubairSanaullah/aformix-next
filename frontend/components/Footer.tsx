@@ -143,10 +143,12 @@ const Footer: React.FC = () => {
           </div>
 
           {/* Copyright & Legal links - centered in the middle with equal spacing */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 md:gap-8 text-center">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-6 md:gap-8 text-center">
             <p className="text-xs sm:text-sm tracking-wide">&copy; {new Date().getFullYear()} AFORMIX ALL RIGHTS RESERVED.</p>
             <Link href="/privacy-policy" prefetch={false} className="hover:text-[var(--color-text)] transition-colors text-xs sm:text-sm tracking-wide">PRIVACY POLICY</Link>
             <Link href="/terms-of-service" prefetch={false} className="hover:text-[var(--color-text)] transition-colors text-xs sm:text-sm tracking-wide">TERMS OF SERVICE</Link>
+            <Link href="/nymbo/terms" prefetch={false} className="hover:text-[var(--color-text)] transition-colors text-xs sm:text-sm tracking-wide">NYMBO TERMS</Link>
+            <Link href="/nymbo/refund-policy" prefetch={false} className="hover:text-[var(--color-text)] transition-colors text-xs sm:text-sm tracking-wide">NYMBO REFUND POLICY</Link>
             <button
               type="button"
               onClick={openCookieConsent}

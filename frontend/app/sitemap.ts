@@ -51,6 +51,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.4,
     },
     {
+      url: `${SITE_URL}/nymbo/terms`,
+      lastModified: "2026-12-31",
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    {
+      url: `${SITE_URL}/nymbo/refund-policy`,
+      lastModified: "2026-12-31",
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    {
       url: `${SITE_URL}/nymbo/beta`,
       lastModified: "2026-11-19",
       changeFrequency: "monthly",

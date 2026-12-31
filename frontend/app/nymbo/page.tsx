@@ -54,6 +54,7 @@ export default async function NymboPage() {
 
   return (
     <div
+      style={{ colorScheme: "light" }}
       className={`relative bg-[#F7F3E8] text-[#171613] min-h-screen ${plusJakarta.variable} ${geistMono.variable} font-sans selection:bg-[#4A2E4F] selection:text-[#F7F3E8]`}
     >
       <ProductStructuredData product={nymboProduct} />

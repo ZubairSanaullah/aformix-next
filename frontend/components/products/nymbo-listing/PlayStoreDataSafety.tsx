@@ -77,17 +77,24 @@ export default function PlayStoreDataSafety() {
             </Link>
             <span className="text-[#171613]/30">•</span>
             <Link
+              href="/nymbo/terms"
+              className="text-[#4A2E4F] hover:underline flex items-center gap-1 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E] rounded"
+            >
+              <span>NYMBO Terms</span>
+            </Link>
+            <span className="text-[#171613]/30">•</span>
+            <Link
+              href="/nymbo/refund-policy"
+              className="text-[#4A2E4F] hover:underline flex items-center gap-1 font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E] rounded"
+            >
+              <span>Refund Policy</span>
+            </Link>
+            <span className="text-[#171613]/30">•</span>
+            <Link
               href="/privacy-policy"
               className="text-[#171613]/70 hover:underline flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E] rounded"
             >
               <span>Aformix Legal</span>
-            </Link>
-            <span className="text-[#171613]/30">•</span>
-            <Link
-              href="/terms-of-service"
-              className="text-[#171613]/70 hover:underline flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E] rounded"
-            >
-              <span>Terms of Service</span>
             </Link>
           </div>
 
