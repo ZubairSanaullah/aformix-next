@@ -14,12 +14,18 @@ export default function PlayStoreAboutApp() {
 
   const getFeatureIconSrc = (id: string) => {
     switch (id) {
+      case 'feat-tasks':
+        return '/products/nymbo/beta/icons/checklist-light.png';
+      case 'feat-bills':
+        return '/products/nymbo/beta/icons/receipt-light.png';
       case 'feat-renewals':
         return '/products/nymbo/beta/icons/repeat-light.png';
-      case 'feat-coordination':
+      case 'feat-reminders':
+        return '/products/nymbo/beta/icons/bell-light.png';
+      case 'feat-members':
         return '/products/nymbo/beta/icons/user-light.png';
-      case 'feat-routines':
-        return '/products/nymbo/beta/icons/checklist-light.png';
+      case 'feat-documents':
+        return '/products/nymbo/beta/icons/paperclip-light.png';
       default:
         return '/products/nymbo/beta/icons/checklist-light.png';
     }
@@ -49,41 +55,38 @@ export default function PlayStoreAboutApp() {
       {/* Main Narrative */}
       <div id="about-app-content" className="space-y-4 text-sm sm:text-base text-[#171613]/85 leading-relaxed font-sans">
         <p>
-          Running a household requires managing dozens of recurring obligations — from utility cycles and insurance renewals to maintenance schedules and family routines. When these commitments live scattered across personal reminder apps, paper receipts, or cluttered family group chats, obligations inevitably slip through the cracks.
+          Running a household requires managing dozens of recurring obligations, from utility cycles and insurance renewals to maintenance schedules and family routines. When these commitments live scattered across personal reminder apps, paper receipts, or cluttered family group chats, obligations inevitably slip through the cracks.
         </p>
 
         <p>
-          <strong className="text-[#171613] font-bold">NYMBO</strong>{' '}is engineered to serve as a calm, dedicated home for your household&apos;s recurring commitments. Instead of treating family logistics like an endless corporate task board, NYMBO provides clear, shared domestic visibility so everyone in the home knows what is coming up, what has been taken care of, and who is responsible.
+          <strong className="text-[#171613] font-bold">NYMBO</strong>{' '}is built to serve as a calm, dedicated home for your household&apos;s recurring commitments. Instead of treating family logistics like an endless corporate task board, NYMBO provides clear, shared domestic visibility so everyone in the home knows what is coming up, what has been taken care of, and who is responsible.
         </p>
 
         {/* Collapsible Expanded Narrative */}
         {isExpanded && (
           <div className="space-y-4 pt-2 border-t border-[#171613]/10 text-sm">
             <h3 className="font-bold text-[#171613] text-base">
-              Engineered for Domestic Peace of Mind
+              Built for Domestic Peace of Mind
             </h3>
             <p>
-              Unlike generic productivity apps that introduce notification anxiety, NYMBO is designed around calm domestic rhythms. Recurring commitments are organized by horizon — giving your household timely visibility without constant buzzing.
+              Unlike generic productivity apps that introduce notification anxiety, NYMBO is designed around calm domestic rhythms. Recurring commitments are organized by horizon, giving your household timely visibility without constant buzzing.
             </p>
             <p className="text-xs text-[#171613]/70 font-mono">
-              Note: NYMBO is currently in private pre-release development. The features below represent our verified product architecture planned for the upcoming Android release.
+              Note: Public beta APK coming soon. It may have bugs, crash or lose data, so keep your own copy of important files.
             </p>
           </div>
         )}
       </div>
 
-      {/* Planned Feature Architecture Grid */}
+      {/* Core Capabilities Grid */}
       <div className="mt-6">
         <div className="flex flex-wrap items-center gap-2 mb-3">
           <span className="text-xs font-mono uppercase tracking-widest text-[#B5654A] font-bold">
-            Core Feature Architecture
-          </span>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#4A2E4F]/10 text-[#4A2E4F] border border-[#4A2E4F]/30 font-bold">
-            Planned for Android
+            What NYMBO helps your household manage
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
           {NYMBO_VERIFIED_FEATURES.map((feature) => (
             <div
               key={feature.id}
@@ -101,21 +104,13 @@ export default function PlayStoreAboutApp() {
                       className="h-full w-full object-contain"
                     />
                   </div>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#3C5B4E]/10 text-[#3C5B4E] border border-[#3C5B4E]/30 font-bold uppercase">
-                    {feature.statusLabel}
-                  </span>
                 </div>
-                <h3 className="font-bold text-[#171613] text-sm sm:text-base mb-2">
+                <h3 className="font-bold text-[#171613] text-sm sm:text-base mb-1.5">
                   {feature.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#171613]/75 leading-relaxed">
                   {feature.description}
                 </p>
-              </div>
-
-              <div className="mt-4 pt-3 border-t border-[#171613]/10 flex flex-wrap items-center justify-between gap-1 text-[11px] font-mono text-[#171613]/70">
-                <span>Status: In Development</span>
-                <span>Initial Release Planned</span>
               </div>
             </div>
           ))}

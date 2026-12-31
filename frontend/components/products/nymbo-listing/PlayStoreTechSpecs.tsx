@@ -18,24 +18,21 @@ export default function PlayStoreTechSpecs() {
         <div className="p-4 sm:p-5 rounded-2xl border border-[#171613]/10 bg-[#4A2E4F]/5">
           <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
             <span className="text-xs font-mono font-bold text-[#4A2E4F]">
-              Pre-release Milestone Notes
-            </span>
-            <span className="text-[11px] font-mono text-[#171613]/70">
-              Target Release: Syncing Soon
+              Public Beta Release Notes
             </span>
           </div>
           <ul className="space-y-1.5 text-xs sm:text-sm text-[#171613]/85 leading-relaxed">
             <li className="flex items-start gap-2">
               <span className="text-[#3C5B4E] font-bold">•</span>
-              <span>Applications are open for a first private beta cohort of 10 Android testers.</span>
+              <span>Public beta APK coming soon for Android.</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-[#3C5B4E] font-bold">•</span>
-              <span>Direct Android package (APK) release in active preparation (Syncing Soon).</span>
+              <span>The Download Beta APK button will be enabled here once the build is ready.</span>
             </li>
             <li className="flex items-start gap-2">
               <span className="text-[#3C5B4E] font-bold">•</span>
-              <span>Early household testing and release verification in progress.</span>
+              <span>NYMBO Plus ($3.99 per month or $29.99 per year) is coming soon. You cannot buy it yet.</span>
             </li>
           </ul>
         </div>

@@ -6,8 +6,7 @@ const LLMS_CONTENT = `# Aformix
 
 ## Products
 
-- [NYMBO](https://www.aformix.com/nymbo): NYMBO helps households organise shared tasks, bills, renewals, reminders and documents in one place. Private beta on Android: apply for the first 10 testers.
-- [NYMBO Private Beta](https://www.aformix.com/nymbo/beta): Private beta program for NYMBO, onboarding an initial cohort of 10 testers via manual review.
+- [NYMBO](https://www.aformix.com/nymbo): NYMBO helps households organise shared tasks, bills, renewals, reminders and documents in one place. Android APK, public beta.
 - [Aforden](https://www.aformix.com/products/aforden): Browser-based field service management software in private beta; most functionality is still in development.
 - [Products Overview](https://www.aformix.com/products): Directory of software products, platforms, and internal tools built and operated by Aformix.
 

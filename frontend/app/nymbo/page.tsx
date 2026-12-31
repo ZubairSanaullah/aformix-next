@@ -4,7 +4,7 @@ import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import { getProductBySlug } from "@/constants/productsData";
 import { generateSEO } from "@/lib/seo";
 import { SITE_URL } from "@/constants/seo";
-import NymboTeaserExperience from "@/components/products/NymboTeaserExperience";
+import NymboFullLaunchExperience from "@/components/products/NymboFullLaunchExperience";
 import ProductStructuredData from "@/components/products/ProductStructuredData";
 import CookieConsent from "@/components/CookieConsent";
 import "@/styles/products.css";
@@ -32,11 +32,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return generateSEO({
     title: product.seo.title,
     description:
-      "NYMBO helps households organise shared tasks, bills, renewals, reminders and documents in one place. Private beta on Android: apply for the first 10 testers.",
+      "NYMBO helps households organise shared tasks, bills, renewals, reminders and documents in one place. Android APK, public beta.",
     path: "/nymbo",
     keywords: product.seo.keywords,
     image: `${SITE_URL}/nymbo/opengraph-image`,
-    imageAlt: "NYMBO — household app for Android, private beta",
+    imageAlt: "NYMBO: household app for Android APK, public beta",
   });
 }
 
@@ -58,11 +58,8 @@ export default async function NymboPage() {
       className={`relative bg-[#F7F3E8] text-[#171613] min-h-screen ${plusJakarta.variable} ${geistMono.variable} font-sans selection:bg-[#4A2E4F] selection:text-[#F7F3E8]`}
     >
       <ProductStructuredData product={nymboProduct} />
-      <NymboTeaserExperience enableReveal={true} />
+      <NymboFullLaunchExperience standalone={true} />
       <CookieConsent />
     </div>
   );
 }
-
-
-

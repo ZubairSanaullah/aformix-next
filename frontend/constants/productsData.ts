@@ -95,12 +95,12 @@ export const productsData: Record<string, Product> = {
     slug: "nymbo",
     category: "mobile-apps",
     status: "in-development",
-    statusLabel: "Pre-release · Syncing Soon",
+    statusLabel: "Android APK, public beta",
     tagline: "Your household, in sync.",
     summary:
-      "Household commitments app for Android in active development. Bringing together recurring bills, renewals, important dates, and shared routines.",
+      "Household commitments app for Android APK, public beta. Bringing together recurring bills, renewals, important dates, and shared routines.",
     description:
-      "NYMBO brings together recurring bills, renewals, important dates, shared tasks, and household coordination in one calm, dependable place. Private beta on Android; applications are open for a first cohort of 10 testers.",
+      "NYMBO brings together recurring bills, renewals, important dates, shared tasks, and household coordination in one calm, dependable place. Android APK, public beta.",
     iconName: "Smartphone",
     logo: "/products/nymbo.png",
     conceptImage: "/products/Elia-1.png",
@@ -121,7 +121,7 @@ export const productsData: Record<string, Product> = {
       ],
     },
     highlights: [
-      "Android app in pre-release development (Syncing Soon)",
+      "Android APK, public beta (Download coming soon)",
       "Recurring bills, renewals, and domestic commitments in sync",
       "Shared household visibility without noisy group chats or clutter",
     ],
@@ -154,9 +154,9 @@ export const productsData: Record<string, Product> = {
     ],
     appInfo: {
       platformTarget: "Android",
-      accessType: "Android Pre-release · Syncing Soon",
-      status: "Syncing Soon",
-      availability: "Syncing Soon",
+      accessType: "Android APK, public beta",
+      status: "Public beta",
+      availability: "Coming soon",
     },
   },
 };

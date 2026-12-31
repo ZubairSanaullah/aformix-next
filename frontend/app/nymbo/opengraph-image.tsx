@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "NYMBO — household app for Android, private beta";
+export const alt = "NYMBO: household app for Android APK, public beta";
 export const size = {
   width: 1200,
   height: 630,
@@ -93,7 +93,7 @@ export default async function Image() {
               color: "#4A2E4F",
             }}
           >
-            Android · Private beta
+            Android APK, public beta
           </div>
           <div
             style={{

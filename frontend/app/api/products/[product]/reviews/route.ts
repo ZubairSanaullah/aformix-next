@@ -13,6 +13,7 @@ interface RouteParams {
 }
 
 const SUPPORTED_REVIEW_PRODUCTS = ["nymbo", "aforden"];
+const REVIEW_SUBMISSIONS_CLOSED_PRODUCTS = new Set(["nymbo"]);
 
 // GET /api/products/[product]/reviews
 // Returns real published reviews, aggregates, and rating distributions.
@@ -134,6 +135,14 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
       return NextResponse.json(
         { error: "Product not found." },
         { status: 404 }
+      );
+    }
+
+    // Block new NYMBO submissions until the beta APK is released
+    if (REVIEW_SUBMISSIONS_CLOSED_PRODUCTS.has(normalizedProduct)) {
+      return NextResponse.json(
+        { error: "Reviews open after the beta APK is released." },
+        { status: 403 }
       );
     }
 

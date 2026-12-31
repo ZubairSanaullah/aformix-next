@@ -2,16 +2,18 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Download } from 'lucide-react';
 import PlayStoreHeader from './nymbo-listing/PlayStoreHeader';
 import PlayStoreStatsBar from './nymbo-listing/PlayStoreStatsBar';
 import PlayStoreMediaGallery from './nymbo-listing/PlayStoreMediaGallery';
 import PlayStoreAboutApp from './nymbo-listing/PlayStoreAboutApp';
+import PlayStorePricing from './nymbo-listing/PlayStorePricing';
 import PlayStoreTechSpecs from './nymbo-listing/PlayStoreTechSpecs';
 import PlayStoreDataSafety from './nymbo-listing/PlayStoreDataSafety';
 import PlayStoreReviewsEmptyState from './nymbo-listing/PlayStoreReviewsEmptyState';
 import PlayStoreFaq from './nymbo-listing/PlayStoreFaq';
 import PlayStoreSupportContact from './nymbo-listing/PlayStoreSupportContact';
+import { openCookieConsent } from '@/lib/consent';
 
 interface NymboFullLaunchExperienceProps {
   standalone?: boolean;
@@ -24,12 +26,13 @@ export default function NymboFullLaunchExperience({
     <div
       id="nymbo-launch-page"
       data-brand="nymbo"
+      style={{ colorScheme: 'light' }}
       className="relative w-full min-h-screen bg-[#F7F3E8] text-[#171613] font-sans overflow-x-clip"
     >
       {/* Main Listing Viewport */}
       <div
         id="product-detail-page"
-        className={`relative ${standalone ? 'pt-6 sm:pt-10' : 'pt-20 sm:pt-24 md:pt-28'} pb-16`}
+        className={`relative ${standalone ? 'pt-6 sm:pt-10' : 'pt-20 sm:pt-24 md:pt-28'} pb-12`}
       >
         {/* ── TOP NAV DOCK ── */}
         <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-8 mb-5 sm:mb-8 relative z-10 flex items-center justify-between gap-3">
@@ -61,45 +64,99 @@ export default function NymboFullLaunchExperience({
             {/* 3. Media Gallery */}
             <PlayStoreMediaGallery />
 
-            {/* 4. About NYMBO & Verified Planned Features */}
+            {/* 4. About NYMBO & Features */}
             <PlayStoreAboutApp />
 
-            {/* 5. What's New & Technical Specifications */}
+            {/* 5. Plans and Pricing */}
+            <PlayStorePricing />
+
+            {/* 6. What's New & Technical Specifications */}
             <PlayStoreTechSpecs />
 
-            {/* 6. Data Safety & Privacy Disclosures */}
+            {/* 7. Data Safety & Privacy Disclosures */}
             <PlayStoreDataSafety />
 
-            {/* 7. Ratings & Reviews (Honest Pre-release State) */}
+            {/* 8. Ratings & Reviews (Real DB Reviews) */}
             <PlayStoreReviewsEmptyState />
 
-            {/* 8. Frequently Asked Questions */}
+            {/* 9. Frequently Asked Questions */}
             <PlayStoreFaq />
 
-            {/* 9. Developer Contact & Support */}
+            {/* 10. Developer Contact & Support */}
             <PlayStoreSupportContact />
           </div>
 
-          {/* ── CLOSING INVITATION BAND (Primary Apply Link to /nymbo/beta) ── */}
+          {/* ── CLOSING DOWNLOAD BAND ── */}
           <section className="relative w-full rounded-2xl sm:rounded-3xl bg-white/70 border border-[#171613]/10 p-6 sm:p-10 md:p-12 text-center shadow-sm">
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-[#171613] mb-3 text-balance">
-              Want to try NYMBO before public release?
+              Get NYMBO for Android
             </h2>
             <p className="text-xs sm:text-sm text-[#171613]/70 max-w-xl mx-auto mb-6 leading-relaxed">
-              We are inviting a first cohort of 10 testers to help shape the household experience on Android. Applications are reviewed manually.
+              Public beta APK coming soon. The APK download will be enabled here as soon as the build is ready.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link
-                href="/nymbo/beta"
-                data-cta="nymbo-reveal-apply-band"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#4A2E4F] px-7 py-3 text-sm font-semibold text-[#F7F3E8] shadow-sm hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E] focus-visible:ring-offset-2"
+            <div className="flex flex-col items-center justify-center gap-3">
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                data-cta="nymbo-download-beta-apk-band"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#4A2E4F]/55 px-7 py-3 text-sm font-semibold text-[#F7F3E8] shadow-sm cursor-not-allowed select-none"
               >
-                Apply for the private beta
-              </Link>
+                <Download size={16} className="shrink-0" aria-hidden="true" />
+                <span>Download Beta APK</span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#F7F3E8]/20 text-[#F7F3E8] font-bold shrink-0">
+                  Coming soon
+                </span>
+              </button>
+              <p className="text-xs text-[#171613]/75 max-w-md leading-relaxed">
+                This is a beta version. It may have bugs, crash or lose data. Please don&apos;t keep your only copy of important files in it.
+              </p>
             </div>
           </section>
         </main>
       </div>
+
+      {/* ── FOOTER ── */}
+      <footer className="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 md:px-8 py-8 border-t border-[#171613]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#171613]/70">
+        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+          <span>© 2026 Aformix. All rights reserved.</span>
+          <span className="hidden sm:inline text-[#171613]/40">·</span>
+          <span>NYMBO · Public beta APK coming soon</span>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          <Link
+            href="/nymbo/privacy-policy"
+            className="text-[#4A2E4F] hover:text-[#3C5B4E] underline underline-offset-4 transition-colors font-semibold"
+          >
+            Privacy Policy
+          </Link>
+          <Link
+            href="/nymbo/terms"
+            className="text-[#4A2E4F] hover:text-[#3C5B4E] underline underline-offset-4 transition-colors font-semibold"
+          >
+            Terms of Service
+          </Link>
+          <Link
+            href="/nymbo/refund-policy"
+            className="text-[#4A2E4F] hover:text-[#3C5B4E] underline underline-offset-4 transition-colors font-semibold"
+          >
+            Refund Policy
+          </Link>
+          <a
+            href="mailto:hello@aformix.com"
+            className="text-[#171613]/70 hover:text-[#4A2E4F] transition-colors"
+          >
+            hello@aformix.com
+          </a>
+          <button
+            type="button"
+            onClick={openCookieConsent}
+            className="text-[#171613]/70 hover:text-[#4A2E4F] transition-colors cursor-pointer bg-transparent border-0 p-0 font-inherit"
+          >
+            Cookie settings
+          </button>
+        </div>
+      </footer>
     </div>
   );
 }

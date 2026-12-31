@@ -18,7 +18,7 @@ export default function PlayStoreHeader() {
 
   const handleShare = async () => {
     const shareData = {
-      title: 'NYMBO — Household Commitments App for Android',
+      title: 'NYMBO: Household Commitments App for Android',
       text: 'NYMBO brings recurring bills, renewals, important dates, and shared routines into one calm place.',
       url: typeof window !== 'undefined' ? window.location.href : 'https://www.aformix.com/nymbo',
     };
@@ -67,11 +67,8 @@ export default function PlayStoreHeader() {
         {/* Identity Details */}
         <div className="flex-1 min-w-0 w-full">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
-            <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#4A2E4F]/10 text-[#4A2E4F] border border-[#4A2E4F]/30 font-bold">
-              {NYMBO_IDENTITY.statusLabel}
-            </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#3C5B4E]/10 border border-[#3C5B4E]/25 text-[10px] sm:text-xs font-mono font-bold text-[#3C5B4E] uppercase tracking-wider">
-              Private beta · First cohort of 10 Android testers
+              Public beta APK coming soon
             </span>
           </div>
 
@@ -79,7 +76,7 @@ export default function PlayStoreHeader() {
             id="app-title-heading"
             className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-[#171613] tracking-tight leading-tight mb-1"
           >
-            {NYMBO_IDENTITY.name}: Household & Routine
+            {NYMBO_IDENTITY.name}: Household &amp; Routine
           </h1>
 
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2.5 gap-y-1 text-xs sm:text-sm font-medium mb-3">
@@ -90,7 +87,7 @@ export default function PlayStoreHeader() {
               <span>{NYMBO_IDENTITY.developer}</span>
             </Link>
             <span className="text-[#171613]/40">•</span>
-            <span className="text-[#171613]/70">House & Home</span>
+            <span className="text-[#171613]/70">House &amp; Home</span>
             <span className="text-[#171613]/40">•</span>
             <span className="text-[#171613]/70">Productivity</span>
           </div>
@@ -101,28 +98,20 @@ export default function PlayStoreHeader() {
 
           {/* Action Row */}
           <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
-            {/* Primary Apply CTA Link */}
-            <Link
-              href="/nymbo/beta"
-              data-cta="nymbo-reveal-apply-hero"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#4A2E4F] px-6 sm:px-7 py-2.5 sm:py-3 text-sm font-semibold text-[#F7F3E8] shadow-sm hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E] focus-visible:ring-offset-2"
-            >
-              Apply for the beta
-            </Link>
-
-            {/* Direct APK Download (Disabled Non-Link Element) */}
-            <div
-              className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold bg-[#171613]/5 text-[#171613]/60 border border-[#171613]/10 select-none cursor-not-allowed opacity-80 text-center"
-              title="Official Android APK release is Syncing Soon"
-              aria-label="Direct APK download Syncing Soon for Android (Disabled)"
+            {/* Primary Download Beta APK Button (Disabled until APK is ready) */}
+            <button
+              type="button"
+              disabled
               aria-disabled="true"
+              data-cta="nymbo-download-beta-apk-hero"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#4A2E4F]/55 px-6 sm:px-7 py-2.5 sm:py-3 text-sm font-semibold text-[#F7F3E8] shadow-sm cursor-not-allowed select-none"
             >
-              <Download size={16} className="opacity-50 shrink-0" />
-              <span>APK Syncing Soon</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#3C5B4E]/15 text-[#3C5B4E] font-bold shrink-0">
-                Pre-release
+              <Download size={16} className="shrink-0" aria-hidden="true" />
+              <span>Download Beta APK</span>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#F7F3E8]/20 text-[#F7F3E8] font-bold shrink-0">
+                Coming soon
               </span>
-            </div>
+            </button>
 
             <button
               type="button"
@@ -135,10 +124,15 @@ export default function PlayStoreHeader() {
             </button>
           </div>
 
+          {/* Beta warning directly under button */}
+          <p className="mt-3 text-xs text-[#171613]/75 max-w-xl leading-relaxed mx-auto sm:mx-0">
+            This is a beta version. It may have bugs, crash or lose data. Please don&apos;t keep your only copy of important files in it.
+          </p>
+
           {/* Device Compatibility Notice */}
           <div className="mt-3.5 sm:mt-4 flex items-center justify-center sm:justify-start gap-2 text-xs font-mono text-[#3C5B4E]">
             <Smartphone size={14} />
-            <span>Target Platform: Android (In Development)</span>
+            <span>Platform: Android</span>
           </div>
         </div>
       </div>

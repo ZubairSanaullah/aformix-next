@@ -45,7 +45,7 @@ export default function PlayStoreDataSafety() {
                 Governed by Aformix Privacy Standards
               </h3>
               <p className="text-xs text-[#171613]/75 leading-relaxed mt-0.5">
-                Product development, early tester communications, and web inquiries are governed by Aformix&apos;s published privacy policy and data governance practices.
+                Product development and web inquiries are governed by Aformix&apos;s published privacy policy and data governance practices.
               </p>
             </div>
           </div>

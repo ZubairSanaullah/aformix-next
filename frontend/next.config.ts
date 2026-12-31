@@ -67,6 +67,7 @@ const nextConfig: NextConfig = {
       { source: "/pricing/:path*", destination: "/services", statusCode: 301 as const },
       { source: "/downloads", destination: "/resources", statusCode: 301 as const },
       { source: "/products/nymbo", destination: "/nymbo", statusCode: 301 as const },
+      { source: "/nymbo/beta", destination: "/nymbo", statusCode: 301 as const },
     ];
   },
   async rewrites() {

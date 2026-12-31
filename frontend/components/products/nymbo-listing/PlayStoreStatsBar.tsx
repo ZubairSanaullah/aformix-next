@@ -45,14 +45,14 @@ export default function PlayStoreStatsBar() {
       id: 'stat-downloads',
       icon: Download,
       value: NYMBO_HONEST_STATS.downloadsDisplay,
-      label: 'Public Release',
+      label: 'Beta APK',
       subtext: NYMBO_HONEST_STATS.downloadsSubtext,
     },
     {
       id: 'stat-cohort',
       icon: Users,
       value: NYMBO_HONEST_STATS.cohortDisplay,
-      label: 'First cohort',
+      label: 'Release',
       subtext: NYMBO_HONEST_STATS.cohortSubtext,
     },
     {

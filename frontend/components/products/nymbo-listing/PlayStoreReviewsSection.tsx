@@ -27,6 +27,8 @@ export default function PlayStoreReviewsSection({
   // Modal state
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  const reviewsOpen = productId !== 'nymbo';
+
   const totalReviews = data?.totalReviews ?? 0;
   const averageRating = data?.averageRating;
   const distribution = data?.distribution ?? { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
@@ -72,15 +74,17 @@ export default function PlayStoreReviewsSection({
             <span>Community Ratings</span>
           </div>
 
-          <button
-            type="button"
-            onClick={handleOpenModal}
-            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold bg-[#4A2E4F]/10 hover:bg-[#4A2E4F]/20 text-[#4A2E4F] border border-[#4A2E4F]/30 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E] focus-visible:ring-offset-2"
-            aria-label="Write a product review"
-          >
-            <Edit3 size={14} />
-            <span>Write a review</span>
-          </button>
+          {reviewsOpen && (
+            <button
+              type="button"
+              onClick={handleOpenModal}
+              className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold bg-[#4A2E4F]/10 hover:bg-[#4A2E4F]/20 text-[#4A2E4F] border border-[#4A2E4F]/30 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E] focus-visible:ring-offset-2"
+              aria-label="Write a product review"
+            >
+              <Edit3 size={14} />
+              <span>Write a review</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -97,7 +101,7 @@ export default function PlayStoreReviewsSection({
             {/* Big Score Block */}
             <div className="flex flex-col items-center sm:items-start text-center sm:text-left shrink-0 sm:border-r sm:border-[#171613]/10 sm:pr-8">
               <div className="text-4xl sm:text-5xl font-black text-[#171613] tracking-tight">
-                —
+                -
               </div>
               <div className="flex items-center gap-1 my-1.5 text-[#171613]/25">
                 {[...Array(5)].map((_, i) => (
@@ -120,24 +124,28 @@ export default function PlayStoreReviewsSection({
               <div className="flex-1">
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1.5">
                   <h3 className="text-sm sm:text-base font-bold text-[#171613]">
-                    Be the first to review NYMBO
+                    {reviewsOpen ? 'Be the first to review NYMBO' : 'Reviews open after the beta APK is released'}
                   </h3>
                   <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#3C5B4E]/10 text-[#3C5B4E] border border-[#3C5B4E]/30 font-bold">
-                    Pre-release
+                    Coming soon
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-[#171613]/75 leading-relaxed">
-                  NYMBO is in private beta for Android. Share your thoughts or early feedback to help shape the household experience.
+                  {reviewsOpen
+                    ? 'Share your thoughts or early feedback to help shape the household experience.'
+                    : 'Public beta APK coming soon. Reviews open after the beta APK is released.'}
                 </p>
-                <div className="mt-3">
-                  <button
-                    type="button"
-                    onClick={handleOpenModal}
-                    className="inline-flex items-center gap-2 text-xs font-bold text-[#4A2E4F] hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E] rounded"
-                  >
-                    <span>Submit the first community review &rarr;</span>
-                  </button>
-                </div>
+                {reviewsOpen && (
+                  <div className="mt-3">
+                    <button
+                      type="button"
+                      onClick={handleOpenModal}
+                      className="inline-flex items-center gap-2 text-xs font-bold text-[#4A2E4F] hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3C5B4E] rounded"
+                    >
+                      <span>Submit the first community review &rarr;</span>
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -148,7 +156,7 @@ export default function PlayStoreReviewsSection({
               {/* Average Rating Score */}
               <div className="flex flex-col items-center md:items-start text-center md:text-left shrink-0 md:pr-8 md:border-r md:border-[#171613]/10">
                 <div className="text-4xl sm:text-5xl font-black text-[#171613] tracking-tight">
-                  {averageRating?.toFixed(1) ?? '—'}
+                  {averageRating?.toFixed(1) ?? '-'}
                 </div>
                 <div className="flex items-center gap-1 my-1.5 text-amber-500">
                   {[1, 2, 3, 4, 5].map((s) => (
@@ -288,13 +296,15 @@ export default function PlayStoreReviewsSection({
       </div>
 
       {/* ── WRITE A REVIEW POPUP MODAL (CENTERED WITH GSAP ANIMATIONS) ── */}
-      <WriteReviewModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        productId={productId}
-        productName="NYMBO"
-        onSuccess={() => refetch()}
-      />
+      {reviewsOpen && (
+        <WriteReviewModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          productId={productId}
+          productName="NYMBO"
+          onSuccess={() => refetch()}
+        />
+      )}
     </section>
   );
 }

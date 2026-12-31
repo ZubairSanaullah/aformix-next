@@ -46,7 +46,7 @@ export default function PlayStoreMediaGallery() {
             Media & Previews
           </h2>
           <p className="text-[11px] sm:text-xs text-[#171613]/70 mt-0.5 leading-relaxed">
-            Official artwork concept. Actual Android screen captures and video will be published upon signed build verification.
+            Official artwork concept. Actual Android screen captures and video will be published when the beta APK is ready.
           </p>
         </div>
 
